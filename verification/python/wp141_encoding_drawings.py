@@ -119,7 +119,7 @@ check("F meeting between two borders", bad, 8 + 2)
 c = {k: frozenset(range(-100, 100*k + 1)) for k in range(12)}
 I = lambda a, b: frozenset(range(round(100*a), round(100*b) + 1))
 crosses = lambda s: [k for k in c if rel(s, c[k]) == "PO"]
-bad = [(a, b) for a, b, want in ((1.45, 2.55, [2]), (1.08, 2.92, [2]), (1.45, 3.5, [2, 3]), (1.45, 7.5, [2, 3, 4, 5, 6, 7]))
+bad = [(a, b) for a, b, want in ((1.45, 2.55, [2]), (1.08, 2.92, [2]), (1.45, 3.5, [2, 3]), (1.45, 6.6, [2, 3, 4, 5, 6]))
        if crosses(I(a, b)) != want]
 w = {2: I(1.2, 2.8), 6: I(5.2, 6.8)}
 bad += [p for p in w if crosses(w[p]) != [p]]

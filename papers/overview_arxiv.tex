@@ -1676,8 +1676,9 @@ no two regions ever have to coincide. All of this has to be said by one finite c
 grow like the rings of a tree, and another region $z$ that lies across the border of one of them
 (Figure~\ref{fig:idea}, top). Then $z$ is disjoint from the smaller ones and lies inside the larger
 ones, and it stands for the number of the border on which it lies. The $c_k$ have
-five colours in rotation, and $z$ has the colour of its border. The colours have two jobs. The first is to hold $z$ in
-its place: with $\forall\PO$ the concept forbids $z$ to overlap a $c_k$ of another colour, and with $\forall\PPI$ to
+five colours in rotation, which the figure shows on their borders, and $z$ has the colour of the border that it crosses. The colours have two jobs. The first is to hold $z$ in
+its place: $z$ may cross only a border of its own colour. With $\forall\PO$ the concept forbids $z$ to overlap a $c_k$ of another colour
+($\PO$ is \emph{partial} overlap, so lying inside $c_k$ is allowed), and with $\forall\PPI$ to
 contain a $c_k$. So every $c_k$ of another colour lies completely around $z$ or completely apart from it, and $z$
 cannot be stretched across a second border. A slice through the rings looks
 like a ruler with marks $0,1,2,\dots$ (Figure~\ref{fig:idea}, middle), and we read the number of $z$ like
@@ -1709,7 +1710,7 @@ the right colours, and every such region is at the right place. The rest of this
 \encRingsA\\[5mm]
 \encSlice\\[4mm]
 \encWindow
-\caption{The idea. \emph{Top:} a number is a place. The region $z$ lies across the border of $c_2$ and stands for~2.
+\caption{The idea. The colours are drawn on the borders of the $c_k$ only; the number on a border is its colour. \emph{Top:} a number is a place. The region $z$ lies across the border of $c_2$ and stands for~2.
 \emph{Middle:} a slice through the rings, from the centre to the outside. The region $c_k$ is everything to the left of mark~$k$. The
 next configuration overlaps the present one. \emph{Bottom:} why five colours are enough. The region $z$ stands for~7. The numbers with colour~3 are $3,8,13,\dots$, and only $8$ is within reach.}
 \label{fig:idea}
@@ -1805,7 +1806,7 @@ between the chains, and nothing has to be. Figure~\ref{fig:reduction} shows a mo
 \encRuler\\[6mm]
 \encPlane
 \caption{The encoding. \emph{Top:} one chain and two configurations. Each chain region is a box with a tab, and the number in the tab
-is its colour. The tab of $c_k$ sticks out of $c_{k+1}$ and ends inside $c_{k+2}$. So $c_k$ overlaps $c_{k+1}$ and lies inside all later
+is its colour, which is drawn on the border. The tab of $c_k$ sticks out of $c_{k+1}$ and ends inside $c_{k+2}$. So $c_k$ overlaps $c_{k+1}$ and lies inside all later
 ones. The region $z$ (solid) is disjoint from $c_0$ and $c_1$, overlaps $c_2$, and lies inside $c_3$ and $c_4$: it is at position~2. The
 region $z'$ (dashed) is at position~3, and $z$ and $z'$ overlap. \emph{Bottom:} two counters. The
 region $c^0_k$ of the first chain is the half-plane to the left of the line $c^0_k$, and $c^1_k$ is the half-plane below its line

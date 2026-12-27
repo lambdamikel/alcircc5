@@ -2,7 +2,7 @@
 
 **Paper:** [`undecidability.pdf`](undecidability.pdf) (8 pages) · [source](undecidability.tex)
 
-**Explained, with pictures:** [`why_full_logic_undecidable.pdf`](../why_full_logic_undecidable.pdf) (18 pages; start with its Section 3). Why it was missed for so long, and what is new about the
+**Explained, with pictures:** [`why_full_logic_undecidable.pdf`](../why_full_logic_undecidable.pdf) (19 pages; start with its Section 3). Why it was missed for so long, and what is new about the
 technique: Sections 6.5 and 6.6 of the [overview paper](../overview_arxiv.pdf).
 
 Concept satisfiability in ALCI_RCC5, the description logic *ALCI* with the five RCC5 relations as roles, composition-table

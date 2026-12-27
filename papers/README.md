@@ -5,12 +5,12 @@
 | paper | pages | |
 |---|---|---|
 | [ALCI_RCC5 is undecidable](undecidability/README.md) | 8 | the proof, with its Lean files, the tests and the AI review |
-| [Why ALCI_RCC5 is undecidable](why_full_logic_undecidable.pdf) | 18 | the same proof, explained; the idea in pictures comes first |
+| [Why ALCI_RCC5 is undecidable](why_full_logic_undecidable.pdf) | 19 | the same proof, explained; the idea in pictures comes first |
 | [Why this problem was hard, and what the answer is](why_its_hard.pdf) | 7 | for readers without a background in logic (text: [`WHY_ITS_HARD.md`](../WHY_ITS_HARD.md)) |
 | [Deciding the ∀PO-free fragment](pofree_fragment_arxiv.pdf) | 24 | the main positive result, checked in Lean |
 | [Why the ∀PO-free fragment is decidable](why_po_free_decidable.pdf) | 20 | the same result, explained; [short version](WHY_PO_FREE_IS_DECIDABLE.md) |
 | [Overview](overview_arxiv.pdf) | 80 | everything: history, both results, what failed and why, the reasoners, the method |
-| [Slides](talk_ALCIRCC5.pdf) | 65 | the proof in pictures: slides 14–33 |
+| [Slides](talk_ALCIRCC5.pdf) | 66 | the proof in pictures: slides 14–34 |
 
 No human expert has reviewed the new results yet.
 

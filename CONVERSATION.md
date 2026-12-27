@@ -9230,3 +9230,13 @@ large picture per slide (a number is a place, why a region cannot be stretched, 
 why this proves the theorem. The two slides with the exact argument are now backup slides. The deck has 65 pages.
 
 The sceptical reader checked the new slides and found no error in the proof. It did find wrong or incomplete sentences elsewhere, all corrected: "no single step forces a horizontal value" (`comp(PP,DR) = {DR}` does; true is that two horizontal steps force no value and that no single step forces `PO`), the credit for Σ⁰₁-completeness, and the labels *z* and *z′* at Figure 11 of report7, which were swapped here and in a caption of the overview.
+
+### 27 December 2026: "only their borders have colors. your illustrations contradict that"
+
+Michael read the rule once more and was still stopped by it: "if z crossed the c2 border, and c2 is contained in c3, then z overlaps with c2 and c3, and they have different colors." Two things in our texts were to blame. "Overlap" was used in the sense of RCC5, a *partial* overlap with a part inside and a part outside, but the texts
+did not say so at the place where the rule first appears; in everyday language a region that lies completely inside another one overlaps it too. And the rings in the pictures were shaded, which looks like a colour of the area, while the rule is only about the border lines. He asked for both to be corrected.
+
+The rule now reads "a sticker may cross only a border of its own colour; it may lie completely inside a ring, whatever the colour of the border", with a small table of numbers (`c₂ = {1…20}`, `c₃ = {1…30}`, `z = {18…24}`) and an everyday example: the Spessart, a forest across the border between Bavaria and Hesse, overlaps Bavaria, but not Germany. All pictures are redrawn: the rings
+are white, and each border line has its own colour, its own line style and the number of its colour. The names in the formulas are unchanged. They belong to the whole rings, because a concept can name regions, but not lines. The explainer now has 19 pages and the slides 66.
+
+A new reader without background in the logic read the four texts and all pictures for this one question. It found no error in the argument, and sixteen places that could still mislead, all corrected (among them "its border", which could also mean the outline of the sticker itself).

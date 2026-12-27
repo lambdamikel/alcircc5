@@ -15,7 +15,7 @@ Cohn's, from 1993. This repository contains the answer, and the record of how AI
 >
 > | | Paper | Explained | Lean |
 > |---|---|---|---|
-> | [**Part 1.** The full logic is undecidable](#part-1--the-full-logic-is-undecidable) | [8 pages](papers/undecidability/undecidability.pdf) | [with pictures, 18 pages](papers/why_full_logic_undecidable.pdf) | [`Undecidable.lean`](formal/Undecidable.lean) |
+> | [**Part 1.** The full logic is undecidable](#part-1--the-full-logic-is-undecidable) | [8 pages](papers/undecidability/undecidability.pdf) | [with pictures, 19 pages](papers/why_full_logic_undecidable.pdf) | [`Undecidable.lean`](formal/Undecidable.lean) |
 > | [**Part 2.** The decided fragments](#part-2--the-decided-fragments) | [24 pages](papers/pofree_fragment_arxiv.pdf) | [20 pages](papers/why_po_free_decidable.pdf) | [`POFreeLift.lean`](formal/POFreeLift.lean) |
 > | [**Part 3.** How it was found, by whom, and what we learned](#part-3--how-it-was-found-by-whom-and-what-we-learned) | [overview, 80 pages](papers/overview_arxiv.pdf) | [in plain language](WHY_ITS_HARD.md) · [slides](papers/talk_ALCIRCC5.pdf) | [`LEAN.md`](LEAN.md) |
 >
@@ -60,45 +60,62 @@ A concept is a finite text with finitely many names. It has to say, about number
 
 > **The idea in six points**
 > 1. **A number is a place.** Regions grow like the rings of a tree. A small region, a *sticker*, that lies across the border of ring 7 stands for 7.
-> 2. **The rings have five colours in turn**, and a sticker has the colour of its border.
-> 3. **First job of the colours: they keep the sticker at one border.** It may not overlap a ring of another colour, so it cannot be stretched across a second border.
+> 2. **The borders have five colours in turn**, and a sticker has the colour of the border that it crosses. Only the border lines are coloured, not the areas inside the rings.
+> 3. **First job of the colours: they keep the sticker at one border.** It may cross only a border of its own colour, so it cannot be stretched across a second one. (It may lie *inside* any number of rings.)
 > 4. **A step is an overlap.** The next sticker must overlap the present one. The two meet between two borders. So the next one is near.
 > 5. **Second job of the colours: they make the step exact.** Within reach, the next colour occurs only once. So "I overlap a sticker of the next colour" means *exactly one more*.
 > 6. **Two counters are two sets of rings and one sticker.** Each set has its own names for the colours. The sticker has a place on both, as a point on a map has a longitude and a latitude.
 
 #### 1. A number is a place
 
-Take regions `c₀, c₁, c₂, …` that grow like the rings of a tree. "The ring `c₃`" always means the whole disc, everything inside border 3, and not only the strip between two borders. Now put another region `z` on the picture, like a small sticker, across the border of one of them.
+Take regions `c₀, c₁, c₂, …` that grow like the rings of a tree. "The ring `c₃`" always means the whole disc, everything inside border 3, and not only the strip between two borders. In this picture the smaller rings lie inside the larger ones. Now put another region `z` on the picture, like a small sticker, across the border of one of them.
 
 <p align="center">
-  <img src="papers/readme_figures/number_place.png" width="520" alt="Five growth rings c0 to c4. The region z lies across the border of c2, outside c0 and c1, and inside c3 and c4. It stands for the number 2.">
+  <img src="papers/readme_figures/number_place.png" width="520" alt="Five growth rings c0 to c4. Each border line has its own colour, with the number of the colour on it. The areas of the rings are not coloured. The region z lies across the border of c2, outside c0 and c1, and inside c3 and c4. It stands for the number 2.">
 </p>
 
-The number of `z` is the number of the border on which it lies. It is *not written* on `z`. A sticker for 1,000,000 looks like a sticker for 2; it only lies further out. What makes it the number 1,000,000 is its relation to the rings: in a picture like this one it is disjoint from the small ones (`DR`), it overlaps one of them (`PO`), and it lies inside all the larger ones (`PP`).
+The number of `z` is the number of the border on which it lies. It is *not written* on `z`. A sticker for 1,000,000 looks like a sticker for 2; it only lies further out. What makes it the number 1,000,000 is its relation to the rings: in a picture like this one it is disjoint from the small ones (`DR`), it partially overlaps one of them (`PO`), and it lies inside all the larger ones (`PP`).
 
-**The rings have five colours in turn**, 0, 1, 2, 3, 4, 0, 1, 2, … from the inside to the outside. Each sticker has a colour too, the colour of its border. A million numbers cannot have a million names, but five colours are only five names.
+**The borders have five colours in turn**, 0, 1, 2, 3, 4, 0, 1, 2, … from the inside to the outside. A ring is like a plate with a painted rim: the ring is the whole plate, and the colour is only on the rim. The area has no colour of its own. A spot between border 2 and border 3 lies inside `c₃`, `c₄`, `c₅`, … at the same time, so it lies inside rings with rims of all five colours.
+
+Each sticker has a colour too, the colour of the border that it crosses. A million numbers cannot have a million names, but five colours are only five names.
 
 #### 2. Can't I stretch `z` as far as I want?
 
-Regions can have any size and any shape. If `z` could be stretched across many borders, it would have no number, and any two stickers could overlap. A rule forbids it, and the rule is part of the concept. The rings of colour `i` have the name `Cᵢ`, the stickers of colour `i` have the name `Uᵢ`, and for colour 2 the concept requires everywhere (`X ⊑ Y` means: every region that is an `X` is also a `Y`):
+Regions can have any size and any shape. If `z` could be stretched across many borders, it would have no number, and any two stickers could overlap. A rule forbids it, and the rule is part of the concept:
+
+> **A sticker may cross only a border of its own colour.** It may lie completely inside a ring or completely outside, whatever the colour of the border.
+
+What does "cross" mean? Here is `z` at number 2, with sets of numbers as regions: `c₁ = {1…10}`, `c₂ = {1…20}`, `c₃ = {1…30}`, `c₄ = {1…40}` and `z = {18…24}`.
+
+| Ring | Where is `z`? | Relation | Is the border crossed? |
+|---|---|---|---|
+| `c₁` | completely outside | disjoint (`DR`) | no |
+| **`c₂`** | **18–20 inside, 21–24 outside** | **overlap (`PO`)** | **yes** |
+| `c₃` | completely inside | inside (`PP`) | no |
+| `c₄` | completely inside | inside (`PP`) | no |
+
+So `z` has points in common with `c₂`, `c₃` and `c₄`, but it *overlaps* only `c₂`. **In RCC5 "overlap" always means *partial* overlap:** the two regions have a part in common, and each also has a part outside the other. It is like the Spessart, a forest across the border between Bavaria and Hesse. The forest overlaps Bavaria. It does not overlap Germany, because it lies completely inside. Two regions always stand in exactly one of the five relations.
+
+A concept can speak about regions, but not about lines. So the formulas give the name `Cᵢ` to every ring whose *border* has colour `i`, and they say "overlap the ring" for "cross its border". The stickers of colour `i` have the name `Uᵢ`. For colour 2 the concept requires everywhere (`X ⊑ Y` means: every region that is an `X` is also a `Y`):
 
 | | Formula | In words |
 |---|---|---|
-| (a) | `U₂ ⊑ ∃PO.C₂` | "I overlap a ring of my own colour" |
-| (b) | `U₂ ⊑ ∀PO.(¬C₀ ⊓ ¬C₁ ⊓ ¬C₃ ⊓ ¬C₄)` | "no region that I overlap is a ring of another colour" |
+| (a) | `U₂ ⊑ ∃PO.C₂` | "I cross a border of my own colour" |
+| (b) | `U₂ ⊑ ∀PO.(¬C₀ ⊓ ¬C₁ ⊓ ¬C₃ ⊓ ¬C₄)` | "I cross no border of another colour" |
 | (c) | `U₂ ⊑ ∀PPI.(¬C₀ ⊓ ¬C₁ ⊓ ¬C₂ ⊓ ¬C₃ ⊓ ¬C₄)` | "no region inside me is a ring" |
 
-"Overlap" means `PO`: the two regions have a part in common, and each also has a part outside the other. So for a ring of another colour only two possibilities are left. The sticker is *completely inside* it or *completely outside* it. (Strictly speaking there is a third one: the sticker could *be* that ring. The concept does not exclude this, and it does no harm.)
+So for a ring whose border has another colour only two possibilities are left. The sticker is *completely inside* it or *completely outside* it. (Strictly speaking there is a third one: the sticker could *be* that ring. The concept does not exclude this, and it does no harm.)
 
 How can a concept, which describes *one* region, require something of *all* regions? Every other region stands in one of the four relations `DR`, `PO`, `PP`, `PPI` to the present one. So "for me, and for everything that is disjoint from me, overlaps me, contains me or lies inside me" means *everywhere*.
 
-Cut a thin slice out of the rings, from the centre to the outside. The borders become marks, as on a ruler. In the next picture they are the vertical lines, and a cross marks a border of a wrong colour:
+Cut a thin slice out of the rings, from the centre to the outside. The borders become marks, as on a ruler. In the next picture they are the vertical lines, each in its colour, and a cross marks a border of a wrong colour:
 
 <p align="center">
   <img src="papers/readme_figures/no_stretching.png" width="620" alt="Four stickers of colour 2 on the ruler with the marks 0 to 8. A small one and a large one lie across mark 2 only and are allowed. One that also lies across mark 3, and one that also lies across the marks 3, 4, 5 and 6, are forbidden.">
 </p>
 
-As soon as the sticker at 2 sticks out of `c₃`, it is partly inside and partly outside `c₃`. Then it overlaps a ring of colour 3, and (b) is false. It cannot reach border 7 either, which has colour 2 again. Then it would be partly inside and partly outside `c₃`, `c₄`, `c₅` and `c₆`, even if it consisted of separate pieces. So a sticker lies across *exactly one* border. How large it is does not matter.
+As soon as the sticker at 2 sticks out of `c₃`, it is partly inside and partly outside `c₃`. Then it crosses a border of colour 3, and (b) is false. It cannot reach border 7 either, which has colour 2 again. Then it would be partly inside and partly outside `c₃`, `c₄`, `c₅` and `c₆`, even if it consisted of separate pieces. So a sticker lies across *exactly one* border. How large it is does not matter.
 
 Of course nothing stops you from *drawing* a stretched sticker. The rule works like a law: such a picture is not a model of the concept, and we only ask whether the concept has a model.
 
@@ -106,7 +123,7 @@ Of course nothing stops you from *drawing* a stretched sticker. The rule works l
 
 The next configuration of the machine is another sticker `z′`, and the concept demands that it overlaps `z`.
 
-**Is this not a contradiction?** To add one, `z′` must have another colour than `z`. But `z` may not overlap a ring of another colour. So does `z` not have to cross a wrong border to reach `z′`? No. The two meet *between* two borders:
+**Is this not a contradiction?** To add one, `z′` must have another colour than `z`. But `z` may not cross a border of another colour. So how can it reach `z′`? The two meet *between* two borders, where there is no line to cross:
 
 <p align="center">
   <img src="papers/readme_figures/meeting.png" width="560" alt="The sticker z lies across border 2 and the sticker z' across border 3. They overlap in the gap between the two borders. The ring c2 ends at border 2 and the ring c3 at border 3.">
@@ -114,12 +131,12 @@ The next configuration of the machine is another sticker `z′`, and the concept
 
 In this picture the relations are:
 
-| | ring `c₂` (colour 2) | ring `c₃` (colour 3) |
+| | ring `c₂` (border of colour 2) | ring `c₃` (border of colour 3) |
 |---|---|---|
 | `z`, number 2 | **across the border** (`PO`) | completely inside (`PP`) |
 | `z′`, number 3 | completely outside (`DR`) | **across the border** (`PO`) |
 
-Each of them overlaps only the ring of its own colour, and still they overlap each other. There is no contradiction, because the rule speaks about *rings* and not about other *stickers*: formula (b) mentions the names `Cᵢ` and not the names `Uᵢ`. The rule allows a sticker to overlap another sticker of any colour. Subtracting one is the same in the gap on the other side of border 2.
+Each of them crosses only the border of its own colour, and still they overlap each other. There is no contradiction, because the rule speaks about the borders of *rings* and not about other *stickers*: formula (b) mentions the names `Cᵢ` and not the names `Uᵢ`. The rule allows a sticker to overlap another sticker of any colour. Subtracting one is the same in the gap on the other side of border 2.
 
 **Why can `z′` not be far away?** Because then a ring stands between the two like a wall. If `z` is at 2 and `z′` at 6, the ring `c₄` contains all of `z` and nothing of `z′`. So the two have no part in common and cannot overlap. And neither of them can reach through the wall, because that would be stretching.
 
@@ -149,7 +166,7 @@ In general an overlapping sticker is *at most three marks away*, inwards or outw
 
 #### 4. Infinitely many numbers, finitely many names
 
-There is no name for the number, only for its colour. For one set of rings the concept uses twelve names: five for the colours of the rings, five for the colours of the stickers, one for the innermost ring and one for a last ring (the concept permits a last ring, and only a finite model needs one). The proof uses three sets of rings (two counters and a clock, see section 7 below) and one name `Q_q` for each instruction `q`. A program with `n` instructions needs `36 + n` names. The concept is finite. What may be infinite is the *model*, and that is allowed.
+There is no name for the number, only for its colour. For one set of rings the concept uses twelve names: five for the colours of the borders, five for the colours of the stickers, one for the innermost ring and one for a last ring (the concept permits a last ring, and only a finite model needs one). The proof uses three sets of rings (two counters and a clock, see section 7 below) and one name `Q_q` for each instruction `q`. A program with `n` instructions needs `36 + n` names. The concept is finite. What may be infinite is the *model*, and that is allowed.
 
 #### 5. How does the concept force the rings themselves?
 
@@ -158,16 +175,16 @@ It has to say "there is always a *next* ring". "A larger ring" does not say that
 <p align="center">
   <img src="papers/readme_figures/ruler.png" width="620" alt="The rings drawn as boxes with tabs. The tab of each box sticks out of the next box and ends inside the one after it. The region z is at position 2 and the region z' at position 3, and they overlap.">
 </p>
-<p align="center"><em>The rings with their tabs, drawn as boxes. The number in a tab is the colour. The sticker z (solid) is outside c₀ and c₁, crosses the border of c₂, and lies inside c₃ and c₄.
+<p align="center"><em>The rings with their tabs, drawn as boxes. The number in a tab is the colour of the border. The sticker z (solid) is outside c₀ and c₁, crosses the border of c₂, and lies inside c₃ and c₄.
 The sticker z′ (dashed) is one step further, and the two overlap.</em></p>
 
-The colours help here a third time. The concept requires that two rings are never disjoint, that only rings of neighbouring colours overlap, and that every ring overlaps one of the next colour, unless it is the last one. (Rings may overlap rings of a neighbouring colour. The stricter rule of section 2 is for stickers only.) So two rings whose colours are not neighbours must be nested. Together with an innermost ring this gives the whole sequence. (This chain is the "spiral" of Szwast, Tendera and Marzec, from two-variable logic.)
+The colours help here a third time. The concept requires that two rings are never disjoint, that only rings with borders of neighbouring colours overlap, and that every ring overlaps one of the next colour, unless it is the last one. (The colour of a ring is that of its border, and 4 and 0 are neighbours too.) This is the rule for rings. The stricter rule of section 2 is for stickers only. So two different rings whose colours are not neighbours must be nested. Together with an innermost ring this gives the whole sequence. (This chain is the "spiral" of Szwast, Tendera and Marzec, from two-variable logic.)
 
 In RCC8 the distinction between direct and indirect successors has been known since [Wessel's workshop paper of 2002](https://ceur-ws.org/Vol-53/wessel.pdf) (`TPPI` and `NTPPI`). We had believed that RCC5 does not have it.
 
 #### 6. Two counters, one sticker
 
-This is the point at which our attempt of April 2026 was given up: how can two counters be kept in step? They need not be. Take two sets of rings that know nothing of each other, and let *one* sticker lie on both. Each set has its own names for the colours of its rings and for the sticker's colour on it, and the rule of section 2 holds for each set separately. So a sticker lies across exactly one border *of each set*, and the two borders may have different colours. Its place on the first is counter 0, and its place on the second is counter 1. One overlap with the next sticker moves both numbers correctly.
+This is the point at which our attempt of April 2026 was given up: how can two counters be kept in step? They need not be. Take two sets of rings that know nothing of each other, and let *one* sticker lie on both. Each set has its own names for the colours of its borders and for the sticker's colour on it, and the rule of section 2 holds for each set separately. So a sticker lies across exactly one border *of each set*, and the two borders may have different colours. Its place on the first is counter 0, and its place on the second is counter 1. One overlap with the next sticker moves both numbers correctly.
 
 <p align="center">
   <img src="papers/readme_figures/two_counters.png" width="400" alt="Five configurations of a two-counter machine drawn as overlapping boxes in the plane, connected by arrows labelled inc 0, inc 1, dec 0, inc 1">

@@ -107,14 +107,17 @@ If you cut a thin slice out of the rings, from the centre outwards, you get a
 strip with marks on it: a ruler, in the sense of a measuring stick.
 
 **Why z cannot be stretched.** Regions can have any size, so what stops us from
-pulling z across many borders? A law that is part of the description. The rings
-have five colours in rotation, z has the colour of its border, and z must not
-overlap a ring of any other colour, nor contain a ring. So every other ring is
-either completely around z or completely apart from it. A stretched z would lie
-partly inside and partly outside the next ring, and the law forbids that.
+pulling z across many borders? A law that is part of the description. The
+border lines have five colours in rotation. Only the lines are coloured, not the
+areas inside, like plates with a painted rim. z has the colour of the border that it crosses, and
+the law says: z may cross only a border of its own colour, and it may not swallow
+a whole ring. Lying completely *inside* a ring is always allowed, whatever the
+colour of its border. So every other ring is either completely around z or
+completely apart from it. A stretched z would lie partly inside and partly outside
+the next ring. It would cross a border of another colour, and the law forbids that.
 
-The law is about rings only. Two regions like z may overlap each other, whatever
-colours they have. They do not have to cross a wrong border for this. A region at
+The law is about the borders of the rings only. Two regions like z may overlap each
+other, whatever colours they have. They do not have to cross a wrong border for this. A region at
 2 and a region at 3 meet in the gap between border 2 and border 3: the first one
 is still completely inside ring 3, and the second one completely outside ring 2.
 
@@ -140,8 +143,9 @@ that**, and "next" and "later" are two different relationships.
 
 ![The rings with tabs; each tab sticks out of the next ring and of no later one](papers/readme_figures/ruler.png)
 
-The description can enforce this. It forbids separation, and it allows overlap
-only between neighbouring colours. All others must then be nested.
+The description can enforce this. Between rings it forbids separation, and it allows
+overlap only if their borders have neighbouring colours. All other pairs of rings must
+then be nested. (This is a law for the rings. The law for z is the stricter one above.)
 
 That is the whole mechanism. A
 [separate explainer](papers/why_full_logic_undecidable.pdf) goes through it
@@ -154,7 +158,7 @@ step by step.
 We need two numbers, and they have to change together. This sounds as if two
 rulers had to be kept in step, and for months we believed that this cannot be
 done. It need not be done. Use **two rulers that have nothing to do with each
-other**, each with its own five colours, and let one region z sit on both. The
+other**, each with its own names for the five colours, and let one region z sit on both. The
 law of §4 holds for each ruler separately. Its place on the first ruler is the
 first number, its place on the second ruler is the second.
 

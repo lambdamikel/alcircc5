@@ -1,10 +1,26 @@
 % Drawings of the encoding, shared by the explainer, the paper, the overview and the slides.
 % Needs tikz with the library arrows.meta. The relations shown were checked by computation
 % from the drawn shapes (verification/python/wp141_encoding_drawings.py).
-% No drawing depends on telling red from green: blue solid / orange dashed / black, with labels.
-\colorlet{encA}{blue!75!black}
-\colorlet{encB}{orange!90!black}
+% ONLY THE BORDERS OF THE RINGS HAVE COLOURS. The rings are not filled: shading would read as a colour of the area.
+% A sticker has the colour of the one border that it may cross.
+% No drawing depends on telling red from green, or on colour at all: every colour has its own line style and its number.
+%   0 black solid, 1 light blue dotted, 2 dark blue solid, 3 orange dashed, 4 grey dash-dotted
+\colorlet{encC0}{black}
+\colorlet{encC1}{cyan!80!black}
+\colorlet{encC2}{blue!75!black}
+\colorlet{encC3}{orange!90!black}
+\colorlet{encC4}{black!48}
+\colorlet{encA}{encC2}
+\colorlet{encB}{encC3}
 \providecommand{\encrel}[1]{\ensuremath{\mathsf{#1}}}
+\tikzset{
+ encl0/.style={draw=encC0,solid,line width=1pt},
+ encl1/.style={draw=encC1,densely dotted,line width=1.4pt},
+ encl2/.style={draw=encC2,solid,line width=1.3pt},
+ encl3/.style={draw=encC3,dashed,line width=1.3pt},
+ encl4/.style={draw=encC4,dash dot,line width=1.3pt},
+ encstick/.style={fill opacity=0.16,text opacity=1},
+ enctag/.style={circle,draw=#1,fill=white,text=black,solid,line width=0.9pt,inner sep=0.9pt,font=\scriptsize\bfseries}}
 
 % the five relations
 \newcommand{\encFive}{%
@@ -17,23 +33,26 @@
  \begin{scope}[shift={(11.6,0)}]\draw[rb] (0,0) circle (0.42);\draw[ra] (0,0) circle (0.39);\node at (0,-0.85) {$x\;\encrel{EQ}\;y$};\node at (0,-1.25) {equal};\end{scope}
 \end{tikzpicture}}
 
-% rings, helper
+% rings, helper: only the borders are coloured, and the number on a border is its colour
 \newcommand{\encRings}{%
  \foreach \k in {4,3,2,1,0}{\pgfmathsetmacro{\r}{0.55+0.5*\k}
-   \draw[black!65,fill=black,fill opacity=0.035] (0,0) circle (\r);}
+   \draw[encl\k] (0,0) circle (\r);}
  \foreach \k in {0,...,4}{\pgfmathsetmacro{\r}{0.55+0.5*\k}
-   \node[fill=white,inner sep=1pt,font=\footnotesize] at (112:\r) {$c_\k$};}}
+   \node[fill=white,inner sep=1pt,font=\footnotesize] at (115:\r) {$c_\k$};
+   \node[enctag=encC\k] at (58:\r) {\k};}
+ \node[anchor=west,font=\footnotesize] at (1.62,2.16) {$\leftarrow$ colour of this border};
+ \path[encl2,encstick,fill=encC2] (1.55,0) ellipse (0.36 and 0.26);
+ \node[encA,font=\small\bfseries] at (1.36,0) {$z$};}
 
 % a number is a place on the rings
+\newcommand{\encRingsText}{%
+ \node[anchor=west] at (3.0,1.15) {inside $c_3$, $c_4$ and all larger ones};
+ \node[anchor=west] at (3.0,0.35) {\textbf{across the border of} $\boldsymbol{c_2}$};
+ \node[anchor=west] at (3.0,-0.45) {outside $c_0$ and $c_1$};
+ \node[anchor=west,draw=encA,thick,inner sep=4pt] at (3.0,-1.45) {so $z$ stands for the number \textbf{2}};}
 \newcommand{\encRingsA}{%
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
- \encRings
- \draw[encA,very thick,fill=encA,fill opacity=0.25] (1.55,0) ellipse (0.36 and 0.26);
- \node[encA,font=\small\bfseries] at (1.55,0) {$z$};
- \node[anchor=west] (o) at (3.0,1.15) {inside $c_3$, $c_4$ and all larger ones};
- \node[anchor=west] (m) at (3.0,0.35) {\textbf{across the border of} $\boldsymbol{c_2}$};
- \node[anchor=west] (i) at (3.0,-0.45) {outside $c_0$ and $c_1$};
- \node[anchor=west,draw=encA,thick,inner sep=4pt] at (3.0,-1.45) {so $z$ stands for the number \textbf{2}};
+ \encRings \encRingsText
  \node[anchor=west] at (8.9,1.15) {$z\;\encrel{PP}\;c_3,\;\;z\;\encrel{PP}\;c_4,\;\dots$};
  \node[anchor=west] at (8.9,0.35) {$z\;\encrel{PO}\;c_2$};
  \node[anchor=west] at (8.9,-0.45) {$z\;\encrel{DR}\;c_0,\;\;z\;\encrel{DR}\;c_1$};
@@ -41,31 +60,23 @@
 % the same without relation symbols, for general readers
 \newcommand{\encRingsPlain}{%
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
- \encRings
- \draw[encA,very thick,fill=encA,fill opacity=0.25] (1.55,0) ellipse (0.36 and 0.26);
- \node[encA,font=\small\bfseries] at (1.55,0) {$z$};
- \node[anchor=west] at (3.0,1.15) {inside $c_3$, $c_4$ and all larger ones};
- \node[anchor=west] at (3.0,0.35) {\textbf{across the border of} $\boldsymbol{c_2}$};
- \node[anchor=west] at (3.0,-0.45) {outside $c_0$ and $c_1$};
- \node[anchor=west,draw=encA,thick,inner sep=4pt] at (3.0,-1.45) {so $z$ stands for the number \textbf{2}};
+ \encRings \encRingsText
 \end{tikzpicture}}
 % the same rings, cut from the centre to the outside: a ruler with marks
 \newcommand{\encSlice}{%
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
- \foreach \k in {4,3,2,1,0}{\pgfmathsetmacro{\x}{1.2+2.2*\k}
-   \fill[black,fill opacity=0.045] (0,-0.62) rectangle (\x,0.62);}
- \draw[black!70] (12.2,0.62)--(0,0.62)--(0,-0.62)--(12.2,-0.62);
+ \draw[black!40] (12.2,0.62)--(0,0.62)--(0,-0.62)--(12.2,-0.62);
  \foreach \k in {0,...,4}{\pgfmathsetmacro{\x}{1.2+2.2*\k}
-   \draw[black!80,thick] (\x,-0.62)--(\x,0.62);
-   \draw[black!80,thick] (\x,-0.62)--(\x,-0.78);
+   \draw[encl\k] (\x,-0.78)--(\x,0.62);
    \node at (\x,-1.02) {\textbf{\k}};
    \node[font=\footnotesize,black!75] at (\x,-1.4) {border of $c_\k$};
-   \node[font=\footnotesize,black!75] at (\x,-1.78) {colour \k};}
- \node[font=\footnotesize,black!75,anchor=west] at (11.0,-1.78) {then 0, 1, \dots};
+   \node[font=\footnotesize,black!75] at (\x-0.14,-1.8) {colour};
+   \node[enctag=encC\k] at (\x+0.52,-1.8) {\k};}
+ \node[font=\footnotesize,black!75,anchor=west] at (11.0,-1.8) {then 0, 1, \dots};
  \node at (12.45,0) {$\cdots$};
- \draw[black!85,thick,densely dotted,fill=black,fill opacity=0.08] (3.4,0) ellipse (1.35 and 0.36);
- \draw[encB,very thick,dashed,fill=encB,fill opacity=0.15] (7.8,0) ellipse (1.35 and 0.36);
- \draw[encA,very thick,fill=encA,fill opacity=0.22] (5.6,0) ellipse (1.35 and 0.36);
+ \path[encl1,encstick,fill=encC1] (3.4,0) ellipse (1.35 and 0.36);
+ \path[encl3,encstick,fill=encC3] (7.8,0) ellipse (1.35 and 0.36);
+ \path[encl2,encstick,fill=encC2] (5.6,0) ellipse (1.35 and 0.36);
  \node[encA] at (5.3,0) {$z$};
  \node[anchor=south] at (5.6,1.12) {now: 2};
  \node[anchor=south] at (3.0,1.12) {subtract one: 1}; \node[anchor=south] at (8.2,1.12) {add one: 3};
@@ -76,16 +87,15 @@
 % two neighbouring stickers meet between two borders
 \newcommand{\encMeet}{%
 \begin{tikzpicture}[x=2.3cm,y=1cm,font=\small]
- \fill[black,fill opacity=0.045] (0.4,-0.62) rectangle (3,0.62);
- \fill[black,fill opacity=0.07] (0.4,-0.62) rectangle (2,0.62);
- \foreach \n in {1,...,4}{\draw[black!80,thick] (\n,0.62)--(\n,-0.62);
-   \node at (\n,1.25) {\textbf{\n}}; \node[black!75] at (\n,0.87) {\n};}
- \node[anchor=east] at (0.6,1.25) {border}; \node[anchor=east] at (0.6,0.87) {colour};
- \draw[encB,very thick,dashed,fill=encB,fill opacity=0.15,rounded corners=1.5mm] (2.35,-0.24) rectangle (3.6,0.24);
- \draw[encA,very thick,fill=encA,fill opacity=0.2,rounded corners=1.5mm] (1.4,-0.34) rectangle (2.65,0.34);
+ \draw[black!40] (4.35,0.62)--(0.4,0.62) (0.4,-0.62)--(4.35,-0.62);
+ \foreach \n in {1,...,4}{\draw[encl\n] (\n,0.62)--(\n,-0.62);
+   \node at (\n,1.32) {\textbf{\n}}; \node[enctag=encC\n] at (\n,0.89) {\n};}
+ \node[anchor=east] at (0.6,1.32) {border}; \node[anchor=east] at (0.6,0.89) {its colour};
+ \path[encl3,encstick,fill=encC3,rounded corners=1.5mm] (2.35,-0.24) rectangle (3.6,0.24);
+ \path[encl2,encstick,fill=encC2,rounded corners=1.5mm] (1.4,-0.34) rectangle (2.65,0.34);
  \node[encA] at (1.7,0) {$z$}; \node at (3.3,0) {$z'$};
- \node at (2.5,1.95) {here they meet};
- \draw[-{Stealth[length=5pt]},thick] (2.5,1.7)--(2.5,0.12);
+ \node at (2.5,2.0) {here they meet: no border of a ring};
+ \draw[-{Stealth[length=5pt]},thick] (2.5,1.75)--(2.5,0.1);
  \draw[black!75,thick,-{Bar[width=6pt]}] (0.4,-0.95)--(2,-0.95); \node[anchor=west] at (2.05,-0.95) {the ring $c_2$ ends here};
  \draw[black!75,thick,-{Bar[width=6pt]}] (0.4,-1.4)--(3,-1.4); \node[anchor=west] at (3.05,-1.4) {the ring $c_3$ ends here};
 \end{tikzpicture}}
@@ -94,30 +104,29 @@
 \newcommand{\encStretch}{%
 \begin{tikzpicture}[x=1.05cm,y=1cm,font=\small]
  \foreach \n in {0,...,8}{\pgfmathtruncatemacro{\c}{mod(\n,5)}
-  \draw[black!65] (\n,0.55)--(\n,-3.5); \node at (\n,1.15) {\textbf{\n}}; \node[black!75] at (\n,0.75) {\c};}
- \node[anchor=east] at (-0.55,1.15) {border}; \node[anchor=east] at (-0.55,0.75) {colour};
- \draw[encA,very thick,fill=encA,fill opacity=0.22] (2,0) ellipse (0.55 and 0.24);
- \draw[encA,very thick,fill=encA,fill opacity=0.22,rounded corners=6pt] (1.08,-1.32) rectangle (2.92,-0.62);
- \draw[encB,very thick,dashed,fill=encB,fill opacity=0.15,rounded corners=5pt] (1.45,-2.22) rectangle (3.5,-1.78);
- \draw[encB,very thick,dashed,fill=encB,fill opacity=0.15,rounded corners=5pt] (1.45,-3.22) rectangle (7.5,-2.78);
+  \draw[encl\c] (\n,0.5)--(\n,-3.5); \node at (\n,1.22) {\textbf{\n}}; \node[enctag=encC\c] at (\n,0.78) {\c};}
+ \node[anchor=east] at (-0.45,1.22) {border}; \node[anchor=east] at (-0.45,0.78) {its colour};
+ \path[encl2,encstick,fill=encC2] (2,0) ellipse (0.55 and 0.24);
+ \path[encl2,encstick,fill=encC2,rounded corners=6pt] (1.08,-1.32) rectangle (2.92,-0.62);
+ \path[encl2,encstick,fill=encC2,rounded corners=5pt] (1.45,-2.22) rectangle (3.5,-1.78);
+ \path[encl2,encstick,fill=encC2,rounded corners=5pt] (1.45,-3.22) rectangle (6.6,-2.78);
  \node[anchor=west] at (8.5,0) {allowed};
  \node[anchor=west] at (8.5,-0.97) {allowed: large, but across 2 only};
  \node[anchor=west] at (8.5,-2) {\textbf{forbidden:} also across 3};
  \node[anchor=west] at (8.5,-3) {\textbf{forbidden:} also across 3, 4, 5, 6};
- \foreach \n in {3}{\node[font=\bfseries] at (\n,-2) {$\times$};}
- \foreach \n in {3,4,5,6}{\node[font=\bfseries] at (\n,-3) {$\times$};}
+ \foreach \n/\y in {3/-2,3/-3,4/-3,5/-3,6/-3}{\draw[black,line width=2pt] (\n-0.13,\y-0.13)--(\n+0.13,\y+0.13) (\n-0.13,\y+0.13)--(\n+0.13,\y-0.13);}
 \end{tikzpicture}}
 
 % a ring between two stickers
 \newcommand{\encWall}{%
 \begin{tikzpicture}[x=1.25cm,y=1cm,font=\small]
- \fill[black!9] (-0.6,-0.6) rectangle (4,0.6);
+ \draw[black!40] (-0.6,0.6)--(8.6,0.6) (-0.6,-0.6)--(8.6,-0.6);
  \foreach \n in {0,...,8}{\pgfmathtruncatemacro{\c}{mod(\n,5)}
-  \draw[black!65] (\n,0.6)--(\n,-0.6); \node at (\n,-0.9) {\textbf{\n}}; \node[black!75] at (\n,-1.3) {\c};}
- \node[anchor=east] at (-0.7,-0.9) {border}; \node[anchor=east] at (-0.7,-1.3) {colour};
- \draw[black,line width=2.2pt] (4,0.75)--(4,-0.65);
- \draw[encA,very thick,fill=encA,fill opacity=0.22] (2,0) ellipse (0.8 and 0.3); \node[encA] at (1.7,0) {$z$};
- \draw[encB,very thick,dashed,fill=encB,fill opacity=0.15] (6,0) ellipse (0.8 and 0.3); \node at (5.7,0) {$z'$};
+  \draw[encl\c] (\n,0.6)--(\n,-0.6); \node at (\n,-0.9) {\textbf{\n}}; \node[enctag=encC\c] at (\n,-1.34) {\c};}
+ \node[anchor=east] at (-0.6,-0.9) {border}; \node[anchor=east] at (-0.6,-1.34) {its colour};
+ \draw[encC4,line width=3.2pt] (4,0.75)--(4,-0.65);
+ \path[encl2,encstick,fill=encC2] (2,0) ellipse (0.8 and 0.3); \node[encA] at (1.7,0) {$z$};
+ \path[encl1,encstick,fill=encC1] (6,0) ellipse (0.8 and 0.3); \node at (5.7,0) {$z'$};
  \node at (4,1.0) {the wall: border of $c_4$};
  \node at (1.3,1.0) {inside $c_4$}; \node at (6.9,1.0) {outside $c_4$};
 \end{tikzpicture}}
@@ -127,10 +136,10 @@
 \begin{tikzpicture}[x=1.12cm,y=1cm,font=\small]
  \draw[black!70,thick] (-0.5,0)--(11.5,0);
  \foreach \n in {0,...,11}{\pgfmathtruncatemacro{\c}{mod(\n,5)}
-  \draw[black!80,thick] (\n,0.12)--(\n,-0.12); \node at (\n,-0.42) {\textbf{\n}}; \node[black!75] at (\n,-0.88) {\c};}
+  \draw[encC\c,line width=1.6pt] (\n,0.13)--(\n,-0.13); \node at (\n,-0.42) {\textbf{\n}}; \node[enctag=encC\c] at (\n,-0.88) {\c};}
  \node[anchor=east] at (-0.6,-0.42) {number}; \node[anchor=east] at (-0.6,-0.88) {colour}; \node at (11.85,0) {$\cdots$};
- \foreach \n in {3,8}{\draw[encB,very thick,dashed,fill=encB,fill opacity=0.15] (\n,0.47) ellipse (0.62 and 0.3);}
- \foreach \n in {2,7}{\draw[encA,very thick,fill=encA,fill opacity=0.22] (\n,0.47) ellipse (0.62 and 0.3);
+ \foreach \n in {3,8}{\path[encl3,encstick,fill=encC3] (\n,0.47) ellipse (0.62 and 0.3);}
+ \foreach \n in {2,7}{\path[encl2,encstick,fill=encC2] (\n,0.47) ellipse (0.62 and 0.3);
   \draw[-{Stealth[length=5pt]},thick] (\n,0.86) to[out=60,in=120] (\n+1,0.86);}
  \node[encA] at (1.85,0.47) {$Q_0$}; \node at (3.12,0.47) {$Q_0$}; \node[encA] at (6.85,0.47) {$Q_0$}; \node at (8.12,0.47) {$Q_0$};
  \node at (2.5,1.6) {asks for $Q_0$, colour 3}; \node at (7.5,1.6) {asks for $Q_0$, colour 3};
@@ -141,22 +150,21 @@
 % five colours make one step exact
 \newcommand{\encWindow}{%
 \begin{tikzpicture}[x=0.86cm,y=0.62cm,font=\small]
- \fill[black!7] (3.5,-0.55) rectangle (10.5,1.55);
- \draw[black!70,thick] (3.5,-0.55) rectangle (10.5,1.55);
+ \draw[black!70,thick] (3.5,-0.62) rectangle (10.5,1.55);
  \foreach \n in {0,...,14}{\pgfmathtruncatemacro{\c}{mod(\n,5)}
-   \node at (\n,1) {\n}; \node at (\n,0) {\c};}
+   \node at (\n,1) {\n}; \node[enctag=encC\c] at (\n,0) {\c};}
  \node[anchor=east] at (-0.6,1) {number}; \node[anchor=east] at (-0.6,0) {colour};
  \node at (14.75,0.5) {$\cdots$};
- \draw[encA,very thick] (6.55,-0.42) rectangle (7.45,1.42);
- \draw[encB,very thick,dashed] (7.6,-0.42) rectangle (8.4,1.42);
- \draw[black,thick,densely dotted] (5.6,-0.42) rectangle (6.4,1.42);
+ \draw[encl2] (6.55,-0.47) rectangle (7.45,1.42);
+ \draw[encl3] (7.6,-0.47) rectangle (8.4,1.42);
+ \draw[encl1] (5.6,-0.47) rectangle (6.4,1.42);
  \node[encA] at (7,2.5) {$z$};
  \draw[encA,thick] (7,2.15)--(7,1.55);
  \draw[-{Stealth[length=5pt]},thick] (7.25,2.5) to[out=20,in=100] (8,1.6);
  \draw[-{Stealth[length=5pt]},thick] (6.75,2.5) to[out=160,in=80] (6,1.6);
  \node[anchor=west] at (8.0,2.5) {$+1$: ask for colour 3};
  \node[anchor=east] at (6.0,2.5) {$-1$: ask for colour 1};
- \node at (7,-1.1) {a region that overlaps $z$ can only stand for one of these seven numbers};
+ \node at (7,-1.15) {a sticker that overlaps $z$ can only stand for one of these seven numbers};
 \end{tikzpicture}}
 
 % the ruler with tabs
@@ -167,29 +175,28 @@
   \pgfmathsetmacro{\s}{ifthenelse(mod(\l,2)==0,1,-1)}
   \pgfmathsetmacro{\yb}{\s*0.62-0.17}\pgfmathsetmacro{\yt}{\s*0.62+0.17}
   \pgfmathsetmacro{\T}{2*\l+3}\pgfmathtruncatemacro{\c}{mod(\l,5)}
-  \path[fill=black,fill opacity=0.05,rounded corners=2mm] (\L,-\H) rectangle (\R,\H);
-  \draw[black!75,thick,rounded corners=2mm] (\R,\yt)--(\R,\H)--(\L,\H)--(\L,-\H)--(\R,-\H)--(\R,\yb);
-  \draw[black!75,thick,fill=black,fill opacity=0.05,rounded corners=1mm] (\R,\yt)--(\T,\yt)--(\T,\yb)--(\R,\yb);
-  \node[circle,draw=black!75,fill=white,inner sep=0.6pt,font=\scriptsize\bfseries] at (\T-0.25,\s*0.62) {\c};
+  \draw[encl\c,rounded corners=2mm] (\R,\yt)--(\R,\H)--(\L,\H)--(\L,-\H)--(\R,-\H)--(\R,\yb);
+  \draw[encl\c,rounded corners=1mm] (\R,\yt)--(\T,\yt)--(\T,\yb)--(\R,\yb);
+  \node[enctag=encC\c,inner sep=0.5pt] at (\T-0.27,\s*0.62) {\c};
   \node[anchor=south east,inner sep=1pt,font=\footnotesize] at (\R-0.05,\H+0.02) {$c_\l$};}
- \draw[encB,very thick,dashed,fill=encB,fill opacity=0.15,rounded corners=1.2mm] (5.2,-0.3) rectangle (7.8,0.3);
- \draw[encA,very thick,fill=encA,fill opacity=0.2,rounded corners=1.2mm] (3.2,-0.3) rectangle (5.8,0.3);
+ \path[encl3,encstick,fill=encC3,rounded corners=1.2mm] (5.2,-0.3) rectangle (7.8,0.3);
+ \path[encl2,encstick,fill=encC2,rounded corners=1.2mm] (3.2,-0.3) rectangle (5.8,0.3);
  \node[encA] at (4.5,0) {$z$}; \node[encB!80!black] at (6.75,0) {$z'$};
  \node[anchor=west] at (9.2,0) {$\cdots$};
 \end{tikzpicture}}
 
-% two counters in the plane
+% two counters in the plane: the lines are coloured borders; a box has two colours, one per set, so it is drawn plain
 \newcommand{\encPlane}{%
 \begin{tikzpicture}[x=1.95cm,y=1.6cm,font=\small]
+ \foreach \x/\y in {0/0,1/0,1/1,0/1,0/2}{
+   \draw[black!60,line width=0.7pt,rounded corners=2.5mm] (\x-0.57,\y-0.57) rectangle (\x+0.57,\y+0.57);}
  \foreach \i in {0,1,2}{
-   \draw[black!50] (\i,-0.75)--(\i,2.75); \node[anchor=south] at (\i,2.75) {$c^0_\i$};}
+   \draw[encl\i] (\i,-0.75)--(\i,2.72); \node[anchor=south] at (\i,2.95) {$c^0_\i$}; \node[enctag=encC\i] at (\i,2.82) {\i};}
  \foreach \i in {0,1,2}{
-   \draw[black!50] (-0.75,\i)--(2.6,\i); \node[anchor=west] at (2.6,\i) {$c^1_\i$};}
- \foreach \x/\y/\s/\c in {0/0/solid/encA,1/0/dashed/encB,1/1/solid/encA,0/1/dashed/encB,0/2/solid/encA}{
-   \draw[thick,\s,draw=\c,fill=\c,fill opacity=0.07] (\x-0.57,\y-0.57) rectangle (\x+0.57,\y+0.57);}
+   \draw[encl\i] (-0.75,\i)--(2.42,\i); \node[anchor=west] at (2.62,\i) {$c^1_\i$}; \node[enctag=encC\i] at (2.52,\i) {\i};}
  \foreach \x/\y/\n in {0/0/0,1/0/1,1/1/2,0/1/3,0/2/4}{\node[fill=white,inner sep=2pt] (b\n) at (\x,\y) {$z_\n$};}
- \draw[-{Stealth[length=5pt]},thick] (b0)--node[below=2pt,fill=white,inner sep=1pt,font=\scriptsize\ttfamily]{inc 0}(b1);
- \draw[-{Stealth[length=5pt]},thick] (b1)--node[right=2pt,fill=white,inner sep=1pt,font=\scriptsize\ttfamily]{inc 1}(b2);
- \draw[-{Stealth[length=5pt]},thick] (b2)--node[above=2pt,fill=white,inner sep=1pt,font=\scriptsize\ttfamily]{dec 0}(b3);
- \draw[-{Stealth[length=5pt]},thick] (b3)--node[left=2pt,fill=white,inner sep=1pt,font=\scriptsize\ttfamily]{inc 1}(b4);
+ \draw[-{Stealth[length=6pt]},line width=1.6pt,black!75] (b0)--node[below=2pt,fill=white,inner sep=1pt,font=\scriptsize\ttfamily]{inc 0}(b1);
+ \draw[-{Stealth[length=6pt]},line width=1.6pt,black!75] (b1)--node[right=2pt,fill=white,inner sep=1pt,font=\scriptsize\ttfamily]{inc 1}(b2);
+ \draw[-{Stealth[length=6pt]},line width=1.6pt,black!75] (b2)--node[above=2pt,fill=white,inner sep=1pt,font=\scriptsize\ttfamily]{dec 0}(b3);
+ \draw[-{Stealth[length=6pt]},line width=1.6pt,black!75] (b3)--node[left=2pt,fill=white,inner sep=1pt,font=\scriptsize\ttfamily]{inc 1}(b4);
 \end{tikzpicture}}

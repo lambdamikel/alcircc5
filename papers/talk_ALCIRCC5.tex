@@ -422,8 +422,8 @@ A concept is a finite text with finitely many names, and the numbers have no lim
 \begin{frame}{The idea in six points}
 \begin{enumerate}\setlength{\itemsep}{5pt}
   \item \textbf{A number is a place.} Regions grow like the rings of a tree. A small region, a \emph{sticker}, that lies across the border of ring 7 stands for 7.
-  \item \textbf{The rings have five colours in turn}, and a sticker has the colour of its border.
-  \item \textbf{First job of the colours: they keep the sticker at one border.} It may not overlap a ring of another colour, so it cannot be stretched.
+  \item \textbf{The borders have five colours in turn}, and a sticker has the colour of the border that it crosses. Only the line is coloured, not the area.
+  \item \textbf{First job of the colours: they keep the sticker at one border.} It may cross only a border of its own colour, so it cannot be stretched.
   \item \textbf{A step is an overlap.} The next sticker overlaps the present one, so it is near.
   \item \textbf{Second job of the colours: they make the step exact.} Within reach, the next colour occurs only once.
   \item \textbf{Two counters are two sets of rings and one sticker}, as a point on a map has a longitude and a latitude.
@@ -432,35 +432,53 @@ A concept is a finite text with finitely many names, and the numbers have no lim
 
 \begin{frame}{A number is a place}
 \begin{center}
-\scalebox{0.77}{\encRingsA}
+\scalebox{0.70}{\encRingsA}
 \end{center}
 \begin{itemize}
-  \item ``The ring $c_3$'' is the whole disc, everything inside border 3.
-  \item The number is \alert{not written} on the sticker $z$. A sticker for 1,000,000 looks the same. It only lies further out.
-  \item The rings have \alert{five colours} in turn: 0, 1, 2, 3, 4, 0, 1, \dots\ The sticker has the colour of its border.
+  \item ``The ring $c_3$'' is the whole disc, everything inside border 3. But \alert{only the border has a colour}, like a plate with a painted rim.
+  \item The number is \alert{not written} on the sticker $z$. A sticker for 1,000,000 only lies further out.
+  \item The borders have \alert{five colours} in turn: 0, 1, 2, 3, 4, 0, 1, \dots\ The sticker has the colour of the border that it crosses.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{What does ``overlap'' mean?}
+Take sets of numbers as regions. The sticker is $z=\{18,\dots,24\}$.
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{\quad}l@{}}
+\toprule
+ring & where is $z$? & relation & border crossed?\\\midrule
+$c_1=\{1,\dots,10\}$ & completely outside & disjoint, $\DR$ & no\\
+$c_2=\{1,\dots,20\}$ & \textbf{18--20 inside, 21--24 outside} & \textbf{overlap, $\PO$} & \textbf{yes}\\
+$c_3=\{1,\dots,30\}$ & completely inside & inside, $\PP$ & no\\
+$c_4=\{1,\dots,40\}$ & completely inside & inside, $\PP$ & no\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item $z$ has points in common with $c_2$, $c_3$ and $c_4$, but it \alert{overlaps only $c_2$}. ``Overlap'' is always \emph{partial}: a part inside and a part outside.
+  \item The Spessart, a forest between Bavaria and Hesse, overlaps Bavaria. It does not overlap Germany, because it lies completely inside.
 \end{itemize}
 \end{frame}
 
 \begin{frame}{``Can't I stretch $z$ as far as I want?''}
-Then it would have no number. The rule: \alert{a sticker may not overlap a ring of another colour.}
+Then it would have no number. The rule: \alert{a sticker may cross only a border of its own colour.} (Lying completely inside a ring is always allowed.)
 \begin{center}
-\scalebox{0.78}{\encStretch}
+\scalebox{0.75}{\encStretch}
 \end{center}
-{\small The lines are borders of rings. A cross marks a border of a wrong colour: there the sticker is partly inside and partly outside the ring, so it overlaps it. The size does not matter. A sticker lies across \emph{exactly one} border.}
+{\small The lines are the borders, in a slice from the centre to the outside. A cross marks a border of a wrong colour: the sticker is partly inside and partly outside that ring, so it overlaps it. The size does not matter. A sticker crosses \emph{exactly one} border.}
 \end{frame}
 
 \begin{frame}{The rule is part of the concept}
-All rings of colour $i$ have the name $C_i$ (so $c_2,c_7,c_{12},\dots$ have the name $C_2$), and stickers of colour $i$ the name $U_i$. For colour 2:
+A concept can name regions, but not lines. So $C_i$ is the name of every ring whose \emph{border} has colour $i$ ($C_2$ for $c_2,c_7,c_{12},\dots$), and ``cross the border'' is written as ``overlap the ring''. Stickers of colour 2 have the name $U_2$:
 \begin{center}\renewcommand{\arraystretch}{1.35}
 \begin{tabular}{@{}l@{\quad}l@{\qquad}l@{}}
-(a) & $U_2\sqsubseteq\exists\PO.C_2$ & ``I overlap a ring of my own colour''\\
-(b) & $U_2\sqsubseteq\forall\PO.(\neg C_0\sqcap\neg C_1\sqcap\neg C_3\sqcap\neg C_4)$ & ``no region I overlap is a ring of another colour''\\
+(a) & $U_2\sqsubseteq\exists\PO.C_2$ & ``I cross a border of my own colour''\\
+(b) & $U_2\sqsubseteq\forall\PO.(\neg C_0\sqcap\neg C_1\sqcap\neg C_3\sqcap\neg C_4)$ & ``I cross no border of another colour''\\
 (c) & $U_2\sqsubseteq\forall\PPI.(\neg C_0\sqcap\dots\sqcap\neg C_4)$ & ``no region inside me is a ring''
 \end{tabular}
 \end{center}
 \begin{itemize}
-  \item So a sticker is \alert{completely inside} or \alert{completely outside} every ring of another colour. {\footnotesize (Or it \emph{is} that ring, which does no harm.)}
-  \item One concept can say this for \emph{all} regions, because every region is related to the present one by one of the five relations.
+  \item So a sticker is \alert{completely inside} or \alert{completely outside} every ring whose border has another colour. {\footnotesize (Or it \emph{is} that ring, which does no harm.)}
+  \item One concept can say this for \emph{all} regions, because each is related to the present one.
   \item One can still \emph{draw} a stretched sticker, but the picture is then not a model.
 \end{itemize}
 \vfill
@@ -479,13 +497,13 @@ Cut a slice out of the rings, from the centre to the outside. The borders become
 \end{frame}
 
 \begin{frame}{``Is this not a contradiction?''}
-$z$ may not overlap a ring of another colour, and yet it has to overlap $z'$, which has another colour. How?
+$z$ may not cross a border of another colour, and yet it has to overlap $z'$, which has another colour. How?
 \begin{center}
 \scalebox{0.82}{\encMeet}
 \end{center}
 \begin{itemize}
-  \item They meet \alert{between} the two borders. In this picture $z$ is completely inside $c_3$, and $z'$ is completely outside $c_2$.
-  \item The rule is about \emph{rings}, not about other stickers. It names $C_i$ and not $U_i$. As far as the rule is concerned, two stickers may overlap whatever their colours are.
+  \item They meet \alert{between} the two borders, where there is no line to cross. In this picture $z$ is completely inside $c_3$, and $z'$ is completely outside $c_2$.
+  \item The rule is about the borders of \emph{rings}, not about other stickers. As far as it is concerned, two stickers may overlap whatever their colours are.
 \end{itemize}
 \end{frame}
 
@@ -542,7 +560,7 @@ So the concept never has to say ``the counter is not zero''.
 \scalebox{0.80}{\encRuler}
 \end{center}
 \begin{itemize}
-  \item ``A larger ring'' is not enough, since $c_{1000}$ is also larger than $c_0$. So each ring gets a \alert{tab} that sticks out of the next ring and of no later one. (The number in the tab is the colour.)
+  \item ``A larger ring'' is not enough, since $c_{1000}$ is also larger than $c_0$. So each ring gets a \alert{tab} that sticks out of the next ring and of no later one. (The number in it is the colour.)
   \item Then a ring \alert{overlaps} its direct successor ($\PO$) and lies \alert{inside} all indirect ones ($\PP$).
 \end{itemize}
 {\small The earlier pictures leave the tabs out. The stickers lie between the tabs, so nothing changes for them.}
@@ -553,7 +571,7 @@ Rings have a rule of their own. It is not the rule for stickers:
 \begin{itemize}\setlength{\itemsep}{5pt}
   \item There is an \alert{innermost} ring. It contains no ring.
   \item Every ring overlaps a ring of the \alert{next colour}, unless it is the last one.
-  \item No two rings are disjoint, and only rings of \alert{neighbouring colours} may overlap.
+  \item No two rings are disjoint, and only rings of \alert{neighbouring colours} may overlap. {\footnotesize (The colour of a ring is that of its border, and 4 and 0 are neighbours too.)}
 \end{itemize}
 \vfill
 So two different rings whose colours are not neighbours are \alert{nested}. Which one is inside? The innermost ring decides it for the first ones, and each of them decides it for the next.
@@ -636,7 +654,7 @@ Another program: \texttt{0:\ inc 0 0}. It adds one forever. All visits to instru
 \begin{tabular}{@{}lr@{}}
 \toprule
 for one set of rings: & \\
-\quad the colours of the rings, $C_0,\dots,C_4$ & 5\\
+\quad the rings, by the colour of the border, $C_0,\dots,C_4$ & 5\\
 \quad the colours of the stickers, $U_0,\dots,U_4$ & 5\\
 \quad the innermost ring, and a last ring & 2\\\midrule
 three sets of rings (two counters and the clock) & $3\times 12=36$\\
