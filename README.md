@@ -179,8 +179,12 @@ it was open in print since 2003, and Lutz and Wolter counted this group of probl
 The restriction to description logics and to satisfiability is needed. AI systems had found undecidability proofs in other areas before: for
 [trinomials in polynomial ideals](https://arxiv.org/abs/2608.31162) (August 2026), for Medvedev's logic, in two independent papers ([1](https://arxiv.org/abs/2609.11576), [2](https://arxiv.org/abs/2609.13359); September),
 for [modal dependence logics](https://arxiv.org/abs/2611.21287) (November), and for [unification in the modal logic K](https://arxiv.org/abs/2612.01898) (December; K is a variant of the description logic ALC, but the problem is a
-different one). Closest to our work is [the preprint on two-variable logic](https://arxiv.org/abs/2612.26503) named above, ten days older than our result: its author states that its main results, one of decidability and one of
-undecidability, originated with AI systems. An AI system also contributed ideas to a proof that [no algorithm can tell which modal logics of a certain kind are decidable](https://arxiv.org/abs/2611.11199) (November). And the claim has three reservations: our search, of 26 and 27 December 2026, was limited; no human expert has confirmed the proof; and the thesis named in Part 1 states the theorem.
+different one).
+
+**Closest to our work is [the preprint on two-variable logic](https://arxiv.org/abs/2612.26503)** named above, ten days older than our result: its author states that its main results, one of decidability and one of
+undecidability, originated with AI systems. An AI system also contributed ideas to a proof that [no algorithm can tell which modal logics of a certain kind are decidable](https://arxiv.org/abs/2611.11199) (November).
+
+The claim has three reservations: our search, of 26 and 27 December 2026, was limited; no human expert has confirmed the proof; and the thesis named in Part 1 states the theorem.
 
 ### Who did what
 
