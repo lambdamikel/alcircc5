@@ -2,7 +2,7 @@
 
 **Paper:** [`undecidability.pdf`](undecidability.pdf) (8 pages) · [source](undecidability.tex)
 
-**Explained, with pictures:** [`why_full_logic_undecidable.pdf`](../why_full_logic_undecidable.pdf) (12 pages; start with its Section 3). Why it was missed for so long, and what is new about the
+**Explained, with pictures:** [`why_full_logic_undecidable.pdf`](../why_full_logic_undecidable.pdf) (13 pages; start with its Section 3). Why it was missed for so long, and what is new about the
 technique: Sections 6.5 and 6.6 of the [overview paper](../overview_arxiv.pdf).
 
 Concept satisfiability in ALCI_RCC5, the description logic *ALCI* with the five RCC5 relations as roles, composition-table
@@ -35,7 +35,8 @@ with colours modulo five by exactly +1, 0 or −1, on both counters at once. A r
 | priority | see "Earlier work" in the paper. Gabrielli's thesis (Verona, 2009) already *states* the theorem; we have not found in its proof an argument for the step to arbitrary models. We know of no earlier complete proof, after a limited search |
 | ALCI_RCC8 | **not new**: Lutz & Wolter 2006, Corollary 6. This repository said otherwise until now; see [`ERRATA.md`](../../ERRATA.md), E6 |
 | the decidable fragments of this project | not affected: the encoding lies outside both (`formal/FragmentCheck.lean`) |
-| two-variable logic over a partial order **alone** | not touched, still open |
+| two-variable logic over a partial order **alone** | not touched. A preprint of 16 December 2026 ([Michaliszyn, arXiv 2612.26503](https://arxiv.org/abs/2612.26503)) announces that it is decidable; we have not checked its proof |
+| the technique | its central idea, two exact positions at once with colours modulo 5, is also in that preprint, for a tiling and another logic: found independently, ten days earlier. See "Earlier work" in the paper |
 
 ## Two-variable logic
 

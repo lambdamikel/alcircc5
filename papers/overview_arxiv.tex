@@ -317,8 +317,9 @@ cited papers and formal artifacts. Its contributions are:
     result is also written up on its own~\cite{PofreeFragmentPaper}.
   \item A bridge between a syntactic fragment of the logic and two-variable
     logic over strict partial orders, through which two further slices are
-    decided by published theorems. The general satisfiability problem of that
-    fragment is still open (\S\ref{ssec:bridge}).
+    decided by published theorems. For the general satisfiability problem of that
+    fragment a decision procedure was announced in a preprint of December~2026, whose proof
+    we have not checked (\S\ref{ssec:bridge}).
   \item An account, organized by technique, of the routes tried for deciding
     the full logic, of the counterexamples that ended them, and of what they
     left behind (\S\ref{sec:approaches}).
@@ -344,7 +345,7 @@ known.
 \S\ref{sec:fofragments} views the problem as first-order satisfiability
 and asks why no known decidable fragment of first-order logic contains it;
 conversely, one fragment of the logic \emph{is} a two-variable logic over
-partial orders, whose decidability is open.
+partial orders, whose decidability was announced in December~2026.
 \S\ref{sec:undec} is about undecidability: the standard reductions that fail,
 the one that works, why it escaped us, and what is new about it.
 \S\ref{sec:approaches} surveys the approaches to decidability \emph{by
@@ -480,9 +481,12 @@ solution.
 \begin{itemize}
   \item A review of the undecidability proof by a human expert.
   \item Satisfiability in $\mathcal L_{\parallel}$, which is satisfiability of
-    two-variable logic with unary predicates over strict partial orders, an open
-    problem of its own literature~\cite{MarzecTendera2026}. The undecidability
-    proof does not touch it: it needs the disjointness relation and its
+    two-variable logic with unary predicates over strict partial orders. This was an open
+    problem of its own literature~\cite{MarzecTendera2026} until a preprint of
+    16~December 2026 announced a decision procedure, in 2-\textsc{ExpSpace}~\cite{Michaliszyn2026FO2}.
+    If its proof holds, $\mathcal L_{\parallel}$ is decidable. We have read the preprint but
+    not checked it, so we do not count the question as settled. The undecidability
+    proof does not touch it: that proof needs the disjointness relation and its
     inheritance by parts, which a partial order does not provide.
   \item The exact border between the decidable and the undecidable fragments.
     The encoding uses all four universal restrictions $\forall\PO$, $\forall\DR$,
@@ -542,8 +546,8 @@ finite RCC5 networks with unbounded identity-selector minors (\texttt{wp44}) &
 test evidence or finite diagnostics only\\
 \addlinespace
 \emph{Open} & general satisfiability in $\mathcal L_{\parallel}$, which is that of
-two-variable logic over strict partial orders with unary predicates; the border
-between decidable and undecidable fragments; the complexity of the
+two-variable logic over strict partial orders with unary predicates (a decision procedure is
+announced in a preprint~\cite{Michaliszyn2026FO2}, not checked by us); the border between decidable and undecidable fragments; the complexity of the
 $\forall\PO$-free fragment; whether F6 holds & no proof claimed\\
 \bottomrule
 \end{tabular}
@@ -812,7 +816,7 @@ $\ALCIRCC3$                  & $\{\DR,\mathsf{ONE},\EQ\}$    & decidable; \texts
 $\ALCIRCC5$, $\forall\PO$-free & RCC5 without $\forall\PO$   & \textbf{decidable} (this paper, Thm~\ref{thm:pofree}) \\
 $\ALCIRCC5$, fragment $\mathcal D$ & no $\exists\PP$, $\exists\PO$, $\forall\DR$ & \textbf{decidable} (certified; \S\ref{ssec:conescheme}) \\
 $\ALCIRCC5$, $\mathcal L_{\parallel}$ without $\exists\PO$ & see \S\ref{ssec:bridge} & decidable, in 2-\textsc{NExpTime} (by import) \\
-$\ALCIRCC5$, $\mathcal L_{\parallel}$ & see \S\ref{ssec:bridge} & \textbf{open}; finite satisfiability decidable (by import) \\
+$\ALCIRCC5$, $\mathcal L_{\parallel}$ & see \S\ref{ssec:bridge} & \emph{announced}~\cite{Michaliszyn2026FO2}; finite case decidable (import) \\
 $\ALCIRCC5$ (full)          & $\{\DR,\PO,\EQ,\PP,\PPI\}$    & \textbf{undecidable}, also in finite models (\S\ref{ssec:reduction}) \\
 $\ALCIRCC8$                 & RCC8 (eight relations)         & \textbf{undecidable}, also in finite models \cite{LutzWolter2006} \\
 \bottomrule
@@ -821,8 +825,8 @@ $\ALCIRCC8$                 & RCC8 (eight relations)         & \textbf{undecidab
 satisfiability, strong $\EQ$). RCC$k$ relation sets coarsen as $k$
 decreases; $\ALCIRCC1$--$\ALCIRCC3$ were shown decidable by
 Wessel~\cite{Wessel2003}. The two $\mathcal L_{\parallel}$ rows rest on published
-theorems applied through a machine-checked bridge; they are not themselves
-certified.}
+results applied through a machine-checked bridge; they are not themselves
+certified, and the one marked ``announced'' is in a preprint.}
 \label{tab:complexity}
 \end{table}
 
@@ -1312,15 +1316,17 @@ transitive relation was claimed decidable in 2013~\cite{SzwastTendera2013};
 the claim was withdrawn by its authors~\cite{SzwastTendera2018}. Decided are
 the fragment whose existential quantifiers are guarded by the transitive
 relation~\cite{SzwastTendera2018} and finite
-satisfiability~\cite{PrattHartmann2018}. The general problem is open, also
-for a single partial order, where it is conjectured
-decidable~\cite{MarzecTendera2026}. \S\ref{ssec:bridge} shows that a
+satisfiability~\cite{PrattHartmann2018}. The general problem was open, also
+for a single partial order, where it was conjectured
+decidable~\cite{MarzecTendera2026}. A preprint of 16~December 2026 announces that it is
+decidable, in 2-\textsc{ExpSpace}~\cite{Michaliszyn2026FO2}; we have not checked the proof. \S\ref{ssec:bridge} shows that a
 syntactic fragment of $\ALCIRCC{5}$ is equisatisfiable with the unary case of
 that logic. So this fragment of first-order logic does not capture
 $\ALCIRCC{5}$; the containment runs the other way. Adding to the partial order a
 second relation, a disjointness that smaller elements inherit, gives the full class
-of RCC5 structures, and with it undecidability (\S\ref{ssec:reduction}). For the
-partial order alone the question remains open.
+of RCC5 structures, and with it undecidability (\S\ref{ssec:reduction}). If the
+preprint is right, this extension is exactly what makes the difference: the partial order
+alone is decidable.
 
 \emph{Prefix classes (Bernays--Sch\"onfinkel--Ramsey and relatives).} The
 standard translation of nested modalities produces unbounded
@@ -1949,8 +1955,9 @@ three-dimensional product logic, needs suprema that arbitrary models do not have
 thesis states the result, with a proof that in our reading does not cover arbitrary
 models (\S\ref{ssec:lutzwolter}). We do not know how many people have worked on the
 problem without publishing, so we cannot say that everybody overlooked this reduction. We
-can say that we have found no trace of it, and that the reductions in the neighbourhood
-all carry two- or three-dimensional structure. A hint was available: Hampson and Kurucz
+can say that we have found no trace of it for RCC5. A close relative of the idea, for another
+logic, appeared in a preprint ten days before ours (\S\ref{ssec:technique}). The older reductions
+in the neighbourhood all carry two- or three-dimensional structure. A hint was available: Hampson and Kurucz
 remark about their own reductions for bimodal logics that representing runs of counter
 machines ``apparently requires less control over neighbouring grid-points than tilings or
 Turing machine runs, and so this technique is possibly more
@@ -1990,6 +1997,10 @@ a \emph{data value} attached to an individual &
 $\ALC(\mathcal D)$ with the predicate ``$+1$'' \cite{BaaderRydvalDL2020} &
 the concrete domain, in which ``$+1$'' is given\\
 \addlinespace
+the \emph{number of steps} from a fixed starting point &
+constraint automata over words, with prefix, suffix and infix comparisons~\cite{Michaliszyn2026CA} &
+a relation defined from the comparisons, for which all paths between two points have the same length\\
+\addlinespace
 the \emph{position} of one region on a chain built inside the model &
 the reduction of \S\ref{ssec:reduction} &
 one overlap, with colours modulo~5; no ``$+1$'' is given and nothing is matched\\
@@ -2006,7 +2017,7 @@ configuration, linked to the next by a role, is exactly the form of Baader and R
 reduction. The difference is that there the numbers and their successor come from the
 concrete domain.
 
-\paragraph{New, to our knowledge,} is the way in which an exact ``$+1$'' is obtained from
+\paragraph{What we thought was new} is the way in which an exact ``$+1$'' is obtained from
 purely qualitative relations. No relation of RCC5 says ``next'' or ``one more''. The
 exactness comes from combining a relation that is all-or-nothing towards a chain (``nested
 or disjoint'') with a coarse bound (``overlapping regions are at most three positions
@@ -2023,13 +2034,29 @@ separated by a member of the chain are never in relation $S$; and (iv)~enough co
 expect that this can be used for other sets of jointly exhaustive relations. We have not
 tried.
 
+\paragraph{The same idea, ten days earlier.} On 27~December, one day after this reduction was
+published, we found that its central idea is not ours alone. A preprint by Jakub Michaliszyn of
+16~December 2026~\cite{Michaliszyn2026FO2} shows that two-variable logic is undecidable if formulas can use
+a relation together with its reflexive transitive closure. There, too, an element has a
+position on each of two axes. What it ``sees'', which means that no path leads there, is a
+window of three neighbouring positions, colours modulo~5 tell the three apart, and one shared
+element carries both coordinates at once. The two proofs were found independently, and that one
+is the earlier. They differ in what they do with the positions and in where these come from. The
+preprint encodes a tiling of the plane, we encode the run of a counter machine. It uses paths, we
+use the relations of RCC5, where the window comes from ``nested or disjoint'' and from the inheritance
+of disjointness. The same author has another recent proof with an exact counter from purely
+qualitative relations, by a different method (Table~\ref{tab:counters})~\cite{Michaliszyn2026CA}. So
+what remains new, to our knowledge, is that the relations of RCC5 can do this, and the
+use for counters in this form.
+
 \paragraph{Limits of the claim.} We searched the literature on modal logics of space and
 intervals, product logics, two-variable logic on ordered structures and description logics
 with concrete domains, and read the cited papers for the way in which they store counters.
 That is a limited search, made within a day, and by the kind of system that had missed
-Lutz and Wolter's Corollary~6 for months. The \emph{theorem} is not the first of its kind on
-paper either, given the statement in Gabrielli's thesis. What we claim is the first complete
-proof for arbitrary models known to us, by a method we have not found elsewhere. We would be
+Lutz and Wolter's Corollary~6 for months. On the first day it also missed the preprint just described, which had
+been public for ten days. The \emph{theorem} is not the first of its kind on
+paper either, given the statement in Gabrielli's thesis. What we claim is
+the first complete proof for arbitrary models of RCC5 known to us. We would be
 glad to be corrected.
 
 %% ====================================================================
@@ -3249,9 +3276,10 @@ $\mathrm{FO}^2$ stands in the opposite relation to it. Let
 $\mathrm{FO}^2[<]$ be two-variable logic interpreted over structures in which
 one distinguished relation $<$ is a strict partial order, so that transitivity
 is a constraint on the models and is not charged to the variable bound. It has
-no finite model property, and its general satisfiability problem is open
-(\S\ref{sec:fofragments}): a 2013 decidability claim was withdrawn, and only
-the transitively guarded fragment and finite satisfiability are decided.
+no finite model property, and its general satisfiability problem was open when this subsection was
+written (\S\ref{sec:fofragments}): a 2013 decidability claim had been withdrawn, and only
+the transitively guarded fragment and finite satisfiability were decided. A preprint of
+16~December 2026 announces a decision procedure~\cite{Michaliszyn2026FO2}.
 (Versions of this paper before November 2026 cited the 2013 claim as a
 theorem; see \texttt{ERRATA.md}.)
 
@@ -3305,7 +3333,10 @@ unformalized normal-form step, for $\mathrm{FO}^2[<]$ with unary predicates.}\me
 This is a true implication whose premise is now known to be false
 (\S\ref{ssec:reduction}). It says nothing about $\mathrm{FO}^2[<]$: undecidability passes
 from a fragment to the whole logic and not back. \emph{Whether $\mathrm{FO}^2[<]$, and with it
-$\mathcal L_{\parallel}$, is decidable remains open.} What the undecidability proof shows is
+$\mathcal L_{\parallel}$, is decidable is therefore a separate question.} A preprint answers it with
+yes, for one transitive relation and arbitrary further predicates, in
+2-\textsc{ExpSpace}~\cite{Michaliszyn2026FO2}. If that is right, all of $\mathcal L_{\parallel}$ is
+decidable, by the bridge. What the undecidability proof shows is
 which extension is too much. It needs a bare $\forall\PO$, that is, it has to tell overlap
 from disjointness. In terms of orders: two-variable logic with unary predicates over a strict
 partial order together with a disjointness relation that smaller elements inherit is
@@ -3493,8 +3524,8 @@ another. $K_2$ is also the concept on which the cover-tree tableau fails
 \paragraph{What this contributes.} Before December the bridge was a lower bound of an
 unusual kind: a decision procedure for $\ALCIRCC5$ would have decided an open problem on the
 way. Now that there is no such procedure, the bridge marks the border. On one side is
-$\mathcal L_{\parallel}$, where overlap and disjointness are not told apart and the question
-is open. On the other side is the full language, where a bare $\forall\PO$ tells them apart and
+$\mathcal L_{\parallel}$, where overlap and disjointness are not told apart, and for which
+decidability has been announced~\cite{Michaliszyn2026FO2}. On the other side is the full language, where a bare $\forall\PO$ tells them apart and
 the question is settled. The partial results of Marzec and Tendera belong to the first
 side: for sentences whose witnesses are all
 incomparable, they show that models can be taken with bounded
@@ -4061,11 +4092,14 @@ trinomial~\cite{BoegeHoferKahle2026}, for Medvedev's logic of finite problems, i
 independent papers~\cite{Pawlowski2026Medvedev,AlmeidaKnudstorp2026}, for modal dependence
 logics~\cite{vanBenthem2026}, and for unification in the modal logic
 $\mathsf{K}$~\cite{Pawlowski2026K}, which is a variant of the description logic $\mathcal{ALC}$ with
-one role. For two-by-two integer matrices the mortality problem was shown undecidable with AI
+one role. Closest to our work is the preprint~\cite{Michaliszyn2026FO2} on two-variable logic, ten days older than
+our result: by its author's statement, its main results, one of decidability and one of undecidability,
+originated with AI systems. An AI system also contributed ideas to the proof that no algorithm can tell, from a
+first-order condition on the frames, whether the modal logic of these frames is decidable~\cite{Michaliszyn2026Elementary}. For two-by-two integer matrices the mortality problem was shown undecidable with AI
 assistance~\cite{Quartz2026}. What we have not found is a case in our own field: \emph{to our knowledge,
 this is the first time that AI systems have settled an open question about the decidability of
-concept satisfiability in a description logic.} The search was made on 26~December 2026 and was
-limited. The claim depends on a proof that no human expert has confirmed, and one thesis had
+concept satisfiability in a description logic.} The search was made on 26~December 2026, with an addition on the
+day after, and was limited. The claim depends on a proof that no human expert has confirmed, and one thesis had
 stated the theorem before (\S\ref{ssec:lutzwolter}). We are cautious for another reason
 too. In April the project log recorded a claim of the same form, for the first
 AI-generated \emph{decidability} proof in description logic, after a careful web search. The search was sound, but
@@ -4356,7 +4390,8 @@ disjointness.
     It is small, but it is not for us to declare it zero.
   \item \emph{Two-variable logic over a single partial order}, and with it
     $\mathcal L_{\parallel}$, where overlap and disjointness are not told apart
-    (\S\ref{ssec:bridge}). Nothing here answers this question.
+    (\S\ref{ssec:bridge}). Nothing here answers this question. A preprint of December~2026
+    announces that it is decidable~\cite{Michaliszyn2026FO2}; that proof has to be checked.
   \item \emph{The other fragments.} The encoding uses all four universal restrictions
     $\forall\PO$, $\forall\DR$, $\forall\PP$, $\forall\PPI$ and the single existential
     $\exists\PO$. Without $\forall\PO$ the logic is decidable. What happens without one of the
@@ -4371,8 +4406,8 @@ disjointness.
 
 \paragraph{Is this a scientific contribution?} If the proof stands up to expert reading, it
 answers a question that was posed in 2002 and that Lutz and Wolter counted in 2006 among the most
-intriguing open problems left by their work, and it does so by a method that, to our knowledge, is new
-(\S\ref{ssec:technique}). The fragment result and the normal form are contributions of a more
+intriguing open problems left by their work. The idea behind the method appeared independently in a
+preprint ten days earlier, for another logic (\S\ref{ssec:technique}). The fragment result and the normal form are contributions of a more
 ordinary kind. We also consider the record a contribution. A negative answer that was missed
 for months, with every step of the search in the open, can be studied; most such
 episodes leave no trace.
@@ -4546,7 +4581,7 @@ Infinity axiom without $\exists\PP$, $\exists\PPI$ & Lean-certified (unreviewed)
 Boundary concepts $K_2$, $C_{\mathrm{cyc}}$ & Lean-certified (unreviewed) & \texttt{PosetBridge.lean}: \code{k2\_sat}, \code{k2\_witnesses\_nested}, \code{ccyc\_unsat}, \code{ccycErased\_sat} & \texttt{wp137}\\
 Reference tableau: sound, complete, not terminating (Theorem~\ref{thm:midelora}) & Theorem-level (paper proof; last step Lean) & \S\ref{ssec:midelora}; \texttt{papers/midelora\_calculus/}; \texttt{Round19Transport.lean}: \code{satisfiable\_iff\_hintikkaP} & \texttt{wp139}\\
 Reference reasoner (implementation) & Empirical & \texttt{src/midelora\_tableau.py} & \texttt{wp139}\\
-General satisfiability in $\mathcal L_{\parallel}$ & Open & --- (two-variable logic over strict partial orders, unary) & ---\\
+General satisfiability in $\mathcal L_{\parallel}$ & Announced in a preprint, not checked & \cite{Michaliszyn2026FO2} (two-variable logic with one transitive relation) & ---\\
 \bottomrule
 \end{tabular}
 \caption{Result-to-artifact map, continued. First group: unformalized
@@ -4812,6 +4847,21 @@ C.\ Hampson, S.\ Kikot, and A.\ Kurucz.
 \newblock The decision problem of modal product logics with a diagonal, and faulty
   counter machines.
 \newblock arXiv:1509.02060, 2015.
+
+\bibitem{Michaliszyn2026FO2}
+J.\ Michaliszyn.
+\newblock Satisfiability in two-variable logic with transitivity and transitive closure.
+\newblock Preprint, arXiv:2612.26503, 16~December 2026.
+
+\bibitem{Michaliszyn2026CA}
+J.\ Michaliszyn.
+\newblock Undecidability of reachability for constraint automata.
+\newblock Preprint, arXiv:2610.15875, October 2026.
+
+\bibitem{Michaliszyn2026Elementary}
+J.\ Michaliszyn.
+\newblock Decidability of elementary modal logics is undecidable.
+\newblock Preprint, arXiv:2611.11199, November 2026.
 
 \bibitem{MarcinkowskiMichaliszyn2010}
 J.\ Marcinkowski and J.\ Michaliszyn.

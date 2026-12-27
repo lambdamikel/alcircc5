@@ -201,12 +201,14 @@ far too slow to be used. And there are other corners with an answer: the coarser
 logic of the 2003 report, which does not distinguish overlap from containment, and
 a few more ([details](papers/pofree_fragment_arxiv.pdf)).
 
-**What is still open.** One part of the language never distinguishes "overlaps"
+**What we have not settled.** One part of the language never distinguishes "overlaps"
 from "is separate from", only "nested" from "not nested". It is the same as a
 logic that others have studied for more than ten years, statements with two
-variables about a single ordering. Whether there is a procedure for it is not
-known. The proof described here says nothing about it, because the ruler needs
-separation.
+variables about a single ordering. Whether there is a procedure for it
+was not known for a long time. In December 2026 a
+[preprint](https://arxiv.org/abs/2612.26503) announced that there is one; we have
+not checked its proof. The proof described here says nothing about it, because the
+ruler needs separation.
 
 ---
 

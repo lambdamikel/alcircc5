@@ -100,7 +100,7 @@ substructure semantics over regular closed regions of $\reals^n$. We also
 describe the surroundings of the fragment: a certified extension due to a
 review by Astra~6, in which $\forall\PO$ may occur if
 $\exists\PP$, $\exists\PO$ and $\forall\DR$ do not; a fragment whose
-satisfiability problem is an open problem of two-variable logic; and the full
+satisfiability problem is that of two-variable logic over a partial order; and the full
 logic, where $\forall\PO$ makes the difference between decidable and
 undecidable. The search
 space is doubly exponential, so the contribution is a decidability theorem, not
@@ -1024,8 +1024,10 @@ is equisatisfiable with such a system by Scott normal form; that step is
 standard and is not formalized. With it, satisfiability in
 $\mathcal L_{\parallel}$ and satisfiability of two-variable logic over strict
 partial orders with unary predicates are the same problem up to computable
-translations. General satisfiability of that logic is
-open~\cite{MarzecTendera2026}. The undecidability of $\ALCIRCC{5}$ does not settle it, because
+translations. General satisfiability of that logic was
+open~\cite{MarzecTendera2026}; a preprint of 16~December 2026 announces that it is
+decidable~\cite{Michaliszyn2026FO2}. If its proof holds, which we have not checked, all of
+$\mathcal L_{\parallel}$ is decidable. The undecidability of $\ALCIRCC{5}$ does not settle it, because
 that proof also needs the disjointness relation (\S\ref{ssec:undec}). (The theorem
 \code{decidablePSat\_of\_full}, which turns a decision procedure for $\ALCIRCC{5}$ into one
 for this logic, is correct, but its premise is now known to be false.) $\mathcal L_{\parallel}$ is not contained in the fragment
@@ -1392,8 +1394,9 @@ claimed~\cite{SzwastTendera2013} and withdrawn by its
 authors~\cite{SzwastTendera2018}. What is proved is decidability when every
 existential quantifier is guarded by the transitive
 relation~\cite{SzwastTendera2018} and decidability of finite
-satisfiability~\cite{PrattHartmann2018}; general satisfiability is open, also
-when the relation is a partial order~\cite{MarzecTendera2026}. The
+satisfiability~\cite{PrattHartmann2018}; general satisfiability was open, also
+when the relation is a partial order~\cite{MarzecTendera2026}, until a preprint of
+16~December 2026 announced a decision procedure~\cite{Michaliszyn2026FO2}, which we have not checked. The
 partial-order case with unary predicates only is, up to computable
 translations, the satisfiability problem of a syntactic fragment of
 $\ALCIRCC{5}$ that is not contained in the one decided here
@@ -1572,6 +1575,11 @@ I.\ Pratt-Hartmann.
   transitive relation is decidable.
 \newblock \emph{Mathematical Logic Quarterly}, 64(3):218--248, 2018.
   arXiv:1707.05558.
+
+\bibitem{Michaliszyn2026FO2}
+J.\ Michaliszyn.
+\newblock Satisfiability in two-variable logic with transitivity and transitive closure.
+\newblock Preprint, arXiv:2612.26503, 16~December 2026.
 
 \bibitem{MarzecTendera2026}
 D.\ Marzec and L.\ Tendera.

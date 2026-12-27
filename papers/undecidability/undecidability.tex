@@ -265,8 +265,11 @@ This is no objection to their theorem, which assumes suprema. We know of no earl
 formula printed for it keeps (5.13), which forces an infinite chain, presumably by oversight. Both versions also follow from Theorems~\ref{thm:gen} and~\ref{thm:fin}: read $\DR$ as $\mathsf{DC}$ or $\mathsf{EC}$ and $\PP$ as $\mathsf{TPP}$ or
 $\mathsf{NTPP}$ in one direction, and as $\mathsf{DC}$ and $\mathsf{TPP}$ in the other.
 
-\paragraph{The technique.} Reductions from counter machines, runs represented as paths, and positions along a discrete order are all standard in this area. We have not found the combination used here, in which ``nested or disjoint, never overlapping'' fixes the position of
-one region on two unrelated chains and one overlap carries both to the next configuration. To our knowledge it is new, but our search was limited here too, and we would be glad to be corrected.
+\paragraph{The technique.} Reductions from counter machines, runs represented as paths, and positions along a discrete order are all standard in this area. The combination used here is one in which ``nested or disjoint, never overlapping'' fixes the position of
+one region on two unrelated chains and one overlap carries both to the next configuration. The day after publication we found a close relative that is ten days older: J.~Michaliszyn (\emph{Satisfiability in two-variable logic with transitivity and
+transitive closure}, arXiv:2612.26503, 16~December 2026) proves two-variable logic with a relation and its reflexive transitive closure undecidable, by a tiling. There, too, elements have positions on two axes, the
+absence of a path confines them to a window of three, colours modulo~5 do the rest, and one shared element carries both coordinates. The two proofs were found independently. What is new here, to our knowledge, is that the
+relations of RCC5 can do this. The same preprint announces that two-variable logic with one transitive relation is decidable. If its proof holds, which we have not checked, then in item~4 of Section~\ref{sec:cons} it is the relation $D$ that makes the difference.
 
 \section{Names in the Lean files}\label{sec:lean}
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}ll@{\quad}ll@{}}\toprule

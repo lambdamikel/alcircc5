@@ -3,7 +3,7 @@
 > **Note of 26 December 2026.** The full logic ALCI_RCC5 has since been shown to be undecidable ([`papers/undecidability/`](../undecidability/README.md)), and ALCI_RCC8 was already known to be (Lutz & Wolter 2006, Corollary 6). The text below is left as
 > it was written, so where it calls the full logic open it is out of date. The bridge itself stands, and so does the open question on its other side: the undecidability proof
 > uses that overlap and disjointness can be told apart, which the fragment L∥ cannot do. General satisfiability of two-variable logic over a strict partial order alone is
-> therefore still open, and with it L∥.
+> therefore a separate question. *Added 27 December 2026:* a preprint of 16 December 2026 ([arXiv 2612.26503](https://arxiv.org/abs/2612.26503)) announces that it is decidable, in 2-ExpSpace. If its proof holds (we have not checked it), L∥ is decidable, by the bridge.
 
 *2026-11-11. Written by Claude Fable 5.2 at Michael Wessel's request ("see if you
 can advance the decidability status for the full logic"), from the repository at

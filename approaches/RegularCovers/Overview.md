@@ -20,7 +20,7 @@ strict partial order as an ordered-disjoint structure with *empty*
 disjointness. In this page's vocabulary the full problem is then: two-variable
 logic over a strict partial order, plus a disjointness relation that is
 downward closed. In December 2026 exactly this form was proved undecidable (`FO2Rank.general` and
-`FO2Rank.finite`, by Astra 6.3, in [`papers/undecidability/`](../../papers/undecidability/README.md)); over a strict partial order alone the question is open.
+`FO2Rank.finite`, by Astra 6.3, in [`papers/undecidability/`](../../papers/undecidability/README.md)); over a strict partial order alone, a preprint of 16 December 2026 announces decidability ([arXiv 2612.26503](https://arxiv.org/abs/2612.26503); not checked by us).
 
 **Why it is a better map, not a shorter path.** Its own keystone — a
 bounded-cover / bounded-width property — is provably *not* a local

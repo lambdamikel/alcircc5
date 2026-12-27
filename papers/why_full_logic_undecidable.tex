@@ -498,6 +498,13 @@ region has a position. In fact, without $\forall\PO$ satisfiability is \emph{dec
 paper, \code{papers/pofree\_fragment\_arxiv.pdf}. It has an explainer of its own,
 \code{papers/why\_po\_free\_decidable.pdf}. The present result does not affect it.\par}
 
+\textbf{``Is the model just the program, unrolled into its run?''} Half of it is. Each sticker carries the name of its instruction, and the rule for that instruction asks for one next sticker. There are finitely many
+instructions, so names are enough for that. The counters cannot be copied in this way, because no finite set of names covers all numbers. The colour alone could cheat: 3 and 8 have the same colour. The geometry prevents it, since overlapping
+stickers are at most three places apart. From 2 the next sticker can be at 3, but not at 8. Without this second half we would have a finite automaton, and that is decidable.
+
+\textbf{``How does the machine reach a memory cell by its address?''} It has no addresses. It can add one, subtract one and test for zero. That is enough (Minsky), because a whole memory can be packed into the size of the
+numbers. To read something, the machine counts down. That is very slow, but it never has to reach the same place along two different paths, as a grid would require.
+
 \textbf{``Why does blocking fail?''} A tableau with blocking stops when a new node looks like an old one. Two configurations at the
 positions $p$ and $p+5$ in the same state look exactly alike: all their labels agree. Their futures can differ, for example in a program
 that counts down, where one of them reaches zero five steps earlier. A finer description of the nodes does not help in general: no
@@ -505,7 +512,8 @@ computable blocking condition can be right for all concepts, for otherwise the h
 
 \textbf{``Does this settle two-variable logic over a partial order?''} No. An RCC5 model is a partial order (\PP) together with
 a disjointness relation that is inherited by parts. The proof needs both. Two-variable logic over a partial order
-\emph{together with} such a relation is undecidable; over a partial order alone the question is still open.
+\emph{together with} such a relation is undecidable; for a partial order alone, a preprint of
+16~December 2026 (J.~Michaliszyn, arXiv:2612.26503) announces that it is decidable. We have not checked its proof. If it is right, the inherited disjointness is exactly what makes the difference.
 
 \textbf{``What about regions in space?''} The result holds for arbitrary non-empty sets and, by theorems of Lutz and Wolter, for
 families of non-empty regular closed sets in $\mathbb R^n$. It is about \emph{families} of regions, which need not contain all
@@ -514,8 +522,9 @@ regions. For the family of all regular closed sets undecidability was shown in 2
 \textbf{``Is this new?''} We know of no earlier complete proof. Lutz and Wolter listed the question as open in 2006. A thesis by
 Gabrielli (Verona, 2009) states the theorem; we did not find an argument in it for the step from the model of all
 regular closed sets to arbitrary models, and that step is the point. Encodings of counter machines are standard. In those we found, a counter is stored as a
-number of marked points, or the ``$+1$'' is given in advance. We have not found one where the exact
-``$+1$'' comes out of ``nested or disjoint''. The overview paper (\code{papers/overview\_arxiv.pdf}, Section~6.6) has a comparison.
+number of marked points, or the ``$+1$'' is given in advance. The idea of giving
+an element two exact positions at once, with five colours, is not ours alone: it is also in the preprint by J.~Michaliszyn just mentioned, which is ten days older, for a tiling and another
+logic. The two were found independently. The overview paper (\code{papers/overview\_arxiv.pdf}, Section~6.6) has a comparison.
 
 \section{Why did it take so long?}
 

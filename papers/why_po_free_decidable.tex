@@ -823,12 +823,12 @@ three superpart witnesses can be forced into a cycle of nestings that no
 pairwise test sees ($C_{\mathrm{cyc}}$; Lean: \code{ccyc\_unsat},
 \code{ccycErased\_sat}).
 
-\paragraph{What is still open.} Allow in the third slice also
+\paragraph{One step further.} Allow in the third slice also
 $\exists\PO.C$ and $\exists\PO.C\sqcup\exists\DR.C$. The result is a fragment that never distinguishes overlap from
 disjointness, and its satisfiability problem is that of two-variable logic over strict partial
 orders with unary predicates (\code{poset\_bridge}, \code{patsys\_to\_rcc5};
-one textbook normal-form step is not formalized). Whether that logic is decidable is
-open. The undecidability proof does not reach it, since it needs the disjointness relation. Two
+one textbook normal-form step is not formalized). Whether that logic is decidable was
+open until a preprint of 16~December 2026 (J.~Michaliszyn, arXiv:2612.26503) announced that it is. We have not checked its proof. The undecidability proof does not reach it, since it needs the disjointness relation. Two
 Lean-checked concepts show that the fragment is not simple: $K_2$ is
 satisfiable only with two overlap witnesses nested in each other, and a concept without
 $\exists\PP$ or $\exists\PPI$, the ``spiral'' of Szwast, Tendera and Marzec, has only infinite models.

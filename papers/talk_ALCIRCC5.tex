@@ -432,7 +432,7 @@ But the concept is finite, so a region has only finitely many possible labels. \
   \item Enforced by five colours in rotation (the numbers in the tabs). Chain regions are never disjoint, and overlap only if
         their colours are neighbours. All other pairs are \alert{nested}.
 \end{itemize}
-{\small In RCC8, $\mathsf{TPPI}$ and $\mathsf{NTPPI}$ do this (report7, 2003). We believed that RCC5 has no counterpart. The infinite chain is the \emph{spiral} of
+{\small In RCC8, $\mathsf{TPPI}$ and $\mathsf{NTPPI}$ do this (DL~2002; report7, 2003). We believed that RCC5 has no counterpart. The infinite chain is the \emph{spiral} of
 Szwast, Tendera and Marzec.}
 \end{frame}
 
@@ -519,7 +519,8 @@ Towards every other colour: \alert{nested or disjoint, never overlapping}. So $z
         is undecidable is cited. Found by Claude Opus~5.6; Astra~6.3 rebuilt the Lean files
         and found no gap. \alert{No human expert yet.}
   \item \textbf{In first-order terms} (Astra~6.3, in Lean): two-variable logic over a partial order with an
-        inherited disjointness relation is undecidable. Over a partial order \emph{alone} it stays open.
+        inherited disjointness relation is undecidable. Over a partial order \emph{alone} a preprint
+        (Michaliszyn, 16 Dec.) announces decidability.
 \end{itemize}
 \end{frame}
 
@@ -536,7 +537,7 @@ Towards every other colour: \alert{nested or disjoint, never overlapping}. So $z
         proof as a gap to repair.
 \end{enumerate}
 \vfill
-{\small Outside the project we found no trace of the idea in print. That does not show that nobody had it.}
+{\small Outside the project a close relative of the idea appeared in a preprint of 16~December (next slide).}
 \end{frame}
 
 \begin{frame}{Is the technique new?}
@@ -556,9 +557,10 @@ a \emph{position} on a chain inside the model & this reduction & one overlap and
 \end{center}
 \begin{itemize}
   \item \textbf{Old:} counter machines, runs as paths, colours modulo a constant, the chain.
-  \item \textbf{New, to our knowledge:} an exact $+1$ from relations none of which says ``next'':
+  \item \textbf{The idea:} an exact $+1$ from relations none of which says ``next'':
         \alert{all-or-nothing} towards a chain, a \alert{coarse bound} on the step, \alert{colours finer} than the bound.
-  \item It may work for other sets of jointly exhaustive relations. We have not tried.
+  \item \alert{Not ours alone:} positions on two axes with colours mod~5 are also in J.~Michaliszyn's preprint
+        of 16~December (arXiv 2612.26503), for a tiling and another logic. Found independently, ten days before us.
 \end{itemize}
 \end{frame}
 
@@ -893,7 +895,7 @@ prefix classes & \xmark & unbounded $\forall\exists$ alternation, FMP\\
 guarded / clique-guarded & \xmark & \alert{totality} is the one unguardable axiom\\
 unary/guarded negation & \xmark & finite model property; totality again\\
 guarded + transitivity & \xmark & undecidable outside guards\\
-FO$^2$ on a partial order & \textbf{?} & \alert{open}; a fragment of ours \emph{is} it\\
+FO$^2$ on a partial order & \textbf{?} & decidability \alert{announced} (Dec.\ 2026); a fragment of ours \emph{is} it\\
 \ \ \emph{plus} inherited disjointness & \xmark & \alert{undecidable}: the same reduction\\
 \bottomrule
 \end{tabular}
@@ -907,11 +909,11 @@ each of them misses. The recurring one: \alert{every pair is related}.
 \begin{frame}{The neighbour: two-variable logic (Nov.\ 2026, unreviewed)}
 \begin{itemize}
   \item \alert{Erratum.} ``FO$^2$ with one transitive relation is decidable''
-        (2013) was withdrawn by its authors in 2018. Open, also for one
-        partial order.
+        (2013) was withdrawn by its authors in 2018. Announced again, with a new proof, in a preprint
+        of 16~December 2026; we have not checked it.
   \item \alert{The bridge} (Lean-checked). A syntactic fragment of
         $\ALCIRCC{5}$ \emph{is} two-variable logic over a strict partial
-        order with unary predicates. Whether that is decidable is \alert{still open}:
+        order with unary predicates. If the preprint is right, that is \alert{decidable}:
         the undecidability proof also needs disjointness.
   \item \alert{By import} (not Lean-checked): that fragment is decided with
         vertical witnesses only, and for finite models. There a $\forall\PO$
@@ -1089,7 +1091,7 @@ adversarial review, honest labels --- matter more than ever.}
   test evidence, not a decision theorem\\
 \addlinespace
 \textcolor{openc}{\textbf{Open}} &
-  FO$^2$ on a partial order alone; $\ALCIRCC5$ without $\forall\DR$, $\forall\PP$ or $\forall\PPI$;
+  FO$^2$ on a partial order alone (announced in a preprint); $\ALCIRCC5$ without $\forall\DR$, $\forall\PP$ or $\forall\PPI$;
   the exact complexity of the fragment &
   no proof claimed\\
 \bottomrule
@@ -1108,9 +1110,9 @@ adversarial review, honest labels --- matter more than ever.}
 \end{center}
 \begin{itemize}
   \item Both checked in Lean, neither by a human expert. \alert{That review is what we ask for.}
-  \item To read: the proof with a ruler (12 pages), the paper (8 pages), the overview.
+  \item To read: the proof with a ruler (13 pages), the paper (8 pages), the overview.
   \item Next: which other universals make the difference? Does the position trick work for other
-        spatial and temporal calculi? What about a partial order alone?
+        spatial and temporal calculi?
 \end{itemize}
 \begin{center}
   \alert{\textbf{Open since 2003. Answered in 2026, against our expectation.}}\\[3pt]

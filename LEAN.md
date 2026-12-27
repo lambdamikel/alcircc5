@@ -1113,9 +1113,10 @@ $L -o POFreeLift.olean POFreeLift.lean       # ~1 min; *.olean is git-ignored
 LEAN_PATH=. $L PosetBridge.lean              # ~2 s
 ```
 
-General satisfiability on the two-variable side is open (`ERRATA.md`, E1). So
-these theorems show that the full logic contains that open problem; by
-themselves they decide nothing. The undecidability of the full logic does not answer it, since the proof
+General satisfiability on the two-variable side was open (`ERRATA.md`, E1) until a
+preprint of 16 December 2026 announced a decision procedure
+([arXiv 2612.26503](https://arxiv.org/abs/2612.26503), not checked by us; E10). These
+theorems show that the full logic contains that problem; by themselves they decide nothing. The undecidability of the full logic does not answer it, since the proof
 tells overlap and disjointness apart, which L∥ cannot do.
 
 1,354 lines, exit 0, 0 errors / 0 warnings / 0 sorries, no `axiom`, no

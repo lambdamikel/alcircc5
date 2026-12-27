@@ -15,9 +15,9 @@ Cohn's, from 1993. This repository contains the answer, and the record of how AI
 >
 > | | Paper | Explained | Lean |
 > |---|---|---|---|
-> | [**Part 1.** The full logic is undecidable](#part-1--the-full-logic-is-undecidable) | [8 pages](papers/undecidability/undecidability.pdf) | [with pictures, 12 pages](papers/why_full_logic_undecidable.pdf) | [`Undecidable.lean`](formal/Undecidable.lean) |
+> | [**Part 1.** The full logic is undecidable](#part-1--the-full-logic-is-undecidable) | [8 pages](papers/undecidability/undecidability.pdf) | [with pictures, 13 pages](papers/why_full_logic_undecidable.pdf) | [`Undecidable.lean`](formal/Undecidable.lean) |
 > | [**Part 2.** The decided fragments](#part-2--the-decided-fragments) | [24 pages](papers/pofree_fragment_arxiv.pdf) | [20 pages](papers/why_po_free_decidable.pdf) | [`POFreeLift.lean`](formal/POFreeLift.lean) |
-> | [**Part 3.** How it was found, by whom, and what we learned](#part-3--how-it-was-found-by-whom-and-what-we-learned) | [overview, 75 pages](papers/overview_arxiv.pdf) | [in plain language](WHY_ITS_HARD.md) · [slides](papers/talk_ALCIRCC5.pdf) | [`LEAN.md`](LEAN.md) |
+> | [**Part 3.** How it was found, by whom, and what we learned](#part-3--how-it-was-found-by-whom-and-what-we-learned) | [overview, 80 pages](papers/overview_arxiv.pdf) | [in plain language](WHY_ITS_HARD.md) · [slides](papers/talk_ALCIRCC5.pdf) | [`LEAN.md`](LEAN.md) |
 >
 > Both results are checked in Lean 4 and were reviewed by other AI systems and sessions, which found no gap in the proofs. **No human expert has
 > reviewed them yet.** Such a review is what this project needs most.
@@ -91,7 +91,10 @@ Such models <strong>exist</strong>, but no concept is known that <strong>forces<
 The usual proof of undecidability encodes a tiling of the plane, and for that a concept must force "right, then up" and "up, then right" to end in the same place. No concept is
 known that does this at every corner of a grid. This is the *coincidence obstruction* of the 2003 report, and it stood for more than twenty years. The proof does not overcome it. A run of a machine is a path, and a
 path has no such corner. The [overview](papers/overview_arxiv.pdf) tells in Section 6.5 why this project missed it from April to December, and in Section 6.6 which parts of the technique are standard and
-which are, to our knowledge, new.
+which are not.
+
+The central idea, two exact positions at once with five colours, is not ours alone. It also appears in [a preprint by Jakub Michaliszyn](https://arxiv.org/abs/2612.26503) of 16 December 2026, for a tiling and
+another logic. The two proofs were found independently, and that one is ten days older.
 
 ### Earlier work
 
@@ -103,7 +106,7 @@ which are, to our knowledge, new.
 
 - **There is no decision procedure to look for**, and no reasoner for the full logic can be sound, complete and terminating.
 - **Two-variable logic.** First-order logic with two variables over a strict partial order, unary predicates, and a disjointness relation that smaller elements inherit is undecidable, in general and in the
-  finite (`FO2Rank.general`, `FO2Rank.finite`, by Astra 6.3; [manuscript](papers/undecidability/fo2/FO2_Hereditary_Disjointness.pdf)). Without that relation the general problem is still open, see the end of Part 2.
+  finite (`FO2Rank.general`, `FO2Rank.finite`, by Astra 6.3; [manuscript](papers/undecidability/fo2/FO2_Hereditary_Disjointness.pdf)). Without that relation, a preprint announces that the problem is decidable; see the end of Part 2.
 - **The certificate checker of July** (`decidableSat_of_finScheme`: if every satisfiable concept has a certificate on a computable finite list, the logic is decidable) remains a correct theorem.
   Its premise is false, and for a simpler reason than undecidability: an accepted certificate describes a finite model, and some satisfiable concepts have only infinite ones. We noticed this
   only in December ([`formal/FiniteCertificates.lean`](formal/FiniteCertificates.lean); [`ERRATA.md`](ERRATA.md), E7).
@@ -123,7 +126,7 @@ The undecidable concepts need `∀PO` on its own. Several parts of the logic wit
 | **𝒟** | `∃PP`, `∃PO` and `∀DR`; `∀PO` is allowed | **decidable**, checked in Lean: `decidableSat_dfrag` |
 | **ALCI_RCC3** | `PO`, `PP`, `PPI` occur only together, as one relation | **decidable** since the 2003 report. That it is a part of ALCI_RCC5 is an elementary argument (`wp140`), not checked in Lean and not reviewed |
 | **L∥ with vertical witnesses** | in L∥, `∃DR` and `∀PO` occur only in the combinations "some / every other region that is neither inside nor around"; here also no `∃PO` | **decidable** in 2-NExpTime by a theorem of Szwast & Tendera, carried over by [the poset bridge](papers/poset_bridge/README.md). The bridge is checked in Lean, the rest is not; not reviewed |
-| **L∥** | as above, `∃PO` allowed | satisfiability **open**, see below. Finite satisfiability **decidable** in 2-NExpTime by a theorem of Pratt-Hartmann, in the same way |
+| **L∥** | as above, `∃PO` allowed | satisfiability **announced as decidable** in a preprint, see below. Finite satisfiability **decidable** in 2-NExpTime by a theorem of Pratt-Hartmann, in the same way |
 
 ### Without `∀PO`: why it is decidable
 
@@ -143,10 +146,12 @@ pair overlaps (dotted).</em></p>
 - **Which semantics?** Satisfiability by an abstract model, by a family of non-empty sets, and by regular closed regions are the same thing here. The first equivalence is checked in Lean (`satisfiable_iff_set`); the
   second is due to Lutz & Wolter (2006, Theorem 23).
 
-### Still open: L∥
+### Announced, not yet checked: L∥
 
-L∥ has the same satisfiability problem as two-variable logic with unary predicates over a strict partial order alone. That problem is open in the literature (a decidability theorem of 2013 was withdrawn by its authors, Szwast & Tendera, in 2018;
-Marzec & Tendera conjecture in 2026 that the problem is decidable). The undecidability proof does not reach it, because it needs to tell overlap from disjointness, and L∥ cannot.
+L∥ has the same satisfiability problem as two-variable logic with unary predicates over a strict partial order alone. That problem was open for years (a decidability theorem of 2013 was withdrawn by its authors, Szwast & Tendera, in 2018;
+Marzec & Tendera conjectured in 2026 that the problem is decidable). On 16 December 2026 [Jakub Michaliszyn](https://arxiv.org/abs/2612.26503) announced a proof that it is decidable, in 2-ExpSpace, even with further binary
+relations. We have read this preprint but not checked it. If it holds, L∥ is decidable, and the border is sharp: a partial order alone is decidable, a partial order with an inherited disjointness is not.
+Our undecidability proof does not contradict this: it needs to tell overlap from disjointness, and L∥ cannot.
 
 ### The whole landscape
 
@@ -174,7 +179,8 @@ it was open in print since 2003, and Lutz and Wolter counted this group of probl
 The restriction to description logics and to satisfiability is needed. AI systems had found undecidability proofs in other areas before: for
 [trinomials in polynomial ideals](https://arxiv.org/abs/2608.31162) (August 2026), for Medvedev's logic, in two independent papers ([1](https://arxiv.org/abs/2609.11576), [2](https://arxiv.org/abs/2609.13359); September),
 for [modal dependence logics](https://arxiv.org/abs/2611.21287) (November), and for [unification in the modal logic K](https://arxiv.org/abs/2612.01898) (December; K is a variant of the description logic ALC, but the problem is a
-different one). And the claim has three reservations: our search, of 26 December 2026, was limited; no human expert has confirmed the proof; and the thesis named in Part 1 states the theorem.
+different one). Closest to our work is [the preprint on two-variable logic](https://arxiv.org/abs/2612.26503) named above, ten days older than our result: its author states that its main results, one of decidability and one of
+undecidability, originated with AI systems. An AI system also contributed ideas to a proof that [no algorithm can tell which modal logics of a certain kind are decidable](https://arxiv.org/abs/2611.11199) (November). And the claim has three reservations: our search, of 26 and 27 December 2026, was limited; no human expert has confirmed the proof; and the thesis named in Part 1 states the theorem.
 
 ### Who did what
 

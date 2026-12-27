@@ -9184,3 +9184,14 @@ Michael asked whether Lutz and Wolter really settled ALCI_RCC8 for abstract mode
 - **The encoding.** The chain is the same trick as Wessel's, with alternating marks so that the direct successor is `TPP` and all others are `NTPP`. The grid is not the same. In the report each step to the right or up is a `TPP` step, and the two ways around a
   square have to meet. Lutz and Wolter put all fields on one chain, numbered along the diagonals, so that "up" is "right" and then one further. That idea is from Marx and Reynolds (1999).
 - **A correction (`ERRATA.md`, E9).** An older note of ours had placed the chain in the DL 2001 paper. Michael remembered that it is in the DL 2002 paper, and it is. The overview now names that paper, its results and the dates.
+
+### The same day: a preprint with the same idea, ten days older
+
+A literature search found a paper that nobody here had seen: Jakub Michaliszyn, arXiv 2612.26503, 16 December 2026. It announces that two-variable logic with one transitive relation is decidable, which was the open question next to ours, and it proves
+another two-variable logic undecidable with the idea on which our proof rests: exact positions on two axes at once, with five colours. Michael: "ok incorporate this."
+
+- **What changed.** "Open" became "announced in a preprint, not checked by us", and "new, to our knowledge" was withdrawn for the idea and kept only for its use in RCC5 (`ERRATA.md`, E10). All current documents are corrected. The two main results and the Lean files are not affected.
+- **The preprint does not mention this project.** It could not cite the undecidability proof, which was published ten days later. Its author states that its main results and proofs originated with AI systems.
+
+Michael also asked how the machine "navigates to arbitrary cells by address", and whether the model is "just copying from the program and 'unfolding into a run'". It has no addresses: a machine with two counters only adds one, subtracts one and tests for zero, and that is
+enough. The names of the instructions are indeed copied from one configuration to the next. The counters are not, because no finite set of names could do it; there the geometry decides. Both answers are now in the explainer (Section "Questions one should ask").

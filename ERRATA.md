@@ -11,6 +11,29 @@ slides, the explainers, the approach pages) are corrected in place.
 
 ## 2026-12-27
 
+### E10. "Two-variable logic over a partial order alone is still open" and "the technique is, to our knowledge, new" — both overtaken by a preprint of 16 December 2026 that we had not seen
+
+*Found on 27 December by a literature search, one day after the publication of the undecidability proof.*
+
+**What we said.** That the satisfiability of two-variable logic over a single partial order, and with it of our fragment L∥, is open. And that the way in which the undecidability proof
+stores its counters is new as far as we know: one region has a position on two unrelated chains, colours modulo 5 make each step exact, and one overlap carries both positions along.
+
+**What is true.** Jakub Michaliszyn (University of Wrocław), *Satisfiability in Two-Variable Logic with Transitivity and Transitive Closure*, [arXiv:2612.26503](https://arxiv.org/abs/2612.26503), 16 December 2026, announces two theorems.
+
+1. Two-variable logic with one transitive relation is **decidable**, in 2-ExpSpace. If the proof holds, two-variable logic over a partial order is decidable, and by the [poset bridge](papers/poset_bridge/README.md) so is all of L∥.
+2. Two-variable logic with a relation and its reflexive transitive closure is **undecidable**. That proof has the central idea of ours: elements with positions on two axes, a window of three neighbouring positions on each, colours modulo 5, and one
+   shared element that carries both coordinates. It encodes a tiling of the plane where ours encodes a counter machine, and it uses paths where ours uses the relations of RCC5.
+
+It is ten days older than our proof, and the two were found independently. We have read the preprint and not found an error, but we have **not checked** it, and it has not been peer-reviewed as far as we know. Our texts
+therefore say "announced", not "decidable".
+
+**Where it stood.** The README, the overview, the fragment paper, the slides, the paper and the explainer on the undecidability, the explainer on the fragment, `WHY_ITS_HARD.md`, `LEAN.md`, `papers/undecidability/README.md`, `papers/poset_bridge/README.md` and `approaches/RegularCovers/Overview.md`: all
+corrected. The open letter of 11 November and the entries of the log are left as they were; they were right when they were written.
+
+**What it changes.** Nothing in the two main results or in the Lean files: the undecidability proof needs the disjointness relation, which a partial order alone does not have. If the preprint is right, the border between the two is sharp. The claim about the
+technique is now limited to RCC5. The claim to be the first case of its kind in a description logic stays, with this preprint named beside it, because its author states that its main results originated with AI systems.
+
+
 ### E9. "The even-odd chain first appears in the DL 2001 paper, which Lutz and Wolter cite", and "three to four years before Lutz and Wolter" — false; it is the DL 2002 paper, and it was two years
 
 *Found when Michael Wessel asked how the grid encoding of Lutz and Wolter is related to the one in his report. He remembered the right paper.*

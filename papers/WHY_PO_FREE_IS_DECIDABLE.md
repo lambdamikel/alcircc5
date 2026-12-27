@@ -109,7 +109,9 @@ The concepts that use `∃DR` only inside `∃PO.C ⊔ ∃DR.C` and `∀PO` only
 over strict partial orders with unary predicates (`poset_bridge`,
 `patsys_to_rcc5` in [`formal/PosetBridge.lean`](../formal/PosetBridge.lean);
 one textbook normal-form step is not formalized). General satisfiability of
-that logic is open, and the undecidability of the full logic does not settle it. Through that bridge two slices
+that logic was open until a preprint of 16 December 2026 announced that it is
+decidable ([arXiv 2612.26503](https://arxiv.org/abs/2612.26503), not checked by us).
+The undecidability of the full logic does not settle it. Through that bridge two slices
 containing `∀PO` are decided by published theorems, not by this project and
 not in Lean, and in one of them a `∀PO` conjunct can change the answer. (So
 it can in the oldest decided slice of all: ALCI_RCC3 of the 2003 report, read
