@@ -4,8 +4,8 @@
 other (`PP`, and `PPI` for the converse), they partially overlap (`PO`), or they are disjoint (`DR`). Its concepts describe regions through their
 relations to all other regions. "A city that overlaps a river and is part of Germany" is `City ⊓ ∃PO.River ⊓ ∃PP.Germany`.
 
-Is there an algorithm that decides whether such a concept can be satisfied? Michael Wessel asked this in 2002/2003
-([report7](papers/report7.pdf), after [report4](papers/report4.pdf)–[report6](papers/report6.pdf)). The idea of using the spatial relations as modalities is
+Is there an algorithm that decides whether such a concept can be satisfied? Michael Wessel asked this in 2002, almost 25 years ago
+([report7](papers/report7.pdf), May 2002, extended in October 2003; it followed [report4](papers/report4.pdf)–[report6](papers/report6.pdf)). The idea of using the spatial relations as modalities is
 Cohn's, from 1993. This repository contains the answer, and the record of how AI systems working under human direction found it.
 
 > ## The answer (26 December 2026): no
@@ -32,54 +32,180 @@ Cohn's, from 1993. This repository contains the answer, and the record of how AI
 ## Part 1 — The full logic is undecidable
 
 **The theorem.** For every two-counter machine there is a concept that is satisfiable exactly when the machine runs forever, and another one that has a finite model
-exactly when it halts (`enc_general` and `enc_finite` in [`formal/Undecidable.lean`](formal/Undecidable.lean)). So satisfiability is Π⁰₁-complete and finite
-satisfiability is Σ⁰₁-complete. That halting is undecidable for these machines is a classical theorem; it is cited, not checked here.
+exactly when it halts (`enc_general` and `enc_finite` in [`formal/Undecidable.lean`](formal/Undecidable.lean)). These are two different concepts, one for each kind of model. So satisfiability is Π⁰₁-hard and finite
+satisfiability is Σ⁰₁-hard. Both are also complete for these classes: unsatisfiability can be confirmed by a search for a proof (Lutz & Wolter 2006, Theorem 28), and finite models can be enumerated. That halting is undecidable for these machines is a classical theorem. It is cited, and so is the theorem of Lutz and Wolter; neither is checked in Lean.
 
 ### How it works
 
-A two-counter machine has two numbers and a finite program. An instruction adds one to a number (`inc`), or it tests a number for zero and subtracts one if it is not zero (`dec`).
-So one concept, which is a finite text with finitely many names, has to say four things about numbers of any size: *this is the number*, *one more*, *one less*, and *it is zero*.
+This section explains the whole idea in words and pictures, without proofs. The [explainer](papers/why_full_logic_undecidable.pdf) tells the same story in more detail and then gives the exact argument.
 
-**1. A number is a place.** Take regions `c₀, c₁, c₂, …` that grow like the rings of a tree, and put another region `z` across the border of one of them. The number of that border is the number of `z`. It is not written on `z`. A region for 1,000,000 looks like a region for 2; it only lies further out.
+**What has to be said.** A *two-counter machine* has two counters, which hold natural numbers of any size, and a finite program with two kinds of instructions:
 
-**The rings have five colours in turn** (0, 1, 2, 3, 4, 0, 1, …), and `z` has the colour of its border. The colours have two jobs. The first one is to hold `z` in its place: the concept forbids `z` to overlap a ring of another colour (with `∀PO`) and to contain a ring (with `∀PPI`). So every ring of another colour lies completely around `z` or completely apart from it, and `z` cannot be stretched across a second border. The rule is about rings only: `z` may overlap another region of its own kind, whatever colour that one has, and the next point needs this.
+| Instruction | What it does |
+|---|---|
+| `inc r q` | add 1 to counter `r` and go to instruction `q` |
+| `dec r p q` | if counter `r` is zero, go to instruction `p`; otherwise subtract 1 and go to instruction `q` |
+
+The machine starts at instruction 0 with both counters at zero. It halts when it reaches an instruction that is not in the program. No algorithm can tell for every program whether it halts. So if we can write, for every program, a concept that is satisfiable exactly when the program runs *forever*, then no algorithm can decide satisfiability.
+
+Here is a small program and its run. A triple `(q; m, n)` says: the machine is at instruction `q`, and the counters are `m` and `n`.
+
+```
+0: inc 0 1          (0; 0,0) → (1; 1,0) → (2; 1,1) → (1; 0,1) → (2; 0,2) → (3; 0,2)
+1: inc 1 2
+2: dec 0 3 1        instruction 3 does not exist, so the machine halts here
+```
+
+A concept is a finite text with finitely many names. It has to say, about numbers of *any* size: this is the number, one more, one less, it is zero, and this instruction comes next.
+
+> **The idea in six points**
+> 1. **A number is a place.** Regions grow like the rings of a tree. A small region, a *sticker*, that lies across the border of ring 7 stands for 7.
+> 2. **The rings have five colours in turn**, and a sticker has the colour of its border.
+> 3. **First job of the colours: they keep the sticker at one border.** It may not overlap a ring of another colour, so it cannot be stretched across a second border.
+> 4. **A step is an overlap.** The next sticker must overlap the present one. The two meet between two borders. So the next one is near.
+> 5. **Second job of the colours: they make the step exact.** Within reach, the next colour occurs only once. So "I overlap a sticker of the next colour" means *exactly one more*.
+> 6. **Two counters are two sets of rings and one sticker.** Each set has its own names for the colours. The sticker has a place on both, as a point on a map has a longitude and a latitude.
+
+#### 1. A number is a place
+
+Take regions `c₀, c₁, c₂, …` that grow like the rings of a tree. "The ring `c₃`" always means the whole disc, everything inside border 3, and not only the strip between two borders. Now put another region `z` on the picture, like a small sticker, across the border of one of them.
 
 <p align="center">
   <img src="papers/readme_figures/number_place.png" width="520" alt="Five growth rings c0 to c4. The region z lies across the border of c2, outside c0 and c1, and inside c3 and c4. It stands for the number 2.">
 </p>
 
-**2. A step is an overlap.** A slice through the rings looks like a ruler, a measuring stick. The next configuration of the machine is a new region that *overlaps* `z`. This does not break the rule. In the picture, a region at 2 and a region at 3 meet in the gap between border 2 and border 3: the first one stays completely inside `c₃`, the second one completely outside `c₂`, and each crosses only its own border. The new region cannot be far away, because then some ring would contain
-one of the two regions and be disjoint from the other. It is at most three marks away, inwards or outwards. The second job of the colours is to make this exact: among these seven marks the next colour occurs only once, and so does the previous one. So
-"I overlap a region of the next colour" means *exactly one more*, and "of the previous colour" means *exactly one less*. "I overlap `c₀`" means zero.
+The number of `z` is the number of the border on which it lies. It is *not written* on `z`. A sticker for 1,000,000 looks like a sticker for 2; it only lies further out. What makes it the number 1,000,000 is its relation to the rings: in a picture like this one it is disjoint from the small ones (`DR`), it overlaps one of them (`PO`), and it lies inside all the larger ones (`PP`).
+
+**The rings have five colours in turn**, 0, 1, 2, 3, 4, 0, 1, 2, … from the inside to the outside. Each sticker has a colour too, the colour of its border. A million numbers cannot have a million names, but five colours are only five names.
+
+#### 2. Can't I stretch `z` as far as I want?
+
+Regions can have any size and any shape. If `z` could be stretched across many borders, it would have no number, and any two stickers could overlap. A rule forbids it, and the rule is part of the concept. The rings of colour `i` have the name `Cᵢ`, the stickers of colour `i` have the name `Uᵢ`, and for colour 2 the concept requires everywhere (`X ⊑ Y` means: every region that is an `X` is also a `Y`):
+
+| | Formula | In words |
+|---|---|---|
+| (a) | `U₂ ⊑ ∃PO.C₂` | "I overlap a ring of my own colour" |
+| (b) | `U₂ ⊑ ∀PO.(¬C₀ ⊓ ¬C₁ ⊓ ¬C₃ ⊓ ¬C₄)` | "no region that I overlap is a ring of another colour" |
+| (c) | `U₂ ⊑ ∀PPI.(¬C₀ ⊓ ¬C₁ ⊓ ¬C₂ ⊓ ¬C₃ ⊓ ¬C₄)` | "no region inside me is a ring" |
+
+"Overlap" means `PO`: the two regions have a part in common, and each also has a part outside the other. So for a ring of another colour only two possibilities are left. The sticker is *completely inside* it or *completely outside* it. (Strictly speaking there is a third one: the sticker could *be* that ring. The concept does not exclude this, and it does no harm.)
+
+How can a concept, which describes *one* region, require something of *all* regions? Every other region stands in one of the four relations `DR`, `PO`, `PP`, `PPI` to the present one. So "for me, and for everything that is disjoint from me, overlaps me, contains me or lies inside me" means *everywhere*.
+
+Cut a thin slice out of the rings, from the centre to the outside. The borders become marks, as on a ruler. In the next picture they are the vertical lines, and a cross marks a border of a wrong colour:
+
+<p align="center">
+  <img src="papers/readme_figures/no_stretching.png" width="620" alt="Four stickers of colour 2 on the ruler with the marks 0 to 8. A small one and a large one lie across mark 2 only and are allowed. One that also lies across mark 3, and one that also lies across the marks 3, 4, 5 and 6, are forbidden.">
+</p>
+
+As soon as the sticker at 2 sticks out of `c₃`, it is partly inside and partly outside `c₃`. Then it overlaps a ring of colour 3, and (b) is false. It cannot reach border 7 either, which has colour 2 again. Then it would be partly inside and partly outside `c₃`, `c₄`, `c₅` and `c₆`, even if it consisted of separate pieces. So a sticker lies across *exactly one* border. How large it is does not matter.
+
+Of course nothing stops you from *drawing* a stretched sticker. The rule works like a law: such a picture is not a model of the concept, and we only ask whether the concept has a model.
+
+#### 3. One more, one less: a step is an overlap
+
+The next configuration of the machine is another sticker `z′`, and the concept demands that it overlaps `z`.
+
+**Is this not a contradiction?** To add one, `z′` must have another colour than `z`. But `z` may not overlap a ring of another colour. So does `z` not have to cross a wrong border to reach `z′`? No. The two meet *between* two borders:
+
+<p align="center">
+  <img src="papers/readme_figures/meeting.png" width="560" alt="The sticker z lies across border 2 and the sticker z' across border 3. They overlap in the gap between the two borders. The ring c2 ends at border 2 and the ring c3 at border 3.">
+</p>
+
+In this picture the relations are:
+
+| | ring `c₂` (colour 2) | ring `c₃` (colour 3) |
+|---|---|---|
+| `z`, number 2 | **across the border** (`PO`) | completely inside (`PP`) |
+| `z′`, number 3 | completely outside (`DR`) | **across the border** (`PO`) |
+
+Each of them overlaps only the ring of its own colour, and still they overlap each other. There is no contradiction, because the rule speaks about *rings* and not about other *stickers*: formula (b) mentions the names `Cᵢ` and not the names `Uᵢ`. The rule allows a sticker to overlap another sticker of any colour. Subtracting one is the same in the gap on the other side of border 2.
+
+**Why can `z′` not be far away?** Because then a ring stands between the two like a wall. If `z` is at 2 and `z′` at 6, the ring `c₄` contains all of `z` and nothing of `z′`. So the two have no part in common and cannot overlap. And neither of them can reach through the wall, because that would be stretching.
+
+<p align="center">
+  <img src="papers/readme_figures/wall.png" width="560" alt="The sticker z at mark 2 lies completely inside the ring c4, and the sticker z' at mark 6 completely outside. The border of c4 stands between them like a wall.">
+</p>
+
+In general an overlapping sticker is *at most three marks away*, inwards or outwards. (In these simple drawings even two marks are too far. But for the two rings next to its own the concept leaves open whether a sticker is *inside* or *outside*. It forbids only the overlap. So the proof relies only on "at most three".)
+
+**From "at most three" to "exactly one".** This is the second job of the colours. Among the seven marks within reach, the next colour occurs only once, and so do the previous one and the sticker's own:
 
 <p align="center">
   <img src="papers/readme_figures/one_step.png" width="720" alt="Top: the slice as a ruler with the marks 0 to 4, z at mark 2, and arrows to mark 1 (subtract one) and mark 3 (add one). Bottom: the numbers 0 to 14 with their colours modulo 5; within reach of 7 the colour 3 occurs only at 8 and the colour 1 only at 6.">
 </p>
+<p align="center"><em>Two different examples. Above, z is at 2. Below, z is at 7, which also has colour 2, and the frame shows the seven marks within its reach.</em></p>
 
-**3. Finitely many names.** There is no name for the number, only for its colour. For a program with `n` instructions the concept needs `36 + n` names. What is infinite is the model.
+| | A sticker of colour `i` says | In words |
+|---|---|---|
+| **add one** | `∃PO.Uᵢ₊₁` | "I overlap a sticker of the *next* colour" |
+| **subtract one** | `∃PO.Uᵢ₋₁` | "I overlap a sticker of the *previous* colour" |
+| **leave it** | `∃PO.Uᵢ` | "I overlap a sticker of *my own* colour" |
+| **it is zero** | `∃PO.B` | "I overlap the innermost ring `c₀`", which has the extra name `B` |
 
-**4. Direct and indirect successors.** To force the rings, the concept has to say "the *next* ring", and "larger" does not say that, because it is transitive. So each ring gets a small tab that sticks out of the next ring and of no other. Then the
-direct successor *overlaps* (`PO`), and all indirect ones *contain* (`PP`). In RCC8 this distinction has been known since [Wessel's workshop paper of 2002](https://ceur-ws.org/Vol-53/wessel.pdf) (`TPPI` and `NTPPI`). We had believed that RCC5 does not have it.
-Between two configurations no such distinction is needed: whichever overlapping region has the right colours is at the right place.
+(The colours are counted modulo 5, so after 4 comes 0.) This is also why there are *five* colours. With four, "one more" and "three less" would have the same colour, and both are within reach.
+
+**The instruction `dec` has two cases**, and the concept offers both: *either* "I overlap the innermost ring, and the number stays the same", *or* "I overlap a sticker of the previous colour". The model may choose, but the wrong choice is impossible. A sticker above zero does not overlap the innermost ring. And at zero the previous colour would be colour 4, which does not occur within reach: there are only the numbers 0, 1, 2 and 3.
+
+#### 4. Infinitely many numbers, finitely many names
+
+There is no name for the number, only for its colour. For one set of rings the concept uses twelve names: five for the colours of the rings, five for the colours of the stickers, one for the innermost ring and one for a last ring (the concept permits a last ring, and only a finite model needs one). The proof uses three sets of rings (two counters and a clock, see section 7 below) and one name `Q_q` for each instruction `q`. A program with `n` instructions needs `36 + n` names. The concept is finite. What may be infinite is the *model*, and that is allowed.
+
+#### 5. How does the concept force the rings themselves?
+
+It has to say "there is always a *next* ring". "A larger ring" does not say that, because "larger" is transitive: for `c₀`, the ring `c₁` is larger, and so is `c₁₀₀₀`. So we change the picture a little. Each ring gets a small tab that sticks out of the next ring and of no later one. (The pictures above leave the tabs out. The stickers lie between the tabs, so nothing changes for them.) Then a ring *overlaps* its direct successor (`PO`), and it lies *inside* all indirect ones (`PP`). These are two different relations, and the concept can tell them apart.
 
 <p align="center">
   <img src="papers/readme_figures/ruler.png" width="620" alt="The rings drawn as boxes with tabs. The tab of each box sticks out of the next box and ends inside the one after it. The region z is at position 2 and the region z' at position 3, and they overlap.">
 </p>
-<p align="center"><em>The rings with their tabs, drawn as boxes. The number in a tab is the colour. The region z (solid) is outside c₀ and c₁, crosses the border of c₂, and lies inside c₃ and c₄.
-The region z′ (dashed) is one step further, and the two overlap.</em></p>
+<p align="center"><em>The rings with their tabs, drawn as boxes. The number in a tab is the colour. The sticker z (solid) is outside c₀ and c₁, crosses the border of c₂, and lies inside c₃ and c₄.
+The sticker z′ (dashed) is one step further, and the two overlap.</em></p>
 
-**5. Two counters, one region.** Two such rulers know nothing of each other, and they do not have to. A configuration is *one* region with a place on both, as a point on a map has a longitude and a latitude.
-One overlap with the next configuration moves both numbers correctly.
+The colours help here a third time. The concept requires that two rings are never disjoint, that only rings of neighbouring colours overlap, and that every ring overlaps one of the next colour, unless it is the last one. (Rings may overlap rings of a neighbouring colour. The stricter rule of section 2 is for stickers only.) So two rings whose colours are not neighbours must be nested. Together with an innermost ring this gives the whole sequence. (This chain is the "spiral" of Szwast, Tendera and Marzec, from two-variable logic.)
+
+In RCC8 the distinction between direct and indirect successors has been known since [Wessel's workshop paper of 2002](https://ceur-ws.org/Vol-53/wessel.pdf) (`TPPI` and `NTPPI`). We had believed that RCC5 does not have it.
+
+#### 6. Two counters, one sticker
+
+This is the point at which our attempt of April 2026 was given up: how can two counters be kept in step? They need not be. Take two sets of rings that know nothing of each other, and let *one* sticker lie on both. Each set has its own names for the colours of its rings and for the sticker's colour on it, and the rule of section 2 holds for each set separately. So a sticker lies across exactly one border *of each set*, and the two borders may have different colours. Its place on the first is counter 0, and its place on the second is counter 1. One overlap with the next sticker moves both numbers correctly.
 
 <p align="center">
   <img src="papers/readme_figures/two_counters.png" width="400" alt="Five configurations of a two-counter machine drawn as overlapping boxes in the plane, connected by arrows labelled inc 0, inc 1, dec 0, inc 1">
 </p>
-<p align="center"><em>The first five configurations of a small program. The lines are the borders of the two rulers' rings. Each box is a configuration, and the lines that it crosses are its two numbers.
-An arrow is one instruction. Consecutive boxes overlap.</em></p>
+<p align="center"><em>The first five configurations of the small program above. The lines are borders of rings, vertical for counter 0 and horizontal for counter 1 (the upper index is the counter). Each box is a sticker, and the lines that it crosses are its two numbers.
+An arrow is one instruction. Consecutive boxes overlap. The sixth configuration, (3; 0,2), is the halting one and is not drawn. For this program the concept for arbitrary models has no model (section 8), so the picture only shows how a run is represented.</em></p>
 
-What makes the place exact is the condition "never overlapping": two regions that must not overlap are *nested or disjoint*, and there is no third possibility.
+A sticker also carries the name `Q_q` of the current instruction, and the jump to the next instruction is part of what it asks for. The instruction `1: inc 1 2` says:
 
-The operator that does the work is `∀PO`, "never overlapping". It is also the operator at which every attempt at a decision procedure had failed.
+> A sticker with the name `Q₁` overlaps a sticker with the name `Q₂` that has the *same* colour on the rings of counter 0 and the *next* colour on the rings of counter 1.
+
+And `2: dec 0 3 1` says:
+
+> A sticker with the name `Q₂` *either* overlaps the innermost ring of counter 0, and then the machine goes to instruction 3, *or* it overlaps a sticker with the name `Q₁` that has the *previous* colour on the rings of counter 0 and the same colour on the rings of counter 1.
+
+In this program instruction 3 does not exist, so there is no name `Q₃`, and going there means to halt. In the place of the missing name the concept for arbitrary models has `⊥` ("false"): no region satisfies it, so halting is forbidden. The concept for finite models has `⊤` ("true") there: halting is allowed.
+
+**The start.** The region that satisfies the concept is the first sticker. It has the name `Q₀`, and it overlaps the innermost ring of each set. So the run starts at instruction 0 with both counters at zero.
+
+#### 7. The same instruction, many times
+
+A run usually comes back to the same instruction, but there is only one name `Q₁`. How does the concept tell the first visit from the second? It does not, and it need not. `Q₁` means "*here* the machine is at instruction 1", and many stickers may say so. They ask for the same thing, but they lie at different places, and so they get different answers. The shortest example is the program `0: inc 0 0`, which adds one forever:
+
+<p align="center">
+  <img src="papers/readme_figures/same_instruction.png" width="720" alt="The stickers at 2 and 7 have the same name Q0 and the same colour 2, and both ask for a sticker with the name Q0 and colour 3. Within reach of 2 this is only the sticker at 3, and within reach of 7 only the sticker at 8.">
+</p>
+
+What if the machine returns to exactly the same configuration, with the same numbers? With the two counters alone, a model could then use the same sticker again. That would not be wrong, because such a machine does run forever. But it would give a machine that never halts a *finite* model, and the theorem about finite models excludes this. So there is a third set of rings, a clock. Every step moves one mark further on it, and every visit gets a place of its own.
+
+#### 8. Why this proves the theorem
+
+- **If the machine halts, the concept has no model.** Suppose that it had one. Each sticker in it gets what it asks for, and only a sticker at the right place can be the answer. So the model contains the run, from the first sticker on, step by step, up to the point where the machine halts. But the concept forbids halting. So there is no such model. (This is the case for our small program.)
+- **If the machine runs forever, the concept has a model.** We can write it down with sets of numbers as regions. So the relations between the regions are real relations between sets, and nothing in the picture can be inconsistent.
+- **For finite models** there is the second concept. It is the same, except that it allows halting. (Both concepts permit a last ring.) If the machine halts, the run is finite and fits into a finite model. If it does not, the clock needs a new place for every step, and no finite model is large enough.
+
+Lean has checked this for every program, not only for the example. For the undecidability only one thing is cited and not checked: the classical theorem that no algorithm can tell whether such a machine halts.
+
+**The operator that does the work is `∀PO`**, "every region that I overlap". It stands in formula (b). Two different regions that must not overlap are *nested or disjoint*: this is what makes a place exact. Without `∀PO` nobody can forbid the stretching, and then the logic is decidable ([Part 2](#part-2--the-decided-fragments)). It is also the operator at which every attempt at a decision procedure for the full logic had failed.
 
 ### Why it was not found earlier
 
@@ -89,9 +215,9 @@ The operator that does the work is `∀PO`, "never overlapping". It is also the 
 <p align="center"><em>From the 2003 report (<a href="papers/report7.pdf">report7</a>, Fig. 10): an RCC8 network in the shape of an n×n grid, found by a Lisp program and drawn with CLIM.
 Such models <strong>exist</strong>, but no concept is known that <strong>forces</strong> one.</em></p>
 
-The usual proof of undecidability encodes a tiling of the plane, and for that a concept must force "right, then up" and "up, then right" to end in the same place. No concept is
+The usual proof of undecidability encodes a tiling of the plane as a grid of regions, and for that a concept must force "right, then up" and "up, then right" to end in the same place. No concept is
 known that does this at every corner of a grid. This is the *coincidence obstruction* of the 2003 report, and it stood for more than twenty years. The proof does not overcome it. A run of a machine is a path, and a
-path has no such corner. The [overview](papers/overview_arxiv.pdf) tells in Section 6.5 why this project missed it from April to December, and in Section 6.6 which parts of the technique are standard and
+path has no such corner. (Lutz and Wolter's proof for ALCI_RCC8 and the preprint named below do encode tilings, but they do not build such a grid either: the first lines up all squares along one chain, and the second gives each square a position on two axes.) The [overview](papers/overview_arxiv.pdf) tells in Section 6.5 why this project missed it from April to December, and in Section 6.6 which parts of the technique are standard and
 which are not.
 
 The central idea, two exact positions at once with five colours, is not ours alone. It also appears in [a preprint by Jakub Michaliszyn](https://arxiv.org/abs/2612.26503) of 16 December 2026, for a tiling and
@@ -109,8 +235,8 @@ another logic. The two proofs were found independently, and that one is ten days
 - **Two-variable logic.** First-order logic with two variables over a strict partial order, unary predicates, and a disjointness relation that smaller elements inherit is undecidable, in general and in the
   finite (`FO2Rank.general`, `FO2Rank.finite`, by Astra 6.3; [manuscript](papers/undecidability/fo2/FO2_Hereditary_Disjointness.pdf)). Without that relation, a preprint announces that the problem is decidable; see the end of Part 2.
 - **The certificate checker of July** (`decidableSat_of_finScheme`: if every satisfiable concept has a certificate on a computable finite list, the logic is decidable) remains a correct theorem.
-  Its premise is false, and for a simpler reason than undecidability: an accepted certificate describes a finite model, and some satisfiable concepts have only infinite ones. We noticed this
-  only in December ([`formal/FiniteCertificates.lean`](formal/FiniteCertificates.lean); [`ERRATA.md`](ERRATA.md), E7).
+  Its premise is false, and for a simpler reason than undecidability: an accepted certificate describes a finite model, and some satisfiable concepts have only infinite ones. We had known such concepts all along, but noticed
+  only in December what they mean for this premise ([`formal/FiniteCertificates.lean`](formal/FiniteCertificates.lean); [`ERRATA.md`](ERRATA.md), E7).
 
 Everything about this result is in [`papers/undecidability/`](papers/undecidability/README.md): the paper, the Lean files, a standalone version that is checked in seconds, tests, and the review.
 The Lean proof alone, with all definitions and statements in one short file, is in the separate repository [alci-rcc5-undecidable](https://github.com/lambdamikel/alci-rcc5-undecidable).
@@ -119,7 +245,7 @@ The Lean proof alone, with all definitions and statements in one short file, is 
 
 ## Part 2 — The decided fragments
 
-The undecidable concepts need `∀PO` on its own. Several parts of the logic without it, or with a restricted use of it, are decidable, and the new result does not affect them
+The undecidable concepts use `∀PO` and `∃PO`, each on its own. Several parts of the logic that exclude one of the two, or allow it only in certain combinations, are decidable, and the new result does not affect them
 ([`FragmentCheck.lean`](formal/FragmentCheck.lean) confirms this for the first two).
 
 | Fragment of ALCI_RCC5 | What is excluded | Status |
@@ -127,7 +253,7 @@ The undecidable concepts need `∀PO` on its own. Several parts of the logic wit
 | **`∀PO`-free** | `∀PO` (and, under a negation, `∃PO`) | **decidable**, checked in Lean: `decidableSat_cone`, for input with negation `decidableFSat` |
 | **𝒟** | `∃PP`, `∃PO` and `∀DR`; `∀PO` is allowed | **decidable**, checked in Lean: `decidableSat_dfrag` |
 | **ALCI_RCC3** | `PO`, `PP`, `PPI` occur only together, as one relation | **decidable** since the 2003 report. That it is a part of ALCI_RCC5 is an elementary argument (`wp140`), not checked in Lean and not reviewed |
-| **L∥ with vertical witnesses** | in L∥, `∃DR` and `∀PO` occur only in the combinations "some / every other region that is neither inside nor around"; here also no `∃PO` | **decidable** in 2-NExpTime by a theorem of Szwast & Tendera, carried over by [the poset bridge](papers/poset_bridge/README.md). The bridge is checked in Lean, the rest is not; not reviewed |
+| **L∥ with vertical witnesses** | in L∥, `∃DR` and `∀PO` occur only in the combinations "some / every other region that is neither inside nor around"; here also no `∃PO` at all, so that every witness is inside or around | **decidable** in 2-NExpTime by a theorem of Szwast & Tendera (from 2018, not the withdrawn one of 2013 named below), carried over by [the poset bridge](papers/poset_bridge/README.md). The bridge is checked in Lean, the rest is not; not reviewed |
 | **L∥** | as above, `∃PO` allowed | satisfiability **announced as decidable** in a preprint, see below. Finite satisfiability **decidable** in 2-NExpTime by a theorem of Pratt-Hartmann, in the same way |
 
 ### Without `∀PO`: why it is decidable
@@ -140,7 +266,7 @@ disjointness. This is Wessel's picture of April 2026, now with a proof.
   <img src="papers/readme_figures/split_forest.png" width="520" alt="A split forest: three trees of parts, linked by overlap and disjointness">
 </p>
 <p align="center"><em>A small split forest. The shaded boxes are trees of parts (thick lines, larger regions above). Between the trees, disjointness is passed down to all parts (solid and dashed), and every other
-pair overlaps (dotted).</em></p>
+pair overlaps (dotted; only two of these lines are drawn).</em></p>
 
 - **Paper:** [`pofree_fragment_arxiv.pdf`](papers/pofree_fragment_arxiv.pdf), with the normal form of RCC5 models, the cone scheme, the split-forest shape, and a map to the Lean theorems.
 - **Explainer:** [`why_po_free_decidable.pdf`](papers/why_po_free_decidable.pdf), for readers who know tableaux and blocking.
@@ -153,7 +279,7 @@ pair overlaps (dotted).</em></p>
 L∥ has the same satisfiability problem as two-variable logic with unary predicates over a strict partial order alone. That problem was open for years (a decidability theorem of 2013 was withdrawn by its authors, Szwast & Tendera, in 2018;
 Marzec & Tendera conjectured in 2026 that the problem is decidable). On 16 December 2026 [Jakub Michaliszyn](https://arxiv.org/abs/2612.26503) announced a proof that it is decidable, in 2-ExpSpace, even with further binary
 relations. We have read this preprint but not checked it. If it holds, L∥ is decidable, and the border is sharp: a partial order alone is decidable, a partial order with an inherited disjointness is not.
-Our undecidability proof does not contradict this: it needs to tell overlap from disjointness, and L∥ cannot.
+Our undecidability proof does not contradict this: it has to forbid overlap and allow disjointness at the same time, and L∥ cannot do that.
 
 ### The whole landscape
 
@@ -161,8 +287,8 @@ Our undecidability proof does not contradict this: it needs to tell overlap from
 |---|---|---|
 | ALCI, without spatial relations | arbitrary roles | PSpace-complete; ExpTime-complete with TBoxes |
 | ALCI_RCC1 | one relation | decidable, NP-complete (it is S5) |
-| ALCI_RCC2 | {DR, O} | decidable, NP-hard and in PSpace |
-| ALCI_RCC3 | {DR, ONE, EQ} | decidable, NP-hard |
+| ALCI_RCC2 | {DR, O}, with O = not disjoint | decidable, NP-hard and in PSpace |
+| ALCI_RCC3 | {DR, ONE, EQ}, with ONE = `PO`, `PP` or `PPI` | decidable, NP-hard |
 | **ALCI_RCC5 without `∀PO`** | the five relations | **decidable** (this project) |
 | **ALCI_RCC5** | {DR, PO, EQ, PP, PPI} | **undecidable**, also in finite models (this project) |
 | ALCI_RCC8 | eight relations | undecidable, also in finite models (Lutz & Wolter 2006) |
@@ -176,7 +302,7 @@ From 28 March to 26 December 2026 fourteen AI models from two companies worked o
 ### Is this a first?
 
 For its domain we believe so. **To our knowledge, this is the first time that AI systems have settled an open question about the decidability of concept satisfiability in a description logic.** It is not a small one:
-it was open in print since 2003, and Lutz and Wolter counted this group of problems among the most intriguing ones that their work left open.
+it had been open in print since 2002/2003, and Lutz and Wolter counted this group of problems among the most intriguing ones that their work left open.
 
 The restriction to description logics and to satisfiability is needed. AI systems had found undecidability proofs in other areas before: for
 [trinomials in polynomial ideals](https://arxiv.org/abs/2608.31162) (August 2026), for Medvedev's logic, in two independent papers ([1](https://arxiv.org/abs/2609.11576), [2](https://arxiv.org/abs/2609.13359); September),
@@ -222,7 +348,7 @@ Michael Wessel's own summary: "mostly, the models did the hard and ingenious wor
 | **Claude Opus 5.6** | **the undecidability proof**, its Lean version, and the December revision of all documents |
 | Astra 6.3 | the review of that proof, with its own Lean files; the two-variable version; the pointer to Gabrielli's thesis |
 
-A draft by Microsoft Copilot, from May, is in the repository as well.
+A draft by Microsoft Copilot, from May, is in the repository as well. It is not counted among the fourteen models.
 
 ### The evidence
 
@@ -241,9 +367,9 @@ last.
 
 1. **Work on the negation too.** For eight months nearly all effort went into proving decidability. When a reduction failed, we counted it as evidence for decidability. When a decidability proof failed, we called it a gap to be repaired.
 2. **When you drop an idea, write down what exactly was shown to be impossible.** The counter idea was dismissed twice in April, each time in a sentence or two about one particular encoding. After that we find no mention of it until December.
-3. **A gap that keeps coming back in the same place is a message.** Ten reviews in a row found a defect in the decidability proof, and the same kind of gap kept returning. We recorded it as a property of our proofs. It was a property
+3. **A gap that keeps coming back in the same place is a message.** Ten reviews in a row found a defect in the attempted decidability proof for the full logic, and the same kind of gap kept returning. We recorded it as a property of our proofs. It was a property
    of the logic.
-4. **If one operator breaks every algorithm, try to compute with it.** `∀PO` stopped every decision procedure. We asked how to cope with it, and not what it can say.
+4. **If one operator breaks every algorithm, try to compute with it.** `∀PO` stopped every decision procedure for the full logic. We asked how to cope with it, and not what it can say.
 5. **Fresh reviewers find what the author cannot see, but they answer only the question they are asked.** The question was almost always whether the proof is correct. One
    packet in July listed an undecidability construction as the third of four targets. In August GPT-5.6 Sol named an undecidability reduction as the next step if its own plan failed, and in October Astra 6 wrote that the
    evidence favoured neither answer. Nobody followed this up.
@@ -257,9 +383,9 @@ More on this is in Section 9 of the [overview](papers/overview_arxiv.pdf), "On a
 
 ### The approaches that failed, and the two that did not
 
-Each approach has a page in [`approaches/`](approaches/README.md) with links to its manuscripts and tests. All of them aimed at a decision procedure for the full logic, which cannot exist. Two led to the decided fragments.
+Each approach has a page in [`approaches/`](approaches/README.md) with links to its manuscripts and tests. Nearly all of them aimed at a decision procedure for the full logic, which cannot exist. Two led to the decided fragments.
 
-- [Cone scheme](approaches/ConeScheme/Overview.md): **the one that worked**, for the `∀PO`-free fragment and for 𝒟.
+- [Cone scheme](approaches/ConeScheme/Overview.md): **the one that was carried through in Lean**, for the `∀PO`-free fragment and for 𝒟.
 - [Finite models and the two-tier quotient](approaches/FiniteModel_TwoTier/Overview.md): the first argument for the `∀PO`-free fragment.
 - [Split forest](approaches/SplitForest/Overview.md): the picture of the models, which survives in the cone scheme.
 - [Tableaux](approaches/Tableaux/Overview.md) · [certificates by hand](approaches/NoAutomataCertificate/Overview.md) · [tree automata](approaches/Automata_Parity/Overview.md) ·
@@ -273,11 +399,11 @@ Three programs in [`src/`](src/) search for models or refutations. None decides 
 
 | Program | What its answers are worth |
 |---|---|
-| [`midelora_tableau.py`](src/midelora_tableau.py), the **reference reasoner**: the tableau of Wessel's dissertation (2008), with `EQ` as identity | sound and complete by a [proof on paper](papers/midelora_calculus/README.md) (not reviewed). It gives up with `UNKNOWN` at a size limit, which must happen for concepts that have only infinite models |
+| [`midelora_tableau.py`](src/midelora_tableau.py), the **reference reasoner**: the tableau of Wessel's dissertation (2008), with `EQ` as identity | sound and complete by a [proof on paper](papers/midelora_calculus/README.md) (not reviewed). These two words hold without a size limit, and then it runs forever on some satisfiable concepts: those that have only infinite models. With a limit it stops and answers `UNKNOWN` |
 | [`cover_tree_tableau.py`](src/cover_tree_tableau.py) | incomplete: it rejects some satisfiable concepts ([`ERRATA.md`](ERRATA.md), E2). Until 18 April 2026 it also accepted some unsatisfiable ones (E3); none is known since the repair |
 | [`alcircc5_reasoner.py`](src/alcircc5_reasoner.py) | for comparison only: it wrongly rejects some satisfiable concepts with cycles |
 
-They agree on a test suite of 911 concepts.
+They agree on a test suite of 911 concepts. (The wrong answers named in the table are on concepts that are not in this suite.)
 
 In 2003 a prototype computed the concept hierarchy of a small geographical example ([report7](papers/report7.pdf), Figure 6). In 2026 `cover_tree_tableau.py` computed it again, and all 21 subsumptions are the same.
 

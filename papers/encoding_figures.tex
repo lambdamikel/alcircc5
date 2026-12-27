@@ -90,6 +90,54 @@
  \draw[black!75,thick,-{Bar[width=6pt]}] (0.4,-1.4)--(3,-1.4); \node[anchor=west] at (3.05,-1.4) {the ring $c_3$ ends here};
 \end{tikzpicture}}
 
+% a sticker cannot be stretched
+\newcommand{\encStretch}{%
+\begin{tikzpicture}[x=1.05cm,y=1cm,font=\small]
+ \foreach \n in {0,...,8}{\pgfmathtruncatemacro{\c}{mod(\n,5)}
+  \draw[black!65] (\n,0.55)--(\n,-3.5); \node at (\n,1.15) {\textbf{\n}}; \node[black!75] at (\n,0.75) {\c};}
+ \node[anchor=east] at (-0.55,1.15) {border}; \node[anchor=east] at (-0.55,0.75) {colour};
+ \draw[encA,very thick,fill=encA,fill opacity=0.22] (2,0) ellipse (0.55 and 0.24);
+ \draw[encA,very thick,fill=encA,fill opacity=0.22,rounded corners=6pt] (1.08,-1.32) rectangle (2.92,-0.62);
+ \draw[encB,very thick,dashed,fill=encB,fill opacity=0.15,rounded corners=5pt] (1.45,-2.22) rectangle (3.5,-1.78);
+ \draw[encB,very thick,dashed,fill=encB,fill opacity=0.15,rounded corners=5pt] (1.45,-3.22) rectangle (7.5,-2.78);
+ \node[anchor=west] at (8.5,0) {allowed};
+ \node[anchor=west] at (8.5,-0.97) {allowed: large, but across 2 only};
+ \node[anchor=west] at (8.5,-2) {\textbf{forbidden:} also across 3};
+ \node[anchor=west] at (8.5,-3) {\textbf{forbidden:} also across 3, 4, 5, 6};
+ \foreach \n in {3}{\node[font=\bfseries] at (\n,-2) {$\times$};}
+ \foreach \n in {3,4,5,6}{\node[font=\bfseries] at (\n,-3) {$\times$};}
+\end{tikzpicture}}
+
+% a ring between two stickers
+\newcommand{\encWall}{%
+\begin{tikzpicture}[x=1.25cm,y=1cm,font=\small]
+ \fill[black!9] (-0.6,-0.6) rectangle (4,0.6);
+ \foreach \n in {0,...,8}{\pgfmathtruncatemacro{\c}{mod(\n,5)}
+  \draw[black!65] (\n,0.6)--(\n,-0.6); \node at (\n,-0.9) {\textbf{\n}}; \node[black!75] at (\n,-1.3) {\c};}
+ \node[anchor=east] at (-0.7,-0.9) {border}; \node[anchor=east] at (-0.7,-1.3) {colour};
+ \draw[black,line width=2.2pt] (4,0.75)--(4,-0.65);
+ \draw[encA,very thick,fill=encA,fill opacity=0.22] (2,0) ellipse (0.8 and 0.3); \node[encA] at (1.7,0) {$z$};
+ \draw[encB,very thick,dashed,fill=encB,fill opacity=0.15] (6,0) ellipse (0.8 and 0.3); \node at (5.7,0) {$z'$};
+ \node at (4,1.0) {the wall: border of $c_4$};
+ \node at (1.3,1.0) {inside $c_4$}; \node at (6.9,1.0) {outside $c_4$};
+\end{tikzpicture}}
+
+% the same instruction at two places
+\newcommand{\encAgain}{%
+\begin{tikzpicture}[x=1.12cm,y=1cm,font=\small]
+ \draw[black!70,thick] (-0.5,0)--(11.5,0);
+ \foreach \n in {0,...,11}{\pgfmathtruncatemacro{\c}{mod(\n,5)}
+  \draw[black!80,thick] (\n,0.12)--(\n,-0.12); \node at (\n,-0.42) {\textbf{\n}}; \node[black!75] at (\n,-0.88) {\c};}
+ \node[anchor=east] at (-0.6,-0.42) {number}; \node[anchor=east] at (-0.6,-0.88) {colour}; \node at (11.85,0) {$\cdots$};
+ \foreach \n in {3,8}{\draw[encB,very thick,dashed,fill=encB,fill opacity=0.15] (\n,0.47) ellipse (0.62 and 0.3);}
+ \foreach \n in {2,7}{\draw[encA,very thick,fill=encA,fill opacity=0.22] (\n,0.47) ellipse (0.62 and 0.3);
+  \draw[-{Stealth[length=5pt]},thick] (\n,0.86) to[out=60,in=120] (\n+1,0.86);}
+ \node[encA] at (1.85,0.47) {$Q_0$}; \node at (3.12,0.47) {$Q_0$}; \node[encA] at (6.85,0.47) {$Q_0$}; \node at (8.12,0.47) {$Q_0$};
+ \node at (2.5,1.6) {asks for $Q_0$, colour 3}; \node at (7.5,1.6) {asks for $Q_0$, colour 3};
+ \draw[black!85,thick] (-0.2,-1.3)--(-0.2,-1.45)--(5.2,-1.45)--(5.2,-1.3); \node at (2.5,-1.72) {within reach of the sticker at 2};
+ \draw[black!85,thick] (3.8,-2.1)--(3.8,-2.25)--(10.2,-2.25)--(10.2,-2.1); \node at (7,-2.52) {within reach of the sticker at 7};
+\end{tikzpicture}}
+
 % five colours make one step exact
 \newcommand{\encWindow}{%
 \begin{tikzpicture}[x=0.86cm,y=0.62cm,font=\small]

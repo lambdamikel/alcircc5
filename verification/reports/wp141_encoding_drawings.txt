@@ -5,4 +5,5 @@ D five colours: 600 relations, 0 wrong
 D control: with four colours, +1 from 6 would allow [3, 7]
 E two counters: 34 relations, 0 wrong 
 F meeting between two borders: 10 relations, 0 wrong 
+G stretching, wall, same instruction: 19 relations, 0 wrong 
 OVERALL: PASS

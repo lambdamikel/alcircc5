@@ -415,7 +415,7 @@ But the concept is finite, so a region has only finitely many possible labels. \
 \scalebox{0.54}{\encSlice}
 \end{center}
 \begin{itemize}
-  \item A slice through the rings is a \alert{ruler} (a measuring stick). The next configuration is a new region that overlaps $z$.
+  \item A slice through the rings is a \alert{ruler} (a measuring stick). The next configuration is another region that overlaps $z$.
   \item The two meet \emph{between} two borders. So neither has to cross a border of the wrong colour.
   \item It cannot be far away, or some $c_k$ would lie between the two. At most three marks.
   \item The colours make it exact. \alert{Next colour: $+1$. Previous colour: $-1$.}
@@ -430,7 +430,7 @@ But the concept is finite, so a region has only finitely many possible labels. \
 \scalebox{0.62}{\encRuler}
 \end{center}
 \begin{itemize}
-  \item $\PP$ is transitive, so it cannot say ``next''. Therefore each ring gets a \alert{tab} that sticks out of the next one only.
+  \item $\PP$ is transitive, so it cannot say ``next''. Therefore each ring gets a \alert{tab} that sticks out of the next one and of no later one.
         \alert{Direct successor: overlaps. Indirect successors: contain.}
   \item Enforced by five colours in rotation (the numbers in the tabs). Chain regions are never disjoint, and overlap only if
         their colours are neighbours. All other pairs are \alert{nested}.
@@ -500,7 +500,7 @@ Towards every other colour: \alert{nested or disjoint, never overlapping}. So $z
 \end{center}
 \column{.53\textwidth}
 \begin{itemize}
-  \item Two chains, \alert{unrelated} to each other. One region has a position on \alert{both}.
+  \item Two \alert{unrelated} chains, separate names. One region has a position on \alert{both}.
   \item \texttt{inc 0 $q'$} becomes, for all colours,
   \[ Q_q\sqcap U^0_i\sqcap U^1_j\sqsubseteq\exists\PO.(Q_{q'}\sqcap U^0_{i+1}\sqcap U^1_j)\]
   \item \texttt{dec 0 $q_z$ $q_n$} offers two cases: ``overlap the bottom, go to $q_z$'' or ``go to $q_n$ with colour $i-1$''. The wrong one is always impossible.

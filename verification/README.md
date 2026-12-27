@@ -280,7 +280,7 @@ The explainer, the paper, the overview, the slides and the README share the
 drawings in `papers/encoding_figures.tex`. The program rebuilds the drawn
 shapes as sets of grid points from the same coordinates and compares every RCC5
 relation with the one that the caption claims (rings, slice, ruler with tabs,
-two counters, two neighbours that meet between two borders). It also checks that five colours make +1, 0 and −1 exact within
+two counters, two neighbours that meet between two borders, stretched stickers, the wall, the same instruction at two places). It also checks that five colours make +1, 0 and −1 exact within
 reach and that four do not. It checks pictures, not the proof.
 
 - **Run:** `python3 wp141_encoding_drawings.py` (under a second)

@@ -65,14 +65,14 @@ A configuration of the machine is a region $z$, and the next configuration is a 
 at most three marks away. The second job of the colours is to make this exact. Among the seven marks within reach, the next colour, the same colour and the previous colour occur once each. So
 ``there is an overlapping region of the next colour'' means $+1$, and with the previous colour it means $-1$. For zero, $z$ has to overlap $c_0$.
 
-\paragraph{Finitely many names.} The number is not written on $z$. Only the colour is, that is, the number modulo~5. For a program with $n$ instructions the concept uses $36+n$ names. What is infinite is the model.
+\paragraph{Finitely many names.} The number is not written on $z$. Only the colour is, that is, the number modulo~5. For a program with $n$ instructions the concept uses $36+n$ names. What may be infinite is the model.
 
 \paragraph{Direct and indirect successors.} The relation $\PP$ is transitive, so $\exists\PP$ asks for a larger region but not for the next one. Therefore each $c_k$ gets a tab that sticks out of $c_{k+1}$ and lies inside $c_{k+2}$. The next region then \emph{overlaps}, and all
 later ones \emph{contain} (the numbers in the tabs are the colours):
 \begin{center}\scalebox{0.86}{\encRuler}\end{center}
 Between configurations no such distinction is needed. The concept never speaks about all successors of a configuration. It asks for some overlapping region with the right colours, and every such region is at the right place.
 
-\paragraph{Two counters.} Take two such rulers that are not related to each other, and let $z$ lie on both. One overlap between $z$ and $z'$ then moves both numbers correctly.
+\paragraph{Two counters.} Take two such rulers that are not related to each other, each with its own names for the colours, and let $z$ lie on both. The conditions above hold for each ruler separately, so $z$ lies across one border of each. One overlap between $z$ and $z'$ then moves both numbers correctly.
 
 \section{The concepts}\label{sec:concept}
 

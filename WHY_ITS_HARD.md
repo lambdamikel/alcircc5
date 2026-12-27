@@ -134,11 +134,11 @@ the *next* colour, w is exactly one step further out. If we ask for the
 **The next ring.** One difficulty is left. The description has to force the
 rings themselves, and for this it must be able to say "the next ring". "A
 larger ring" is not enough, because all the later ones are larger. So each ring
-gets a small tab that sticks out of the next ring, and only out of the next.
+gets a small tab that sticks out of the next ring and of no later one.
 Then every ring **overlaps the next one** and is **inside all the ones after
 that**, and "next" and "later" are two different relationships.
 
-![The rings with tabs; each tab sticks out of the next ring only](papers/readme_figures/ruler.png)
+![The rings with tabs; each tab sticks out of the next ring and of no later one](papers/readme_figures/ruler.png)
 
 The description can enforce this. It forbids separation, and it allows overlap
 only between neighbouring colours. All others must then be nested.
@@ -154,7 +154,8 @@ step by step.
 We need two numbers, and they have to change together. This sounds as if two
 rulers had to be kept in step, and for months we believed that this cannot be
 done. It need not be done. Use **two rulers that have nothing to do with each
-other**, and let one region z sit on both. Its place on the first ruler is the
+other**, each with its own five colours, and let one region z sit on both. The
+law of §4 holds for each ruler separately. Its place on the first ruler is the
 first number, its place on the second ruler is the second.
 
 It is like a point on a map. It has a longitude and a latitude at the same
@@ -162,7 +163,7 @@ time, and nobody has to synchronize the two axes.
 
 ![Five steps of a program as overlapping boxes on two rulers](papers/readme_figures/two_counters.png)
 
-One step of the program is one new region w that overlaps z and has the right
+One step of the program is another region w that overlaps z and has the right
 colour on each ruler: the next one, the previous one, or the same. A program that runs forever becomes an endless string of
 overlapping regions, and a program that stops makes the description
 contradictory.

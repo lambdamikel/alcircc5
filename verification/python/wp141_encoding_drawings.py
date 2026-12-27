@@ -13,6 +13,7 @@ relation with the intended one:
   E  two counters: five boxes in the plane
   F  two neighbouring regions meet between two borders, and neither crosses
      the border of the other
+  G  no stretching, the wall, and the same instruction at two places
 
 It is a check of pictures, not of the proof. The proof is in
 papers/undecidability/ and in formal/Undecidable.lean.
@@ -113,6 +114,20 @@ bad = [(p, k) for p in z for k in c if rel(z[p], c[k]) != position(p, k)]
 if rel(z[2], z[3]) != "PO": bad.append("z z'")
 if not (z[2] & z[3]) <= c[3] - c[2]: bad.append("common part")
 check("F meeting between two borders", bad, 8 + 2)
+
+# G: the drawings encStretch, encWall, encAgain; the height plays no role, so intervals are enough
+c = {k: frozenset(range(-100, 100*k + 1)) for k in range(12)}
+I = lambda a, b: frozenset(range(round(100*a), round(100*b) + 1))
+crosses = lambda s: [k for k in c if rel(s, c[k]) == "PO"]
+bad = [(a, b) for a, b, want in ((1.45, 2.55, [2]), (1.08, 2.92, [2]), (1.45, 3.5, [2, 3]), (1.45, 7.5, [2, 3, 4, 5, 6, 7]))
+       if crosses(I(a, b)) != want]
+w = {2: I(1.2, 2.8), 6: I(5.2, 6.8)}
+bad += [p for p in w if crosses(w[p]) != [p]]
+if (rel(w[2], c[4]), rel(w[6], c[4]), rel(w[2], w[6])) != ("PP", "DR", "DR"): bad.append("wall")
+s = {p: I(p - 0.62, p + 0.62) for p in (2, 3, 7, 8)}
+bad += [p for p in s if crosses(s[p]) != [p]]
+bad += [(p, q) for p, q in itertools.combinations(s, 2) if (rel(s[p], s[q]) == "PO") != (q == p + 1)]
+check("G stretching, wall, same instruction", bad, 4 + 5 + 4 + 6)
 
 print("OVERALL:", "PASS" if fails == 0 else "FAIL")
 raise SystemExit(fails != 0)
