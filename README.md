@@ -58,7 +58,7 @@ one of the two regions and be disjoint from the other. It is at most three marks
 **3. Finitely many names.** There is no name for the number, only for its colour. For a program with `n` instructions the concept needs `36 + n` names. What is infinite is the model.
 
 **4. Direct and indirect successors.** To force the rings, the concept has to say "the *next* ring", and "larger" does not say that, because it is transitive. So each ring gets a small tab that sticks out of the next ring and of no other. Then the
-direct successor *overlaps* (`PO`), and all indirect ones *contain* (`PP`). In RCC8 this distinction has been known since the report of 2003 (`TPPI` and `NTPPI`). We had believed that RCC5 does not have it.
+direct successor *overlaps* (`PO`), and all indirect ones *contain* (`PP`). In RCC8 this distinction has been known since [Wessel's workshop paper of 2002](https://ceur-ws.org/Vol-53/wessel.pdf) (`TPPI` and `NTPPI`). We had believed that RCC5 does not have it.
 Between two configurations no such distinction is needed: whichever overlapping region has the right colours is at the right place.
 
 <p align="center">
