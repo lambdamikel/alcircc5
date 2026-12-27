@@ -112,6 +112,7 @@ another logic. The two proofs were found independently, and that one is ten days
   only in December ([`formal/FiniteCertificates.lean`](formal/FiniteCertificates.lean); [`ERRATA.md`](ERRATA.md), E7).
 
 Everything about this result is in [`papers/undecidability/`](papers/undecidability/README.md): the paper, the Lean files, a standalone version that is checked in seconds, tests, and the review.
+The Lean proof alone, with all definitions and statements in one short file, is in the separate repository [alci-rcc5-undecidable](https://github.com/lambdamikel/alci-rcc5-undecidable).
 
 ---
 
