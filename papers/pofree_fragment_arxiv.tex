@@ -9,7 +9,7 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
   pdftitle={Deciding the forall-PO-Free Fragment of ALCI-RCC5: Ordered-Disjoint Models, Cone Schemes, and a Proof Checked in Lean 4},
-  pdfauthor={Michael Wessel (with AI assistants: Claude Opus 4.6-4.8, Claude Fable 5, Claude Opus 5/Anthropic and GPT-5.4, GPT-5.4 Pro, GPT-5.5, GPT-5.6 Pro, GPT-5.6 Sol/OpenAI)},
+  pdfauthor={Michael Wessel (with AI assistants: Claude Opus 4.6-4.8, Claude Fable 5 and 5.2, Claude Opus 5 and 5.6/Anthropic and GPT-5.4, GPT-5.4 Pro, GPT-5.5, GPT-5.6 Pro, GPT-5.6 Sol, Astra 6/OpenAI)},
   pdfsubject={Description logics; qualitative spatial reasoning; decidability},
   pdfkeywords={description logics, ALCI, RCC5, region connection calculus, decidability, ordered-disjoint structures, greatest fixed points, Lean 4}}
 \emergencystretch=3em
@@ -203,7 +203,8 @@ Section~\ref{ssec:splitforest} explains the idea and the relationship.
     negation, for semantics over plain sets, and---by Lutz and Wolter's
     representation theorem---for substructure semantics over regular closed
     regions of $\reals^n$ (\S\ref{sec:main}).
-  \item A formalization of all of the above in Lean~4, with an executable
+  \item A formalization of all of the above in Lean~4, except the transfer to
+    regular closed regions, with an executable
     \code{Decidable} instance whose only hypothesis is fragment membership
     (\S\ref{sec:lean}).
 \end{enumerate}
@@ -650,7 +651,7 @@ and disjoint from $<$.
 \begin{lemma}[The unfolding is a frame]\label{lem:frame}
 The generated occurrences with $<$ and $\#$ form an ordered-disjoint structure,
 so by Theorem~\ref{thm:nf}(a) its induced labelling is an RCC5 frame. In it,
-each birth $(R,i)\cdot w$ stands in relation $R$ to $w$.
+$\rho(w,(R,i)\cdot w)=R$ for every birth $(R,i)\cdot w$.
 \end{lemma}
 
 \begin{proof}
@@ -676,8 +677,8 @@ whose label contains $A$. Three facts carry the universals.
     pair drawn from the two cones, carries $\forall\DR$ bodies from $\lab(u)$ to
     $\lab(v)$ and back.
   \item[(P3)] \emph{Every demand is served.} If $\exists R.D\in\lab(w)$ with
-    $R\neq\EQ$, the corresponding child of $w$ is generated, stands in relation $R$
-    to $w$ by Lemma~\ref{lem:frame}, and has $D$ in its label.
+    $R\neq\EQ$, the corresponding child $v$ of $w$ is generated, $\rho(w,v)=R$ by
+    Lemma~\ref{lem:frame}, and $D$ is in the label of $v$.
 \end{enumerate}
 
 \begin{lemma}[Truth lemma]\label{lem:truth}
@@ -1083,7 +1084,8 @@ at most~3, by the downward closure of disjointness, so the demand for an overlap
 moves the place by exactly one. A second chain, unrelated to the first, holds the second
 counter, and one overlap serves both.
 
-Every step uses $\forall\PO$, in the form ``nested or disjoint''. This is what the maximally overlapping completion
+The proof depends on $\forall\PO$, in the form ``nested or disjoint'', which is what gives a region its
+place. This is what the maximally overlapping completion
 of \S\ref{sec:soundness} rules out: there, every pair that is not forced overlaps, and no region has a
 place. By Theorem~\ref{thm:main}, every undecidability proof for $\ALCIRCC{5}$ has to use
 $\forall\PO$. The encoding also uses $\exists\PO$, $\forall\DR$, $\forall\PP$ and $\forall\PPI$, and therefore lies
@@ -1209,7 +1211,7 @@ release engineering, not premises of the theorem.
 The kernel guarantees that the theorems follow from the definitions. It cannot
 guarantee that the definitions mean what this paper says they mean, and several
 things in the paper are not formal theorems: the absence of finite models in
-Example~\ref{ex:inf} (only satisfiability of $C_\infty$ is formalized); the
+Example~\ref{ex:inf} (only the satisfiability of its two concepts is formalized); the
 complexity bound of \S\ref{sec:complexity}; the transfer to regular closed
 regions in Corollary~\ref{cor:regions}, which cites Lutz and Wolter; in
 \S\ref{ssec:erasure}, the two necessity witnesses checked by probe and the
@@ -1296,8 +1298,8 @@ the full logic, no sound and complete procedure for it terminates on every input
 
 The cone scheme was not the first attempt to certify this fragment. The
 fragment was isolated in April 2026 by a two-tier quotient
-construction~\cite{TwoTierQuotient} and re-derived twice by other
-arguments~\cite{Overview}, but formalizing it on those lines required a finite
+construction~\cite{TwoTierQuotient} and re-derived twice, once by
+essentially the same argument and once by a different one~\cite{Overview}, but formalizing it on those lines required a finite
 set of nodes, reused by blocking, with witnesses borrowed from one node for
 another. Four successive disciplines for that reuse were refuted by exact finite
 countermodels: a per-edge safety test (two individually safe fallback edges
@@ -1340,9 +1342,14 @@ $C_{\mathrm{sat}}$, $K_2$ and the spiral concept, as far as these lie in its lan
 \paragraph{Spatial description logics and modal logics of regions.} Cohn
 proposed modal and non-modal qualitative spatial logics~\cite{Cohn1993}. Wessel
 introduced the $\mathcal{ALCI}_{\mathrm{RCC}}$ family, settled its coarser members,
-and left the RCC5 and RCC8 cases open~\cite{Wessel2003}; the same report
-canvassed restricted fragments that regain the finite model property, which the
-present fragment does not. Lutz and Wolter~\cite{LutzWolter2006} introduced modal
+and left the RCC5 and RCC8 cases open~\cite{Wessel2003}. The same report conjectures
+(\S4.4.1) that ``the `PO-free fragment' of $\ALCIRCC{5}$'' is in \textsc{PSpace}. It does not
+define the term. If it means the concepts in which $\PO$ does not occur, they are a part of
+the present fragment, and Theorem~\ref{thm:main} confirms their decidability, though not the bound; if it
+means that no two regions of a model overlap, it is another logic, because to exclude
+overlap one needs $\forall\PO$. The report also names (\S5.3), as ideas and without a proof,
+two restrictions on \emph{all} roles; they allow $\forall\PO$ and are not comparable with the present
+fragment. Lutz and Wolter~\cite{LutzWolter2006} introduced modal
 logics of topological relations. For RCC5 they proved the representation and
 logic-equivalence results used above (Theorems~23 and~24), recursive
 enumerability of the logics of general structures (Theorem~28), and

@@ -63,8 +63,8 @@
   withdrawn by its authors; Marzec & Tendera, J. Logic Comput. 36(2), 2026,
   still conjecture it). §§2-4 show its unary-signature case is a syntactic
   fragment of ALCI_RCC5. So a decision procedure for the full logic would
-  settle that case; and an undecidability proof for it would settle the full
-  logic negatively.
+  settle that case. (December 2026: the full logic is undecidable by another route,
+  Undecidable.lean. That does not settle this case, which is still open.)
 
   Build (two steps, because this file imports the artifact):
       lean -o POFreeLift.olean POFreeLift.lean

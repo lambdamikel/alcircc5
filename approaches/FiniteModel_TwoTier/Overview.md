@@ -55,7 +55,7 @@ Full treatment: overview paper, §"Finite-model and reduction attempts"
 - [Original quasimodel paper (retracted)](../../papers/decidability_ALCIRCC5.pdf)
 
 **Result.** The ∀PO-free / PO-coherent fragment is **decidable** (with a
-2-ExpTime quotient bound, theorem-level); the ∀PO-free case is now
+doubly exponential bound on the size of the quotient, theorem-level); the ∀PO-free case is now
 machine-certified by the cone scheme. The full logic is undecidable
 ([`papers/undecidability/`](../../papers/undecidability/README.md)), in finite models as well. In hindsight this
 route had the main ingredient in its hands: the "PO gap" of April 2026 is a chain whose witnesses each overlap it at exactly one place, which is the

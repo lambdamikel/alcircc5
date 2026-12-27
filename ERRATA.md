@@ -21,8 +21,8 @@ of regular closed sets in the plane and does not carry over to the composition-t
 **What is true.** Lutz and Wolter prove undecidability for a range of classes of models. One of them, `RS`, consists of *all* structures that satisfy the RCC8 composition
 table with equality as identity. That is the semantics of ALCI_RCC8, and Corollary 6 of their paper (LMCS 2(2:5), 2006) names it. The direction of
 their proof that leads from a model to a tiling (Lemma 8) uses the composition table only. Our note had restricted their theorem to models over ℝⁿ and then argued
-against a transfer that was not needed. Corollary 20 is the finite version. The formula printed for it keeps their (5.13), which forces an
-infinite chain; this looks like an oversight, and the finite statement also follows from the RCC5 result.
+against a transfer that was not needed. Corollary 20 is the finite version. The formula printed for it keeps conjuncts that force an
+infinite chain, such as their (5.13); this looks like an oversight, and the finite statement also follows from the RCC5 result.
 
 **Where it stood.**
 
@@ -37,6 +37,47 @@ infinite chain; this looks like an oversight, and the finite statement also foll
 
 **What it changes.** The comparison of the two constructions in that note, and its account of what Wessel's report did first, are not affected. Its Proposition 5, the
 remark after it and its conclusion on ALCI_RCC8 are wrong. The error is the one of E3 and E4 again: a statement about a paper that is in this repository, made without reading the theorem in full.
+
+### E7. "The premise of the conditional theorem is open", "it is exactly F6 and W2′" — it was false from the start; accepted certificates describe finite models
+
+*Found the same evening by a reader (Claude Opus 5.6) in an audit of the documents, and checked in Lean.*
+
+**What we said.** From July to December 2026, that `decidableSat_of_finScheme` (`formal/Round19Transport.lean`) reduces the decidability of the full logic to one open premise: that
+every satisfiable concept has, on some computable list, a certificate that the fixed checker `finAcceptB` accepts. The comments in the file say that this premise is exactly F6 together
+with W2′. After the undecidability proof we said that no *computable* list can satisfy it, and that it is not known which step towards it is false.
+
+**What is true.** The checker reads a finite plan and looks for witnesses only among the elements which that plan creates. So an accepted certificate describes a **finite** model. The
+logic has satisfiable concepts with infinite models only, for example `∃PP.⊤ ⊓ ∀PP.∃PP.⊤`. For them no certificate is accepted, and the premise is false for **every** list,
+computable or not. This needs no undecidability proof. Lean: `finAccept_finite_model`, `cinf_never_accepted`, `finScheme_premise_false` and, for the older formulation of the premise,
+`completenessObligation_false`, all in [`formal/FiniteCertificates.lean`](formal/FiniteCertificates.lean). The step to infinite unfoldings had been planned in July and was never built.
+
+**Where it stood.** The overview, the slides, `LEAN.md`, the README, the page on the Lean line and comments in `formal/Round19Transport.lean`: corrected. `CLAUDE.md` before its entry of that day, `CONVERSATION.md`, `outdated/` and the
+PDFs inside the release tags: not corrected, except by this entry.
+
+**What it changes.** No theorem: the conditional is correct, and so is the soundness of the checker. But it could never have led to a decision procedure, and what we called its missing
+half, F6 and W2′, would not have supplied it. Whether F6 itself is true remains undetermined. The undecidability proof and the decided fragments do not use any of this; the
+certificates of the fragment (`formal/POFreeLift.lean`) do describe infinite models. Two cold reviews of the Lean development, in July, had looked at this premise and
+did not see it. One test with the project's oldest example of an infinite model would have shown it.
+
+### E8. What the 2003 report says about restricted fragments — misreported
+
+*Found the same evening by a reader (Claude Opus 5.6) in an audit of the documents.*
+
+**What we said.** The slides called a sentence of Lutz and Wolter (2006) about dropping `PO` "the one place anyone gestured at this", meaning a decidable fragment without `∀PO`. The overview
+and the fragment paper said that the restrictions in §5.3 of the 2003 report ([report7](papers/report7.pdf)) are "strictly stronger than ∀PO-freeness" and work by restoring the finite model property.
+
+**What is true.**
+
+* §4.4.1 of report7 (p. 37), three years before Lutz and Wolter: "However if we consider the 'PO-free fragment' of ALCI_RCC5 it becomes reasonable to conjecture that this logic should be in PSPACE
+  and be therefore PSPACE-complete." §4.4.2 has the analogous conjecture for ALCI_RCC8 without `PO` and `EC`, with EXPTIME. The report does not define "PO-free". If it means concepts in which `PO` does not
+  occur, these are a part of our ∀PO-free fragment, and the certified theorem confirms their decidability, but not the PSPACE bound. If it means that no two regions of a model overlap,
+  as in the formulas just before that sentence, it is a different logic, since excluding overlap needs `∀PO`.
+* The two restrictions of §5.3 apply to all roles, but they allow `∀PO`. So neither they nor ∀PO-freeness contains the other. The report offers them as ideas, without a proof, and claims the finite model property
+  only for a restriction of another logic, ALCRP(D).
+
+**Where it stood.** The slides, the overview (§3) and the fragment paper (related work): corrected. The PDFs inside the release tags: not corrected.
+
+**What it changes.** No theorem. The priority for the idea of restricting `PO` belongs to the 2003 report. This is the third item of this kind after E4 and E5.
 
 ### The full logic: superseded, not wrong
 
@@ -53,7 +94,7 @@ ALCI_RCC5 and ALCI_RCC8; it was unknown to the project until the review of 26 De
 
 Found in one outside session (Claude Fable 5.2, at Michael Wessel's request).
 Details and machine checks: [`papers/poset_bridge/`](papers/poset_bridge/README.md).
-**No Lean-certified result is affected by either item.**
+**No Lean-certified result is affected by any of these items.**
 
 ### E1. "Two-variable logic with one transitive relation is decidable" — a withdrawn theorem, cited as standing
 
@@ -139,7 +180,8 @@ repaired on 18 April 2026 (see E3 for what was shown before that).
   verdict and changes no verdict of the 35 built-in tests or the 911-case
   suite; that is evidence, not a proof. A terminating procedure that is sound
   and complete for the full logic would decide the open problem of E1, so no
-  patch makes the tableau a decision procedure.
+  patch makes the tableau a decision procedure. *(Since 26 December 2026 it is
+  known that no such procedure exists.)*
 
 ### E3. "Until November 2026 no verdict of the tableau had been shown wrong" — false; wrong SAT answers were shown in April 2026
 
@@ -291,7 +333,8 @@ paragraph on ALCI_RCC3.
   tested: whether the certificate format of `formal/Round19Transport.lean`
   admits a certificate for the new infinity axiom (`spiralConcept`), whose
   models are infinite without any `∃PP`/`∃PPI`. That is a natural next test, and
-  it is open.
+  it is open. *(26 December 2026: settled. It does not, since accepted
+  certificates describe finite models; see E7.)*
 * **The claims about infinity.** "No finite model property" is stated with a
   `PP`-tower as its example, never as the only source. *(This entry called the
   spiral "a second source". The 2003 report already had one without `PP` or

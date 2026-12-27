@@ -1,10 +1,10 @@
 /-
-  SemiDecidability.lean                              (2026-07-17, DRAFT —
-                                                      not yet in the repo)
-
-  THE OBSERVATION (new to the project record; nothing in papers/, the
-  review ledger, or the status docs discusses semi-decidability or the
-  arithmetical level of the problem):
+  SemiDecidability.lean                  (2026-07-17; note of 2026-12-26)
+  NOTE. The full logic is undecidable (Undecidable.lean), so the field
+  `cert_complete` cannot be met for it; what follows is the plan of July.
+  The schema itself is correct and can be used for fragments.
+  THE OBSERVATION (due to Lutz & Wolter 2006, Theorem 28; we rederived it
+  in July 2026 and at first took it for new):
 
   Concept satisfiability of ALCI_RCC5 under abstract composition-table
   semantics is Π⁰₁ — its complement is recursively enumerable. The model

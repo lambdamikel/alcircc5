@@ -114,10 +114,10 @@ Content:
      labelling ⟹ a model).  `sample_satisfiable_ex` (A₀ ⊓ ∃DR.A₁ in a
      two-point DR model) exercises a REAL fulfilled existential —
      one-step, the crux the no-automata thread never discharged.
-     `CompletenessObligation` STATES (not proves, not axiomatizes) the
-     one remaining target: every satisfiable concept admits a FINITE
-     catalogue+plan+labelling — gated by the open items F6 (width) and
-     W2′ (uniformization).
+     `CompletenessObligation` STATES that every satisfiable concept
+     admits a FINITE catalogue+plan+labelling. NOTE (December 2026): it
+     is false, and so is the premise of `decidableSat_of_finScheme`; see
+     FiniteCertificates.lean. Later comments calling them open are of July.
 
   Round-20 provenance note: `doStep` was refactored (let-extraction
   into `memberPortsList`/`patternVals`/`steeringVals`, propositional
@@ -4454,7 +4454,7 @@ theorem generated_satisfiable (K : Catalog) (hok : CatOk K)
     (catalogue_soundness K hok hcc hcr plan hplan hscat)
     τ H root hroot C0 hC0
 
-/-- THE STANDING OPEN OBLIGATION (stated, NOT proved, NOT axiomatized):
+/-- THE OBLIGATION OF JULY 2026 (FALSE, see FiniteCertificates.lean):
     every satisfiable concept admits a finite catalogue + valid plan +
     root-anchored Hintikka labelling.  Its two hard sub-parts are the
     project's long-standing open items — F6 (the `K(C₀)` width budget

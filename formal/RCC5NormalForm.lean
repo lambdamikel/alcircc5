@@ -12,9 +12,9 @@
   This is the certified LOCAL algebra: it is independent of F6, and it is
   the clean structural fact both the split-forest and regular-cover
   routes rely on. This file proves the FORWARD direction (every RCC5
-  network is ordered-disjoint) for arbitrary domains; the converse
-  (ordered-disjoint structures realize RCC5 closure) is exhaustively
-  machine-checked by wp47 up to n=4 and is a natural follow-up.
+  network is ordered-disjoint) and, from "The converse" on, the canonical
+  set representation, for arbitrary domains. That ordered-disjoint structures
+  satisfy the composition table is `odNet_frame` in POFreeLift.lean.
 
   The composition/converse tables are copied verbatim from the certified
   artifact `Round19Transport.lean` (the same table used and cross-checked

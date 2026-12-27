@@ -25,7 +25,7 @@
   equivalent to an unbounded forced crowd, hence F6_fin is equivalent to
   "no concept forces an unbounded crowd".
 
-  Build (Lean 4 core, no mathlib):  lean ForcingReduction.lean
+  Build: lean ForcingReduction.lean  (Dec 2026: the full logic is undecidable; history.)
 -/
 
 namespace ForcingReduction

@@ -26,8 +26,9 @@ automata route".
 
 **Probes:** WP13–WP16 in [`verification/python/`](../../verification/python/).
 
-**Result.** Cleanly isolates this route's remaining gap as Theorem B (≈ F6),
+**Result.** Isolates this route's remaining gap in Theorem B (≈ F6) and in the decision layer, Theorem C,
 using standard external tools (patchwork property; Vardi parity-automaton
-emptiness). Theorem B was never proved, and since 26 December 2026 it is known that it cannot
-be: emptiness of these automata is decidable, and the full logic is undecidable
-([`papers/undecidability/`](../../papers/undecidability/README.md)).
+emptiness). Theorem B was never proved. Since 26 December 2026 it is known that Theorems A, B and C cannot all be true
+with computable abstractions, because together they would decide an undecidable logic
+([`papers/undecidability/`](../../papers/undecidability/README.md)). The reviews found Theorem A sound, so either B fails, or the claim of C that an
+automaton recognizes exactly the valid abstractions.

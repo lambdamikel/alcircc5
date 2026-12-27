@@ -32,7 +32,7 @@ Fable~5.2 corrected and updated it in November 2026; Claude Opus~5.6 revised it
 in December 2026, after the full logic had been shown undecidable. The routes it describes
 are due to several models and are attributed individually in
 \S\ref{sec:ledger}.}}
-\date{August 2026, last revised 26 December 2026}
+\date{July 2026, last revised 26 December 2026}
 
 \begin{document}
 \maketitle
@@ -77,8 +77,11 @@ regions of $\mathbb{R}^n$ (Theorem~24), so the result holds in that reading too.
 \textbf{Theorem ($\forall\PO$-free fragment).} Concept satisfiability
 for the $\forall\PO$-free fragment of $\ALCIRCC$ --- concepts in NNF
 containing \textbf{no subformula of the form $\forall\PO.D$} --- is
-decidable, with a computable live-width bound
-$K(C_0)=(1+m)^2\,2^{2^m}$, where $m=|\cl(C_0)|$.
+decidable.
+
+\smallskip
+(Route~1 below also gives a computable live-width bound,
+$K(C_0)=(1+m)^2\,2^{2^m}$ with $m=|\cl(C_0)|$. That bound is argued in prose and not checked in Lean.)
 
 \smallskip
 \emph{On raw input.} Stating the fragment over NNF concepts is not a
@@ -250,7 +253,7 @@ edges cost nothing: an edge whose value is \emph{forced} by composition
 from other edges (a ``shadow'') need not be stored or chosen --- it is
 recoverable. What must be bounded is the number of \textbf{live} edges:
 genuinely free choices attached to each part of the certificate. For the
-$\forall\PO$-free fragment both routes below give a computable bound (as arguments in prose; the
+$\forall\PO$-free fragment, Route~1 below gives a computable bound, and Route~2 argues termination by blocking (both are arguments in prose; the
 route that finally certified the fragment needs no width bound at all). For the full
 logic the project spent months on the same property, under the name \textbf{F6}. That could not
 lead to a decision procedure: for an undecidable logic there is no format of finite,
@@ -320,8 +323,7 @@ And one global fact you can scan the whole table for:
 \paragraph{No cell of the table equals $\{\PO\}$.} Partial overlap is
 never the uniquely forced outcome of any single composition. $\DR$ is
 forced by two cells, $\PP$ and $\PPI$ by transitivity --- but no
-\emph{single} path $x$--$y$--$z$ ever pins $x\mathbin{\PO}z$. $\PO$ is
-forced by nothing.
+\emph{single} path $x$--$y$--$z$ ever pins $x\mathbin{\PO}z$. No single composition forces $\PO$.
 
 \paragraph{And the dual: $\PO$ is available wherever anything is.} Scan
 the table again: every \emph{non}-singleton proper cell
@@ -335,7 +337,7 @@ nothing. Put the two facts together and every pair of elements faces a
 clean dichotomy: either some composition path \emph{pins} it (a
 singleton --- forced, deterministic, a recoverable ``shadow''), or
 \textbf{$\PO$ is among its options}. $\PO$ is the algebra's escape
-valve: never forced on you, always offered where anything is. The only
+valve: never forced by a single composition, always offered where anything is. The only
 way a logic can close that valve is to make $\PO$-edges \emph{illegal}
 --- and the only constructor that can do so is $\forall\PO$. That, in
 one sentence, is why its removal is worth a decidability theorem: in
@@ -420,7 +422,7 @@ argument)}\label{sec:route1}
 
 {\small(Sources, under \code{papers/}:
 \code{two\_tier\_quotient\_ALCIRCC5.tex} --- Claude, April 2026, four
-revisions under GPT-5.4 review --- and the fragment specialization
+versions, after three reviews by GPT-5.4 Pro --- and the fragment specialization
 \code{po\_free\_fragment\_ALCIRCC5.tex}. Soundness crux certified
 2026-07-18 in \code{formal/POFreeLift.lean}.)}
 
@@ -429,10 +431,11 @@ revisions under GPT-5.4 review --- and the fragment specialization
 Since models contain infinite $\PP$-chains, start where the infinity
 is. Walk up an infinite chain $d_0\mathbin{\PP}d_1\mathbin{\PP}d_2\cdots$
 and record each element's Hintikka type. There are at most $2^m$ types,
-so the sequence of types is eventually periodic --- familiar
-pigeonhole, exactly the intuition behind blocking. Call the recurring
-cyclic pattern of types $(\tau_1,\dots,\tau_p)$ a \textbf{period
-descriptor}. There are at most $2^{2^m}$ descriptors.
+so from some point on only types occur that occur infinitely often --- the
+pigeonhole principle, exactly the intuition behind blocking. The sequence itself need not be
+periodic. But these recurring types, listed once in any order $(\tau_1,\dots,\tau_p)$ and
+repeated in a cycle, describe a chain that serves equally well. Call such a list a \textbf{period
+descriptor}. One for each set of types is enough, so at most $2^{2^m}$ are needed.
 
 The certificate (``two-tier quotient'') is:
 \begin{itemize}
@@ -529,7 +532,7 @@ witnesses}. For each $k$, witness $w_k$ (satisfying $A$) is:
       &&\text{(disjoint from the small ones)}\\
 \PO  &\ \text{ at exactly position } 2k
       &&\text{(overlaps that one)}\\
-\PPI &\ \text{ to the positions above } 2k
+\PP  &\ \text{ to the positions above } 2k
       &&\text{(swallowed by the big ones)}
 \end{aligned}
 \]
@@ -662,9 +665,10 @@ bookkeeping for ``no constraint here.''
 With it come two machine-checked amalgamation facts we'll need:
 \begin{itemize}
 \item \textbf{Free amalgamation} (\code{wp48}): two ordered-disjoint
-  structures glued along a shared part, with no new order or
-  disjointness across, form an ordered-disjoint structure. Cross pairs
-  land on the residual --- $\PO$.
+  structures that agree on a shared part can be glued. Take the transitive closure of the two
+  orders and the downward closure of the two disjointness relations. The result is again an
+  ordered-disjoint structure, and neither part is changed. Every cross pair that these closures
+  do not relate lands on the residual --- $\PO$. If nothing is shared, that is every cross pair.
 \item \textbf{All-cross $\PO$ is always safe} (\code{wp82}): declaring
   \emph{every} cross pair of two closed pockets $\PO$ is always
   composition-closed.
@@ -781,8 +785,8 @@ machine. Take a chain in which neighbours overlap and all other pairs are nested
 rotation enforce this, with $\forall\PO$ and $\forall\DR$. A region that may overlap chain regions of one
 colour only has a position on the chain, which is a counter value. An overlap between two such regions changes the position
 by at most three, so asking for the next colour changes it by exactly one. Two chains that have
-nothing to do with each other hold two counters, and one region has a position on each of them. Every step of this
-uses $\forall\PO$. The explainer
+nothing to do with each other hold two counters, and one region has a position on each of them. Without
+$\forall\PO$ no region would have a position. The explainer
 \code{papers/why\_full\_logic\_undecidable.pdf} has the details. The logic's older satisfiable
 diagnostic, the strong-$\EQ$ $\PO$-loop
 $C\sqcap\exists\PO.\exists\PO.C\sqcap\forall\{\PO,\DR,\PP,\PPI\}.\neg C$,
@@ -818,7 +822,7 @@ pairwise test sees ($C_{\mathrm{cyc}}$; Lean: \code{ccyc\_unsat},
 \code{ccycErased\_sat}).
 
 \paragraph{What is still open.} Allow in the third slice also
-$\exists\PO.C\sqcup\exists\DR.C$. The result is a fragment that never distinguishes overlap from
+$\exists\PO.C$ and $\exists\PO.C\sqcup\exists\DR.C$. The result is a fragment that never distinguishes overlap from
 disjointness, and its satisfiability problem is that of two-variable logic over strict partial
 orders with unary predicates (\code{poset\_bridge}, \code{patsys\_to\_rcc5};
 one textbook normal-form step is not formalized). Whether that logic is decidable is
@@ -832,8 +836,8 @@ In the full logic one can \emph{force a merge}: clash out all
 non-$\EQ$ options between two witnesses, and $\EQ$ --- identity, under
 strong $\EQ$ --- is all that remains. In the fragment the trick is
 inexpressible, by the same escape-valve fact one level up:
-machine-checked (\code{wp14}, part~T4), \textbf{every composition cell
-containing $\EQ$ also contains $\PO$} --- and hence so does every
+machine-checked (\code{wp14}, part~T4), \textbf{every composition cell of two relations other than $\EQ$ that
+contains $\EQ$ also contains $\PO$} --- and hence so does every
 \emph{intersection} of such cells (if $\EQ$ survives a joint
 constraint, every constituent contained $\EQ$, so every constituent
 contained $\PO$, so $\PO$ survives too). Wherever identity is on a
@@ -853,7 +857,7 @@ certification pass itself.
 
 \begin{enumerate}
 \item \textbf{April 2026 --- the two-tier quotient} (Claude, reviewed
-  through four revisions by GPT-5.4). Proves decidability for the
+  three times by GPT-5.4 Pro). Proves decidability for the
   \emph{PO-coherent} fragment --- concepts whose $\forall\PO$
   obligations, if any, are uniform across phases --- with
   $\forall\PO$-free concepts as the clean special case, and honestly
@@ -956,7 +960,7 @@ certification pass itself.
   \code{decidableSetSat}. The design document is
   \code{papers/cone\_scheme\_plan/}; the Lean development and its
   section-by-section provenance are \code{formal/POFreeLift.lean} and
-  \code{ASSEMBLY\_DESIGN.md} \S\S267--297.
+  \code{ASSEMBLY\_DESIGN.md} \S\S267--298.
 \item \textbf{2026-08-29 --- three cold reviews.} The certified route was
   attacked three times independently: at its trusted base and execution, at
   its completeness direction, and at its soundness direction. None found a
@@ -982,12 +986,13 @@ certification pass itself.
   text about the fragment had to be changed.
 \end{enumerate}
 
-\paragraph{What stayed constant across all three routes.} Worth one
+\paragraph{What the second and the certified route have in common.} Worth one
 paragraph, because it is the honest answer to ``what was the human's idea worth
-in the end.'' Every route here presents a model the same way: a vertical
+in the end.'' Both routes present a model the same way: a vertical
 skeleton of ${<}$-edges, one tree per component, with $\DR$ and $\PO$ as
 non-tree edges completed afterwards --- the split-forest discipline of
-\S\ref{ssec:tableau}. The certified route (item~5) is that picture in an
+\S\ref{ssec:tableau}. (Route~1 is different: it is a finite quotient. It grew from another idea of
+Wessel's, to collapse a chain of equal types into one kernel node.) The certified route (item~5) is that picture in an
 unusually literal form: its elements are demand \emph{words}, so occurrences of
 the same type stay distinct and are never re-identified; its order is generated
 by exactly two moves, ``prepend a $\PP$ birth'' and ``strip a $\PPI$ head''; and

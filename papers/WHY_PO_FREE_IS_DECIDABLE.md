@@ -122,7 +122,7 @@ outside this fragment and outside the erasure fragment
 
 The precise, per-claim breakdown (Lean-certified vs. machine-checked vs. argued)
 is the PDF's "What is certified…" section; the step-by-step provenance is
-[`ASSEMBLY_DESIGN.md`](../ASSEMBLY_DESIGN.md) §§267–297.
+[`ASSEMBLY_DESIGN.md`](../outdated/ASSEMBLY_DESIGN.md) §§267–298.
 
 ## What the PDF covers
 

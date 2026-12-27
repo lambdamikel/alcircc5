@@ -9131,7 +9131,7 @@ Cohn's paper of 1993.
 The appendix of the overview on the DL 2026 rejection now begins with the statement
 that the claim in the rejected abstract, that ALCI_RCC5 is decidable, was false.
 The README was rewritten around the answer; its earlier dated entries are in
-`STATUS_HISTORY.md`.
+`STATUS_HISTORY.md` (since the audit below in `outdated/`).
 
 Later the same evening:
 
@@ -9147,3 +9147,18 @@ Later the same evening:
   reconstruction for the three weeks after that, and a summary since. The overview had said that every session is logged; corrected.
 - **Two figures.** Red and green were removed from the split-forest figure and the GIS figure, because Michael cannot
   tell them apart. In the GIS figure *Mountain* had been marked as an individual; in the report of 2003 it is a concept.
+
+### The same night: an audit of all documents
+
+Michael asked for one more round over all current papers and pages, "for stale and outdated and/or inaccurate content", and whether files such as
+`STATUS_HISTORY.md` are still needed. Five independent readers (Claude) went through everything, and each finding was checked against its source before it was applied.
+
+- **Nothing was found against the two main results.** The errors were in the accounts of the older work.
+- **The July certificates (`ERRATA.md`, E7).** The checker whose completeness had been called the one open premise since July accepts only descriptions of finite
+  models. ALCI_RCC5 has satisfiable concepts with infinite models only, so the premise was false from the start, for a reason that has nothing to do with undecidability. It is now a
+  Lean theorem (`formal/FiniteCertificates.lean`). A test with the project's oldest example would have shown it in July.
+- **The report of 2003 (E8).** It conjectures that "the PO-free fragment" of ALCI_RCC5 is in PSpace. The slides had credited Lutz and Wolter alone with the idea of dropping `PO`. The first
+  correction written that night went too far in the other direction and called the certified theorem a proof of this conjecture. The report does not define the term, and its context suggests
+  another reading. The documents now give both readings.
+- **The appendix on the DL 2026 rejection** keeps its position. Statements about the reviews that the reviews do not bear out were corrected.
+- **Order in the repository.** `STATUS_HISTORY.md`, `OUTDATED.md`, `ASSEMBLY_DESIGN.md` and `CERTIFIED_INVENTORY.md` moved to `outdated/`, and `papers/README.md` now says which papers are current and which are history.

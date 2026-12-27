@@ -40,8 +40,9 @@ experimental repair is behind check_satisfiability(..., nested_witnesses=True)):
   wp137_poset_bridge_probe.py, part E. So an UNSAT answer -- and therefore
   a subsumption verdict -- is not evidence by itself. This particular
   failure needs a ∀PO and a ∀DR acting between two horizontal witnesses of
-  one node: without a ∀PO, PO is always admissible between them. No wrong
-  SAT answer is known. Admitting PP/PPI in the pairwise check is NOT a fix
+  one node: without a ∀PO, PO is always admissible between them. No wrong SAT
+  answer is known since the repair of 18 April 2026; before it, twelve
+  unsatisfiable concepts were accepted (ERRATA.md, E3). Admitting PP/PPI in the pairwise check is NOT a fix
   by itself: three witnesses can be forced into a cycle a ⊂ b ⊂ c ⊂ a that
   no pairwise test sees.
 

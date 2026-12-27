@@ -37,7 +37,8 @@ theorem).
 - [`formal/ForcingReduction.lean`](../../formal/ForcingReduction.lean) — the forcing reduction (Observation 7.5), abstract, with the RCC5 adequacy fact as a hypothesis
 - [Regular-cover pivot packages](../../papers/regular_cover_route_pivot/)
 
-**Probes:** WP45–WP83 in [`verification/python/`](../../verification/python/).
+**Probes:** WP47–49, 71, 78 and 81–83 in [`verification/python/`](../../verification/python/); the full set, WP45–WP83,
+is in the zip files of the pivot packages above.
 
 **Result.** The local algebra this route needed is characterized, and its
 normal form **certified**. A bounded cover for every satisfiable concept cannot exist in a form that would give a decision procedure, since the full

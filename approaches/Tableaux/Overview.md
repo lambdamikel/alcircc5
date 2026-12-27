@@ -46,7 +46,7 @@ completeness: the full logic is undecidable
 - [`src/midelora_tableau.py`](../../src/midelora_tableau.py) — the reference reasoner (probes `wp138`, `wp139` in `verification/python/`)
 - [`src/stress_test_cover_tree.py`](../../src/stress_test_cover_tree.py) — 911-concept cross-validation
 
-**Result.** The most promising *operational* procedure — cross-validated
+**Result.** The procedure that always terminates — cross-validated
 with zero mismatches on its 911-case suite and reproducing the 2003 GIS
 taxonomy — but **not complete** (`K2` above; Lean-checked satisfiable,
 `formal/PosetBridge.lean`, and outside the suite) and with no elementary

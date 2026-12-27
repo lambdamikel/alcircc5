@@ -5,7 +5,7 @@
 by Claude Fable 5.2 (Anthropic) at Michael Wessel's request; like everything in
 that repository, it says so.*
 
-*Note of 26 December 2026: the letter is unchanged, but the problem it calls mine has since been answered. The full logic ALCI_RCC5 is undecidable
+*Note of 26 December 2026: the text of the letter is as of 12 November 2026, but the problem it calls mine has since been answered. The full logic ALCI_RCC5 is undecidable
 ([`papers/undecidability/`](../papers/undecidability/README.md)). In the vocabulary of this letter: two-variable logic with unary predicates over strict partial orders with one
 additional downward-closed disjointness relation is undecidable, in general and in the finite. For a strict partial order alone nothing follows, and that question remains as the letter describes it.*
 

@@ -98,8 +98,9 @@ are the counters.
 
 Notice the shape of a run. It is a \emph{path}: each configuration has one successor. The classical way
 to show that a logic is undecidable is to encode a tiling of the plane, and there one needs that ``right, then
-up'' and ``up, then right'' lead to the same place. \ALCIRCC\ has no way to force two
-things to be the same (this is the \emph{coincidence obstruction} of Wessel's 2003 report), and all
+up'' and ``up, then right'' lead to the same place. \ALCIRCC\ can force two
+regions to be the same in a single place, but nobody knows a concept that does this at every corner of a grid without collapsing the
+grid (this is the \emph{coincidence obstruction} of Wessel's 2003 report). All
 attempts of that kind failed. A path has no such corner. What we need instead is
 \begin{enumerate}[label=(\roman*)]
 \item a place to store an unbounded number,
@@ -335,7 +336,7 @@ since a ruler region between them separates the two regions.\par}
 is given. A concept leaves infinitely many relations open and puts conditions on them. The same good behaviour is found in RCC8, and
 \ALCIRCCE\ has been known to be undecidable since 2006 (Lutz and Wolter).
 
-{\sloppy\textbf{``Where does the proof break without $\forall\PO$?''} In the first line of the ruler. Without $\forall\PO$, nobody can object
+{\sloppy\textbf{``Where does the proof break without $\forall\PO$?''} In the third condition of the ruler, ``only neighbouring colours may overlap''. Without $\forall\PO$, nobody can object
 if two regions overlap. All pairs that the axioms leave open can be made \PO, there are no nested-or-disjoint conditions, and no
 region has a position. In fact, without $\forall\PO$ satisfiability is \emph{decidable}. That is the main theorem of a companion
 paper, \code{papers/pofree\_fragment\_arxiv.pdf}. It has an explainer of its own,
@@ -364,7 +365,7 @@ number of marked points, or the ``$+1$'' is given in advance. We have not found 
 
 The proof uses three entries of the composition table. It could have been found in 2003, or by us in April. The overview paper
 (Section~6.5) goes through our log. In short: ``undecidable'' was taken to mean ``encodes a grid'', in the 2003 report and by us. The suggestion to put a counter on each of two
-chains was made by Wessel in the first week, and was answered with ``synchronizing them requires cross-chain communication''. That was correct for
+chains was made by Wessel in the first week, in a discussion of \ALCIRCCE, and was answered with ``synchronizing them requires cross-chain communication''. That was correct for
 counters written along the chains, and it was taken for a statement about the logic. Two days later, on 3~April, one of our own papers
 contained a chain with regions $w_0,w_1,\dots$ at exact positions, enforced by $\forall\PO$. It served as a
 counterexample to a decision procedure and was filed as a gap to be closed. The operator
@@ -381,8 +382,9 @@ through Sections 3--6 with a pencil. The complete case distinctions are in the p
 \code{UndecidableStandalone.lean} imports nothing. The kernel guarantees the proofs. What a reader should check
 is that the definitions mean what they should: \code{comp}, \code{RCC5Interp}, \code{sat}, \code{step}, \code{Halts}, \code{enc}, and
 the statements \code{enc\_general}, \code{enc\_sets}, \code{enc\_finite}. That is about two hundred lines.
-\item \textbf{By experiment.} \code{sh papers/undecidability/checks/run.sh} evaluates the encoding in the intended models of 63
-programs and tests 378 claims about runs, right and wrong ones. Exactly the right ones can be realized.
+\item \textbf{By experiment.} \code{sh papers/undecidability/checks/run.sh} tests the axioms in the intended models of 63
+programs, tests 528 claims about runs, right and wrong ones, and evaluates the concept exported from Lean for one small program. Exactly the right
+claims can be realized.
 \end{enumerate}
 
 If you find a mistake, please tell us. If you do not, please tell us that too.

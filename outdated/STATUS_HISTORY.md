@@ -1,10 +1,10 @@
 # Status history, March to November 2026
 
 > These are the dated status entries that stood in the README until 26 December 2026, unchanged. They were written while the question was
-> taken to be open. **It has since been answered: ALCI_RCC5 is undecidable** ([`papers/undecidability/`](papers/undecidability/README.md)), and
+> taken to be open. **It has since been answered: ALCI_RCC5 is undecidable** ([`papers/undecidability/`](../papers/undecidability/README.md)), and
 > ALCI_RCC8 was already known to be (Lutz & Wolter 2006). So every sentence below that calls the full logic or ALCI_RCC8 open is superseded.
 > What the entries say about the ∀PO-free fragment, the other decided slices, the normal form and the poset bridge stands. For the current state see
-> the [README](README.md); for corrections, [`ERRATA.md`](ERRATA.md). "The entry above" in the first paragraph refers to the README's entry of 26 December 2026, which is now Part 1 of the README.
+> the [README](../README.md); for corrections, [`ERRATA.md`](../ERRATA.md). "The entry above" in the first paragraph refers to the README's entry of 26 December 2026, which is now Part 1 of the README.
 
 ## The status on 11 November 2026
 
@@ -12,7 +12,7 @@
 ALCI_RCC8) was taken to be open. The **∀PO-free fragment is decided**, by a decision
 procedure checked end to end in Lean with fragment membership as its only
 hypothesis, and written up on its own in
-[`papers/pofree_fragment_arxiv.pdf`](papers/pofree_fragment_arxiv.pdf). Also
+[`papers/pofree_fragment_arxiv.pdf`](../papers/pofree_fragment_arxiv.pdf). Also
 machine-checked: the RCC5 normal form in both directions and, for the full logic,
 a *conditional* reduction — if a fixed, verified checker is complete for some
 computable list of candidate certificates, satisfiability is decidable — whose
@@ -21,14 +21,14 @@ not proved. SAT is Π⁰₁ (Lutz & Wolter 2006, Thm 28), so for that route
 *qualitative* F6 would suffice: some finite certificate for each satisfiable
 concept, with no computable bound. The full-logic line of attack has been paused since July
 2026; what a future attack needs is recorded in the overview's conclusion and in
-[`papers/cold_review_f6_w2prime/`](papers/cold_review_f6_w2prime/). A 2026-10-08
+[`papers/cold_review_f6_w2prime/`](../papers/cold_review_f6_w2prime/). A 2026-10-08
 harvest from the 22nd review extended the decided fragment to a slice
 *containing* `∀PO` (the PO-erasure fragment 𝒟, Lean-certified).
 **2026-11-11 (unreviewed):** the full logic is shown to contain the unary case
 of an open problem of two-variable logic; the cover-tree tableau is found
 incomplete; a cited theorem about two-variable logic turned out to have been
 withdrawn; and the documents were re-synced the same day, which turned up a
-third erratum. See the first entry below and [`ERRATA.md`](ERRATA.md). Cite the
+third erratum. See the first entry below and [`ERRATA.md`](../ERRATA.md). Cite the
 release **`release-2026-11-11`**, which contains the corrected documents. The
 earlier tag `release-2026-09-14` (commit `52d392e`, including the October
 harvest) is left in place; its PDFs carry the statements the errata correct.
@@ -39,7 +39,7 @@ revision is recorded below, newest first.
 
 *Unreviewed. Produced in one outside session at Michael's request (Claude
 Fable 5.2); the project is otherwise at rest. The note, with every claim at its
-exact strength: [`papers/poset_bridge/`](papers/poset_bridge/README.md).*
+exact strength: [`papers/poset_bridge/`](../papers/poset_bridge/README.md).*
 
 - **Full-logic decidability is still open.** What changed is the map around it.
 - **A cited theorem had been withdrawn.** Both papers and the 2026-09-14 closing
@@ -49,7 +49,7 @@ exact strength: [`papers/poset_bridge/`](papers/poset_bridge/README.md).*
   satisfiability (Pratt-Hartmann 2018) are decided, and the case of a single
   partial order is still a conjecture (Marzec & Tendera, J. Logic Comput. 2026).
   Corrected in the overview and the fragment paper.
-- **The bridge, Lean-checked** ([`formal/PosetBridge.lean`](formal/PosetBridge.lean),
+- **The bridge, Lean-checked** ([`formal/PosetBridge.lean`](../formal/PosetBridge.lean),
   importing the certified artifact; 0 sorries): the concepts that use `∃DR` only
   inside `∃PO.C ⊔ ∃DR.C` and `∀PO` only inside `∀PO.C ⊓ ∀DR.C` cannot see how
   incomparability splits into overlap and disjointness, and their
@@ -83,7 +83,7 @@ exact strength: [`papers/poset_bridge/`](papers/poset_bridge/README.md).*
   a review showed the tableau as then committed accepting twelve unsatisfiable
   concepts, repaired the same day (`ERRATA.md`, E3, found during the re-sync
   below). Since that repair no wrong SAT answer is known.
-- Probe: [`wp137`](verification/python/wp137_poset_bridge_probe.py) — the bridge
+- Probe: [`wp137`](../verification/python/wp137_poset_bridge_probe.py) — the bridge
   re-checked by brute force against a table derived from set semantics, the
   spiral's finite non-models, and both reasoners on `K2`; 27/27 pass.
 - **A sound and complete reasoner that does not terminate.** The tableau of
@@ -92,8 +92,8 @@ exact strength: [`papers/poset_bridge/`](papers/poset_bridge/README.md).*
   treatment fixed to strong EQ it is proved sound and complete — UNSAT on every
   unsatisfiable concept, a finite model wherever one exists, no answer exactly
   where every model is infinite
-  ([`papers/midelora_calculus/`](papers/midelora_calculus/README.md); a paper
-  proof). [`src/midelora_tableau.py`](src/midelora_tableau.py) implements it:
+  ([`papers/midelora_calculus/`](../papers/midelora_calculus/README.md); a paper
+  proof). [`src/midelora_tableau.py`](../src/midelora_tableau.py) implements it:
   it decides all 911 suite concepts in agreement with both other reasoners,
   refutes `C_cyc`, `C_bad` and `C_joint` and accepts `C_sat` and `K2` in
   milliseconds, and is exact on 1,000 concepts with known truth (`wp139`,
@@ -101,12 +101,12 @@ exact strength: [`papers/poset_bridge/`](papers/poset_bridge/README.md).*
   blocking is the open problem.
 - **Errata.** The two corrections above, where each statement stood, what each
   changes and what was checked and found sound are recorded in
-  [`ERRATA.md`](ERRATA.md). The tableau paper carries an erratum box; the
+  [`ERRATA.md`](../ERRATA.md). The tableau paper carries an erratum box; the
   reasoner itself is not fixed, and its header says so. Tag `release-2026-09-14`
   predates these corrections.
 - **An open letter** to the authors of the papers on two-variable logic with
   one transitive relation (Tendera, Marzec, Szwast, Pratt-Hartmann):
-  [`outreach/open_letter_two_variable_logic_2026-11-11.md`](outreach/open_letter_two_variable_logic_2026-11-11.md)
+  [`outreach/open_letter_two_variable_logic_2026-11-11.md`](../outreach/open_letter_two_variable_logic_2026-11-11.md)
   — the bridge in their vocabulary, what their theorems give this project,
   the full problem restated as two-variable logic over a partial order with
   one downward-closed relation, and five questions.
@@ -127,14 +127,14 @@ exact strength: [`papers/poset_bridge/`](papers/poset_bridge/README.md).*
 
 ### 2026-10-08 — The 22nd review (Astra 6): audit passed, and a certified extension of the fragment
 
-- **The review** ([archived, with verification notes](papers/astra-6-latest-review-and-extension/)):
+- **The review** ([archived, with verification notes](../papers/astra-6-latest-review-and-extension/)):
   an 11-page audit of the ∀PO-free argument plus two new theorems, by Astra 6,
   of the release-2026-09-14 snapshot. Verdict on the certified fragment:
   **no gap found** — the first review of it with nothing to correct, in the
   artifact or its presentation. (A source audit; no kernel run, stated so.)
 - **Its two theorems, verified here.** Both proofs hand-checked (correct as
   written) and probed:
-  [`wp136`](verification/python/wp136_astra6_audit_probe.py) reproduces every
+  [`wp136`](../verification/python/wp136_astra6_audit_probe.py) reproduces every
   number in the report's appendix and tests both theorems exhaustively on
   small models with negative controls — all checks pass.
 - **PO-erasure, now Lean-certified** (`formal/POFreeLift.lean` §299): for NNF
@@ -165,16 +165,16 @@ exact strength: [`papers/poset_bridge/`](papers/poset_bridge/README.md).*
 ### 2026-09-14 — A fourth review, two papers, and a release tag
 
 - **A cold review of the overview and the Lean** (GPT-5.6 Sol, 2026-09-09 —
-  [archived, with our verification notes](papers/gpt-5.6-latest-overview-paper-review-and-recommendation/)).
+  [archived, with our verification notes](../papers/gpt-5.6-latest-overview-paper-review-and-recommendation/)).
   It found **no defect in the Lean**: every capstone it cited is where it said,
   with no hidden hypothesis, and it called the fragment result "technically
   real". Its findings were about how the *overview* described the Lean; each
   was checked against the text before anything was changed.
 - **Two papers.** The certified result now has its own focused paper,
-  [**`papers/pofree_fragment_arxiv.pdf`**](papers/pofree_fragment_arxiv.pdf)
+  [**`papers/pofree_fragment_arxiv.pdf`**](../papers/pofree_fragment_arxiv.pdf)
   (19 pp), written afresh from the Lean sources — with a section and a figure on
   how the models it builds are split forests — and crediting GPT-5.6 Sol for
-  recommending the split. The [overview](papers/overview_arxiv.pdf) (56 pp)
+  recommending the split. The [overview](../papers/overview_arxiv.pdf) (56 pp)
   remains the status report, history and research program.
 - **The overview recalibrated.** It no longer claims to reduce the problem "to
   one keystone". The full-logic theorem is stated as what the kernel checks — a
@@ -207,7 +207,7 @@ exact strength: [`papers/poset_bridge/`](papers/poset_bridge/README.md).*
   entry above.)*
 - **Everything synced, then tagged:** the slides, both explainers, `LEAN.md`,
   `WHY_ITS_HARD.md` and the approach overviews (with a new
-  [`approaches/ConeScheme/`](approaches/ConeScheme/Overview.md)), then tagged
+  [`approaches/ConeScheme/`](../approaches/ConeScheme/Overview.md)), then tagged
   `release-2026-09-14`.
 - **Unchanged:** the Lean artifact (comment spelling aside), the fragment's
   certification, and the open status of the full logic.
@@ -232,7 +232,7 @@ which two rounds of cold attack had been aimed at.
 
 **Theorem and certification are separate things.** The theorem rests on **two
 independent proof routes and three arrivals** (ledger in
-[`papers/why_po_free_decidable.pdf`](papers/why_po_free_decidable.pdf), §"So —
+[`papers/why_po_free_decidable.pdf`](../papers/why_po_free_decidable.pdf), §"So —
 was it proved twice, or three times?"): *Route 1*, the **two-tier quotient**
 (chain-and-phase), which decides the *PO-coherent* fragment — ∀PO-free concepts
 are automatically PO-coherent — and *Route 2*, the **ordered-disjoint normal
@@ -340,7 +340,7 @@ defect in it.
   route that went on to certify the fragment. The instrument is the same as
   cold review, pointed at *design* rather than verification; the judgement
   that the moment had come was the human's. Plan, obligations and regressions
-  in [`papers/cone_scheme_plan/`](papers/cone_scheme_plan/); navigation in
+  in [`papers/cone_scheme_plan/`](../papers/cone_scheme_plan/); navigation in
   [`ASSEMBLY_DESIGN.md`](ASSEMBLY_DESIGN.md) §§267–297.
 
 **Correction to the 2026-08-06 entry.** It calls the general mixed *extraction*
@@ -362,7 +362,7 @@ not open)" line is withdrawn.*
 *(as written then:)* **the ∀PO-free fragment is now DECIDABLE (three
 quadrants certified, the fourth's pipeline proven).** The full-logic
 question stays open (F6), but the campaign below is now **complete** for
-most of the fragment. [`formal/POFreeLift.lean`](formal/POFreeLift.lean)
+most of the fragment. [`formal/POFreeLift.lean`](../formal/POFreeLift.lean)
 (~13,600 lines, **0 sorries**, axioms propext / Classical.choice /
 Quot.sound) certifies **`Decidable (Satisfiable C₀)`** — a genuine
 *computable* decision procedure (`Classical.choice` only in erased
@@ -383,7 +383,7 @@ vertical fragment's "W2′" is a kernel-checked theorem, not an oracle,
 because removing `∀PO` lets the cross-relations coordinate for free.
 **This does not close the full logic** — F6 is forced by `∀PO`, which the
 fragment removes. These fragment theorems are *unreviewed*; details in
-[LEAN.md](LEAN.md), design in [`ASSEMBLY_DESIGN.md`](ASSEMBLY_DESIGN.md)
+[LEAN.md](../LEAN.md), design in [`ASSEMBLY_DESIGN.md`](ASSEMBLY_DESIGN.md)
 §§24–25.
 
 ### 2026-07-22/23 — The ∀PO-free fragment certification campaign
@@ -391,7 +391,7 @@ fragment removes. These fragment theorems are *unreviewed*; details in
 The full-logic question stays open and paused, but the
 project's strongest *unconditional* theorem — decidability of the
 **∀PO-free fragment** — is now being certified end-to-end in
-[`formal/POFreeLift.lean`](formal/POFreeLift.lean) (~3,160 lines,
+[`formal/POFreeLift.lean`](../formal/POFreeLift.lean) (~3,160 lines,
 zero sorries): the certificate-to-model soundness pipeline
 (multi-kernel, both chain directions), an executable first-order
 checker that provably accepts *exactly* the valid certificates, the
@@ -400,14 +400,14 @@ decision reduction, and the extraction's complete model-side toolkit
 and the kernel-checked "escape valve": no ∀PO obligation exists
 anywhere in the fragment's closure). Remaining: the assembly
 construction and the K(C₀) counting — staged with a recorded design
-in [LEAN.md](LEAN.md). See the explainer
-[`papers/why_po_free_decidable.pdf`](papers/why_po_free_decidable.pdf).
+in [LEAN.md](../LEAN.md). See the explainer
+[`papers/why_po_free_decidable.pdf`](../papers/why_po_free_decidable.pdf).
 
 ### 2026-07-20 — The 17th review: accept as an overview, post to arXiv
 
 A **cold, scope-aware** review of the
 overview paper by GPT-5.6 Pro
-([`papers/really_final_gpt_5.6_review/`](papers/really_final_gpt_5.6_review/)),
+([`papers/really_final_gpt_5.6_review/`](../papers/really_final_gpt_5.6_review/)),
 told explicitly that this is an *overview*. Verdict: **accept as an
 overview after a focused calibration pass**, and a companion
 recommendation to **post to arXiv** as a status report and research
@@ -425,7 +425,7 @@ was unaffected (prose/calibration only). Paper now 42pp.
 ### 2026-07-18 — The 16th review: a definite error, corrected
 
 A cold review of the overview paper
-([`papers/final_gpt_review_overview_paper/`](papers/final_gpt_review_overview_paper/))
+([`papers/final_gpt_review_overview_paper/`](../papers/final_gpt_review_overview_paper/))
 found a **definite error** — a broken one-point-extension example, rooted
 in an overstated "PO is never forced" intuition (in truth, no *single*
 composition step forces PO, but the *intersection* of several can). The

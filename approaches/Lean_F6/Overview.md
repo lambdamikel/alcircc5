@@ -1,8 +1,10 @@
 # Approach: The Lean formalization line and F6
 
 > **The outcome (26 December 2026).** The full logic is undecidable: [`papers/undecidability/`](../../papers/undecidability/README.md). This page describes an attempt to
-> decide it. The Lean theorems it reports stand, but the last step of the plan cannot be carried out: no computable list of candidates can satisfy the premise of the
-> conditional reduction, and at least one of the two statements it was to follow from, F6 and the step from F6 to complete lists, is false. Which one is not known.
+> decide it. The Lean theorems it reports stand, but the last step of the plan cannot be carried out: the premise of the conditional reduction is false. It
+> fails for a simple reason that was noticed only in December: an accepted certificate describes a *finite* model, since its plan is finite and witnesses are looked for only inside it. So no certificate is
+> accepted for `∃PP.⊤ ⊓ ∀PP.∃PP.⊤`, which is satisfiable but has only infinite models ([`formal/FiniteCertificates.lean`](../../formal/FiniteCertificates.lean); [`ERRATA.md`](../../ERRATA.md), E7).
+> Undecidability says more: no other sound and checkable format can be complete either. Whether F6 itself is true is not known.
 
 **Idea.** Move the load-bearing soundness argument into the Lean 4 kernel,
 which refuses to accept a gap — removing the "prose proof assumed the hard
@@ -36,7 +38,7 @@ that route's anti-monotone incompleteness.)
 
 **Foundation.** The development is **Lean 4 core** — no `mathlib`, no
 `lakefile`, no external libraries — so the trusted base stays small and the
-axiom footprint is auditable (`propext` + `Quot.sound`, plus `native_decide`
+axiom footprint is auditable (for `Round19Transport.lean`: `propext` + `Quot.sound`, plus `native_decide`
 in isolated witness lemmas only). Everything is built from first principles,
 and the encoding is kept deliberately direct so the Lean statements read as
 the mathematics they formalize:
@@ -65,14 +67,15 @@ for the per-file table and axiom list.
 **What is certified** (zero `sorry`): the **soundness** pipeline (a valid
 finite certificate unfolds to a genuine RCC5 model of the concept); the
 **faithfulness** of the Hintikka abstraction (satisfiability ⇔
-Hintikka-realizability); and a **non-oracular, decision-grade reduction**
-whose one remaining premise is a computable, complete enumeration of bounded
-finite certificates.
+Hintikka-realizability); and a **non-oracular conditional reduction**
+whose premise is a computable, complete enumeration of finite certificates. That premise is
+false, as the note above says.
 
-**What was missing.** That premise. The route to it that this line pursued ran
+**What was thought to be missing.** That premise. The route to it that this line pursued ran
 through **F6** (bounded live width) and a refined uniformization W2′, and both
 steps were argued, not proved: F6 ⇒? refined W2′ ⇒? complete enumeration
-⇒(Lean) decision. By the undecidability theorem the chain breaks somewhere before its last arrow. The picture behind F6 was that no
+⇒(Lean) decision. The third link could not hold for this checker, whatever is true of the first two: bounded width does not make a model finite. A checker for infinite
+unfoldings had been planned and was not built, and by the undecidability theorem it could not have been complete either. The picture behind F6 was that no
 concept can force an unbounded crowd of regions whose mutual relations all matter at one place. In the undecidability proof `∀PO` compares each
 configuration with every region of two infinite chains, which is the kind of unbounded comparison that F6 was meant to exclude. Whether F6 in its exact formulation is
 what fails has not been worked out.
@@ -100,6 +103,7 @@ the Lean) is in [`../../LEAN.md`](../../LEAN.md).
 
 **Artifacts**
 - [`formal/Round19Transport.lean`](../../formal/Round19Transport.lean) — the normative development
+- [`formal/FiniteCertificates.lean`](../../formal/FiniteCertificates.lean) — accepted certificates describe finite models, so the premise is false
 - [`formal/SemiDecidability.lean`](../../formal/SemiDecidability.lean) — the generic dovetailing combinator (premises as hypotheses)
 - [`formal/POFreeLift.lean`](../../formal/POFreeLift.lean) — the certified fragment (see [`../ConeScheme/`](../ConeScheme/Overview.md))
 - [`formal/PosetBridge.lean`](../../formal/PosetBridge.lean) — the poset bridge (2026-11-11, unreviewed); note in [`papers/poset_bridge/`](../../papers/poset_bridge/README.md)
@@ -109,5 +113,5 @@ the Lean) is in [`../../LEAN.md`](../../LEAN.md).
 transcription) in [`verification/python/`](../../verification/python/).
 
 **Result.** Sound finite certificates for the full logic, checked in Lean, and no
-decision procedure, because there is none. The methods learned here (one normative Lean file, a fixed checker, a premise that no oracle can
-satisfy) carried over to the certified fragment and to the undecidability proof.
+decision procedure, because there is none. The methods learned here (one normative Lean file, a fixed checker, a premise about data and not about
+truth) carried over to the certified fragment and to the undecidability proof.

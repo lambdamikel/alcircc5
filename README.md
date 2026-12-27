@@ -17,7 +17,7 @@ Cohn's, from 1993. This repository contains the answer, and the record of how AI
 > |---|---|---|---|
 > | [**Part 1.** The full logic is undecidable](#part-1--the-full-logic-is-undecidable) | [7 pages](papers/undecidability/undecidability.pdf) | [with a ruler, 8 pages](papers/why_full_logic_undecidable.pdf) | [`Undecidable.lean`](formal/Undecidable.lean) |
 > | [**Part 2.** The decided fragments](#part-2--the-decided-fragments) | [24 pages](papers/pofree_fragment_arxiv.pdf) | [20 pages](papers/why_po_free_decidable.pdf) | [`POFreeLift.lean`](formal/POFreeLift.lean) |
-> | [**Part 3.** How it was found, by whom, and what we learned](#part-3--how-it-was-found-by-whom-and-what-we-learned) | [overview, 79 pages](papers/overview_arxiv.pdf) | [in plain language](WHY_ITS_HARD.md) · [slides](papers/talk_ALCIRCC5.pdf) | [`LEAN.md`](LEAN.md) |
+> | [**Part 3.** How it was found, by whom, and what we learned](#part-3--how-it-was-found-by-whom-and-what-we-learned) | [overview, 75 pages](papers/overview_arxiv.pdf) | [in plain language](WHY_ITS_HARD.md) · [slides](papers/talk_ALCIRCC5.pdf) | [`LEAN.md`](LEAN.md) |
 >
 > Both results are checked in Lean 4 and were reviewed by other AI systems and sessions, which found no gap in the proofs. **No human expert has
 > reviewed them yet.** Such a review is what this project needs most.
@@ -71,8 +71,8 @@ The operator that does the work is `∀PO`, "never overlapping". It is also the 
 <p align="center"><em>From the 2003 report (<a href="papers/report7.pdf">report7</a>, Fig. 10): an RCC8 network in the shape of an n×n grid, found by a Lisp program and drawn with CLIM.
 Such models <strong>exist</strong>, but no concept is known that <strong>forces</strong> one.</em></p>
 
-The usual proof of undecidability encodes a tiling of the plane, and for that a concept must force "right, then up" and "up, then right" to end in the same place. Nothing in this logic is
-known to do that. This is the *coincidence obstruction* of the 2003 report, and it stood for more than twenty years. The proof does not overcome it. A run of a machine is a path, and a
+The usual proof of undecidability encodes a tiling of the plane, and for that a concept must force "right, then up" and "up, then right" to end in the same place. No concept is
+known that does this at every corner of a grid. This is the *coincidence obstruction* of the 2003 report, and it stood for more than twenty years. The proof does not overcome it. A run of a machine is a path, and a
 path has no such corner. The [overview](papers/overview_arxiv.pdf) tells in Section 6.5 why this project missed it from April to December, and in Section 6.6 which parts of the technique are standard and
 which are, to our knowledge, new.
 
@@ -88,7 +88,8 @@ which are, to our knowledge, new.
 - **Two-variable logic.** First-order logic with two variables over a strict partial order, unary predicates, and a disjointness relation that smaller elements inherit is undecidable, in general and in the
   finite (`FO2Rank.general`, `FO2Rank.finite`, by Astra 6.3; [manuscript](papers/undecidability/fo2/FO2_Hereditary_Disjointness.pdf)). Without that relation the general problem is still open, see the end of Part 2.
 - **The certificate checker of July** (`decidableSat_of_finScheme`: if every satisfiable concept has a certificate on a computable finite list, the logic is decidable) remains a correct theorem.
-  Its premise is now known to be unattainable.
+  Its premise is false, and for a simpler reason than undecidability: an accepted certificate describes a finite model, and some satisfiable concepts have only infinite ones. We noticed this
+  only in December ([`formal/FiniteCertificates.lean`](formal/FiniteCertificates.lean); [`ERRATA.md`](ERRATA.md), E7).
 
 Everything about this result is in [`papers/undecidability/`](papers/undecidability/README.md): the paper, the Lean files, a standalone version that is checked in seconds, tests, and the review.
 
@@ -168,7 +169,7 @@ Michael Wessel's own summary: "mostly, the models did the hard and ingenious wor
 |---|---|
 | The logic, the question, the grid models and the coincidence obstruction | [report7](papers/report7.pdf), 2002/2003 |
 | The split-forest picture, with the rule that disjointness is passed down to all parts, which is also in the normal form proved later | [whiteboard, 7 April](papers/20260407_062616.jpg) |
-| "We can encode a counter in each 'track'", on 1 April. Two counters on two chains, almost nine months before the proof. A model objected that they would have to be synchronized, and the idea was dropped | [log](CONVERSATION.md), Part 16 |
+| "We can encode a counter in each 'track'", on 1 April. Two counters on two chains, almost nine months before the proof. It came up in a discussion of ALCI_RCC8. A model objected that they would have to be synchronized, and the idea was dropped | [log](CONVERSATION.md), Part 16 |
 | The idea to collapse a chain of equal types into one node, from which the first decidable fragment grew | log, Part 24 |
 | Stopping a loop. "It seems we are not making enough progress in the right direction", after four failed repairs in a row. He then asked a different model for a different design, and that one worked | log, Part 52 |
 | Corrections from his own older work: infinite models without `∃PP`, ALCI_RCC3 as a fragment, the tableau of his dissertation as a reference reasoner | log, 11 November; [`ERRATA.md`](ERRATA.md), E4, E5 |
@@ -181,7 +182,7 @@ Michael Wessel's own summary: "mostly, the models did the hard and ingenious wor
 |---|---|
 | Claude Opus 4.6, 4.7 | March to May: the first attempts and their retractions; the cover-tree and comparison reasoners |
 | Claude Opus 4.8 | May to August: a review that broke the main argument; the first stage of the Lean proof for the `∀PO`-free fragment |
-| GPT-5.4, GPT-5.4 Pro | the theory of split-forest models and of the cover-tree tableau; the review that found the "PO gap" |
+| GPT-5.4, GPT-5.4 Pro | the theory of split-forest models and of the cover-tree tableau; the review whose objection led to the "PO gap" |
 | GPT-5.5 | most of the repaired decidability manuscripts from May to July, and many of the reviews that broke them |
 | Claude Fable 5 | July: reviews and repairs, and certificates in Lean. October: the Lean proof of Astra 6's theorem |
 | GPT-5.6 Pro, GPT-5.6 Sol | the set representation of RCC5 models; the **cone scheme**, the design that made the fragment provable |
@@ -200,7 +201,7 @@ Who had which idea is usually impossible to reconstruct afterwards. Here much of
 - **[CONVERSATION.md](CONVERSATION.md)**, about 9,000 lines: prompts, answers, wrong turns and decisions, with dates.
 - **The git history**, about 1,200 commits on 82 days. All but 16 commit messages name the model that made the commit:
   `git log --date=short --format='%h %ad %s [%(trailers:key=Co-Authored-By,valueonly,separator=%x2C)]'`
-- **The failures**: [`OUTDATED.md`](OUTDATED.md) for abandoned proofs, [`ERRATA.md`](ERRATA.md) for published statements that were wrong, and more than twenty review reports in [`papers/`](papers/), kept as they were written.
+- **The failures**: [`OUTDATED.md`](outdated/OUTDATED.md) for abandoned proofs, [`ERRATA.md`](ERRATA.md) for published statements that were wrong, and more than twenty review reports in [`papers/`](papers/), kept as they were written.
 
 The limits of this record: the log follows the sessions closely up to 6 August; the three weeks after that were reconstructed from the git history, and the later entries are summaries. The models kept it themselves. The OpenAI
 models worked outside the repository, so their work appears as manuscripts and reviews and not as commits. And the number of commits does not measure the weight of a contribution. The undecidability proof is one of the
@@ -209,15 +210,18 @@ last.
 ### Lessons learned
 
 1. **Work on the negation too.** For eight months nearly all effort went into proving decidability. When a reduction failed, we counted it as evidence for decidability. When a decidability proof failed, we called it a gap to be repaired.
-2. **When you drop an idea, write down what exactly was shown to be impossible.** The counter idea was dismissed in one sentence about one particular encoding, and nobody asked again.
+2. **When you drop an idea, write down what exactly was shown to be impossible.** The counter idea was dismissed twice in April, each time in a sentence or two about one particular encoding. After that we find no mention of it until December.
 3. **A gap that keeps coming back in the same place is a message.** Ten reviews in a row found a defect in the decidability proof, and the same kind of gap kept returning. We recorded it as a property of our proofs. It was a property
    of the logic.
 4. **If one operator breaks every algorithm, try to compute with it.** `∀PO` stopped every decision procedure. We asked how to cope with it, and not what it can say.
-5. **Fresh reviewers find what the author cannot see, but they answer only the question they are asked.** The question was always whether the proof is correct. Nobody asked a reviewer whether the theorem might be false, and no reviewer brought it up.
+5. **Fresh reviewers find what the author cannot see, but they answer only the question they are asked.** The question was almost always whether the proof is correct. One
+   packet in July listed an undecidability construction as the third of four targets. In August GPT-5.6 Sol named an undecidability reduction as the next step if its own plan failed, and in October Astra 6 wrote that the
+   evidence favoured neither answer. Nobody followed this up.
 6. **If the third repair fails, change the design, or change the model.** An assistant deep in a design does not notice that it is going in circles. The human did.
 7. **Trust the machine check and not the tone.** Fluent text was wrong many times. No theorem checked in Lean turned out to be false, but some said less than we claimed, and it was our descriptions that had to be withdrawn.
-8. **Read the old papers again, including your own.** Lutz and Wolter had settled ALCI_RCC8 in 2006, and we had misread it. A theorem we cited had been withdrawn. Two "new" observations were in the 2003 report.
-9. **Good infrastructure outlives a wrong goal.** The definitions, the normal form and the bridge had been built for the opposite answer. They let the final proof be formalized, reviewed and published within a day.
+   The certificate theorem of July had a premise that one test with our oldest example of an infinite model would have refuted. Nobody ran it until December.
+8. **Read the old papers again, including your own.** Lutz and Wolter had settled ALCI_RCC8 in 2006, and we had misread it. A theorem we cited had been withdrawn. Several "new" observations were in the 2003 report, and it conjectures that "the PO-free fragment" is in PSpace, which we had not mentioned ([`ERRATA.md`](ERRATA.md), E8).
+9. **Good infrastructure outlives a wrong goal.** The definitions and the normal form had been built for the opposite answer. They let the final proof be formalized, reviewed and published within a day.
 
 More on this is in Section 9 of the [overview](papers/overview_arxiv.pdf), "On agentic AI usage".
 
@@ -266,7 +270,7 @@ sh lean/build.sh
 sh checks/run.sh
 ```
 
-**The Lean development**, in about a minute ([`LEAN.md`](LEAN.md) describes all eight files):
+**The Lean development**, in about a minute ([`LEAN.md`](LEAN.md) describes all nine files):
 
 ```
 cd formal
@@ -275,7 +279,8 @@ $L -o POFreeLift.olean POFreeLift.lean                 # the decided fragments
 LEAN_PATH=. $L -o PosetBridge.olean PosetBridge.lean   # the bridge to two-variable logic
 LEAN_PATH=. $L -o Undecidable.olean Undecidable.lean   # the undecidability proof
 LEAN_PATH=. $L FragmentCheck.lean                      # it lies outside the decided fragments
-$L Round19Transport.lean                               # the certificate checker of July
+$L -o Round19Transport.olean Round19Transport.lean     # the certificate checker of July
+LEAN_PATH=. $L FiniteCertificates.lean                 # what that checker cannot do
 ```
 
 **The reasoners** (Python 3, no dependencies):
@@ -294,15 +299,14 @@ python3 gis_taxonomy.py              # the GIS example
 
 | | |
 |---|---|
-| [`papers/`](papers/) | the papers and explainers named above, all older manuscripts, and the reviews. Older papers are left as they were written; where they call the full logic open or decidable, they are out of date |
+| [`papers/`](papers/README.md) | the papers and explainers named above, all older manuscripts, and the reviews. [Its index](papers/README.md) says which are current. The older ones are left as they were written; where they call the full logic open or decidable, they are out of date |
 | [`formal/`](formal/) · [`LEAN.md`](LEAN.md) | the Lean files, and their history |
 | [`src/`](src/) | the reasoners |
 | [`verification/python/`](verification/python/) | about 100 small programs (`wp7` to `wp140` and a few older ones) that test single claims |
 | [`approaches/`](approaches/README.md) | one page per approach |
 | [`CONVERSATION.md`](CONVERSATION.md) | the log |
-| [`STATUS_HISTORY.md`](STATUS_HISTORY.md) | the status reports of March to November 2026, superseded |
-| [`ERRATA.md`](ERRATA.md) · [`OUTDATED.md`](OUTDATED.md) | corrections, and abandoned work |
-| [`ASSEMBLY_DESIGN.md`](ASSEMBLY_DESIGN.md) · [`CERTIFIED_INVENTORY.md`](CERTIFIED_INVENTORY.md) | the design notes of the fragment's Lean proof (July and August), and an index of its theorems (20 August, not updated) |
+| [`ERRATA.md`](ERRATA.md) | corrections of published statements |
+| [`outdated/`](outdated/README.md) | superseded material, kept as a record: the status reports of March to November 2026, abandoned proofs, and the design notes of the fragment's Lean proof |
 
 ## Author
 

@@ -13,16 +13,16 @@ under-designed (the round-19/20 lesson).*
 > description of the current state.** The ∀PO-free fragment is
 > **machine-certified decidable**: `decidableFSat` (raw input),
 > `decidableSat_cone` (NNF) and `decidableSetSat` (concrete set semantics) in
-> [`formal/POFreeLift.lean`](formal/POFreeLift.lean), fragment membership the
+> [`formal/POFreeLift.lean`](../formal/POFreeLift.lean), fragment membership the
 > only hypothesis in each, zero `sorry`. Three independent cold reviews found
 > no counterexample; a fourth, source-level review (2026-09-09) found no Lean
 > defect (§298).
-> The full logic is **undecidable** (26 December 2026, [`papers/undecidability/`](papers/undecidability/README.md)); where this log
+> The full logic is **undecidable** (26 December 2026, [`papers/undecidability/`](../papers/undecidability/README.md)); where this log
 > calls it open, it is out of date.
 >
 > **Where to read.** The route that certified it is the **cone scheme**,
 > §§267–298 — start at §267. The focused write-up is
-> [`papers/pofree_fragment_arxiv.pdf`](papers/pofree_fragment_arxiv.pdf). Everything before §267 records architectures that
+> [`papers/pofree_fragment_arxiv.pdf`](../papers/pofree_fragment_arxiv.pdf). Everything before §267 records architectures that
 > were tried and, in the borrowing case, **refuted**; §§248–265 in particular
 > are retired (the theorems are true, the architecture is not viable). The
 > sections are kept because the reasoning is the audit trail, not because they

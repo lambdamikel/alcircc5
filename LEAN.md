@@ -12,8 +12,9 @@ paper; those abstract the Lean work and point here.
 > `Quot.sound`) proves, for every two-counter machine `M`: `enc_general : Satisfiable (enc .bot M) ↔ ¬ Halts M`, `enc_sets` (the same over families of
 > non-empty sets) and `enc_finite : FinSatisfiable (enc .top M) ↔ Halts M`. [`formal/FragmentCheck.lean`](formal/FragmentCheck.lean) shows that these
 > concepts lie outside both certified fragments. A version without imports, and the reviewer's additional files, are in
-> [`papers/undecidability/lean/`](papers/undecidability/README.md). Statements below that call the full logic open are superseded. `decidableSat_of_finScheme` stands as a theorem, but no
-> computable list of candidates can satisfy its premise.
+> [`papers/undecidability/lean/`](papers/undecidability/README.md). Statements below that call the full logic open are superseded. `decidableSat_of_finScheme` stands as a theorem, but its
+> premise is false. It fails for a simple reason that was noticed only on this day: accepted certificates describe *finite* models, and there are
+> satisfiable concepts without any ([`formal/FiniteCertificates.lean`](formal/FiniteCertificates.lean), `finScheme_premise_false`; `ERRATA.md`, E7).
 >
 > Build, in `formal/`, with Lean 4.33.1: `lean -o POFreeLift.olean POFreeLift.lean`, then with `LEAN_PATH=.` the same for `PosetBridge` and `Undecidable`, then `lean FragmentCheck.lean`.
 
@@ -37,7 +38,7 @@ paper; those abstract the Lean work and point here.
 >    to a greatest fixed point, and a fresh-occurrence unfolding in which no node
 >    is ever reused — a split forest, in the sense of the project's split-forest
 >    representation, built directly rather than extracted. Plan in `papers/cone_scheme_plan/`; provenance in
->    `ASSEMBLY_DESIGN.md` §§267–297.
+>    `ASSEMBLY_DESIGN.md` §§267–298.
 > 3. The extraction architecture the log below builds toward — a finite node set
 >    reused by **blocking and borrowing witnesses** — was **refuted** by exact
 >    finite countermodels across two rounds of cold attack. §§248–265 of
@@ -58,8 +59,8 @@ paper; those abstract the Lean work and point here.
 >    of regular closed regions of ℝⁿ), and Thm 28 (r.e. — the "Π⁰₁ observation"
 >    below is theirs). The fragment has its own paper,
 >    `papers/pofree_fragment_arxiv.pdf`. `Round19Transport`'s decision theorem is
->    a *conditional*; since December 2026 it is known that its premise cannot be satisfied
->    by any computable list of candidates.
+>    a *conditional*; since December 2026 it is known that its premise is false for every list of
+>    candidates (`FiniteCertificates.lean`).
 > 7. **2026-10-08.** A 22nd review (Astra 6) audited the fragment argument and
 >    found **no gap**; its PO-erasure theorem is now formalized here as §299:
 >    `decidableSat_dfrag` / `decidableSetSat_dfrag` decide the fragment 𝒟
@@ -87,14 +88,14 @@ paper; those abstract the Lean work and point here.
 >    through the bridge. See the last section and
 >    `papers/poset_bridge/README.md`; corrections in `ERRATA.md`.
 >
-> **For the design of the fragment's proof, read `ASSEMBLY_DESIGN.md` §§266–298**
+> **For the design of the fragment's proof, read [`outdated/ASSEMBLY_DESIGN.md`](outdated/ASSEMBLY_DESIGN.md) §§267–298**
 > or the fragment paper, `papers/pofree_fragment_arxiv.pdf`.
 
 **Status in one paragraph.** Full logic: **undecidable**, in general and in finite models. Lean checks the reductions from two-counter
 machines (`Undecidable.lean`); that halting is undecidable for these machines is a textbook theorem and is cited. ∀PO-free fragment: **decidable**,
 with a kernel-checked decision procedure (`POFreeLift.lean`). `Round19Transport.lean`: finite certificates for the full logic are sound, and the Hintikka
-abstraction is faithful; both remain true and are useful for showing that a given concept *is* satisfiable, but no such certificate format can be
-complete. No human expert has reviewed any of this.
+abstraction is faithful; both remain true. The certificates describe finite models, so they can show that a concept with a finite model *is* satisfiable, and nothing for the others
+(`FiniteCertificates.lean`). Because the logic is undecidable, no other certificate format can be complete either. No human expert has reviewed any of this.
 
 ## The artifacts
 
@@ -102,7 +103,8 @@ complete. No human expert has reviewed any of this.
 |---|---|---|---|
 | `formal/Undecidable.lean` | 1,582 | `propext`, `Classical.choice`, `Quot.sound` | **The undecidability proof** (2026-12-26). Two-counter machines, the concept `enc g M`, and for every machine `enc_general : Satisfiable (enc .bot M) ↔ ¬ Halts M`, `enc_sets` (over families of non-empty sets), `enc_finite : FinSatisfiable (enc .top M) ↔ Halts M`. Imports `POFreeLift` and `PosetBridge`, so its `Satisfiable` is the one that `decidableSat_cone` decides on the fragment. Zero `sorry`. |
 | `formal/FragmentCheck.lean` | 14 | same | `not_pofree`, `not_dfrag`: the concepts `enc g M` lie outside both certified fragments, so the two results do not collide. |
-| `formal/Round19Transport.lean` | ~5,300 | `propext`, `Quot.sound` (+ `ofReduceBool` in `native_decide` witnesses only) | The normative development: certificate transport → S-layer closure → catalogue → logic layer → abstraction-completeness → non-oracular decision-grade reduction. Zero `sorry`. |
+| `formal/Round19Transport.lean` | ~5,300 | `propext`, `Quot.sound` (+ `ofReduceBool` in `native_decide` witnesses only) | The normative development: certificate transport → S-layer closure → catalogue → logic layer → abstraction-completeness → non-oracular conditional reduction (premise false, see the next row). Zero `sorry`. |
+| `formal/FiniteCertificates.lean` | 187 | `propext`, `Classical.choice`, `Quot.sound` | (2026-12-26) Imports `Round19Transport`. `finAccept_finite_model`: a code that `finAcceptB` accepts gives a model with a finite domain. Hence `cinf_never_accepted` (no code for `∃PP.⊤ ⊓ ∀PP.∃PP.⊤`, which is satisfiable), `finScheme_premise_false` (the premise of `decidableSat_of_finScheme` fails for every list, computable or not) and `completenessObligation_false`. Zero `sorry`. |
 | `formal/RCC5NormalForm.lean` | 231 | `propext` (forward); `+ Classical.choice` (one converse direction) | The RCC5 normal form, **both directions**, arbitrary domains. Forward (`toOrderedDisjoint`): every strong-EQ RCC5 network is an ordered-disjoint structure (PP = strict partial order, DR = downward-closed disjointness) — `propext` only. Converse (GPT-5.6 Pro's canonical set representation, `papers/final_paper_gpt_5.6_review/`; verified in wp88): `eta` maps each x to the non-disjoint pairs with a coordinate ≤ x; `sub_iff_le` (order reproduced) and `eta_injective` are **fully constructive (zero axioms)**, `disj_iff_eta_disjoint` needs `Classical.choice` only for the "sets-disjoint ⟹ D" direction. So the biconditional holds on arbitrary domains. |
 | `formal/ForcingReduction.lean` | ~145 | `propext`, `Quot.sound`, `Classical.choice` | The forcing reduction (Obs. 7.5 formalized): `F6_fin` holds iff no satisfiable concept forces an unbounded rigid horizontal crowd — modulo the width-crowd adequacy lemma, carried as a hypothesis field (not an axiom). |
 | `formal/SemiDecidability.lean` | ~262 | `propext`, `Quot.sound`, `Classical.choice` (+ `ofReduceBool` in the toy witness only) | The semi-decidability schema: since SAT is Π⁰₁ (see below), decidability follows from a dovetailed certificate/refutation search — `decidableSat` — needing only *qualitative* F6 (some finite certificate), **no computable width bound**; `quantitative_free` recovers the bound a posteriori. Four inputs are hypothesis fields, not axioms; the Markov search core is classical-free. Zero `sorry`. |
@@ -110,20 +112,23 @@ complete. No human expert has reviewed any of this.
 | `formal/PosetBridge.lean` | 1,354 | `propext`, `Classical.choice`, `Quot.sound` | (2026-11-11, **unreviewed**.) Imports `POFreeLift`. `poset_bridge` / `poset_bridge_fin`, `patsys_to_rcc5`, `decidablePSat_of_full`, `spiralConcept_*`, `k2_sat`, `ccyc_unsat`. Not formalized: Scott normal form; the imported decidability theorems. Zero `sorry`. |
 
 **Toolchain.** Lean 4.33.1, pinned by convention: there is no mathlib, no
-lakefile and no `lean-toolchain` file, so a bare `lean` uses elan's default,
+lakefile and no `lean-toolchain` file in `formal/`, so a bare `lean` uses elan's default,
 which has moved past 4.33.1 and deprecates idioms `POFreeLift.lean` uses. All
-six files were last built on 4.33.1 on 2026-11-11 (0 errors, 0 warnings).
+nine files were last built on 4.33.1 on 2026-12-26 (0 errors, 0 warnings).
 Build each file directly:
 
 ```
 cd formal
 L="elan run leanprover/lean4:v4.33.1 lean"
-$L Round19Transport.lean
+$L -o Round19Transport.olean Round19Transport.lean
+LEAN_PATH=. $L FiniteCertificates.lean
 $L RCC5NormalForm.lean
 $L ForcingReduction.lean
 $L SemiDecidability.lean
-$L -o POFreeLift.olean POFreeLift.lean     # ~1 min; writes the .olean PosetBridge imports
-LEAN_PATH=. $L PosetBridge.lean
+$L -o POFreeLift.olean POFreeLift.lean     # ~1 min; writes the .olean the next files import
+LEAN_PATH=. $L -o PosetBridge.olean PosetBridge.lean
+LEAN_PATH=. $L -o Undecidable.olean Undecidable.lean
+LEAN_PATH=. $L FragmentCheck.lean
 ```
 
 The mirror harness `verification/python/wp34_round19_lean_mirror.py`
@@ -133,8 +138,8 @@ subprocess-builds `Round19Transport.lean`, asserts return code 0 and zero
 ## Why Lean, and what "certified" means here
 
 The project ran an adversarial-review methodology: every prose proof was
-handed to a fresh, skeptical reviewer, and a defect was found in all but
-two of fifteen reviews. Prose proofs of this kind repeatedly *assumed*
+handed to a fresh, skeptical reviewer, and a defect or an overclaim was found in
+all but three of the first twenty-two reviews. Prose proofs of this kind repeatedly *assumed*
 the hard step. Moving the load-bearing soundness argument into a proof
 assistant removes that failure mode for the parts it covers: the kernel
 refuses to accept a gap.
@@ -984,9 +989,10 @@ then closed, leaving the reduction honest and pinned to exactly the premise that
 
 *(Rewritten on 26 December 2026.)* Rounds 19–30 kernel-check the soundness of finite certificates for the
 full logic, the faithfulness of the abstraction, and a conditional: a computable, complete list of candidate certificates would give a decision
-procedure. The project spent the summer on that premise. It is now known that no such list exists, because the
-logic is undecidable. The theorems are correct as stated; the conditional simply has no use for the full logic. For the fragment without `∀PO` the corresponding premise holds, and the next section records how it was proved. Rounds 26–30
-have not been reviewed.
+procedure. The project spent the summer on that premise. It is now known that no such list exists. For this
+checker the reason is simple: what it accepts describes a finite model, and some satisfiable concepts have none (`FiniteCertificates.lean`). For every other sound and checkable
+format the reason is that the logic is undecidable. The theorems are correct as stated; the conditional has no use for the full logic. For the fragment without `∀PO` the corresponding premise holds, and the next section records how it was proved. Rounds 26–28
+were the subject of the 15th review; rounds 29 and 30, which answer it, have had no review of their own.
 
 *The section above is about the **full** logic. The section below records
 a genuine theorem-level result on a **fragment** — the ∀PO-free fragment
@@ -1123,7 +1129,7 @@ tells overlap and disjointness apart, which L∥ cannot do.
 | `decidablePSat_of_full`, `decidablePatSat_of_full` | a decision procedure for the full logic decides the poset logic | same |
 | `decidablePSat_noAllInc` | the certified `∀PO`-free procedure decides the `∀∥`-free poset logic | same |
 | `walk_inj` | consecutive members incomparable, members two and three apart comparable ⟹ the sequence is injective | propext, Quot.sound |
-| `spiral_sat`, `spiral_infinite` | Marzec–Tendera's spiral: satisfiable, every model infinite | propext, Classical.choice, Quot.sound |
+| `spiral_sat`, `spiral_infinite` | the spiral (axiom: Szwast & Tendera 2019; name: Marzec & Tendera): satisfiable, every model infinite | propext, Classical.choice, Quot.sound |
 | `spiralConcept_sat`, `spiralConcept_infinite`, `spiralConcept_noExVert` | the same in ALCI_RCC5, with no `∃PP` and no `∃PPI` | same / none for the last |
 | `k2_sat`, `k2_witnesses_nested` | `K2` is satisfiable; its two witnesses are never `PO` or `DR` | same / none |
 | `ccyc_unsat`, `ccycErased_sat` | `C_cyc` (three proper superparts forced into a cycle) is unsatisfiable, and satisfiable once its `∀PO` conjuncts are erased | same |

@@ -43,7 +43,7 @@ beyond the bridge. In the other direction the certified procedure decides the
 
 **Manuscripts & artifacts**
 - [**The fragment paper**](../../papers/pofree_fragment_arxiv.pdf) — the focused, self-contained write-up
-- [`formal/POFreeLift.lean`](../../formal/POFreeLift.lean) — §§267–297 of [`ASSEMBLY_DESIGN.md`](../../ASSEMBLY_DESIGN.md)
+- [`formal/POFreeLift.lean`](../../formal/POFreeLift.lean) — §§267–298 of [`ASSEMBLY_DESIGN.md`](../../outdated/ASSEMBLY_DESIGN.md)
 - [The certification plan](../../papers/cone_scheme_plan/) and the three cold reviews (`papers/cone_scheme_cold_review*`)
 - Overview paper, §"The ∀PO-free fragment, certified: the cone scheme"
 

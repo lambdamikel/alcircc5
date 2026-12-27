@@ -4,8 +4,13 @@ ALCI_RCC5 Concept Satisfiability Reasoner
 ==========================================
 
 Constructive quasimodel search for ALCI_RCC5 concept satisfiability,
-based on the decidability proof from "Decidability of ALCI_RCC5"
+written for the decidability proof in "Decidability of ALCI_RCC5"
 (Claude & Wessel, 2026).
+
+NOTE. That proof was retracted in April 2026, and the logic is undecidable
+(December 2026, papers/undecidability/). The program is kept for comparison.
+It is incomplete: it wrongly rejects some satisfiable concepts with cycles,
+for example C ⊓ ∃PO.∃PO.C ⊓ ∀{DR,PO,PP,PPI}.¬C.
 
 Usage:
   python3 alcircc5_reasoner.py              # run built-in test concepts
@@ -60,8 +65,8 @@ COMP = {
 # Pairs (R, S) for which the full RCC5 composition R ∘ S admits EQ.
 # Used by the cycle-close case: a chain g →R→ j →S→ g closes through
 # strong-EQ identification at the endpoint iff EQ ∈ comp_full(R, S),
-# which happens exactly when S = inv(R). See Remark in
-# papers/overview_ALCIRCC5.tex (rem:qm-bug) for context.
+# which happens exactly when S = inv(R). See the section
+# on the reasoners in papers/overview_arxiv.tex for context.
 EQ_ADMITTING_PAIRS = frozenset({
     (DR, DR), (PO, PO), (PP, PPI), (PPI, PP),
 })

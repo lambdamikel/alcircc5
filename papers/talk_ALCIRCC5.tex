@@ -130,8 +130,8 @@ If I know $x \mathrel{R} y$ and $y \mathrel{S} z$, what can $x \mathrel{?} z$ be
         derived once from set semantics, then used forever.
   \item \alert{Abstract semantics}: a ``model'' is any relation assignment
         closed under this table --- \emph{space itself has left the building}.
-  \item Every probe in this project re-derives the table from scratch,
-        so the algebra can never silently drift.
+  \item Most of our probes re-derive the table from sets, and it matches the
+        Lean table cell by cell.
 \end{itemize}
 \end{frame}
 
@@ -265,7 +265,7 @@ $\ALCIRCC{8}$ & eight RCC8 rel. & \textbf{undecidable} \hfill {\footnotesize(Lut
 \end{tabular}
 \end{center}
 \vfill
-Lutz \& Wolter 2006 on the one case they could not settle:
+Lutz \& Wolter 2006, looking for ``a decidable and still useful variant'':
 \begin{quote}
 ``Perhaps the most interesting candidate is $L_{RCC5}(RS)$ [\,=\,$\ALCIRCC{5}$]
 \dots\ to which the reduction exhibited in Section 8 does not apply.''
@@ -284,14 +284,14 @@ argument there for arbitrary models, and know of no earlier complete proof.}
   \draw[-{Latex},very thick,warm] (-3.6,0) -- (3.6,0)
      node[right] {\textbf{horizontal} $\DR,\PO$};
   \node[petrol,align=left,anchor=west,text width=3.3cm] at (.35,.95)
-     {\footnotesize\emph{tame}: composition can force it; infinite chains fold into loops};
+     {\footnotesize\emph{tame}: composition can force it; chains that come from $\exists\PP$ or $\exists\PPI$ alone fold into loops};
   \node[warm,align=right,anchor=east,text width=3.3cm] at (-.35,-1.2)
      {\footnotesize\emph{wild}: no \emph{single} step forces a value (joint constraints can); forces only \emph{apart}};
 \end{tikzpicture}
 \end{center}
 \vfill
 \begin{itemize}
-  \item Every decision procedure we tried could handle depth: vertical towers fold.
+  \item Every decision procedure we tried could handle the depth that $\exists\PP$ and $\exists\PPI$ create.
   \item What resisted was \alert{horizontal coordination}, above all nesting
         forced by \emph{excluding} overlap. That is where the counters sit.
 \end{itemize}
@@ -369,7 +369,7 @@ $\Rightarrow$ no join, forced $\Rightarrow$ total collapse.}
 \medskip
 
 \begin{quote}\small
-``Even though these infinite models do exist, we have found no way to
+``Even though these infinite models do exist[\,], we have found no way to
 \emph{enforce} the depicted model(s) by means of a concept term.''
 \hfill (report7, 2003)
 \end{quote}
@@ -458,7 +458,7 @@ Towards every other colour: \alert{nested or disjoint, never overlapping}. So $z
 \end{center}
 \begin{itemize}
   \item Each of $p-1$, $p$, $p+1$ has a colour that no other candidate has. So
-        \alert{``overlap a region of the next colour'' means $+1$}. (Four colours are too few.)
+        \alert{``overlap a configuration of the next colour'' ($\exists\PO.U_{i+1}$) means $+1$}. (Four colours are too few.)
   \item \alert{Zero test}: a position region that overlaps the bottom $c_0$ is at 0.
 \end{itemize}
 \end{frame}
@@ -509,8 +509,8 @@ Towards every other colour: \alert{nested or disjoint, never overlapping}. So $z
 \begin{frame}{Why did nobody see it? What our own log says}
 \begin{enumerate}
   \item \textbf{``Undecidable'' was read as ``encodes a grid''}, in 2003 and by us.
-  \item \textbf{1 April:} I suggested ``a counter in each track''. The AI said two chains
-        cannot be synchronized. True for counters written \emph{along} the chains. One region with
+  \item \textbf{1 April:} I suggested ``a counter in each track'' (we were discussing $\ALCIRCC8$). The AI answered that
+        synchronizing them needs communication between the chains, and we dropped it. True for counters written \emph{along} the chains. One region with
         two positions needs no synchronization.
   \item \textbf{3 April:} our own paper contains regions with exact positions on a chain, enforced by $\forall\PO$.
         We filed them as a \emph{gap} in a decision procedure.
@@ -575,9 +575,9 @@ from March 2026. (Names: the cast of the summer.)
   \item March to December 2026, $\sim$\alert{30 repair rounds} by July
   \item \alert{22 adversarial reviews} up to October --- a defect or overclaim found in
         all but \emph{three}
-  \item $\sim$\alert{100} verification probes (the algebra re-derived from set
+  \item $\sim$\alert{100} verification probes (most re-derive the algebra from set
         semantics)
-  \item 8 Lean files, $\sim$\alert{55{,}000 lines}, \alert{zero \texttt{sorry}}
+  \item 9 Lean files, $\sim$\alert{55{,}000 lines}, \alert{zero \texttt{sorry}}
   \item 3 reasoners agreeing on a \alert{911-case} suite --- none a decision
         procedure
 \end{itemize}
@@ -726,7 +726,7 @@ Result & Meaning & File\\
   a fragment $\Leftrightarrow$ FO$^2$ on a partial order &
   \texttt{PosetBridge}\\
 \textcolor{good}{\textbf{Certificate soundness}} &
-  valid certificate $\Rightarrow$ real RCC5 model &
+  valid certificate $\Rightarrow$ real, finite RCC5 model &
   \texttt{Round19Transport}\\
 \midrule
 \textcolor{openc}{\textbf{Conditional theorems}} &
@@ -737,7 +737,8 @@ Result & Meaning & File\\
 \end{center}
 \vfill
 {\small The conditional theorems say: \emph{if} finite certificates are complete, the logic is
-decidable. Since it is not, they now read as a proof that certificates cannot be complete.}
+decidable. Since it is not, no sound format of certificates is complete. For our July format
+the reason is simpler: it describes finite models only.}
 \end{frame}
 
 %% ==================================================================== 24
@@ -788,25 +789,25 @@ decidable. Since it is not, they now read as a proof that certificates cannot be
 
 %% ==================================================================== 24c
 \begin{frame}{Is the fragment new? What the literature actually says}
-\begin{block}{Lutz \& Wolter 2006 --- the one place anyone gestured at this}
-  They left $L_{\mathrm{RCC5}}(\mathit{RS})$ --- \emph{exactly} this logic ---
-  \alert{open}, and suggested: ``giving up some of the relations\dots\ dropping
+\begin{block}{What had been suggested before}
+  \textbf{Wessel 2003} (report7, \S4.4.1): ``if we consider the `PO-free fragment' of $\ALCIRCC5$ it becomes
+  reasonable to \alert{conjecture} that this logic should be in PSPACE''.\\
+  \textbf{Lutz \& Wolter 2006}: ``giving up some of them. It has, for example, been argued that dropping
   $\PO$ still results in a useful formalism''.
 \end{block}
 \begin{itemize}
-  \item That sentence defends \alert{usefulness}, not decidability ---
-        no proof, no sketch, no conjecture.
+  \item Neither gives a proof. If ``PO-free'' means concepts without $\PO$, the theorem confirms the
+        decidability (not PSpace). If it means models without overlap, it is another logic.
   \item Our restriction is \alert{weaker}: $\PO$ stays in the language.
         $\exists\PO$ is kept; only $\forall\PO$ goes.
   \item What they \emph{did} prove about it --- r.e., representable by
         regions (Thms~23, 24, 28) --- says nothing about decidability.
-  \item Wessel's 2003 report canvassed \emph{stronger} restrictions, all
-        restoring the \alert{finite model property} --- which this fragment lacks.
+  \item report7, \S5.3, has two further ideas, restrictions on \emph{all} roles. This fragment is not
+        one of them, and it lacks the \alert{finite model property}.
 \end{itemize}
 \vfill
 \begin{center}
-New \alert{so far as we can determine} --- deliberately weaker than a
-priority claim.
+New \alert{so far as we can determine}: not a priority claim.
 \end{center}
 \end{frame}
 
@@ -1004,11 +1005,10 @@ was asked only in passing, and a one-off attack from that side in July changed n
 \begin{frame}{The method that worked (steal this)}
 \begin{enumerate}
   \item \textbf{Cold review beats hot review.} A \emph{fresh} session with no
-        memory of the construction found what warm reviewers missed ---
-        every time it mattered. Make it a standard step.
+        memory of the construction found defects that warm reviewers had missed, several times.
+        It has a blind spot: it checks the proof, not the goal.
   \item \textbf{Don't trust --- verify.} We cross-checked load-bearing claims
-        mechanically: $\sim$100 probes that re-derive the algebra from set
-        semantics, and ultimately the Lean kernel, \alert{not the model's confidence}.
+        mechanically: $\sim$100 probes, and ultimately the Lean kernel, \alert{not the model's confidence}.
   \item \textbf{Label honestly.} We called full decidability ``strongly supported, \emph{not}
         certified''. The second half of the label was right.
         The first half was wrong.
@@ -1122,7 +1122,7 @@ $\PPI(b,c)$ & $\DR$ & $\DR,\PO,\PPI$ & $\PPI$ & $\PPI$ & $*$ \\
 \end{center}
 \vfill
 {\small Row = $S(b,c)$, column = $R(a,b)$, entry = possibilities for
-$(a,c)$; $*$ = all five. Re-derived from finite set semantics by every
+$(a,c)$; $*$ = all five. Re-derived from finite set semantics by most
 probe; matches the certified Lean table cell for cell.}
 \end{frame}
 
@@ -1133,13 +1133,15 @@ probe; matches the certified Lean table cell for cell.}
       \item a \emph{core network} --- the non-repeating part of the model;
       \item finitely many \emph{attachment templates} --- recipes for gluing a
             fresh witness cluster onto an interface;
-      \item a \emph{steering function} fixing the horizontal relations from
-            old occurrences to fresh ones (the only real freedom).
+      \item a \emph{steering function} giving the relations from
+            old occurrences to fresh ones.
     \end{itemize}
-  \item \textbf{Plan}: which template to apply where; \emph{unfolding} it
-        (possibly forever) produces the split-forest model.
+  \item \textbf{Plan}: a finite list that says which template to apply where; \emph{unfolding} it
+        produces a split-forest model, and always a \alert{finite} one.
   \item \textbf{Soundness}, kernel-checked: one finite check on the catalogue
         guarantees \emph{every} unfolding is a legal RCC5 model.
+  \item \textbf{What we saw only in December}: some satisfiable concepts have only infinite models,
+        so no certificate of this kind exists for them.
   \item \textbf{Live width} = live occurrences that must coexist at one
         interface during unfolding --- the quantity that F6 asked to bound.
 \end{itemize}

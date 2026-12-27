@@ -19,7 +19,7 @@ The Lean targets L1–L7 from GPT-5.5's verification recommendations were not at
 > regular-cover pivot, the fragment certification campaign, the cone-scheme probes
 > `wp133`–`wp135` and the Astra 6 audit probe `wp136` — are described in their
 > docstrings, in
-> [`../CLAUDE.md`](../CLAUDE.md), and in [`../ASSEMBLY_DESIGN.md`](../ASSEMBLY_DESIGN.md).
+> [`../CLAUDE.md`](../CLAUDE.md), and in [`../outdated/ASSEMBLY_DESIGN.md`](../outdated/ASSEMBLY_DESIGN.md).
 > The Lean work has long since superseded the L1–L7 list above; see
 > [`../LEAN.md`](../LEAN.md). The three probes of 2026-11-11 (`wp137`–`wp139`)
 > have entries at the end.

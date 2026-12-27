@@ -91,7 +91,7 @@ do you add one?*
 ## 4. A ruler made of regions
 
 Take regions c0, c1, c2, … arranged so that each one **overlaps the next** and
-is **inside all later ones**. They form a growing sequence, a bit like a set of
+is **inside all the ones after that**. They form a growing sequence, a bit like a set of
 nested bowls where each bowl sticks out of the next one by a small corner. The
 description can enforce such a sequence. (It gives the regions five colours in
 rotation, forbids separation, and allows overlap only between neighbouring
@@ -203,9 +203,9 @@ The proof is short, and nothing in it is advanced. It could have been found in
 **Undecidable was taken to mean "it can draw a grid".** The usual way to
 imitate a computer is to write its memory, row by row, on squared paper. Then
 going right and up has to lead to the same square as going up and right. The
-2003 report showed that this language cannot force two regions to be the same,
-so it cannot make squared paper. That is correct, and we took it as the end of
-the matter. But a machine with two counters has no memory to write down. It has
+2003 report found no way to force this. The language can make two regions the same
+in one place, but whoever tries it at every corner makes all the squares fall
+together. No way around that is known, and we took it as the end of the matter. But a machine with two counters has no memory to write down. It has
 only a history, one step after the other, and a string of regions is enough.
 
 **A good idea was dropped too early.** In the first days of this project, on

@@ -10,8 +10,8 @@ A reference reasoner. Sound and complete, NOT terminating:
   * on a satisfiable concept all of whose models are infinite it never answers
     (here: it returns UNKNOWN when the node bound or the time limit is reached).
 
-That is the most a procedure can do without deciding the logic; the missing third
-property, termination, is blocking, and blocking is the open problem. Statement
+That is the most any procedure can do: the logic is undecidable (December 2026), so no
+blocking condition can add termination and keep soundness and completeness. Statement
 and proof: papers/midelora_calculus/README.md.
 
 Where the calculus comes from. It is the calculus of the ALCI_RA_JEPD prover in
