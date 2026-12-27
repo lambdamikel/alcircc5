@@ -60,12 +60,14 @@ sh checks/run.sh      # our own experiments, under a minute; Lean and Python 3
 
 `lean/UndecidableStandalone.lean` (2,345 lines, no imports) contains everything: definitions, both reductions and the main
 theorems `enc_general`, `enc_sets`, `enc_finite`. The definitions to read are `comp`, `RCC5Interp`, `sat`, `Satisfiable`,
-`SetSatisfiable`, `FinSatisfiable`, `step`, `Halts` and `enc`. The same proof on top of the project's own files is
+`SetSatisfiable`, `FinSatisfiable`, `step`, `Halts` and `enc`. [`definitions.pdf`](definitions.pdf) (3 pages) shows all of them
+next to the definitions of Wessel's report of 2003. The same proof on top of the project's own files is
 [`formal/Undecidable.lean`](../../formal/Undecidable.lean).
 
 | file in `lean/` | by | content |
 |---|---|---|
 | `UndecidableStandalone.lean` | Claude Opus 5.6 | the theorems |
+| `Report2003.lean` | Claude Opus 5.6 | the definitions of the 2003 report typed in as printed, a proof that they agree with those of the theorems, and both theorems in the terms of the report. New on 27 December, not seen by the reviewer |
 | `Machine.lean` | Astra 6.3 | translation from Dudenhefner's two-counter machines |
 | `Additional.lean` | Astra 6.3 | finite families of sets; a region has only one position on a walk |
 | `Scope.lean` | Astra 6.3 | the encoding needs `PPI ∘ PO ∋ PPI`, an entry misprinted in Lutz & Wolter's Figure 6 |

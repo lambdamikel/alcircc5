@@ -9246,3 +9246,8 @@ A new reader without background in the logic read the four texts and all picture
 Michael saw in the pictures that two of the small regions can never meet if they are even two marks apart, and asked why the text then says "at most three". He is right about the pictures. The reason stood only in a parenthesis: the simple drawings leave out the tabs of the rings, and a region may lie on a tab. All texts now say this
 openly, with a new picture of two regions at 2 and 5 that overlap, and the same example in numbers (`z = {7, 8}`, `z′ = {8, 11}`). What is certain in every model is only that a region at number *p* lies outside `c` of *p* − 2 and inside `c` of *p* + 2, so a ring that separates two of them is certain from distance four on. The proof does not
 need the number four; the colours exclude the distances two and three. `wp141` checks the new picture, and it finds the distances 0, 1, 2 and 3, and never 4, among all small regions over one such sequence of rings. The slides have one page more (67).
+
+### 27 December 2026: the definitions, side by side
+
+Lean guarantees the proof but not that its definitions describe the logic. Few people can judge that better than Michael, who defined it, so he asked for the definitions of the proof on two or three pages, each next to the one of his 2003 report: `papers/undecidability/definitions.pdf`. As a cross-check the report's Definitions 1, 3 and 4 were typed
+into Lean as they are printed (`lean/Report2003.lean`), and Lean proves that both versions give the same satisfiable concepts, in general and in finite models. All 25 entries of the composition table agree. One slip was found in the report: its converse condition has `inv` twice, and is read as it was meant.

@@ -4,8 +4,8 @@
 set -e
 cd "$(dirname "$0")"; mkdir -p out
 lean -o out/UndecidableStandalone.olean UndecidableStandalone.lean
-for m in Machine Additional Scope Transfer FO2Rank FO2Clock FO2Orders; do
+for m in Machine Additional Scope Transfer FO2Rank FO2Clock FO2Orders Report2003; do
   LEAN_PATH=out lean -o "out/$m.olean" "$m.lean"
 done
-LEAN_PATH=out leanchecker UndecidableStandalone Machine Additional Scope Transfer FO2Rank FO2Clock FO2Orders
+LEAN_PATH=out leanchecker UndecidableStandalone Machine Additional Scope Transfer FO2Rank FO2Clock FO2Orders Report2003
 echo "all modules built and replayed"

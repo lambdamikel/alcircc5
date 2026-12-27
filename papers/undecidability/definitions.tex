@@ -1,0 +1,161 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[margin=1.55cm,top=1.4cm,bottom=1.6cm]{geometry}
+\usepackage{amsmath,amssymb,array,booktabs,enumitem,xcolor,listings,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{RGB}{20,60,130}
+\setlist{nosep,leftmargin=1.2em}\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\newcommand{\DR}{\mathsf{DR}}\newcommand{\PO}{\mathsf{PO}}\newcommand{\PP}{\mathsf{PP}}\newcommand{\PPI}{\mathsf{PPI}}\newcommand{\EQ}{\mathsf{EQ}}
+\newcommand{\I}{\mathcal I}\newcommand{\inv}{\mathsf{inv}}\newcommand{\ALCI}{\mathcal{ALCI}_{\mathrm{RCC5}}}
+\lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true,numbers=left,numberstyle=\tiny\color{black!50},numbersep=5pt,
+ xleftmargin=1.9em,aboveskip=1pt,belowskip=1pt,breaklines=true,breakindent=2em,commentstyle=\color{black!55},morecomment=[l]{--},morecomment=[s]{/-}{-/},
+ literate={→}{{$\to$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {∧}{{$\land$}}1 {∨}{{$\lor$}}1 {¬}{{$\lnot$}}1 {∈}{{$\in$}}1 {α}{{$\alpha$}}1
+  {↔}{{$\leftrightarrow$}}1 {≤}{{$\le$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {…}{{$\dots$}}1}
+\newcommand{\lean}[2]{\lstinputlisting[firstline=#1,lastline=#2,firstnumber=#1]{lean/UndecidableStandalone.lean}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\head}[1]{\par\medskip{\color{ink}\hrule height 0.6pt}\smallskip{\bfseries\color{ink}#1}\par\smallskip}
+\newlength{\lw}\newlength{\rw}
+\newcommand{\two}[3][0.47]{\setlength{\lw}{#1\textwidth}\setlength{\rw}{0.985\textwidth}\addtolength{\rw}{-\lw}\vspace{-7pt}\noindent\begin{minipage}[t]{\lw}\vspace{0pt}\small #2\end{minipage}\hfill\begin{minipage}[t]{\rw}\vspace{0pt}#3\end{minipage}\par\smallskip}
+\newcommand{\diff}[1]{{\small\textbf{Difference.} #1\par}}
+\pagestyle{plain}
+\begin{document}
+{\Large\bfseries The definitions, side by side}\hfill{\small 27 December 2026}
+
+\smallskip
+{\small Left: M.~Wessel, \emph{Qualitative Spatial Reasoning with the $\mathcal{ALCI}_{\mathrm{RCC}}$ Family}, FBI-HH-M-324/03, 2002/2003 (\code{papers/report7.pdf}; printed page numbers).
+Right: the same notion in the undecidability proof, \code{lean/UndecidableStandalone.lean}, copied from the file with its line numbers.
+
+\textbf{What this is for.} Lean guarantees the proof. It cannot know whether these definitions describe the logic $\ALCI$. Only a reader can judge that, and this is all there is to read.
+As a cross-check, the report's Definitions 1, 3 and 4 were also typed into Lean as they are printed, except for one slip in the converse condition, see 3 (\code{lean/Report2003.lean}, lines 17--74). Lean has proved that they agree with the right-hand side. So it is enough to be convinced of \emph{one} of the two versions.\par}
+
+\head{1. The five relations and the composition table \normalfont\small(report p.\,11, 12, 14)}
+\two[0.56]{$N_R=\{\DR,\PO,\EQ,\PP,\PPI\}$, with $\inv(\PP)=\PPI$ and the other three their own converses.
+
+\medskip
+{\scriptsize\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l|lllll@{}}
+$\circ$ & DR(a,b) & PO(a,b) & EQ(a,b) & PPI(a,b) & PP(a,b)\\\hline
+DR(b,c) & $*$ & DR PO PPI & DR & DR PO PPI & DR\\
+PO(b,c) & DR PO PP & $*$ & PO & PO PPI & DR PO PP\\
+EQ(b,c) & DR & PO & EQ & PPI & PP\\
+PP(b,c) & DR PO PP & PO PP & PP & PO EQ PP PPI & PP\\
+PPI(b,c) & DR & DR PO PPI & PPI & PPI & $*$
+\end{tabular}}
+
+\medskip
+\textbf{How to compare.} In the report the first relation is the \emph{column}. In Lean it is the \emph{first} argument. So the column PP(a,b) is the group \code{pp, \dots}\ on the right.
+
+\medskip
+The order inside an entry has no meaning. Lean has compared all 25 entries (\code{table\_eq}).
+}{\lean{20}{20}\lean{26}{27}\lean{30}{48}}
+
+\head{2. Concepts \normalfont\small(Definition 1, p.\,11; Definition 2, p.\,15)}
+\two{``Every concept name $C\in N_C$ is a concept. If $R$ is a role from $N_R$, and $C$ and $D$ are concepts, then also $\neg C$, $C\sqcap D$, $C\sqcup D$, $\exists R.C$ and $\forall R.C$ are concepts.'' $\top$ and $\bot$ are abbreviations.
+``Each concept can be brought into NNF.''}{\lean{61}{69}}
+\diff{Names are numbers (a concept uses only finitely many), and negation stands only in front of names (\code{natom}), as in Definition 2. Proved harmless: a concept with full negation is satisfiable in the report's sense exactly if its NNF is satisfiable in the proof's sense (\code{satisfiable\_nnf}).}
+
+\head{3. Interpretations and frame conditions \normalfont\small(Definition 3, p.\,16--17)}
+\two{A non-empty set $\Delta^\I$, a subset $C^\I$ for every concept name, a relation $R^\I\subseteq\Delta^\I\times\Delta^\I$ for every role, such that
+\begin{enumerate}[label=(\alph*),leftmargin=1.7em]
+\item \emph{one cluster:} $\langle x,y\rangle\in\bigcup_{R\in N_R}R^\I$ for all $x,y$
+\item \emph{disjointness:} $R^\I\cap S^\I=\emptyset$ for $R\ne S$
+\item \emph{converse:} $R^\I=(S^\I)^{-1}$ for $R=\inv(S)$
+\item \emph{composition:} $S^\I\circ T^\I\subseteq R_1^\I\cup\dots\cup R_n^\I$ for every entry of the table
+\item \emph{strong $\EQ$:} $Id(\Delta^\I)=\EQ^\I$
+\end{enumerate}}{\lean{73}{76}\lean{93}{98}}
+\diff{Lean has one function \code{rho} instead of five relations: \code{rho x y} is \emph{the} relation from $x$ to $y$. A function always has a value, and only one. This is (a) and (b). \code{conv\_} is (c), \code{comp\_} is (d), \code{refl\_eq} and \code{eq\_id} together are (e). The domain is the part of a type $\alpha$ where \code{dom} holds.}
+{\small\textbf{Two remarks on the report.} (c) is printed as ``$R^\I=(\inv(S)^\I)^{-1}$ iff $R=\inv(S)$''. Taken literally this would make every relation symmetric, so we read it as above. And the report offers two semantics for $\EQ$. The proof uses the strong one. By the report's observation 6 (p.\,18) the strong semantics can be expressed in the weak one, with the axioms $A\sqsubseteq\forall\EQ.A$, so the undecidability holds for the weak one too. That last step is not checked in Lean.\par}
+
+\head{4. When a concept holds \normalfont\small(Definition 3, p.\,16)}
+\two{\vspace{-8pt}\begin{align*}
+(\neg C)^\I&=\Delta^\I\setminus C^\I\\[-1pt]
+(C\sqcap D)^\I&=C^\I\cap D^\I\qquad (C\sqcup D)^\I=C^\I\cup D^\I\\[-1pt]
+(\exists R.C)^\I&=\{i\mid\exists j\in C^\I:\langle i,j\rangle\in R^\I\}\\[-1pt]
+(\forall R.C)^\I&=\{i\mid\forall j:\langle i,j\rangle\in R^\I\to j\in C^\I\}
+\end{align*}\vspace{-14pt}
+
+\textbf{Difference.} None. \code{sat I x C} is $x\in C^\I$.}{\lean{80}{88}}
+
+\head{5. Satisfiable \normalfont\small(Definition 3, p.\,17; Definition 4, p.\,18; Section 5.2, p.\,48)}
+\two{``$\I$ is a model of a concept $C$ iff $C^\I\neq\emptyset$.'' Concept satisfiability is ``to check whether $C$ has a model''.
+
+\smallskip
+Section 5.2 asks about \emph{finite model reasoning}, a semantics in which concepts with only infinite models count as unsatisfiable. In Lean: some list contains the whole domain.}{\lean{102}{103}\lean{740}{742}}
+\diff{None. The model may be infinite, and its size is no issue: by L\"owenheim and Skolem a satisfiable concept always has a finite or countable model. Proved: \code{satisfiable\_iff} and \code{finSatisfiable\_iff}.}
+
+\head{6. The same with real sets \normalfont\small(not in the report; the composition table does not occur here)}
+\two{Take a family of non-empty, pairwise different sets, and give each pair the relation that it really has: equal, proper subset, proper superset, disjoint, and otherwise overlapping.
+
+\smallskip
+For every concept this gives the same notion of satisfiability (\code{satisfiable\_iff\_set}, line 732). So the table is not an extra assumption.}{\lean{508}{514}\lean{575}{579}}
+
+\head{7. The machines \normalfont\small(not in the report; two-counter machines, Minsky 1967)}
+\two{A program is a list of instructions, numbered from 0. \code{false} and \code{true} are the two counters.
+\begin{itemize}
+\item \code{inc r q}: add one to counter \code{r}, go to \code{q}.
+\item \code{dec r qz qn}: if counter \code{r} is zero, go to \code{qz}. Otherwise subtract one and go to \code{qn}.
+\end{itemize}
+The run starts at instruction 0 with both counters 0. The machine \emph{halts} if the instruction number leaves the list.
+
+\smallskip
+That no program can decide halting for these machines is \emph{cited}. It is not proved in Lean.}{\lean{795}{817}}
+
+\head{8. What is proved \normalfont\small(\code{enc} is the concept on the next page)}
+\two{For every program $M$:
+\begin{itemize}
+\item \code{enc .bot M} is satisfiable exactly if $M$ does not halt, also with real sets;
+\item \code{enc .top M} has a finite model exactly if $M$ halts.
+\end{itemize}
+\code{enc} is an ordinary function that Lean can execute, so the concept is computed from the program. A decision procedure for $\ALCI$ would therefore decide halting.}{\lean{2209}{2209}\lean{2217}{2217}\lean{2230}{2230}
+
+\smallskip{\small In the report's own terms (\code{lean/Report2003.lean}):}
+\lstinputlisting[firstline=249,lastline=250,firstnumber=249]{lean/Report2003.lean}
+\lstinputlisting[firstline=253,lastline=254,firstnumber=253]{lean/Report2003.lean}}
+{\small The axioms behind these theorems are Lean's three standard ones (\code{propext}, \code{Classical.choice}, \code{Quot.sound}). Astra~6.3 (OpenAI) has read the definitions and rebuilt the files, except \code{Report2003.lean}, which is new. No human expert has reviewed them yet.\par}
+\clearpage
+\head{9. The concept \normalfont\small(not in the report; left: the paper, Section 2)}
+\two[0.41]{\textbf{Names.} For each of the three rulers $a=0,1,2$ (two counters and the clock): $C^a_i$ ring of colour $i$, $U^a_i$ sticker of colour $i$, $B^a$ innermost ring, $T^a$ last ring. $Q_q$ for the instructions. The numbers $40a+i$ etc.\ never coincide.
+
+\smallskip
+\code{allB n f} is $f(0)\sqcap\dots\sqcap f(n-1)$, and \code{imp p c} is $\neg p\sqcup c$, that is, $p\to c$.
+
+\smallskip
+\textbf{Everywhere.} \code{ev c} is $c\sqcap\forall\DR.c\sqcap\forall\PO.c\sqcap\forall\PP.c\sqcap\forall\PPI.c$. This is $\forall R_*.c$ with the universal role of the report (observation 7, p.\,18, and Fact~2, p.\,20: internalization). $\forall\EQ.c$ is $c$ itself.
+
+\medskip
+\textbf{Rings} (\code{chainAx}), in this order:\\[2pt]
+\begin{tabular}{@{}l@{\ \ }l@{}}
+(C1) & $C_i\to\forall\DR.\neg C_j$\\
+(C2) & $C_i\to\neg C_j$ for $j\neq i$\\
+(C3) & $C_i\to\forall\PO.\neg C_j$ for $j\neq i\pm1$\\
+(C4) & $C_i\to T\sqcup\exists\PO.C_{i+1}$
+\end{tabular}
+
+\medskip
+\textbf{Innermost and last ring} (\code{botAx}, \code{topAx}):\\[2pt]
+\begin{tabular}{@{}l@{\ \ }l@{}}
+(B) & $B\to C_0\sqcap\forall\PPI.\neg C_j\sqcap\forall\PO.\neg C_4$\\
+(Top) & $T\to C_0\sqcap\forall\PP.\neg C_j\sqcap\forall\PO.\neg C_1$
+\end{tabular}
+
+\medskip
+\textbf{Stickers} (\code{posAx}), in this order:\\[2pt]
+\begin{tabular}{@{}l@{\ \ }l@{}}
+(U1) & $U_i\to\exists\PO.C_i$\\
+(U2) & $U_i\to\forall\PO.\neg C_j$ for $j\neq i$\\
+(U3) & $U_i\to\forall\PPI.\neg C_j$\\
+(U4) & $U_i\to\forall\PO.\neg T$
+\end{tabular}
+
+\medskip
+\textbf{Halting} (\code{stC}). An instruction number outside the program gets $h$ in place of a name: $\bot$ forbids halting, $\top$ allows it.
+
+\medskip
+\textbf{One step} (\code{next}, \code{trans}, \code{stateAx}). A sticker with the name $Q_q$ and the colours $i,j,k$ overlaps one with the next instruction and the next colours. For \code{inc 0 q'}:
+\[Q_q\sqcap U^0_i\sqcap U^1_j\sqcap U^2_k\to\exists\PO.(Q_{q'}\sqcap U^0_{i+1}\sqcap U^1_j\sqcap U^2_{k+1})\]
+For \code{dec} there are two cases, ``it is zero'', $\exists\PO.B$, or ``subtract one''. The colour $i-1$ is written \code{i + 4}, which is the same modulo 5. The clock $k$ always goes up by one.
+
+\medskip
+\textbf{Start} (\code{start}). Instruction 0, colour 0 on every ruler, across the border of every innermost ring.}{\lean{822}{826}\lean{829}{831}\lean{833}{833}\lean{836}{837}\lean{839}{839}\smallskip\lean{841}{845}\smallskip\lean{847}{849}\smallskip\lean{851}{853}\smallskip\lean{855}{858}\smallskip\lean{861}{862}\smallskip\lean{865}{867}\smallskip\lean{869}{877}\smallskip\lean{879}{881}\smallskip\lean{884}{887}\smallskip\lean{889}{890}\smallskip\lean{894}{894}}
+
+\end{document}
