@@ -47,8 +47,8 @@
   Concrete vs.\ Abstract Semantics and the Coincidence Obstruction}
 
 \author{Claude (Anthropic) and Michael Wessel\thanks{%
-  Michael Wessel introduced the $\ALCIRCC{}$ family and identified the
-  coincidence obstruction in~\cite{Wessel2003,Wessel2001}.
+  Michael Wessel introduced the $\ALCIRCC{}$ family~\cite{Wessel2002,Wessel2003} and identified the
+  coincidence obstruction~\cite{Wessel2003}.
   Claude performed the comparative analysis and wrote this report.
   Contact: miacwess@gmail.com.}}
 
@@ -59,7 +59,7 @@
 \begin{center}\fbox{\parbox{0.92\textwidth}{\small \textbf{Erratum (26 December 2026): the main claim of this note is wrong.} $\ALCIRCC{8}$ \emph{is} undecidable, and Lutz and Wolter proved it in 2006. Their Corollary~6 covers the
 class $\RS$ of \emph{all} structures that satisfy the RCC8 composition table, which is the semantics of $\ALCIRCC{8}$. The part of their proof that leads from a model to a tiling (their Lemma~8) uses the composition
 table only, not the geometry of $\reals^n$. The theorem quoted in Section~\ref{sec:grid} leaves this class out; Proposition~\ref{prop:nontransfer}, the remarks after it and the conclusions about the
-status of $\ALCIRCC{8}$ are therefore false. $\ALCIRCC{5}$ is undecidable as well (\texttt{papers/undecidability/} in the repository). The text below is left as it was; see \texttt{ERRATA.md}, E6.}}\end{center}
+status of $\ALCIRCC{8}$ are therefore false. $\ALCIRCC{5}$ is undecidable as well (\texttt{papers/undecidability/} in the repository). The text below is left as it was; see \texttt{ERRATA.md}, E6. \emph{Added 27 December 2026:} the account of who published what, and when, in Sections~3 and~\ref{sec:priority} was wrong too and has been corrected (\texttt{ERRATA.md}, E9).}}\end{center}
 
 \begin{abstract}
 Lutz and Wolter~\cite{LutzWolter2006} proved that the modal logic $\LRCC{8}$
@@ -80,7 +80,7 @@ The analysis reveals that Wessel's 2002/2003 technical report independently
 developed the RCC8 description-logic analogues of these ingredients---the
 even-odd chain for functional successors, an explicit two-dimensional
 TPP/NTPP grid, and the identification of the coincidence gap as the decisive
-obstacle---three to four years before the Lutz--Wolter LMCS publication, and
+obstacle---before the first version of the Lutz--Wolter paper (2004), and
 was the first to identify that obstruction in this setting.  Lutz and Wolter
 close the gap by a \emph{different}, topologically grounded construction---a
 linearized enumeration of tile positions in the Marx--Reynolds lineage they
@@ -93,7 +93,7 @@ The decidability of $\ALCIRCC{8}$ remains open.
 %% ====================================================================
 
 The description logics $\ALCIRCC{5}$ and $\ALCIRCC{8}$ were introduced by
-Wessel~\cite{Wessel2001,Wessel2003} as extensions of $\ALCI$ with spatially
+Wessel~\cite{Wessel2002,Wessel2003} as extensions of $\ALCI$ with spatially
 interpreted roles.  In these logics, every pair of domain elements is related
 by exactly one RCC base relation, the role box is fixed by the RCC composition
 table, and the identity relation is the only reflexive role (strong EQ
@@ -273,12 +273,12 @@ $\mathit{even}$/$\mathit{odd}$.
 
 Lutz and Wolter credit this technique to Marx and Reynolds~\cite{MarxReynolds1999}
 and Reynolds and Zakharyaschev~\cite{ReynoldsZakharyaschev2001}, where it
-originates.  They do not mention Wessel's even-odd chain in that connection,
-although they cite his 2001 workshop paper~\cite{Wessel2001}, in which it first
-appears, elsewhere in their paper.
+originates.  They do not mention Wessel's even-odd chain, which had been published
+in his DL Workshop 2002 paper~\cite{Wessel2002}.  They cite only his 2001 workshop
+paper~\cite{Wessel2001}, which does not contain it.
 
 \begin{remark}
-  Wessel's even-odd chain appears in his DL Workshop 2001 paper~\cite{Wessel2001}
+  Wessel's even-odd chain appears in his DL Workshop 2002 paper~\cite{Wessel2002}
   and is developed more fully in the 2002/2003 technical
   report~\cite{Wessel2003}.  The technique of distinguishing $TPP$ from $NTPP$
   to obtain functional successors in an RCC8 logic is independently present in
@@ -287,7 +287,8 @@ appears, elsewhere in their paper.
   that Wessel adapts (\cite{Wessel2003}, \S4.4.2).  Wessel's contribution is the
   \emph{application to RCC8 description logics}: exploiting the $TPP/NTPP$
   role-versus-transitive-orbit separation to carry those PDL-style constructions
-  into a spatial DL, three to four years before Lutz--Wolter.
+  into a spatial DL, two years before the first version of the Lutz--Wolter
+  paper (2004).
 \end{remark}
 
 %% ====================================================================
@@ -615,8 +616,8 @@ needed to keep distinct grid cells distinct.
 
 Lutz and Wolter~\cite{LutzWolter2006} cite one paper by
 Wessel---\cite{Wessel2001}, the DL Workshop 2001 paper.  They do \emph{not}
-cite the 2002/2003 technical report~\cite{Wessel2003}, which contains the
-more developed results.  Their characterization of Wessel's work is:
+cite the DL Workshop 2002 paper~\cite{Wessel2002} or the 2002/2003 technical
+report~\cite{Wessel2003}, which contain the results on the RCC logics.  Their characterization of Wessel's work is:
 
 \begin{quote}
   ``We should note that modal logics based on the Egenhofer-Franzosa
@@ -634,11 +635,12 @@ This characterization is incomplete in several respects:
     The cited paper~\cite{Wessel2001} already contains undecidability results
     for a closely related family, $\mathcal{ALC}_{\mathcal{RA}^\ominus}$ (ALC
     with role axioms in the non-disjoint-roles variant, via reduction from
-    non-empty CFG intersection), though not for the RCC8-based logics
-    themselves.  The uncited technical
-    report~\cite{Wessel2003} goes significantly further, for exactly those
-    logics: it proves
-    decidability of $\ALCIRCC{1}$, $\ALCIRCC{2}$, and $\ALCIRCC{3}$;
+    non-empty CFG intersection), though not for the RCC-based logics
+    themselves.  The uncited work goes further, for exactly those
+    logics: the DL 2002 paper~\cite{Wessel2002} shows
+    decidability of $\ALCIRCC{1}$, $\ALCIRCC{2}$, and $\ALCIRCC{3}$ and has the
+    even-odd chain and the binary counter for $\ALCIRCC{8}$; the technical
+    report~\cite{Wessel2003} also
     establishes $\PSPACE$-hardness of $\ALCIRCC{5}$ and $\EXPTIME$-hardness
     of $\ALCIRCC{8}$; gives a complete axiomatization in hybrid modal logic;
     and identifies the coincidence obstruction with explicit constructions.
@@ -646,13 +648,13 @@ This characterization is incomplete in several respects:
   \item \textbf{The even-odd chain:}
     Lutz and Wolter's successor construction (using alternating markers along
     a $tpp$-chain to simulate a functional successor) is essentially the same
-    as Wessel's even-odd chain~\cite{Wessel2003}.  Lutz and Wolter credit it
+    as Wessel's even-odd chain~\cite{Wessel2002,Wessel2003}.  Lutz and Wolter credit it
     to Marx--Reynolds~\cite{MarxReynolds1999} and
     Reynolds--Zakharyaschev~\cite{ReynoldsZakharyaschev2001}, who used similar
     techniques in temporal logic, and crediting a technique to its origin is
     standard.  What goes unmentioned is its earlier application to RCC8
-    description logics---three to four years before Lutz--Wolter, in the 2001
-    paper they cite and in the report.
+    description logics, in the DL 2002 paper (two years before the first version
+    of theirs) and in the report.
 
   \item \textbf{The grid construction and coincidence obstruction:}
     Wessel's Figure~10~\cite{Wessel2003} constructs explicit $n \times n$
@@ -697,9 +699,10 @@ This characterization is incomplete in several respects:
   \end{tabular}
 
   \smallskip
-  {\footnotesize $^\dagger$~Shared technique; both trace it to
-  Marx--Reynolds~\cite{MarxReynolds1999} (compass/temporal logics) and to PDL
-  counter encodings, not to each other.}
+  {\footnotesize $^\dagger$~Related techniques. Lutz and Wolter credit
+  Marx--Reynolds~\cite{MarxReynolds1999} (compass/temporal logics); Wessel's
+  work follows PDL counter encodings. The first two rows are also in the DL~2002
+  paper~\cite{Wessel2002}.}
 \end{table}
 
 We emphasize that the Lutz--Wolter contribution is genuine: showing that the
@@ -834,6 +837,11 @@ M.~Wessel.
 \newblock Obstacles on the way to qualitative spatial reasoning with
   description logics: Some undecidability results.
 \newblock In \emph{Proc.\ DL Workshop 2001}, CEUR-WS \#49, pp.~96--105, 2001.
+
+\bibitem{Wessel2002}
+M.~Wessel.
+\newblock On spatial reasoning with description logics -- position paper.
+\newblock In \emph{Proc.\ DL Workshop 2002}, CEUR-WS \#53, pp.~156--163, 2002.
 
 \bibitem{Wessel2003}
 M.~Wessel.

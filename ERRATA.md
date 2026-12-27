@@ -9,6 +9,31 @@ slides, the explainers, the approach pages) are corrected in place.
 
 ---
 
+## 2026-12-27
+
+### E9. "The even-odd chain first appears in the DL 2001 paper, which Lutz and Wolter cite", and "three to four years before Lutz and Wolter" — false; it is the DL 2002 paper, and it was two years
+
+*Found when Michael Wessel asked how the grid encoding of Lutz and Wolter is related to the one in his report. He remembered the right paper.*
+
+**What we said.** The note `papers/LRCC8_vs_ALCIRCC8.tex` said that the chain of `even` and `odd` regions, which tells direct from indirect successors in RCC8, first
+appears in Wessel's paper at the Description Logic workshop of 2001. Lutz and Wolter cite that paper, so the note made it look as if they had passed over something in a paper
+they cite. The note and the overview also said that Wessel's work was "three to four years" earlier.
+
+**What is true.** The DL 2001 paper does not contain the chain. The DL 2002 paper ("On Spatial Reasoning with Description Logics", April 2002) contains it, together with the binary counter and
+the decidability of ALCI_RCC1, ALCI_RCC2 and ALCI_RCC3. The report of 2003 adds the lower bounds, the grid and the coincidence obstruction. The first version of the Lutz–Wolter paper is from 2004 (AiML 2004), and the
+journal version is from 2006. Neither version cites the paper of 2002 or the report of 2003. Their proof takes a different route and does not depend on that work.
+
+**Where it stood.**
+
+| place | state |
+|---|---|
+| `papers/LRCC8_vs_ALCIRCC8.tex` | corrected (its main claim was already withdrawn, see E6) |
+| `papers/overview_arxiv.tex` | corrected; the paragraph on priority now names the paper of 2002 |
+| `papers/dl2026_abstract_ALCIRCC5.tex` ("three to four years") | **not corrected** — a frozen submission |
+| `CONVERSATION.md` (14 September 2026, addendum 3) | history; corrected by the entry of 27 December 2026 |
+
+---
+
 ## 2026-12-26
 
 ### E6. "The decidability of ALCI_RCC8 remains open" and "the undecidability of L_RCC8 does not transfer to ALCI_RCC8" — false; ALCI_RCC8 was shown undecidable in 2006

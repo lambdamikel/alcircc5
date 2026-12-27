@@ -9174,3 +9174,13 @@ concepts as 'bit labels'? That would be no-go I assume." And how does the encodi
   "entirely lacks" the distinction. It does not: on the new chain the direct successor overlaps (`PO`) and all indirect ones contain (`PP`). Between two configurations the distinction is not needed, because nothing is passed on.
 - **The texts.** The explainer now begins with the idea in pictures, and the paper, the overview (Section 6.4), the slides, the README and `WHY_ITS_HARD.md` do the same. The drawings are shared, and a small program (`wp141`) checks that they
   show the relations they claim. The proof and the Lean files are unchanged.
+
+### The same day: what Lutz and Wolter proved, and who published the chain
+
+Michael asked whether Lutz and Wolter really settled ALCI_RCC8 for abstract models, and whether their encoding is related to the one in his report.
+
+- **Abstract models.** Yes. Their Corollary 6 names the class of all structures that satisfy the composition table, and the step from a model to a tiling uses nothing but that table and equality as identity. For RCC5
+  they need structures in which any two or three regions have a smallest region that covers them, and they left the abstract case open.
+- **The encoding.** The chain is the same trick as Wessel's, with alternating marks so that the direct successor is `TPP` and all others are `NTPP`. The grid is not the same. In the report each step to the right or up is a `TPP` step, and the two ways around a
+  square have to meet. Lutz and Wolter put all fields on one chain, numbered along the diagonals, so that "up" is "right" and then one further. That idea is from Marx and Reynolds (1999).
+- **A correction (`ERRATA.md`, E9).** An older note of ours had placed the chain in the DL 2001 paper. Michael remembered that it is in the DL 2002 paper, and it is. The overview now names that paper, its results and the dates.
