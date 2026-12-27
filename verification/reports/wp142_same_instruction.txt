@@ -1,0 +1,9 @@
+PASS A1 no clock, halting allowed: 14 regions, no axiom violated
+PASS A2 no clock, halting forbidden: no axiom violated
+PASS B  control, second region missing: the step fails
+PASS C  with the clock: the step back to the first region fails
+PASS D1 region 2 overlaps 3 and is disjoint from 8
+PASS D2 c_5 contains region 2 and is disjoint from region 8
+PASS D3 within reach the colour asked for occurs once (numbers 0 to 39, three moves)
+PASS D4 at zero nothing within reach has the previous colour
+ALL PASS

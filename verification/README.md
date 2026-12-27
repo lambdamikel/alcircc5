@@ -286,6 +286,14 @@ reach and that four do not. It checks pictures, not the proof.
 - **Run:** `python3 wp141_encoding_drawings.py` (under a second)
 - **Report:** [`reports/wp141_encoding_drawings.txt`](reports/wp141_encoding_drawings.txt)
 
+### `python/wp142_same_instruction.py` — the same instruction, many times (2026-12-27)
+
+- **Claim:** Section 3.7 of the explainer. Two visits to an instruction with the same numbers may share one region. Without the clock this gives a finite model with 14 regions for a machine that never halts, so the theorem about finite models needs the clock. Two visits with different numbers cannot exchange their successors.
+- **Method:** real sets; every axiom is evaluated at every region; one control with a missing region and one with the clock.
+- **Result:** all checks pass.
+- **Run:** `python3 wp142_same_instruction.py` (under a second)
+- **Report:** [`reports/wp142_same_instruction.txt`](reports/wp142_same_instruction.txt)
+
 ## Reproducing the reports
 
 ```
@@ -302,6 +310,7 @@ python3 wp137_poset_bridge_probe.py > ../reports/wp137_poset_bridge_probe.txt   
 python3 wp138_tableau_nested_witnesses.py > ../reports/wp138_tableau_nested_witnesses.txt # 1-4 min; 14/14
 python3 wp139_midelora_reference.py > ../reports/wp139_midelora_reference.txt             # 3-5 min; 33/33
 python3 wp141_encoding_drawings.py > ../reports/wp141_encoding_drawings.txt
+python3 wp142_same_instruction.py > ../reports/wp142_same_instruction.txt
 ```
 
 Each script exits with code `0` on PASS and `1` on any mismatch / counterexample. The four round-2-era reports all end with `VERDICT: PASS`; the four July-2026 reports (WP14–WP17) all end with their `OVERALL: PASS` lines (for WP15, PASS means *the defect and its repair map are confirmed* — it is an attack harness).

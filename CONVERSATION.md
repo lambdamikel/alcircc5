@@ -9195,3 +9195,9 @@ another two-variable logic undecidable with the idea on which our proof rests: e
 
 Michael also asked how the machine "navigates to arbitrary cells by address", and whether the model is "just copying from the program and 'unfolding into a run'". It has no addresses: a machine with two counters only adds one, subtracts one and tests for zero, and that is
 enough. The names of the instructions are indeed copied from one configuration to the next. The counters are not, because no finite set of names could do it; there the geometry decides. Both answers are now in the explainer (Section "Questions one should ask").
+
+### 27 December 2026: "how do you distinguish first from second from further incarnations of this instruction in the run?"
+
+Michael's question about the name `Q_q` of the current instruction. The concept does not distinguish them, and it need not: all visits carry the same name, and the place of the region on the rulers says with which numbers the machine is there. Two visits with the same
+numbers are the same situation and may even share one region. Only the theorem about finite models has to keep them apart, and that is what the third ruler, the clock, is for: without it, a machine that adds one and subtracts one forever would have a finite model with 14 regions
+(`wp142`). The explainer has a new Section 3.7 with a picture, the exact argument in Section 7, and a short answer among the questions in Section 9; it now has 15 pages. On the same day the Lean proof alone was published in a small repository of its own, `lambdamikel/alci-rcc5-undecidable`.

@@ -15,7 +15,7 @@ Cohn's, from 1993. This repository contains the answer, and the record of how AI
 >
 > | | Paper | Explained | Lean |
 > |---|---|---|---|
-> | [**Part 1.** The full logic is undecidable](#part-1--the-full-logic-is-undecidable) | [8 pages](papers/undecidability/undecidability.pdf) | [with pictures, 13 pages](papers/why_full_logic_undecidable.pdf) | [`Undecidable.lean`](formal/Undecidable.lean) |
+> | [**Part 1.** The full logic is undecidable](#part-1--the-full-logic-is-undecidable) | [8 pages](papers/undecidability/undecidability.pdf) | [with pictures, 15 pages](papers/why_full_logic_undecidable.pdf) | [`Undecidable.lean`](formal/Undecidable.lean) |
 > | [**Part 2.** The decided fragments](#part-2--the-decided-fragments) | [24 pages](papers/pofree_fragment_arxiv.pdf) | [20 pages](papers/why_po_free_decidable.pdf) | [`POFreeLift.lean`](formal/POFreeLift.lean) |
 > | [**Part 3.** How it was found, by whom, and what we learned](#part-3--how-it-was-found-by-whom-and-what-we-learned) | [overview, 80 pages](papers/overview_arxiv.pdf) | [in plain language](WHY_ITS_HARD.md) · [slides](papers/talk_ALCIRCC5.pdf) | [`LEAN.md`](LEAN.md) |
 >
@@ -331,7 +331,7 @@ python3 gis_taxonomy.py              # the GIS example
 | [`papers/`](papers/README.md) | the papers and explainers named above, all older manuscripts, and the reviews. [Its index](papers/README.md) says which are current. The older ones are left as they were written; where they call the full logic open or decidable, they are out of date |
 | [`formal/`](formal/) · [`LEAN.md`](LEAN.md) | the Lean files, and their history |
 | [`src/`](src/) | the reasoners |
-| [`verification/python/`](verification/python/) | about 100 small programs (`wp7` to `wp141` and a few older ones) that test single claims |
+| [`verification/python/`](verification/python/) | about 100 small programs (`wp7` to `wp142` and a few older ones) that test single claims |
 | [`approaches/`](approaches/README.md) | one page per approach |
 | [`CONVERSATION.md`](CONVERSATION.md) | the log |
 | [`ERRATA.md`](ERRATA.md) | corrections of published statements |

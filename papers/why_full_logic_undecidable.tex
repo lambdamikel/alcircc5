@@ -108,7 +108,7 @@ attempts of that kind failed. A path has no such corner. What we need instead is
 \item a way to add exactly one,
 \item a way to subtract exactly one,
 \item a test for zero, and
-\item a note of the current instruction. This one is easy: one name $Q_q$ for each instruction $q$.
+\item a note of the current instruction. This one is easy: one name $Q_q$ for each instruction $q$. (The same instruction is usually carried out many times. Why one name is enough for all these visits is explained in Section~\ref{sec:again}.)
 \end{enumerate}
 And all this has to be said by \emph{one finite concept} with finitely many names.
 
@@ -242,6 +242,87 @@ its counters are. An arrow is one instruction. Consecutive boxes overlap. In the
 build in Section~\ref{sec:back} a third coordinate, the step number, keeps them apart.}
 \label{fig:plane}
 \end{figure}
+
+\subsection{The same instruction, many times}\label{sec:again}
+
+A run usually carries out the same instruction many times. But there is only one name $Q_1$ for instruction~1. How does the concept tell the
+first visit to instruction~1 from the second one, or from the thousandth?
+
+\textbf{It does not, and it need not.} The name $Q_1$ does not mean ``this is \emph{the} place of instruction~1''. It means ``\emph{here} the machine
+is at instruction~1''. Each visit is shown by a sticker, and all these stickers carry the same name. Think of a diary. The words ``went
+shopping'' can stand on many pages. They say what was done, and the page says when. The machine itself does not know either how often
+it has been at instruction~1. What it does next depends only on the instruction and on the two numbers.
+
+\textbf{The example has such a case already.} It visits instruction~1 twice, with the stickers $z_1$ and $z_3$ in Figure~\ref{fig:plane}. Both follow the
+same rule: ``overlap a sticker with the name $Q_2$, with \emph{my own} colour on ruler~0 and with the \emph{next} colour on ruler~1''. The words ``my own'' and ``next'' are
+read from the sticker to which the rule is applied. So the same rule gives two different results (ruler~0 is always named first):
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccll@{}}
+\toprule
+visit & numbers & colours & asks for an overlapping sticker with & and gets\\\midrule
+first, $z_1$ & 1, 0 & 1, 0 & the name $Q_2$ and the colours 1, 1 & $z_2$, numbers 1, 1\\
+second, $z_3$ & 0, 1 & 0, 1 & the name $Q_2$ and the colours 0, 2 & $z_4$, numbers 0, 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The hardest case: the colours are the same too.} The shortest program that runs forever is $0\colon\mathtt{inc}\;0\;0$, ``add one and do it again''. It has a single
+instruction, so \emph{all} stickers carry the name $Q_0$. After $k$ steps counter~0 is $k$. (Counter~1 stays at zero, and we leave it out.) Compare
+the visits at the numbers 2 and 7 (Figure~\ref{fig:again}). They have the same name and the same colour, and they ask for exactly the same thing: a sticker with the name
+$Q_0$ and colour~3. No label tells them apart. \emph{Their places do.} The sticker at 2 can only be answered by the sticker at 3, and the one at 7 only by the one at 8.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1.12cm,y=1cm,font=\small]
+ \draw[black!70,thick] (-0.5,0)--(11.5,0);
+ \foreach \n in {0,...,11}{\pgfmathtruncatemacro{\c}{mod(\n,5)}
+  \draw[black!80,thick] (\n,0.12)--(\n,-0.12); \node at (\n,-0.42) {\textbf{\n}}; \node[black!75] at (\n,-0.88) {\c};}
+ \node[anchor=east] at (-0.6,-0.42) {number}; \node[anchor=east] at (-0.6,-0.88) {colour}; \node at (11.85,0) {$\cdots$};
+ \foreach \n in {3,8}{\draw[encB,very thick,dashed,fill=encB,fill opacity=0.15] (\n,0.47) ellipse (0.62 and 0.3);}
+ \foreach \n in {2,7}{\draw[encA,very thick,fill=encA,fill opacity=0.22] (\n,0.47) ellipse (0.62 and 0.3);
+  \draw[-{Stealth[length=5pt]},thick] (\n,0.86) to[out=60,in=120] (\n+1,0.86);}
+ \node[encA] at (1.85,0.47) {$Q_0$}; \node at (3.12,0.47) {$Q_0$}; \node[encA] at (6.85,0.47) {$Q_0$}; \node at (8.12,0.47) {$Q_0$};
+ \node at (2.5,1.6) {asks for $Q_0$, colour 3}; \node at (7.5,1.6) {asks for $Q_0$, colour 3};
+ \draw[black!85,thick] (-0.2,-1.3)--(-0.2,-1.45)--(5.2,-1.45)--(5.2,-1.3); \node at (2.5,-1.72) {within reach of the sticker at 2};
+ \draw[black!85,thick] (3.8,-2.1)--(3.8,-2.25)--(10.2,-2.25)--(10.2,-2.1); \node at (7,-2.52) {within reach of the sticker at 7};
+\end{tikzpicture}
+\caption{Two visits to the same instruction, with the same colour. Solid: the stickers at 2 and 7. Dashed: their successors. The two solid stickers carry the same labels and ask
+for the same thing. But within reach of 2 only the number 3 has colour~3, and within reach of 7 only the number 8. The sticker at 8 is no answer
+for the one at 2: the ring $c_5$ contains the sticker at 2 and is disjoint from the sticker at 8, so these two cannot overlap.}
+\label{fig:again}
+\end{figure}
+
+\textbf{Can the run ever jump into another visit?} Let $z$ be a sticker of the run, and let $w$ be any sticker with the name that $z$ asks for. It may belong to an
+earlier visit, to a later one, or to no visit at all. There are only two cases.
+\begin{itemize}
+\item \emph{$w$ has other numbers than the next configuration.} Then on one of the rulers $w$ lies at a wrong mark. Either its colour there is wrong. Or the colour is right, but then $w$ is at least five marks
+away from the correct place and so at least four marks away from $z$, and it cannot overlap $z$. In both cases $w$ is not an answer.
+\item \emph{$w$ has exactly the numbers of the next configuration.} Then $w$ has the right instruction and the right numbers. It \emph{is} the next configuration, and it does not matter
+who else uses it.
+\end{itemize}
+This holds for \texttt{inc}, for \texttt{dec} with subtraction, and for \texttt{dec} at zero, because no number moves by more than one.
+
+\textbf{What if the machine comes back to the same configuration?} Take the program
+\begin{center}\begin{tabular}{@{}rl@{}}
+0: & $\mathtt{inc}\;0\;1$\\
+1: & $\mathtt{dec}\;0\;0\;0$
+\end{tabular}\end{center}
+It adds one, subtracts one, and so on without end. Its run is $(0;0,0),\ (1;1,0),\ (0;0,0),\ (1;1,0),\ \dots$ The first visit to instruction~0 and the second
+one agree in everything, also in the numbers. With the two rulers alone, a model may use \emph{the same} sticker for both. Then two stickers are enough: one at 0 with the name $Q_0$, and
+one at 1 with the name $Q_1$. They overlap, and each of them is the successor of the other.
+
+Is this circle a mistake? No. Every sticker gets what it asks for, and what the circle says is true: this machine runs forever. A machine that returns to a configuration does the same
+again and again from then on. The theorem about arbitrary models only asks \emph{whether} the machine runs forever, and not how many different regions the run uses.
+
+\textbf{Where the visits have to be kept apart.} The theorem about \emph{finite} models says that the second concept has a finite model exactly if the machine \emph{halts}. Here the circle would do
+harm. The machine above never halts, but the circle, with two short rulers of six rings each, would be a finite model with only 14 regions. This is what the \textbf{third ruler} is for. It is a clock. Every step, whatever the
+instruction is, asks for the \emph{next} colour on this ruler. So the sticker of step $k$ lies at mark $k$ of the clock, and every visit gets a place of its own, even if the instruction and both counters agree.
+A run without end then needs infinitely many stickers, and there is no finite model.
+
+\textbf{Superfluous stickers.} A model may also contain stickers with the name $Q_1$ that have nothing to do with the run. The concept does not even forbid that a sticker carries two instruction names.
+None of this does harm. The proof starts at the first sticker, goes to a sticker that answers its request, then to one that answers the request of that one, and so on. This path is the run. It does not matter
+what else the model contains.
 
 \section{The ruler, exactly}\label{sec:ruler}
 
@@ -402,6 +483,16 @@ $z_4$ & $Q_2$ & 0, 2 & $\mathtt{dec}\;0\;3\;1$ & state 3, which does not exist (
 \end{center}
 After $z_4$ the machine halts. The concept forbids that, so for this program it has no model.
 
+\textbf{The run cannot get mixed up.} In this table the state $Q_1$ occurs twice, and so does $Q_2$. Section~\ref{sec:again} explains in pictures why this does no harm. Here is the exact argument. Let $(q_k;m_k,n_k)$ be the configuration after $k$
+steps. We claim: in every model of the concept, and for every $k$, there is a region $w_k$ with the name $Q_{q_k}$, at position $m_k$ on ruler~0 and $n_k$ on ruler~1.
+\begin{itemize}
+\item \emph{Start.} $w_0$ is the region that satisfies the concept. It has the name $Q_0$ and overlaps the bottoms of both rulers.
+\item \emph{Step.} Suppose we have $w_k$. The rule for the instruction $q_k$ and for the two colours of $w_k$ applies to it, since the rules are required everywhere. It gives a region that overlaps $w_k$. By Section~\ref{sec:step} this region is
+at the positions $m_{k+1}$ and $n_{k+1}$, and it carries the name of the next instruction. Call it $w_{k+1}$. (If $q_{k+1}$ were not in the program, there would be no such region, because the halting state is forbidden. So this never happens, and the machine runs forever.)
+\end{itemize}
+The step looks at $w_k$ and at nothing else. It does not use how often the instruction $q_k$ has occurred before, or which other regions carry the same name. It does not claim either that $w_{k+1}$ is different from
+$w_0,\dots,w_k$. With the clock this can be added: then $w_k$ is at position $k$ on ruler~2, so all these regions are different.
+
 In the April picture a counter was \emph{written along} its chain, and a configuration was a pair of places, one on each chain. Then
 the two places have to know about each other, and there is no way to arrange this. Here the configuration is a third thing. It carries
 both numbers with it, like a point in the plane, which has two coordinates although the axes know nothing of each other
@@ -460,7 +551,7 @@ and let step $k$, with counters $m$ and $n$, be the box $z_m\times z_n\times z_k
 All conditions can now be checked one after the other. They are statements about sets, so the composition table holds by itself. You can
 let a computer check the first ruler:
 
-{\small\begin{verbatim}
+\begin{minipage}{\textwidth}\small\begin{verbatim}
 def rel(x, y):
     if x == y: return "EQ"
     if x < y:  return "PP"
@@ -474,7 +565,8 @@ for k in range(12):
                                    else "PP" if k<l else "PPI")
         assert rel(z(k), c(l)) == ("DR" if l<k else "PO" if l==k else "PP")
         assert (rel(z(k), z(l)) == "PO") == (abs(k-l) == 1)
-\end{verbatim}}
+\end{verbatim}
+\end{minipage}\vspace{0.6em}
 
 \textbf{Finite models.} Give each ruler a last region $T$, which contains or overlaps everything on the ruler and need not have a
 successor, and allow the halting state. A run that halts needs only finitely many positions, so it fits. A run that does not halt has a step
@@ -504,6 +596,9 @@ stickers are at most three places apart. From 2 the next sticker can be at 3, bu
 
 \textbf{``How does the machine reach a memory cell by its address?''} It has no addresses. It can add one, subtract one and test for zero. That is enough (Minsky), because a whole memory can be packed into the size of the
 numbers. To read something, the machine counts down. That is very slow, but it never has to reach the same place along two different paths, as a grid would require.
+
+\textbf{``How does the concept tell the first visit to an instruction from the second one?''} It does not. All visits carry the same name $Q_q$. The place of the region on the rulers says with which numbers the machine is there.
+If the instruction and all numbers agree, the machine is in the same situation and goes on in the same way. Only the theorem about finite models has to keep such visits apart, and the clock does that. Section~\ref{sec:again} has the details and a picture.
 
 \textbf{``Why does blocking fail?''} A tableau with blocking stops when a new node looks like an old one. Two configurations at the
 positions $p$ and $p+5$ in the same state look exactly alike: all their labels agree. Their futures can differ, for example in a program
