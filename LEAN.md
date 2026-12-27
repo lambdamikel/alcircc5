@@ -5,6 +5,17 @@ $\mathcal{ALCI}_{\mathrm{RCC5}}$ decidability project. It is the detailed
 counterpart to the high-level summaries in `README.md` and the overview
 paper; those abstract the Lean work and point here.
 
+> ### 26 December 2026: the full logic is undecidable
+>
+> [`formal/Undecidable.lean`](formal/Undecidable.lean) (1,582 lines, imports `POFreeLift` and `PosetBridge`; 0 sorries; axioms `propext`, `Classical.choice`,
+> `Quot.sound`) proves, for every two-counter machine `M`: `enc_general : Satisfiable (enc .bot M) ↔ ¬ Halts M`, `enc_sets` (the same over families of
+> non-empty sets) and `enc_finite : FinSatisfiable (enc .top M) ↔ Halts M`. [`formal/FragmentCheck.lean`](formal/FragmentCheck.lean) shows that these
+> concepts lie outside both certified fragments. A version without imports, and the reviewer's additional files, are in
+> [`papers/undecidability/lean/`](papers/undecidability/README.md). Statements below that call the full logic open are superseded. `decidableSat_of_finScheme` stands as a theorem, but no
+> computable list of candidates can satisfy its premise.
+>
+> Build, in `formal/`, with Lean 4.33.1: `lean -o POFreeLift.olean POFreeLift.lean`, then with `LEAN_PATH=.` the same for `PosetBridge` and `Undecidable`, then `lean FragmentCheck.lean`.
+
 > ### ⚠ Read this first (last updated 2026-11-11)
 >
 > **The narrative below is a chronological log. Its main run ends 2026-07-24,

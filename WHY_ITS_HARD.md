@@ -11,6 +11,11 @@ approach; where it used to say more, it has been corrected. One piece of the
 problem is settled outright (§11), and has its own paper:
 [`papers/pofree_fragment_arxiv.pdf`](papers/pofree_fragment_arxiv.pdf).*
 
+> **Added 26 December 2026: the question is answered, and the answer is no.** There is no such procedure. A description can be made to imitate a
+> computer program so that an arrangement of regions exists exactly if the program never stops, and nothing can decide that in general. See
+> [`papers/undecidability/`](papers/undecidability/README.md). The guide below was written while the question was open and explains why the attempts to find a procedure got stuck. The
+> place where they got stuck, "overlap forbidden, but nested or disjoint allowed", is the place the proof uses. The piece settled in §11 is not affected.
+
 ---
 
 ## 1. The question, in one breath

@@ -9041,3 +9041,45 @@ Afterwards, at Michael's request, the letter's section "A correction I owe
 you" was removed, as it had been from the email. The correction itself is
 unchanged in `ERRATA.md` (E1), to which the letter's list of links still
 points.
+
+## 2026-12-26 — the full logic is undecidable
+
+Michael started a session with a new model, Claude Opus 5.6, and asked it to
+check the state of the project and to see whether the gaps in the decidability
+proof for the full logic could be closed. The existing Lean files rebuilt
+without errors. The gap did not close: asking why a bare `∀PO`, which says
+"nested or disjoint, never overlapping", had resisted every attempt since the
+summer led to a proof that there is no decision procedure. For every two-counter
+machine there is a concept that is satisfiable iff the machine runs forever,
+and another that has a finite model iff it halts. Both equivalences were checked
+in Lean the same day.
+
+Michael's first question was the right one: two counters are needed, and
+synchronizing two chains had always been the obstacle. In April he had proposed
+a counter in each of two chains, and the answer then was that the chains could
+not be kept in step. They are not kept in step now either. The two chains know
+nothing of each other. A configuration is one region with a position on both,
+and one overlap with the next configuration moves both positions, each by at
+most three, so that colours modulo five give exactly plus one, zero or minus
+one. The run is a path, so nothing has to coincide, and the grid that the
+earlier attempts tried to force is not needed.
+
+A packet went to Astra 6.3 (OpenAI): first on the web, where it could not run
+Lean and wrote a referee report, then in Codex, where it rebuilt everything
+and added files of its own. It found no gap. It did find several things to
+correct in the text, and one that changes how the result has to be presented:
+Nicoletta Gabrielli's thesis (Verona, 2009) already states, as Theorem 4.11,
+that ALCI_RCC5 and ALCI_RCC8 are undecidable. The proof given there starts from
+Lutz and Wolter's theorem about the model of all regular closed sets, and for
+RCC5 we have not found in it an argument for the step to arbitrary models. The project had not
+known of the thesis. Astra 6.3 also proved the two-variable form of the
+result in Lean and wrote a companion manuscript with stronger versions of it.
+
+While writing the packet, the session read Lutz and Wolter's paper in full and
+found that ALCI_RCC8 has been known to be undecidable since 2006. The
+project's own note of April had argued the opposite (`ERRATA.md`, E6).
+
+What stands: the certified fragments, the normal form, the bridge to
+two-variable logic over a partial order, whose general satisfiability problem
+is still open. What is over: the search for a decision procedure for the full
+logic. No human expert has reviewed the undecidability proof yet.

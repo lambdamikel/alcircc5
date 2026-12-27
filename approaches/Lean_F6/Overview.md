@@ -1,5 +1,8 @@
 # Approach: The Lean formalization line and F6
 
+> **Superseded in part (26 December 2026).** The full logic is undecidable: [`papers/undecidability/`](../../papers/undecidability/README.md). This page describes an attempt to
+> decide it. The Lean theorems it reports stand, but no computable list of candidates can satisfy the premise of the conditional reduction.
+
 **Idea.** Move the load-bearing soundness argument into the Lean 4 kernel,
 which refuses to accept a gap — removing the "prose proof assumed the hard
 step" failure mode that every cold review had exploited.

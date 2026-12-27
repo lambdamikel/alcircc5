@@ -1,0 +1,626 @@
+% Standalone manuscript. Run pdflatex twice. No BibTeX or external figures.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=14pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{tealref}{HTML}{00665F}
+\definecolor{rust}{HTML}{A24327}
+\definecolor{slate}{HTML}{526576}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=tealref,citecolor=tealref,urlcolor=tealref]{hyperref}
+\hypersetup{pdftitle={Hereditary disjointness and two-variable logic over partial orders},
+  pdfsubject={Satisfiability, finite models, and a reduction from two-counter machines}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}Hereditary disjointness and two-variable logic}
+\fancyhead[R]{\sffamily\footnotesize\color{tealref}Research manuscript}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Working draft \enspace$\cdot$\enspace 26 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{tealref}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[R]{\small\sffamily\bfseries\color{tealref}\thepage}}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2.5pt plus 0.5pt}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt,leftmargin=*}
+\setlist[enumerate]{label=\textup{(\roman*)}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -.3ex minus -.2ex}{1.0ex}
+  {\normalfont\Large\sffamily\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.7ex plus -.2ex minus -.1ex}{.6ex}
+  {\normalfont\large\sffamily\bfseries\color{tealref}}}
+\makeatother
+\newtheoremstyle{pap}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{tealref}}{.}{0.55em}{}
+\theoremstyle{pap}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\FO}{\mathrm{FO}^{2}}
+\newcommand{\Ct}{\mathrm{C}^{2}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\atp}{\mathsf{At}}
+\newcommand{\enc}{\Phi}
+\newcommand{\halt}{\mathsf{Halt}}
+\newcommand{\st}{\mathsf{st}}
+\newcommand{\nextw}{\mathsf{Next}}
+\newcommand{\DR}{\mathsf{DR}}
+\newcommand{\PO}{\mathsf{PO}}
+\newcommand{\PP}{\mathsf{PP}}
+\newcommand{\PI}{\mathsf{PPI}}
+\newcommand{\EQ}{\mathsf{EQ}}
+\newcommand{\sigone}{\Sigma^0_1}
+\newcommand{\pione}{\Pi^0_1}
+\newcommand{\tr}{\mathsf{ST}}
+\newcommand{\br}[1]{\overline{#1}}
+\newcommand{\sat}{\mathsf{Sat}}
+\newcommand{\fsat}{\mathsf{FinSat}}
+\newcommand{\lbl}[1]{\textsf{\bfseries\color{tealref}#1}}
+\newcommand{\figtext}[1]{\par\smallskip\noindent\parbox{\linewidth}{\small #1}\par}
+\newcommand{\newtopic}{\clearpage}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\bfseries\color{tealref}LOGIC \enspace / \enspace FINITE MODEL THEORY}
+\hfill{\sffamily\small\color{slate}Working draft \enspace$\cdot$\enspace 26 December 2026}\par
+\vspace{9pt}
+\noindent{\fontsize{23}{26}\selectfont\bfseries\color{ink}
+Hereditary disjointness and two-variable\\[2pt]logic over partial orders\par}
+\vspace{6pt}
+\noindent{\sffamily\large\color{tealref}A decidability boundary from qualitative spatial reasoning}\par
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+Finite satisfiability for two-variable first-order logic over a strict partial order remains decidable in the presence of arbitrary additional binary predicates. We show what changes when one symmetric, irreflexive predicate $D$ must be inherited by smaller elements. The single background inclusion $(<)\circ D\subseteq D$ makes satisfiability $\pione$-complete and finite satisfiability $\sigone$-complete. The input sentences have quantifier rank two and can use just three universal--existential clauses. The proof uses two independent positions read from a shared overlap edge. We obtain corresponding results for a common-lower-bound test on pure orders, for a unary function occurring only in comparisons $x<f(y)$, and for labelled event structures of bounded concurrency. We also give a pair of eight-element structures showing why counting with two variables cannot express the inheritance condition.
+
+\section{Introduction}
+Suppose that $x$ lies inside $y$ and that $y$ is disjoint from $z$. A natural interpretation of containment requires $x$ to be disjoint from $z$ as well. In symbols,
+\begin{equation}
+ \forall x\,\forall y\,\forall z\;
+    \bigl(x<y\land D(y,z)\ \longrightarrow\ D(x,z)\bigr).
+ \tag{H}\label{H}
+\end{equation}
+This condition mentions three elements. What happens if it is fixed once and for all as a law of the structures, while every input sentence can name only two elements at a time?
+
+Pratt-Hartmann's finite-model theorem for one distinguished strict partial order permits additional relational symbols \cite[Theorem~30]{PH}. Thus one may already require $D$ to be symmetric, irreflexive and confined to incomparable pairs. All three requirements can be stated with two variables. Adding \eqref{H} changes the answer.
+
+\begin{theorem}[Main result]\label{main}
+Over nonempty strict partial orders with symmetric, irreflexive $D$ satisfying \eqref{H}, satisfiability of $\FO$ sentences is $\pione$-complete and finite satisfiability is $\sigone$-complete. Both lower bounds hold for sentences of the form
+\[
+ \forall x\forall y\,\alpha(x,y)\ \land\
+       \bigwedge_{i=0}^{2}\forall x\exists y\,\beta_i(x,y),
+\]
+where the matrices are quantifier-free and the only additional symbols are unary predicates.
+\end{theorem}
+
+The number of unary predicates may grow with the input. Quantifier rank counts the input sentence alone. The order axioms and \eqref{H} specify the class of structures. This distinction is essential throughout.
+
+The starting point is the companion RCC5 reduction \cite{source}. We give the argument in full, move its clock into the machine, and use the resulting two-coordinate construction to bound both the number of witnesses required by the syntax and the size of any set of pairwise concurrent events. The distinction between concurrent and simultaneously enabled events will matter in Section~\ref{events}.
+\newtopic
+\section{The order, the conflict relation and the spatial reading}\label{frames}
+We work over nonempty domains, with equality. Except in Section~\ref{function}, the signatures are relational, without constants. Write $\FO$ for first-order logic using just $x,y$, with rebinding. All completeness claims use computable many-one reductions. Thus $\sigone$ denotes the recursively enumerable sets and $\pione$ their complements.
+
+\begin{definition}\label{framesdef}
+A frame in $\BB$ consists of a strict partial order $(V,<)$ and a symmetric, irreflexive binary relation $D$ contained in incomparability. Let $\KK$ consist of the frames in $\BB$ satisfying \eqref{H}. A model also assigns a subset of $V$ to each unary predicate. Write $\le$ for the reflexive closure of $<$.
+\end{definition}
+On $\KK$, symmetry and \eqref{H} imply
+\begin{equation}
+ D(x,y),\quad x'\le x,\quad y'\le y\quad\Longrightarrow\quad D(x',y').
+ \label{down}
+\end{equation}
+Here the restriction to incomparable pairs is redundant. If $x<y$ and $D(x,y)$, then $D(y,x)$ gives $D(x,x)$. It is useful to keep the restriction explicit in $\BB$ so that the two classes differ in precisely one condition.
+
+\subsection{The five relations}
+Every ordered pair has one of five mutually exclusive labels. Equality gives $\EQ$, the order gives $\PP$, its inverse gives $\PI$, and $D$ gives $\DR$. Write $O$ for the fifth relation, partial overlap $\PO$,
+\begin{equation}
+ O(x,y)\quad\Longleftrightarrow\quad
+ x\ne y\land\neg(x<y)\land\neg(y<x)\land\neg D(x,y).
+ \label{O}
+\end{equation}
+The relation $O$ is symmetric. We repeatedly use the implication
+\begin{equation}
+ O(x,y)\land y<z\quad\Longrightarrow\quad x<z\ \lor\ O(x,z).
+ \label{up}
+\end{equation}
+Indeed $z\le x$ implies $y<x$, and $D(x,z)$ implies $D(x,y)$ by \eqref{down}.
+
+\begin{lemma}[Set representation]\label{eta}
+Every frame in $\KK$ is isomorphic to a family of distinct nonempty sets under proper inclusion and disjointness. The converse also holds.
+\end{lemma}
+\begin{proof}
+Use ordered pairs as points and put
+\[
+ E_x=\{(u,v)\in V^2\mid \neg D(u,v)\land(u\le x\lor v\le x)\}.
+\]
+Each $E_x$ contains $(x,x)$. Monotonicity and this diagonal point prove $E_x\subseteq E_y$ iff $x\le y$. If $\neg D(x,y)$, the point $(x,y)$ belongs to both sets. If $D(x,y)$, a common point would have a coordinate below each of $x,y$. The same coordinate would conflict with itself by \eqref{down}. Two different coordinates would conflict with each other, also impossible. Conversely, disjointness of nonempty sets is inherited by subsets.
+\end{proof}
+
+This identifies the intended RCC5 semantics on arbitrary selected families of sets. In particular the standard composition $\PI\circ\PO$ allows $\PI$ and $\PO$. The cell printed in \cite[p.~27, Fig.~6]{LW} appears to interchange $\PP$ and $\PI$ in this entry. The sets $\{1,2,3\},\{1,2\},\{2,3\}$ in that order require $\PI$ as a possible outcome. The proofs below use \eqref{down} and \eqref{up} directly.
+\newtopic
+\section{Why a free binary predicate behaves differently}
+The finite satisfiability problem on $\BB$ reduces to the partial-order case of \cite[Theorem~30]{PH} by adjoining two-variable axioms for $D$. A one-element domain, if excluded by convention, can be checked separately. In particular, no difficulty arises from the presence of two different kinds of incomparable pairs. The difficulty lies in correlating their labels \emph{through a third element}.
+
+\begin{proposition}\label{pair}
+Even on finite frames in $\BB$ of height two, no sentence of two-variable logic with counting, $\Ct$, defines \eqref{H}. This holds with unary predicates distinguishing the two levels.
+\end{proposition}
+\begin{proof}
+Use $a_i,b_i$ for $i\in\mathbb Z/4\mathbb Z$, ordered only by $a_i<b_i$. In both structures the $a_i$ form a four-cycle of undirected $D$-edges. In $M_d$ add the undirected pairs $\{a_i,b_{i+d}\}$, where $d=1$ or $2$, and no others. These pairs are incomparable. The only nontrivial lowering replaces $b_{i+d}$ by $a_{i+d}$. Its required edge is present in $M_1$. In $M_2$, $D(a_0,b_2)$ and $a_2<b_2$ hold while $D(a_0,a_2)$ fails.
+
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=1cm,
+ point/.style={circle,draw=ink,fill=white,minimum size=6.8mm,inner sep=0pt,font=\small},
+ ord/.style={line width=0.75pt,ink,-{Stealth[length=1.8mm]}},
+ conflict/.style={rust,line width=0.9pt,dash pattern=on 3pt off 1.6pt}]
+\foreach \d/\pos/\word in {1/0/inherited,2/7/missing}{
+\begin{scope}[shift={(\pos,0)}]
+\foreach \i in {0,1,2,3}{
+ \node[point] (a\i) at (1.48*\i,0) {$a_{\i}$};
+ \node[point] (b\i) at (1.48*\i,1.65) {$b_{\i}$};
+ \draw[ord] (a\i)--(b\i);
+}
+\foreach \i in {0,1,2}{
+ \pgfmathtruncatemacro{\s}{\i+1}
+ \draw[conflict] (a\i)--(a\s);
+}
+\draw[conflict] (a0.south) to[out=-56,in=-124] (a3.south);
+\foreach \i in {0,1,2,3}{
+ \pgfmathtruncatemacro{\s}{mod(\i+\d,4)}
+ \draw[conflict] (a\i)--(b\s);
+}
+\node[font=\small] at (2.22,2.36) {$M_{\d}$\quad $D(a_0,a_{\d})$ \word};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\figtext{\textbf{Figure 1.} Arrows denote the order. Dashed edges denote $D$. Moving the cross-level matching by one position changes heredity while preserving all the counts below.}
+
+Fixing the first point, the numbers of possible second points of each atomic type agree, including the two unary level labels. Here $O$ denotes the remaining incomparable pairs.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Source and target levels & $=$ & $<$ & $>$ & $D$ & $O$\\ \midrule
+Lower to lower &1&0&0&2&1\\
+Lower to upper &0&1&0&1&2\\
+Upper to lower &0&0&1&1&2\\
+Upper to upper &1&0&0&0&3\\ \bottomrule
+\end{tabular}
+\end{center}
+Induction on formulas shows that a formula with two free variables depends only on the atomic pair type, and one with a single free variable only on its level, uniformly in $M_1,M_2$. Boolean cases are immediate. Rebinding either variable counts a union of the types in the table, using converse types if needed. Closing the last variable uses the four points of each level. Thus all $\Ct$ sentences agree.
+\end{proof}
+
+Nondefinability alone gives no undecidability result. The rest of the paper supplies the computation that exploits this missing dependency.
+\newtopic
+\section{Two counters with an unbounded run}\label{machines}
+A program is a finite list numbered from zero. The configuration $(q,m,n)$ contains the program counter and two natural numbers. Initially all three entries are zero. Instruction $\mathsf{inc}(a,q')$ increments counter $a\in\{0,1\}$ and jumps to $q'$. Instruction $\mathsf{dec}(a,q_z,q_n)$ jumps to $q_z$ if the selected counter is zero. Otherwise it decrements it and jumps to $q_n$. Leaving the list halts the computation, including at time zero for the empty list.
+
+A direct reduction from nonhalting suffices for unrestricted satisfiability. For finite satisfiability an infinite run through bounded counter values could be represented by a cycle. One way to exclude such a cycle is to store time on a third spatial chain \cite{source}. We instead arrange that one of the two machine counters grows without bound along a subsequence of any infinite run.
+
+\begin{lemma}[Compiling time into the machine]\label{growing}
+There is an effective map from Turing machine instances to the above programs such that halting is preserved and reflected. On each nonhalting output, the first counter is unbounded.
+\end{lemma}
+\begin{proof}
+We recall the register simulation underlying the classical machine theorem \cite{Minsky}. First use a finite number of registers with increment and conditional decrement. For concreteness, represent the two finite stacks on either side of the scanned symbol by numbers in a fixed base $b$. Keep the current symbol and state in finite control. Code stack symbols, including blank, by digits in $\{1,\ldots,b-1\}$, with the top digit least significant. Pushing $d$ replaces $u$ by $bu+d$, and popping divides by $b$ with the remainder returned to the control. Zero represents the empty stack and supplies a blank on a read beyond the stored tape. Each operation uses a scratch register, transferring units in blocks of constant size and recording a bounded remainder in the control. A finite prefix loads the input. Add one register incremented after each simulated Turing step.
+
+Use the two actual counters $A,B$ to simulate these registers. At instruction boundaries their contents are
+\[
+                 A=\prod_{i=1}^s p_i^{r_i},\qquad B=0,
+\]
+where $r_i$ are register values and $p_i$ distinct primes. Start by incrementing $A$ to one. To increment register $i$, transfer each unit of $A$ as $p_i$ units to $B$ and transfer $B$ back. For a conditional decrement, empty $A$ one unit at a time, keeping a residue modulo $p_i$ in the control and incrementing $B$ once per full block. If the residue is zero, $r_i>0$. Return the quotient to $A$ and take the positive branch. Otherwise reconstruct $A$ by transferring $p_i$ units per unit of $B$ and adding the saved residue, then take the zero branch.
+
+All loops just described terminate on every finite input. Unconditional jumps, if needed, are an increment followed by a compensating decrement. At the simulated halt jump outside the program. An infinite run therefore reaches every simulated time $t$. At a corresponding boundary $A$ is divisible by $p_{\rm time}^{\,t}$ and is positive.
+\end{proof}
+
+We use the construction as a reduction, with no test for the unboundedness property. Since Turing machine halting is $\sigone$-complete, the output family suffices for both hardness directions. Each \emph{actual} counter changes by at most one per instruction, including within every multiplication and division routine.
+\newtopic
+\section{The reduction}\label{encoding}
+For a relation $R$ write $\langle R\rangle F$ at $x$ for $\exists y(R(x,y)\land F(y))$, and $[R]F$ for $\forall y(R(x,y)\to F(y))$. Write $>$ for the inverse of $<$. All uses of $O$ expand by \eqref{O}. Each displayed obligation in this section is local, with propositional modal targets. We impose the obligations at every element by a single outer universal quantifier.
+
+\subsection{Chain and position colours}
+For each counter $a$ introduce names $C_i^a,U_i^a$ for $i\in\mathbb Z/5\mathbb Z$, and $B^a,T^a$. The $C_i^a$ label the chain. A configuration carrying $U_i^a$ must overlap a chain element of colour $i$. The colours indicate residues only. A position will be derived from the order and disjointness constraints. Suppress the superscript for the following list and instantiate every indicated colour.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Obligation & Indices\\\midrule
+(C1) & $C_i\to [D]\neg C_j$ & all $i,j$\\
+(C2) & $C_i\to\neg C_j$ & $j\ne i$\\
+(C3) & $C_i\to [O]\neg C_j$ & $j\notin\{i-1,i+1\}$\\
+(C4) & $C_i\to T\lor\langle O\rangle C_{i+1}$ & all $i$\\
+(B) & $B\to C_0\land [>]\neg C_j\land[O]\neg C_4$ & all $j$\\
+(T) & $T\to C_0\land [<]\neg C_j\land[O]\neg C_1$ & all $j$\\
+(U1) & $U_i\to\langle O\rangle C_i$ & all $i$\\
+(U2) & $U_i\to[O]\neg C_j$ & $j\ne i$\\
+(U3) & $U_i\to[>]\neg C_j$ & all $i,j$\\
+(U4) & $U_i\to[O]\neg T$ & all $i$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{A single successor}
+For each instruction $q$ introduce $Q_q$. For $h\in\{\bot,\top\}$ let $\st_h(q)=Q_q$ in range and $\st_h(q)=h$ otherwise. With $\mathbf i=(i_0,i_1)$ and the unit vector $\mathbf e_a$, put
+\[
+ U_{\mathbf i}=U^0_{i_0}\land U^1_{i_1},\qquad
+ \nextw_h(q,\mathbf i)=\langle O\rangle\bigl(\st_h(q)\land U_{\mathbf i}\bigr).
+\]
+Require $Q_q\land U_{\mathbf i}\to S_h(q,\mathbf i)$ for each instruction and colour vector. According to the instruction at $q$, the consequent is
+\begin{align*}
+ \mathsf{inc}(a,q')\quad &\nextw_h(q',\mathbf i+\mathbf e_a),\\
+ \mathsf{dec}(a,q_z,q_n)\quad &
+ (\langle O\rangle B^a\land\nextw_h(q_z,\mathbf i))
+          \lor\nextw_h(q_n,\mathbf i-\mathbf e_a).
+\end{align*}
+Let $A_h$ conjoin all local obligations and put $I_h=\st_h(0)\land U_{\mathbf0}\land
+\bigwedge_{a<2}\langle O\rangle B^a$. Our sentence is
+\begin{equation}
+ \enc_h(M)=(\exists x\,I_h(x))\land(\forall x\,A_h(x)).
+ \label{sentence}
+\end{equation}
+It has quantifier rank two. All colour arithmetic is modulo five. The decrement's second alternative deliberately has no explicit nonzero test.
+
+\smallskip
+\noindent\lbl{Why a residue is insufficient.}
+Consider $\mathsf{dec}(0,q_z,q_n)$. Positions $(0,3)$ and $(5,3)$ both have colours $(0,3)$. At $(0,3)$ the machine must take the zero branch and keep both positions. At $(5,3)$ it must move to $(4,3)$. The formula offers the same alternatives in both cases. What rules out a jump from zero to four, or a spurious bottom witness at five? The next section derives both exclusions from the order.
+\newtopic
+\section{Recovering positions in arbitrary models}\label{recover}
+Fix a model of \eqref{sentence}. Work on one chain, calling an element satisfying some $C_i$ a chain element. By (C2) its colour is unique. By (C1) and (C3), distinct chain elements of non-neighbouring colours are strictly comparable, including distinct elements of the same colour. Two distinct bottoms would therefore be comparable, contrary to (B). The start formula supplies a bottom $c_0$.
+
+Choose, once for the entire argument, a walk starting at $c_0$. Unless $c_k$ is a top, use (C4) to choose $c_{k+1}$ overlapping it and of the next colour. Stop at a top. Its index set $V\subseteq\NN$ is an initial segment. The colour of $c_k$ is $\br k=k\bmod5$. A finite walk ends at a multiple of five. No uniqueness of the walk is needed.
+
+\begin{lemma}[Orientation]\label{walk}
+For $k,l\in V$ with $k+2\le l$, one has $c_k<c_l$.
+\end{lemma}
+\begin{proof}
+At gaps two and three the colours are distinct and non-neighbouring. For gap two the first comparison is oriented by (B). Assume $c_k<c_{k+2}$ and suppose $c_{k+3}<c_{k+1}$. Comparing $c_k$ and $c_{k+3}$ gives either $c_k<c_{k+1}$ or $c_{k+3}<c_{k+2}$, contradicting adjacent overlap. This proves the induction step. For gap three the reverse orientation gives $c_{k+3}<c_k<c_{k+2}$, again impossible. Every larger gap is a sum of twos and threes.
+\end{proof}
+
+\begin{definition}
+A chain element $u$ has index $p\in V$ if it has colour $\br p$ and either $u=c_p$ or $u$ overlaps $c_{p-1}$ or $c_{p+1}$ at an existing index.
+\end{definition}
+
+\begin{lemma}[Elements outside the walk]\label{index}
+If $u$ is a chain element equal to, overlapping, or below some $c_l$, then it has an index. For any index $p$ of $u$,
+\[
+  u<c_l\quad (p+2\le l,\ l\in V),\qquad
+  c_l<u\quad (l+2\le p).
+\]
+\end{lemma}
+\begin{proof}
+Equality suffices. For overlap the colour forces $l-1$ or $l+1$. At zero (B) excludes colour four, and at a last index (T) excludes colour one. If $u<c_l$, take the least such $l$. Then $l>0$ by (B). Relative to $c_{l-1}$, disjointness violates (C1), being below violates minimality, and being above implies $c_{l-1}<c_l$. Equality or overlap thus applies.
+
+For the upper bound suppose $c_{p+2}<u$. Equality $u=c_p$ contradicts Lemma~\ref{walk}. Overlap with $c_{p-1}$ contradicts $c_{p-1}<c_{p+2}<u$. For overlap with $c_{p+1}$, (T) excludes a last index $p+2$. Otherwise comparison with $c_{p+3}$ gives $c_{p+2}<u<c_{p+3}$ or $c_{p+1}<c_{p+3}<u$, both impossible. A reversed gap three now gives $c_{p+3}<u<c_{p+2}$.
+
+For the lower bound suppose $u<c_r$ with $r+2=p$. Equality $u=c_p$ is impossible. Overlap with $c_{p+1}$ contradicts $u<c_r<c_{p+1}$. For overlap with $c_{r+1}$, (B) excludes $r=0$. Otherwise compare $u$ with $c_{r-1}$. Either $u<c_{r-1}<c_{r+1}$ or $c_{r-1}<u<c_r$, both impossible. A reversed gap three gives $c_{p-2}<u<c_{p-3}$. Larger gaps follow from the two-step bounds and Lemma~\ref{walk}.
+\end{proof}
+
+\subsection{Why this index suffices}
+A universal statement assigning an index to \emph{every} chain element would need justification. An infinite chosen walk might have other chain elements above all its members. Lemma~\ref{index} avoids such a statement. The next step is to trap the configuration witness inside one member of the chosen walk. A chain element overlapping that witness then cannot lie above the container. This is exactly the hypothesis needed to use the lemma.
+
+At the lower end, expressions such as $l+2\le p$ have no solutions when $p=0$ or $1$. At the upper end, the prohibition on anything above a top in (T) is used specifically in the case $p+2=\max V$. The boundary conditions thus enter before the arithmetic of the machine does.
+\newtopic
+\subsection{Position and the one-step argument}
+Write $\atp(z,p)$ when $p\in V$, $U_{\br p}(z)$ holds, and every $l\in V$ satisfies
+\begin{equation}
+ \begin{aligned}
+ l+2\le p&\ \Longrightarrow\ D(z,c_l),\\
+ p+2\le l&\ \Longrightarrow\ z<c_l,\\
+ T(c_l)&\ \Longrightarrow\ z<c_l.
+ \end{aligned}\label{at}
+\end{equation}
+\begin{center}
+\begin{tikzpicture}[x=1.34cm,y=1cm,font=\small]
+\fill[rust!8] (-.52,.12) rectangle (2.46,.84);
+\fill[slate!8] (2.53,.12) rectangle (5.47,.84);
+\fill[tealref!9] (5.54,.12) rectangle (8.52,.84);
+\foreach \i/\t in {0/0,2/p-2,3/p-1,4/p,5/p+1,6/p+2,7/p+3}
+  \node at (\i,.48) {$c_{\t}$};
+\node at (1,.48) {$\cdots$}; \node at (8,.48) {$\cdots$};
+\node[rust] at (1,-.18) {disjoint from $z$};
+\node[slate] at (4,-.18) {local witnesses};
+\node[tealref] at (7,-.18) {strictly contain $z$};
+\end{tikzpicture}
+\end{center}
+\figtext{\textbf{Figure 2.} The position conditions away from the endpoints. A top must contain $z$ even in the middle band. The definition does not require $O(z,c_p)$.}
+
+\begin{lemma}[Reading a witness]\label{read}
+Suppose $U_i(z)$, $O(z,u)$ and $C_i(u)$, and $u$ has index $p$. If $z$ is below every top on the walk, then $\atp(z,p)$.
+\end{lemma}
+\begin{proof}
+At $l=p+2,p+3$, when present, $u<c_l$ by Lemma~\ref{index}. Apply \eqref{up} and exclude overlap by (U2). At the two corresponding lower offsets $c_l<u$. Equality or $z<c_l$ would give $z<u$. The alternatives $c_l<z$ and $O(z,c_l)$ violate (U3) and (U2), leaving $D(z,c_l)$. For larger gaps propagate the bounds at distance two by Lemma~\ref{walk}, transitivity and \eqref{down}. In particular no colour argument is needed at distance five.
+\end{proof}
+
+\begin{lemma}[Start, zero and uniqueness]\label{zero}
+If $U_0(z)$ and $z$ overlaps a bottom, then $\atp(z,0)$. If $\atp(z,p)$ and $z$ overlaps a bottom, then $p=0$. A point has at most one position on the fixed walk.
+\end{lemma}
+\begin{proof}
+The bottom is $c_0$. A top in the first assertion cannot be $c_0$ by (U4), hence has index at least five. Apply Lemma~\ref{walk}, \eqref{up} and (U4) to put $z$ below it, then use Lemma~\ref{read}. In the second assertion (U2) forces $\br p=0$, and $p\ge2$ contradicts \eqref{at}. For uniqueness, (U1) for one colour and (U2) for another force the colours to coincide. Different positions would differ by at least five, forcing both containment and disjointness at the index two above the smaller one.
+\end{proof}
+
+\begin{lemma}[One overlap]\label{step}
+If $\atp(z,p)$, $O(z,w)$ and $U_j(w)$, then $\atp(w,p')$ for some $p'$ with $\br{p'}=j$ and $|p'-p|\le3$.
+\end{lemma}
+\begin{proof}
+Every $c_l$ containing $z$ strictly must contain $w$ strictly or overlap it by \eqref{up}. Thus (U4) passes the top condition to $w$. If $p+3\in V$, at least one of $c_{p+2},c_{p+3}$ has colour different from $j$, so (U2) gives a strict container for $w$. Otherwise the walk ends at a top and we use it. Fix such a container $c_l$.
+
+Choose $O(w,u)$ with $C_j(u)$ by (U1). We cannot have $D(u,c_l)$ by (C1), or $c_l<u$ since $w<c_l<u$. Lemmas~\ref{index} and~\ref{read} give $p'$. If $p'\ge p+4$, then $z<c_{p+2}$ and $D(c_{p+2},w)$, contradicting $O(z,w)$ by \eqref{H}. Interchange $z,w$ for the other direction.
+\end{proof}
+
+\noindent\lbl{Sharpness.}
+Take $c_0,\ldots,c_5$ ordered by gaps of at least two, with the indicated colours, bottom $c_0$ and top $c_5$. Add $u\in U_0$ below $c_2,c_3,c_4,c_5$ and $v\in U_3$ below $c_2,c_4,c_5$. Take only $D(u,c_1),D(v,c_0),D(v,c_1)$ and their converses. This order is transitive and the $D$ endpoints are minimal. Exactly $c_0$ overlaps $u$ on the chain and exactly $c_3$ overlaps $v$. The chain axioms hold and $O(u,v)$ connects positions zero and three. Exact unit motion will come from the prescribed colours.
+\newtopic
+\section{From one overlap to two updates}\label{simulation}
+For a run write $(q_k,p_0(k),p_1(k))$ for the configuration after $k$ instructions. Write $\atp_a$ for position relative to the walk fixed for chain $a$.
+
+\begin{proposition}[Soundness]\label{sound}
+In every model of $\enc_h(M)$, for each time $k$ up to and including the first halt, or for every $k$ if there is no halt, a point $z_k$ satisfies
+\[
+ \st_h(q_k)(z_k)\ \land\ \atp_0(z_k,p_0(k))\ \land\ \atp_1(z_k,p_1(k)).
+\]
+\end{proposition}
+\begin{proof}
+The initial existential and Lemma~\ref{zero} supply the base. At a live instruction use the state implication for the current state and actual residues. Each chosen $\nextw_h$ gives \emph{one} witness $w$. Both applications of Lemma~\ref{step} concern this same $w$ and this same edge $O(z_k,w)$. For each coordinate, writing $\delta\in\{-1,0,1\}$ for the update in the chosen disjunct, the old and new positions satisfy
+\[
+ |p'-p|\le3,\qquad p'-p\equiv\delta\pmod5.
+\]
+The integer $p'-p-\delta$ is divisible by five and has absolute value at most four. It vanishes.
+
+For a decrement the first disjunct entails zero by Lemma~\ref{zero}. At zero the other disjunct is impossible, since it requires $p'=-1$. Thus the correct branch is forced, including its bottom witness when required. There is no need to infer bottom overlap from position zero alone. Extra state labels may impose more obligations, but cannot cancel the one just used. This completes the induction.
+\end{proof}
+
+\subsection{Building the model}
+For an infinite run let $K=L_0=L_1=\NN$. For a run first halting at $H$ take $K=\{0,\ldots,H\}$. For each $a$ let $L_a=\{0,\ldots,t_a\}$, with $t_a$ the least multiple of five strictly greater than $\max_{k\in K}p_a(k)$. Use distinct elements $c_l^a$ for $l\in L_a$ and $z_k$ for $k\in K$. Define the relations by the following rules, adding only the symmetric counterparts for $D$.
+\begin{equation}
+\begin{aligned}
+ c_l^a<c_j^a &\ \Longleftrightarrow\ l+2\le j,&
+ z_k<c_l^a &\ \Longleftrightarrow\ p_a(k)<l,\\
+ D(z_k,c_l^a)&\ \Longleftrightarrow\ l<p_a(k),&
+ D(z_k,z_j)&\ \Longleftrightarrow\ |k-j|\ge2 .
+\end{aligned}\label{model}
+\end{equation}
+The two possible strict paths of length two are within one chain or start at $z_k$ and then remain on one chain. Both satisfy transitivity. The order is irreflexive and disjoint from the symmetric irreflexive $D$. Each $z_k$ is minimal. To check \eqref{down}, consider $D(z_k,c_l^a)$. Any chain predecessor has an even smaller index. For a predecessor $z_j<c_l^a$ we have
+\[
+                      p_a(j)<l<p_a(k).
+\]
+A change of at least two takes at least two instructions. Hence $D(z_k,z_j)$ as required. The same disjointness relation works simultaneously for both counters.
+\newtopic
+\begin{proposition}[Completeness and width]\label{complete}
+The model \eqref{model} can be labelled to satisfy $\enc_\bot(M)$ on a nonhalting run and $\enc_\top(M)$ on either kind of run. Its overlap cliques have size at most four, and the suborder of nonminimal elements has width at most four.
+\end{proposition}
+\begin{proof}
+Assign $C^a_{\br l}$ to $c_l^a$, $B^a$ to $c_0^a$, and $T^a$ to the last element of a finite chain. Assign $U^a_{\br{p_a(k)}}$ to $z_k$ for each $a$, and $Q_{q_k}$ exactly when $q_k$ is in range. Give no other labels.
+
+Within a chain there is no disjointness and overlap holds exactly at distance one. This proves (C1)--(C4). The bottom has no chain predecessor and only a colour-one neighbour. A finite top has colour zero, no chain successor and only a colour-four neighbour. Each $z_k$ is minimal and overlaps exactly $c^a_{p_a(k)}$ on chain $a$, strictly before a finite top. This proves (U1)--(U4). Consecutive configurations overlap and the machine supplies exactly the requested colours and state. A zero counter gives the bottom witness. At the first halt, $\st_\top(q_H)$ is true and no state implication applies at $z_H$. The start holds also for $H=0$.
+
+In an overlap clique there are at most two elements per chain. If it contains a configuration there is at most one element per chain and at most two configurations, since nonconsecutive configurations are disjoint. This proves the first bound. All nonminimal elements occur among the chain elements, which split into four totally ordered sets by chain and index parity.
+\end{proof}
+
+\begin{corollary}\label{reductions}
+For the compiled programs of Lemma~\ref{growing},
+\[
+ \sat_{\KK}(\enc_\bot(M))\ \Longleftrightarrow\ \neg\halt(M),
+ \qquad
+ \fsat_{\KK}(\enc_\top(M))\ \Longleftrightarrow\ \halt(M).
+\]
+Both equivalences persist under the two simultaneous bounds of Proposition~\ref{complete}.
+\end{corollary}
+\begin{proof}
+A first halt requires $\bot$ in the first encoding by Proposition~\ref{sound}. A nonhalting compiled program forces unbounded positions on chain zero, hence arbitrarily many distinct walk elements by Lemma~\ref{walk} and adjacent overlap. This excludes every finite model of the second encoding. Proposition~\ref{complete} gives both converses.
+\end{proof}
+
+\subsection{Upper bounds}
+The frame laws are a fixed finite first-order theory. Conjoining them with the input gives a first-order satisfiability problem, whose negative instances are recursively enumerable by completeness. The two width restrictions can likewise be expressed by forbidding five witnesses of the relevant kind. Finite frames and all valuations of the finitely many occurring predicates can be enumerated and checked. This establishes the upper bounds in Theorem~\ref{main} and their versions with the width restrictions.
+
+The order itself can have arbitrarily large antichains. In \eqref{model} the configurations form one. The four-element bound on overlap cliques must therefore be distinguished from a bound on the width of the whole order.
+
+\begin{corollary}[No effective elimination]\label{noelim}
+There is no computable translation of rank-two $\FO$ sentences over $\KK$ into $\FO$ with one distinguished transitive relation and freely interpreted auxiliary predicates that preserves and reflects finite satisfiability.
+\end{corollary}
+\begin{proof}
+Apply the translation to $\enc_\top(M)$ from Corollary~\ref{reductions}. The decision procedure of \cite[Theorem~37]{PH} would then decide halting. This argument allows both the vocabulary and the size of the model to change. Proposition~\ref{pair} concerns definability on the original structures.
+\end{proof}
+\newtopic
+\section{Three witness clauses and the depth threshold}\label{scott}
+In Scott normal form the number of $\forall x\exists y$ clauses can grow with the input. Here one witness on each chain and one successor suffice.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Add two unary names $R,Z$ and abbreviate $W(x)=\bigvee_i U_i^0(x)$. Let $R$ mark an initial point and let $Z$ choose the zero alternative at a decrement. Use the following exact prescription to form quantifier-free matrices.
+
+\begin{enumerate}
+\item Replace the initial assertion by $R(x)\to I_h(x)$ required at every $x$. Split conjunctive consequences into separate obligations. For (C4) the guard is $C_i(x)\land\neg T(x)$. At each decrement with guard $G=Q_q(x)\land U_{\mathbf i}(x)$, require its two zero demands under $G\land Z(x)$, and the other successor demand under $G\land\neg Z(x)$.
+\item Put every unary obligation and every box implication into $\alpha(x,y)$, expanding a box as a quantifier-free implication at $y$. For example, (C1) contributes $(C_i(x)\land D(x,y))\to\neg C_j(y)$. Unary conditions can ignore $y$ since the domain is nonempty.
+\item Each outstanding demand has the form $G(x)\to\langle O\rangle F$. Its matrix is $G(x)\to(O(x,y)\land F(y))$. For $a=0,1$, put into $\beta_a$ the conjunction of all such matrices for (C4), (U1), initial bottom demands and zero-test bottom demands on chain $a$. Also put $\neg W(y)$ in $\beta_0$.
+\item Put every successor matrix coming from $\nextw_h$ into $\beta_2$. Add $\neg W(x)\to R(y)$ to $\beta_2$.
+\end{enumerate}
+
+The sentence of Theorem~\ref{main} forces a point outside $W$ by $\beta_0$ and therefore an $R$-point by $\beta_2$. Each individual obligation follows, including a valid disjunct of every triggered decrement. Forgetting the markers thus gives a model of \eqref{sentence}.
+
+In the reverse direction use \eqref{model}, put $R=\{z_0\}$, and mark by $Z$ exactly the configurations taking zero branches. At $z_k$ the (U1) witness on chain $a$ is the bottom whenever a bottom is required. At a chain point only its own forward chain demand can be active in that group. All chain witnesses lie outside $W$. For idle groups choose any chain point. In the last group every point outside $W$ can use $z_0$, while each live configuration uses its actual successor. A halted configuration has no active successor demand. This proves the lower bounds with three clauses.
+
+Only the constructed models need to admit this grouping. An arbitrary model of \eqref{sentence} might require separate witnesses.
+\end{proof}
+
+The same conclusion can be stated with only one distinguished transitive relation $P$ and the additional fixed background inclusion $P\circ D\subseteq D$. Conjoin irreflexivity of $P,D$ and symmetry of $D$ to $\alpha$. As in Section~\ref{frames}, comparability already excludes disjointness.
+
+\subsection{A sharp cutoff}
+\begin{corollary}\label{depth}
+Over $\KK$, both decision problems are NP-complete for relational sentences of quantifier rank at most one, and likewise for RCC5 modal formulas of depth at most one. Rank two and modal depth two already give the two completeness results of Theorem~\ref{main}.
+\end{corollary}
+\begin{proof}
+At rank one, keep a witness for each true existential subformula in negation normal form, and at least one point. For modal depth one, keep the root and one witness per true existential restriction there. The quantifier-free or propositional tests remain unchanged, and true universal tests survive restriction. The frame laws are hereditary under induced substructures. These linear size bounds give NP membership, and propositional satisfiability gives hardness.
+
+For the modal lower bound use $I_h\land A_h\land\bigwedge_{S\in\{<,>,D,O\}}[S]A_h$ at a root. Every other point has one of those four labels relative to the root. This is equivalent to \eqref{sentence} and has depth two. All its existential restrictions use $O$. The relational rank bound uses the separated quantifiers in \eqref{sentence}.
+\end{proof}
+\newtopic
+\section{The size and spectrum of finite models}\label{spectrum}
+For a sentence $\psi$ let $\operatorname{Spec}_{\KK}(\psi)$ consist of the cardinalities of its finite models in $\KK$. If it is nonempty, write $\mu(\psi)$ for its least member. The height of a finite order is the largest cardinality of a totally ordered subset.
+
+Theorem~\ref{main} excludes a computable finite-model bound by enumeration. A more precise statement relates the least size and the height to running time. In this section we return to arbitrary two-counter programs, including ones that loop forever at bounded values.
+
+\subsection{An explicit clock}
+Write $\Psi(M)$ for the following version of $\enc_\top(M)$. Add a third copy of the chain axioms and a third component to the colour vector. At the start require its colour zero and the corresponding bottom witness. On every successor, including the zero branch, advance this component by one modulo five. The proof of Proposition~\ref{sound} now reads three coordinates from one overlap. The third position at step $k$ is exactly $k$. In \eqref{model} put $p_2(k)=k$. All three coordinates satisfy the same unit-speed inequality.
+
+\begin{theorem}[Spectra under a satisfiability promise]\label{sizes}
+Every $\Psi(M)$ is satisfiable and admits a uniformly computable countably infinite model. Its finite spectrum is empty if $M$ never halts. If $M$ first halts at step $H$, then
+\[
+ \operatorname{Spec}_{\KK}(\Psi(M))=\{n\in\NN\mid n\ge\mu(\Psi(M))\},\qquad
+ H+1\le\mu(\Psi(M))\le3H+19.
+\]
+Every model in the halting case has a strict chain of at least $\lfloor H/2\rfloor+1$ elements.
+\end{theorem}
+\begin{proof}
+For the infinite model use all natural indices. After a halt let the machine configuration stutter, assign no state label to those out-of-range configurations and keep advancing the clock. All local obligations still hold. Each atomic fact involving a time $k$ is decidable by a bounded simulation, so the presentation is uniform in $M$.
+
+If the run never halts, the clock walk is infinite. Otherwise its members $c^2_0,\ldots,c^2_H$ are pairwise distinct and the even-indexed ones form a strict chain. For a finite witness choose the least multiple of five strictly greater than each coordinate maximum $m_a$ as its last index $t_a$. We have $t_a\le m_a+5$, $m_2=H$, and $m_0+m_1\le H$ since the peak of each machine counter is bounded by its own number of increments. Thus the construction uses
+\[
+ (H+1)+\sum_{a=0}^{2}(t_a+1)\ \le\ (H+1)+2H+18.
+\]
+Any finite model can be extended by an unlabelled point disjoint from all existing points and incomparable with them. This preserves \eqref{H}. Old witnesses remain, all box targets are negative literals, and no obligation is triggered at the new point. Iteration proves the spectrum claim.
+\end{proof}
+
+Consequently no total computable function of sentence length bounds the least size, or even the least height, of a finite model on the finitely satisfiable instances of this family. Such a bound would limit $H$ effectively and decide halting by bounded simulation. This obstruction persists even when satisfiability is promised and the infinite presentation is supplied.
+\newtopic
+\section{A common-lower-bound test on ordinary orders}\label{cones}
+One can remove the free predicate $D$ and ask for a specific order-theoretic operation instead. On a nonempty strict partial order $(P,\prec)$ define
+\begin{equation}
+ L(x,y)\quad\Longleftrightarrow\quad
+        \exists z\, (z\preceq x\land z\preceq y),
+ \label{lower}
+\end{equation}
+where $\preceq$ is the reflexive closure of $\prec$. In the input language $L$ is a fixed test on two arguments. Its interpretation is determined completely by the order. The test asks whether the principal lower sets intersect.
+
+\begin{theorem}\label{lowthm}
+For two-variable sentences over strict partial orders with unary predicates and the test $L$, satisfiability is $\pione$-complete and finite satisfiability is $\sigone$-complete. The lower bounds hold at input rank two, with $L$ counted as atomic.
+\end{theorem}
+\begin{proof}
+In every such order put $D(x,y)\equiv\neg L(x,y)$. This is symmetric and irreflexive. A common lower bound for $x',y$ when $x'\preceq x$ is also one for $x,y$. Contraposition gives \eqref{H}.
+
+For the converse, start with an arbitrary $(V,<,D)$ in $\KK$. Preserve the old order and adjoin a fresh minimal element $m_{uv}$ for each pair $u,v\in V$ with $\neg D(u,v)$. Define all its strict successors among the old points by
+\begin{equation}
+            m_{uv}\prec x\quad\Longleftrightarrow\quad u\le x\ \lor\ v\le x.
+ \label{adjoin}
+\end{equation}
+Distinct new points are incomparable. This is a strict partial order by transitivity of the old order. Whenever $\neg D(x,y)$ the point $m_{xy}$ is a common lower bound. If $D(x,y)$, no old point can be a common lower bound by irreflexivity and \eqref{down}. No new point can be one either. Indeed, \eqref{adjoin} would force disjointness of one of $u,v$ from itself or $D(u,v)$, as in Lemma~\ref{eta}. Hence $D(x,y)\leftrightarrow\neg L(x,y)$ on the old points.
+
+Use a fresh unary predicate $P_0$ to mark the original domain. Require $\exists x\,P_0(x)$, relativize the input quantifiers to $P_0$, and replace $<$ by $\prec$ and $D$ by $\neg L$. The test $L$ is evaluated in the entire order. The expansion just constructed proves one direction. In any target model, restrict the order and the already evaluated relation $\neg L$ to $P_0$. This gives a frame in $\KK$, and induction on formulas gives the other direction. The construction preserves finiteness and the translation preserves rank for sentences of positive rank. Expanding the test as \eqref{lower} gives the first-order upper bound. Finite orders can be searched directly.
+\end{proof}
+
+\subsection{Where the third variable went}
+The translation would be incorrect if the bound $z$ were also restricted to $P_0$. In a two-element antichain whose points are declared to overlap, there is no lower bound for the two old points within that antichain. The new minimal point supplies it. Thus the theorem concerns a two-argument test with a fixed three-variable definition. It gives no decision lower bound for ordinary $\FO$ over just a partial order.
+\newtopic
+\section{A single unary function in order comparisons}\label{function}
+A different way to make the third element accessible is to pair each element with a designated mate. Write $\prec$ for the target strict partial order and $f$ for one total unary function. Permit function terms in the input only in atoms $u\prec f(v)$, where $u,v$ are variables from $\{x,y\}$. No nested function terms or comparisons between two function values are required.
+
+\begin{theorem}\label{flat}
+Satisfiability and finite satisfiability in this language with unary predicates are respectively $\pione$-complete and $\sigone$-complete. The same classifications hold when $f$ is required semantically to be an order-reversing involution with incomparable mates. In both cases the lower bounds hold at input rank two.
+\end{theorem}
+\begin{proof}
+For unrestricted $f$, conjoin the sentence
+\begin{equation}
+ \forall x\forall y\;
+ \bigl(x\prec f(y)\ \to\ (x\ne y\land y\prec f(x))\bigr).
+ \label{guard}
+\end{equation}
+The relation $D_f(x,y)$ defined by $x\prec f(y)$ is symmetric and irreflexive. If $x'\prec x$ and $x\prec f(y)$ then $x'\prec f(y)$ by transitivity. Thus $(\prec,D_f)$ satisfies the laws of $\KK$. On the restricted class, $f(f(x))=x$ and $x\prec y\Leftrightarrow f(y)\prec f(x)$ give symmetry, while incomparability of mates gives irreflexivity. Condition~\eqref{guard} is then automatic.
+
+Conversely take a frame in $\KK$ and form two copies of its domain, with $f$ interchanging $x^+$ and $x^-$. Specify the whole order by
+\begin{equation}
+ \begin{aligned}
+ x^+\prec y^+ &\ \Longleftrightarrow\ x<y,\\
+ x^-\prec y^- &\ \Longleftrightarrow\ y<x,\\
+ x^+\prec y^- &\ \Longleftrightarrow\ D(x,y).
+ \end{aligned}\label{double}
+\end{equation}
+There are no edges from minus to plus. The two mixed transitivity cases are
+\[
+ \begin{array}{lll}
+ x^+\prec y^+\prec z^- &\Longrightarrow x<y\land D(y,z)&\Longrightarrow D(x,z),\\
+ x^+\prec y^-\prec z^- &\Longrightarrow D(x,y)\land z<y&\Longrightarrow D(x,z).
+ \end{array}
+\]
+The remaining cases are transitivity within either copy. The order is irreflexive. Symmetry of $D$ makes $f$ order-reversing on the cross edges and irreflexivity of $D$ makes mates incomparable. This expansion therefore satisfies the stronger semantic assumptions.
+
+On the plus copy $x^+\prec f(y^+)$ holds exactly for $D(x,y)$. Mark that copy by a nonempty unary predicate, relativize the input quantifiers to it, and translate $D$ by $D_f$. Conversely, in any model of the translation restrict $(\prec,D_f)$ to the marked points. The mates may lie outside that set. The same induction as in Theorem~\ref{lowthm} applies. The expansion doubles finite size, and both target classes have fixed first-order axiomatizations and effective finite enumeration.
+\end{proof}
+
+A genuine function term is important. Replacing $f$ by its graph $F$ would ordinarily translate $x\prec f(y)$ to $\exists z(F(y,z)\land x\prec z)$. This replacement loses the two-variable syntax. The theorem therefore does not establish the analogous claim for an ordinary extra binary predicate.
+\newtopic
+\section{Labelled event structures}\label{events}
+We now reverse the direction of the order. An event structure in the binary-conflict presentation \cite{NPW,Winskel} has a causal partial order $\le_e$ and symmetric, irreflexive conflict $\#$ satisfying
+\[
+        a\mathbin{\#} b\ \land\ b\le_e c\quad\Longrightarrow\quad a\mathbin{\#} c.
+\]
+We require each event to have a finite causal past, and allow arbitrary unary labels. Concurrency means incomparability without conflict. We evaluate formulas on individual events. The domain does not consist of configurations or executions.
+
+Put $x<y$ iff $y<_e x$ and put $D(x,y)$ iff $x\mathbin{\#} y$. This produces exactly the frames of $\KK$ in which each point has only finitely many strict upper bounds. Indeed, heredity reverses to \eqref{down}, and every causal past is conflict-free since a conflict between two predecessors of $c$ would imply $c\mathbin{\#}c$. Conversely every such frame gives an event structure by the inverse definitions. Relation $O$ becomes concurrency.
+
+\begin{theorem}\label{pes}
+For labelled event structures with finite causal pasts, satisfiability of two-variable sentences is $\sigone$-hard, and finite satisfiability is $\sigone$-complete. These statements hold even if at most four events can be pairwise concurrent, and already at input rank two.
+\end{theorem}
+\begin{proof}
+Use the two-chain sentence $\enc_\top(M)$ on compiled programs, reversing the order. A halting run gives a finite model of concurrency at most four by Proposition~\ref{complete}. For a nonhalting run, Proposition~\ref{sound} and Lemma~\ref{growing} force unbounded indices on chain zero. For each $l\ge2$ the walk has $c_0^0<c_l^0$, by Lemma~\ref{walk}. The infinitely many distinct $c_l^0$ are all strict causes of $c_0^0$. This violates the finite-past condition even when the whole event set can be infinite. Finite structures satisfying these requirements can be enumerated effectively.
+\end{proof}
+
+The finite-past assumption is decisive. Without it, order reversal identifies the unrestricted event frames with $\KK$, giving $\pione$-completeness for ordinary satisfiability. The proof above does not give a matching upper bound in the presence of finite pasts.
+
+\subsection{Simultaneous enabling}
+For a separate bound, take the three-chain construction $\Psi(M)$ of Section~\ref{spectrum}. A configuration $X$ is a conflict-free causal downset. An event is enabled at $X$ if it is absent and can be added while retaining those properties. Two events that are enabled at the same configuration may conflict.
+
+\begin{corollary}
+Finite satisfiability is $\sigone$-complete even if at most eight events are enabled at any configuration.
+\end{corollary}
+\begin{proof}
+In the finite witnesses of \eqref{model} with the clock, enabled chain elements are incomparable, so at most two per chain are enabled. If $j\ge k+2$, enabling $z_k$ requires $c^2_{k+1}\in X$. Yet this clock event conflicts with $z_j$. Hence at most two configuration points are enabled, giving $3\cdot2+2=8$. The clock excludes nonhalting finite models as before. For membership check all subsets of each enumerated finite structure.
+\end{proof}
+\newtopic
+\section{Interpretation and scope}\label{discussion}
+Pratt-Hartmann's Theorem~30 gives a doubly exponential bound for the finite partial-order case. His Theorem~37 treats one transitive relation by passing to a partial order of cliques \cite{PH}. Our comparison is with the former result, where even a freely interpreted second binary predicate is already permitted. The reconstruction of binary types in that theorem encounters a specific obstruction here. Choosing $D(y,z)$ commits the model to a label on every pair $(x,z)$ with $x<y$. Corollary~\ref{noelim} excludes any effective elimination of this requirement that preserves and reflects finite satisfiability. Theorem~\ref{sizes} quantifies the resulting failure of a recursive finite-model bound.
+
+The RCC5 substructure questions were singled out by Lutz and Wolter \cite[Sections~8--9]{LW}. Their RCC5 reduction in Theorem~25 uses a class with special suprema for sets of two or three regions. A selected family consisting of two disjoint singletons has no common upper region. The distinction between selected families and a fixed universe of all regions is therefore substantial. Lemma~\ref{eta} and the reduction here use selected families.
+
+The shared-edge construction differs from a grid encoding in its proof obligation. It follows one computation in time. Each coordinate is read relative to its own fixed walk, and any configuration overlap is constrained by all of these walks at once. The genuinely restrictive step is obtaining a bounded displacement even for witnesses outside a chosen walk. Colours then turn that bound into an exact update.
+
+\subsection{Open directions}
+The three existential clauses in Theorem~\ref{main} provide a concrete syntactic question. Can one or two clauses already suffice over $\KK$? A separate question concerns the complexity of satisfiability on infinite event structures with finite causal pasts. Theorem~\ref{pes} establishes a lower bound, and the first-order upper bound for $\KK$ does not carry over automatically. Neither question is resolved here.
+
+\smallskip
+\noindent\textit{Provenance.}
+The walk and position argument is adapted from the unpublished companion note \cite{source}. The two-chain compilation, restricted forms and transfers in this manuscript are mathematical arguments given here. The companion Lean development concerns the original reduction with an explicit clock. The extensions proved here have not been checked in Lean. Historical priority remains unverified.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{LW}
+C. Lutz and F. Wolter.
+Modal logics of topological relations.
+\emph{Logical Methods in Computer Science} \textbf{2}(2:5), 1--41, 2006.
+\href{https://doi.org/10.2168/LMCS-2(2:5)2006}{doi:10.2168/LMCS-2(2:5)2006}.
+
+\bibitem{Minsky}
+M. L. Minsky.
+\emph{Computation: Finite and Infinite Machines}.
+Prentice-Hall, 1967.
+
+\bibitem{NPW}
+M. Nielsen, G. Plotkin and G. Winskel.
+Petri nets, event structures and domains, part I.
+\emph{Theoretical Computer Science} \textbf{13}, 85--108, 1981.
+
+\bibitem{PH}
+I. Pratt-Hartmann.
+The finite satisfiability problem for two-variable, first-order logic with one transitive relation is decidable.
+\href{https://arxiv.org/abs/1707.05558v1}{arXiv:1707.05558v1}, 2017. The theorem numbering follows this version.
+
+\bibitem{Winskel}
+G. Winskel.
+Event structures.
+In \emph{Petri Nets: Applications and Relationships to Other Models of Concurrency},
+LNCS 255, 325--392. Springer, 1987.
+
+\bibitem{source}
+\emph{Concept satisfiability in $\mathcal{ALCI}_{\mathrm{RCC5}}$ is undecidable, in general and in finite models}.
+Unpublished working note for review, 26 December 2026. Companion source file
+\texttt{UndecidableStandalone.lean}.
+\end{thebibliography}
+\endgroup
+\end{document}

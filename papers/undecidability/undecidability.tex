@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,enumitem,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\DR}{\mathsf{DR}}\newcommand{\PO}{\mathsf{PO}}\newcommand{\PP}{\mathsf{PP}}\newcommand{\PPI}{\mathsf{PPI}}\newcommand{\EQ}{\mathsf{EQ}}
+\newcommand{\ALCI}{\mathcal{ALCI}_{\mathrm{RCC5}}}\newcommand{\enc}{\mathrm{enc}}\newcommand{\st}{\mathrm{st}}\newcommand{\nxt}{\mathrm{next}}
+\setlist{nosep}
+\title{Concept satisfiability in $\ALCI$ is undecidable,\\ in general and in finite models}
+\author{Claude Opus~5.6 (Anthropic) and Michael Wessel\thanks{Wessel defined the logic and posed the problem in 2002/2003,
+directed this work, and early in the project proposed a counter in each of two chains. The reductions, the proofs and the Lean files are
+by Claude Opus~5.6. Reviewed by Astra~6.3 (OpenAI). Repository: \url{https://github.com/lambdamikel/alcircc5}.}}\date{26 December 2026}
+\begin{document}\maketitle
+
+\begin{abstract}\noindent
+For every two-counter machine $M$ we give a concept that is satisfiable if and only if $M$ runs forever, and a
+second concept that has a finite model if and only if $M$ halts. A counter value is stored as the position of a region
+relative to a chain of regions; ``nested or disjoint, but not overlapping'' makes that position exact, and one
+overlap between consecutive configurations changes it by exactly $+1$, $0$ or $-1$. No grid is needed, because a run is
+a single path. Both equivalences are checked in Lean~4; the undecidability of halting is cited. A second AI model, from another
+company, reviewed the proof and rebuilt the Lean files. No human expert has reviewed it yet.
+\end{abstract}
+
+\section{The logic and the results}
+
+Concepts are built from names $A$, negated names, $\top,\bot,\sqcap,\sqcup$ and $\exists R.C$, $\forall R.C$ with
+$R\in\{\EQ,\PP,\PPI,\PO,\DR\}$. A \emph{model} is a non-empty set in which every ordered pair of elements stands in exactly one
+of the five relations, such that $\EQ$ is the identity, $\PO$ and $\DR$ are symmetric, $\PP$ and $\PPI$ are converse to each
+other, and the RCC5 composition table holds. Elements are called regions. $x\,\PP\,y$ reads ``$x$ is a proper part of $y$''.
+A concept is \emph{satisfiable} if some region of some model satisfies it, and \emph{finitely satisfiable} if the model can be chosen
+finite. The table, with $\mathrm{E,P,I,O,D}$ for $\EQ,\PP,\PPI,\PO,\DR$ and $*$ for all five (row: $x$ to $y$; column: $y$ to $z$; entry: what is possible from $x$ to $z$):
+\begin{center}\small\begin{tabular}{@{}c|ccccc@{}}
+$\circ$&E&P&I&O&D\\\hline
+E&E&P&I&O&D\\ P&P&P&$*$&P\,O\,D&D\\ I&I&E\,P\,I\,O&I&I\,O&I\,O\,D\\ O&O&P\,O&I\,O\,D&$*$&I\,O\,D\\ D&D&P\,O\,D&D&P\,O\,D&$*$
+\end{tabular}\end{center}
+The soundness proof (Section~\ref{sec:sound}) uses only these consequences:
+\begin{enumerate}[label=(\roman*)]
+\item[(T)] $x\,\PP\,y$ and $y\,\PP\,z$ imply $x\,\PP\,z$;
+\item[(D)] $x\,\PP\,y$ and $y\,\DR\,z$ imply $x\,\DR\,z$;
+\item[(O)] $x\,\PO\,y$ and $y\,\PP\,z$ imply $x\,\PP\,z$ or $x\,\PO\,z$.
+\end{enumerate}
+Since the five relations are jointly exhaustive, ``$C$ holds everywhere'' is itself a concept,
+$C\sqcap\forall\DR.C\sqcap\forall\PO.C\sqcap\forall\PP.C\sqcap\forall\PPI.C$. No TBox is needed.
+
+\paragraph{Machines.} A program $M$ is a list of instructions, numbered from $0$. The instruction $\mathtt{inc}\,r\,q$ adds one to counter $r$ and
+goes to $q$. The instruction $\mathtt{dec}\,r\,q_z\,q_n$ goes to $q_z$ if counter $r$ is zero, and otherwise subtracts one and goes to $q_n$.
+A run starts at instruction $0$ with both counters $0$. $M$ \emph{halts} if the instruction number ever leaves the list. Halting of
+such machines is undecidable (Minsky 1967). To be exact about the instruction set: Dudenhefner (FSCD 2022, Theorem~6) proves it for programs in which an increment and a
+failed decrement continue at the next instruction and the start configuration is arbitrary; such a program and its input are translated into one of ours by a
+short prefix that loads the two counters, and this translation is checked in Lean (\texttt{CM2.correct}).
+
+\begin{theorem}\label{thm:gen} For every $M$ there is a computable concept $\enc_\bot(M)$ that is satisfiable iff $M$ does not halt.\end{theorem}
+\begin{theorem}\label{thm:fin} For every $M$ there is a computable concept $\enc_\top(M)$ that is finitely satisfiable iff $M$ halts.\end{theorem}
+
+\section{The concepts}\label{sec:concept}
+
+There are three \emph{chains} $a=0,1,2$: one for each counter, and a clock. The clock matters only for Theorem~\ref{thm:fin}. Chain $a$ has the names
+$C^a_i$ (chain region of colour $i$), $U^a_i$ (position colour $i$), $B^a$ (bottom) and $T^a$ (top), with $i\in\{0,\dots,4\}$ read modulo~5.
+There is a name $Q_q$ for every instruction $q<|M|$. The superscript $a$ is dropped when one chain is discussed.
+
+\paragraph{Axioms}(required everywhere, for each chain and all colours $i,j$):
+\begin{center}\small\begin{tabular}{@{}ll@{\qquad}ll@{}}
+(C1) & $C_i\to\forall\DR.\neg C_j$ & (U1) & $U_i\to\exists\PO.C_i$\\
+(C2) & $C_i\to\neg C_j$ for $j\ne i$ & (U2) & $U_i\to\forall\PO.\neg C_j$ for $j\neq i$\\
+(C3) & $C_i\to\forall\PO.\neg C_j$ for $j\ne i\pm1$ & (U3) & $U_i\to\forall\PPI.\neg C_j$\\
+(C4) & $C_i\to T\sqcup\exists\PO.C_{i+1}$ & (U4) & $U_i\to\forall\PO.\neg T$\\
+(B) & $B\to C_0\sqcap\forall\PPI.\neg C_j\sqcap\forall\PO.\neg C_4$ & (Top) & $T\to C_0\sqcap\forall\PP.\neg C_j\sqcap\forall\PO.\neg C_1$
+\end{tabular}\end{center}
+Regions of different chains are not constrained against each other.
+
+\paragraph{Transitions.} Fix $h\in\{\bot,\top\}$, the concept that a halted configuration has to satisfy. Put $\st(q)=Q_q$ if $q<|M|$ and
+$\st(q)=h$ otherwise, and
+\[\nxt(q,i,j,k)=\exists\PO.\bigl(\st(q)\sqcap U^0_i\sqcap U^1_j\sqcap U^2_k\bigr).\]
+For every $q<|M|$ and all colours $i,j,k$ the following is required everywhere:
+\begin{enumerate}
+\item[(S)] $Q_q\sqcap U^0_i\sqcap U^1_j\sqcap U^2_k\;\to\;\mathrm{trans}(q,i,j,k)$, where $\mathrm{trans}(q,i,j,k)$ is
+\begin{itemize}
+\item $\nxt(q',i{+}1,j,k{+}1)$ if instruction $q$ is $\mathtt{inc}\,0\,q'$;
+\item $(\exists\PO.B^0\sqcap\nxt(q_z,i,j,k{+}1))\;\sqcup\;\nxt(q_n,i{-}1,j,k{+}1)$ if it is $\mathtt{dec}\,0\,q_z\,q_n$;
+\item the same with $j$ and $B^1$ in place of $i$ and $B^0$ for counter $1$.
+\end{itemize}
+\end{enumerate}
+Then $\enc_h(M)$ is the conjunction of ``all axioms and (S) hold everywhere'' with
+$\st(0)\sqcap\mathop{\sqcap}_{a<3}(U^a_0\sqcap\exists\PO.B^a)$.
+The second disjunct for $\mathtt{dec}$ does not say ``the counter is not zero''; that this is harmless is part of the proof
+(Proposition~\ref{prop:run}).
+
+\section{From a model to a run}\label{sec:sound}
+
+Fix a model in which the axioms hold everywhere. Lemmas~\ref{lem:cmp}--\ref{lem:step} concern a single chain. A \emph{chain region} is a region with some $C_i$; by (C2) its
+colour $i$ is unique. Colours $i,j$ are \emph{neighbours} if $j=i\pm1$ modulo~5. ``Contradiction to $\PO$'' means that a pair already known to be $\PO$ would also be $\PP$ or $\PPI$.
+
+\begin{lemma}\label{lem:cmp} Two different chain regions whose colours are not neighbours are nested (one is a proper part of the other). In particular
+this holds for equal colours and for colours that differ by $2$ or $3$.\end{lemma}
+\begin{proof}They are not $\DR$ by (C1), not $\PO$ by (C3), and not $\EQ$.\end{proof}
+
+\begin{lemma}\label{lem:bot} There is at most one region in $B$.\end{lemma}
+\begin{proof}Two of them would have colour $0$, hence be nested, but no region in $B$ has a chain region as a proper part.\end{proof}
+
+\paragraph{The walk.} Let $c_0\in B$. As long as $c_k\notin T$, choose by (C4) a region $c_{k+1}$ of colour $k+1$ with $c_k\,\PO\,c_{k+1}$. Let $V\subseteq\mathbb N$ be the set of
+indices reached. It is an initial segment, and if it has a last element $k$ then $c_k\in T$; moreover $c_k\in T$ only if $k$ is the last element. The colour of $c_k$ is $k$ modulo~5.
+
+\begin{lemma}\label{lem:walk} If $k+2\le l$ and $l\in V$, then $c_k\,\PP\,c_l$.\end{lemma}
+\begin{proof}
+\emph{Case $l=k+2$, by induction on $k$.} The two are nested by Lemma~\ref{lem:cmp}. For $k=0$, $c_2\,\PP\,c_0$ is excluded by (B). For the step assume $c_k\,\PP\,c_{k+2}$ and suppose
+$c_{k+3}\,\PP\,c_{k+1}$. The regions $c_k$ and $c_{k+3}$ are nested. If $c_k\,\PP\,c_{k+3}$, then $c_k\,\PP\,c_{k+1}$, a contradiction to $\PO$. If $c_{k+3}\,\PP\,c_k$, then $c_{k+3}\,\PP\,c_{k+2}$, a
+contradiction to $\PO$.
+\emph{Case $l=k+3$.} The two are nested; $c_{k+3}\,\PP\,c_k\,\PP\,c_{k+2}$ contradicts $\PO$.
+\emph{Case $l\ge k+4$.} Use (T) with steps of length $2$ and $3$.
+\end{proof}
+
+The chain may contain regions that are not on the walk. They are handled by an index.
+
+\begin{definition} A chain region $x$ \emph{has index} $p$ if $p\in V$, $x$ has colour $p$ modulo~5, and one of these holds: $x=c_p$; or $p+1\in V$ and $x\,\PO\,c_{p+1}$; or $p\ge1$ and $x\,\PO\,c_{p-1}$.\end{definition}
+
+\begin{lemma}\label{lem:idx} If $x$ is a chain region and $x=c_l$, $x\,\PO\,c_l$ or $x\,\PP\,c_l$ for some $l\in V$, then $x$ has an index.\end{lemma}
+\begin{proof}
+If $x=c_l$, the index is $l$. Let $x\,\PO\,c_l$. By (C3) the colour of $x$ is $l-1$ or $l+1$. In the first case the index is $l-1$ if $l\geq 1$; for $l=0$ the colour of $x$ would be $4$, which (B) excludes. In the
+second case the index is $l+1$ if $l+1\in V$; otherwise $c_l\in T$ has colour $0$ and $x$ has colour $1$, which (Top) excludes.
+Let $x\,\PP\,c_l$ with $l$ minimal. Then $l\ne0$ by (B). Compare $x$ with $c_{l-1}$: $\DR$ is excluded by (C1), $x\,\PP\,c_{l-1}$ by minimality, and $c_{l-1}\,\PP\,x\,\PP\,c_l$ contradicts $\PO$. So $x=c_{l-1}$ or $x\,\PO\,c_{l-1}$, and
+the first part applies.
+\end{proof}
+
+\begin{lemma}\label{lem:updown} Let $x$ have index $p$. Then $x\,\PP\,c_l$ for all $l\in V$ with $l\ge p+2$, and $c_l\,\PP\,x$ for all $l$ with $l+2\le p$.\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:walk} and (T) it suffices to treat $l=p\pm2$ and $l=p\pm3$. In all four cases $x$ and $c_l$ are nested by Lemma~\ref{lem:cmp}.
+
+\emph{$l=p+2$.} Suppose $c_{p+2}\,\PP\,x$. If $x=c_p$, this contradicts Lemma~\ref{lem:walk}. If $x\,\PO\,c_{p-1}$, then $c_{p-1}\,\PP\,c_{p+2}\,\PP\,x$, a contradiction to $\PO$. Let $x\,\PO\,c_{p+1}$. If $p+3\notin V$, then
+$c_{p+2}\in T$ is a proper part of a chain region, which (Top) excludes. If $p+3\in V$, then $x$ and $c_{p+3}$ are nested; $c_{p+2}\,\PP\,x\,\PP\,c_{p+3}$ contradicts $\PO$, and $c_{p+1}\,\PP\,c_{p+3}\,\PP\,x$ contradicts $x\,\PO\,c_{p+1}$.
+
+\emph{$l=p+3$.} $c_{p+3}\,\PP\,x\,\PP\,c_{p+2}$ contradicts $\PO$.
+
+\emph{$l=p-2=:r$.} Suppose $x\,\PP\,c_r$. If $x=c_p$, this contradicts Lemma~\ref{lem:walk}. If $x\,\PO\,c_{p+1}$, then $x\,\PP\,c_r\,\PP\,c_{r+3}=c_{p+1}$, a contradiction. Let $x\,\PO\,c_{p-1}=c_{r+1}$. If $r=0$, (B) is violated. If $r\ge1$, then $x$ and $c_{r-1}$
+are nested, their colours differing by $3$; $x\,\PP\,c_{r-1}\,\PP\,c_{r+1}$ contradicts $x\,\PO\,c_{r+1}$, and $c_{r-1}\,\PP\,x\,\PP\,c_r$ contradicts $\PO$.
+
+\emph{$l=p-3=:r$.} If $x\,\PP\,c_r$, then with the previous case $c_{r+1}\,\PP\,x\,\PP\,c_r$, a contradiction to $\PO$.
+\end{proof}
+
+\begin{definition}\label{def:at} A region $z$ is \emph{at position} $p$ if $p\in V$, $z\in U_{p\bmod5}$, and
+\begin{enumerate}[label=(\alph*)]
+\item $z\,\PP\,c_l$ for all $l\in V$ with $l\ge p+2$;\quad (b) $z\,\DR\,c_l$ for all $l$ with $l+2\le p$;\quad (c) $z\,\PP\,c_l$ if $c_l\in T$.
+\end{enumerate}\end{definition}
+
+\begin{center}\begin{tikzpicture}[x=1.42cm,y=0.9cm,font=\small]
+\foreach \i/\t in {0/$c_0$,1/$\cdots$,2/$c_{p-2}$,3/$c_{p-1}$,4/$c_p$,5/$c_{p+1}$,6/$c_{p+2}$,7/$c_{p+3}$,8/$\cdots$} \node at (\i,1) {\t};
+\draw[thick] (-0.4,0.6)--(8.4,0.6);
+\node at (1,0.2) {$z$ is $\DR$ to these}; \node at (4,0.2) {near $z$}; \node at (7,0.2) {$z$ is $\PP$ of these};
+\draw[dashed] (2.5,1.3)--(2.5,-0.05); \draw[dashed] (5.5,1.3)--(5.5,-0.05);
+\end{tikzpicture}\\[-2pt]{\small A region at position $p$. Close to $p$ nothing exact is needed.}\end{center}
+
+\begin{lemma}\label{lem:at} Let $z\in U_i$, $z\,\PO\,x$, let $x\in C_i$ have index $p$, and let (c) hold for $z$. Then $z$ is at position $p$.\end{lemma}
+\begin{proof}
+$p$ is $i$ modulo~5. Let $l\in\{p+2,p+3\}\cap V$. By Lemma~\ref{lem:updown} $z\,\PO\,x\,\PP\,c_l$, so $z\,\PP\,c_l$ or $z\,\PO\,c_l$ by (O), and (U2) excludes the second. For $l\ge p+4$ use $z\,\PP\,c_{p+2}\,\PP\,c_l$.
+Let $l\in\{p-2,p-3\}$, $l\ge0$. Then $c_l\,\PP\,x$. Of the five relations between $z$ and $c_l$, $\EQ$ and $\PP$ would give $z\,\PP\,x$, $\PPI$ is excluded by (U3) and $\PO$ by (U2); so $z\,\DR\,c_l$. For $l\le p-4$ use $c_l\,\PP\,c_{p-2}\,\DR\,z$ and (D).
+\end{proof}
+
+\begin{lemma}[start]\label{lem:start} If $z\in U_0$ overlaps a region in $B$, then $z$ is at position $0$.\end{lemma}
+\begin{proof}By Lemma~\ref{lem:bot} that region is $c_0$, which has index $0$. For (c) let $c_l\in T$. By (U4) $z$ is not $\PO$ to $c_l$, so $l\neq0$, and $l\ge5$ since $c_l$ has colour $0$. From $z\,\PO\,c_0\,\PP\,c_l$ and (O) we get $z\,\PP\,c_l$. Now use Lemma~\ref{lem:at}.\end{proof}
+
+\begin{lemma}[zero test]\label{lem:zero} If $z$ is at position $p$ and overlaps a region in $B$, then $p=0$.\end{lemma}
+\begin{proof}The region is $c_0$, of colour $0$, so $p$ is divisible by $5$ by (U2). If $p\ge2$, then $z\,\DR\,c_0$ by (b). So $p=0$.\end{proof}
+
+\begin{lemma}[one step]\label{lem:step} Let $z$ be at position $p$, $z\,\PO\,z'$ and $z'\in U_j$. Then $z'$ is at some position $p'$ with $p'\equiv j$ modulo~5 and $|p-p'|\le3$.\end{lemma}
+\begin{proof}
+If $z\,\PP\,c_l$, then $z'\,\PP\,c_l$ or $z'\,\PO\,c_l$ by (O). With (U4), property (c) passes from $z$ to $z'$.
+
+\emph{Some $c_l$ contains $z'$.} If $p+3\in V$, then $z$ is a proper part of $c_{p+2}$ and of $c_{p+3}$. Their colours differ, so one of them does not have colour $j$; by (U2) $z'$ is not $\PO$ to it, hence a proper part of it. If $p+3\notin V$, then $V$ has a last
+element $l$, $c_l\in T$, and (c) applies.
+
+\emph{Position.} By (U1) there is $x\in C_j$ with $z'\,\PO\,x$. Compare $x$ with the $c_l$ just found: $\DR$ is excluded by (C1), and $z'\,\PP\,c_l\,\PP\,x$ contradicts $\PO$. So $x$ has an index $p'$ by Lemma~\ref{lem:idx}, and $z'$ is at $p'$ by Lemma~\ref{lem:at}.
+
+\emph{Distance.} Suppose $p'\ge p+4$. Then $p+2\in V$, $z\,\PP\,c_{p+2}$, and $c_{p+2}\,\DR\,z'$ since $p+2\le p'-2$. By (D) $z\,\DR\,z'$, a contradiction to $\PO$. The case $p\ge p'+4$ is symmetric.
+\end{proof}
+
+Lemma~\ref{lem:step} is what keeps both counters in step: the single overlap $z\,\PO\,z'$ is used for each chain separately, and since $|p-p'|\le3$, the residue of $p'$ modulo~5 determines $p'$ whenever it is that of $p-1$, $p$ or $p+1$.
+
+Two stronger readings of this section are false. The bound $3$ is attained, so without the colours an overlap does not move a position by at most one. And a region at position $0$ need not overlap the
+bottom; only the converse, Lemma~\ref{lem:zero}, holds and is used. (Examples with eight regions are in the review.)
+
+\begin{proposition}\label{prop:run} Let $z_0$ satisfy $\enc_h(M)$ and let $(q_k,m_k,n_k)$ be the configuration of $M$ after $k$ steps. If $q_t<|M|$ for all $t<k$, then there is a region $z_k$ that satisfies $\st(q_k)$ and is at the positions $m_k$, $n_k$, $k$ on the chains $0,1,2$.\end{proposition}
+\begin{proof}
+The walks exist because $z_0$ has witnesses in $B^0,B^1,B^2$; $k=0$ is Lemma~\ref{lem:start}. For the step let $z_k$ be given with $q_k<|M|$. Apply (S) with the residues of $m_k,n_k,k$. In each case (S) gives \emph{one} region $z_{k+1}$ that carries the new state and all three new colours. An increment gives $z_{k+1}$ with $z_k\,\PO\,z_{k+1}$ and residues $m_k+1,n_k,k+1$, and
+Lemma~\ref{lem:step}, once per chain, gives exactly these positions. For a decrement of counter $0$ (counter $1$ is the same) one of the two disjuncts holds. In the first, $z_k$ overlaps a region in $B^0$, so $m_k=0$ by Lemma~\ref{lem:zero}, and $z_{k+1}$ is as the machine requires. In the second, the new position $p'$ satisfies $p'\equiv m_k-1$ and $|p'-m_k|\le3$. If $m_k>0$, then $p'=m_k-1$, as the machine
+requires. If $m_k=0$, then $0\le p'\le3$ and $p'\equiv4$, which is impossible.
+\end{proof}
+
+\begin{corollary}\label{cor:sound} If $\enc_\bot(M)$ is satisfiable, $M$ does not halt. If $\enc_\top(M)$ has a finite model, $M$ halts.\end{corollary}
+\begin{proof}
+If $M$ halts, let $k$ be the first step with $q_k\ge|M|$. Then $z_k$ satisfies $\st(q_k)=h$, impossible for $h=\bot$. If $M$ does not halt, then $z_k$ exists for every $k$ and is at position $k$ on chain $2$, so $V=\mathbb N$ for that chain. The $c_k$ are pairwise different, being $\PO$ or $\PP$, so the model is infinite.
+\end{proof}
+
+\section{From a run to a model}\label{sec:compl}
+
+\begin{lemma}\label{lem:od} Let $<$ be a strict partial order on a non-empty set $N$ and $D$ a symmetric, irreflexive relation such that $x<y$ and $xDy$ never hold together, and $xDy$, $x'\le x$, $y'\le y$ imply $x'Dy'$. Read $<$ as $\PP$, $>$ as $\PPI$, $D$ as $\DR$, equality as $\EQ$ and every other pair as $\PO$. This is a model,
+and it is isomorphic to a family of non-empty sets with the usual set relations.\end{lemma}
+\begin{proof}
+Let $\eta(x)=\{(u,v)\in N^2:\text{not }uDv,\text{ and }u\le x\text{ or }v\le x\}$. It contains $(x,x)$. Clearly $x\le y$ implies $\eta(x)\subseteq\eta(y)$, and conversely $(x,x)\in\eta(y)$ implies $x\le y$. If not $xDy$, then $(x,y)\in\eta(x)\cap\eta(y)$. If $(u,v)\in\eta(x)\cap\eta(y)$ and $xDy$, then one coordinate is $\le x$ and one is $\le y$; if they are the same coordinate $s$, then $sDs$, and otherwise $uDv$, both impossible. So $\eta$ turns the five relations into the set relations, for which the
+composition table holds.
+\end{proof}
+
+Let $p_0(k)=m_k$, $p_1(k)=n_k$, $p_2(k)=k$. Then $p_a(0)=0$, $|p_a(k+1)-p_a(k)|\le1$ and $p_a(k)\le k$. The regions are $c^a_l$ (for $a<3$ and $l$ in an index set $L$) and $z_k$ (for $k$ in $K$), with
+\begin{align*}
+c^a_l<c^a_{l'}&\iff l+2\le l', & z_k<c^a_l&\iff p_a(k)+1\le l,\\
+z_k\,D\,c^a_l&\iff l<p_a(k), & z_k\,D\,z_{k'}&\iff|k-k'|\ge2,
+\end{align*}
+and no other pairs in $<$ or $D$ (except by symmetry of $D$). So $z_k\,\PO\,c^a_l$ iff $l=p_a(k)$; neighbours on a chain are $\PO$; regions of different chains are $\PO$; and $z_k\,\PO\,z_{k+1}$.
+
+\emph{Lemma~\ref{lem:od} applies.} Transitivity is clear, and $<$ and $D$ exclude each other. For downward closure let $z_k\,D\,c^a_l$, so $l<p_a(k)$. The regions below $c^a_l$ are $c^a_{l'}$ with $l'+2\le l$, for which it is clear, and $z_{k'}$ with $p_a(k')+1\le l$. For the latter $p_a(k')\le p_a(k)-2$, hence $|k-k'|\ge2$ and $z_{k'}\,D\,z_k$. Nothing lies below a $z_k$.
+
+\emph{Names.} $c^a_l\in C^a_{l\bmod5}$; $c^a_0\in B^a$; if $L$ has a last element $l$ then $c^a_l\in T^a$; $z_k\in U^a_{p_a(k)\bmod5}$; $z_k\in Q_{q_k}$ if $q_k<|M|$.
+
+\emph{Index sets.} If $M$ does not halt, take $L=K=\mathbb N$ and $h=\bot$. If $M$ halts, let $H$ be the first step with $q_H\ge|M|$, and take $K=\{0,\dots,H\}$, $L=\{0,\dots,5(H+1)\}$ and $h=\top$.
+
+\begin{proposition}\label{prop:compl} In this model $z_0$ satisfies $\enc_h(M)$.\end{proposition}
+\begin{proof}
+(C1)--(C4): on one chain no two regions are $D$, $\PO$ holds exactly for $|l-l'|=1$, and $c_l\,\PO\,c_{l+1}$ if $l$ is not last. (B): nothing on the chain is below $c_0$, and $c_0$ is $\PO$ only to $c_1$ there. (Top): the last index is divisible by $5$, nothing on the chain is above it, and it is $\PO$ only to its predecessor, of colour $4$.
+(U1), (U2): on chain $a$, $z_k$ is $\PO$ exactly to $c^a_{p_a(k)}$, which exists since $p_a(k)\le k$. (U3): nothing is below $z_k$. (U4): $p_a(k)\le H<5(H+1)$. (S): if $q_k<|M|$, then $k+1\in K$ and $z_{k+1}$ is the required witness; if the machine finds counter $r$ zero, then $p_r(k)=0$ and $z_k\,\PO\,c^r_0\in B^r$. The start condition holds since $p_a(0)=0$. If $q_k\ge|M|$, then $h=\top$.
+\end{proof}
+
+Theorems~\ref{thm:gen} and~\ref{thm:fin} follow from Corollary~\ref{cor:sound} and Proposition~\ref{prop:compl}.\qed
+
+\section{Consequences, and what is not claimed}\label{sec:cons}
+\begin{enumerate}
+\item Satisfiability is $\Pi^0_1$-complete and finite satisfiability is $\Sigma^0_1$-complete. Membership in the first case is Theorem~28 of Lutz and Wolter (LMCS 2(2:5), 2006): the models form an elementary
+class given by finitely many axioms. In the second case one enumerates finite models. Hardness uses the many-one completeness of halting for two-counter machines.
+\item By Lemma~\ref{lem:od} the same holds for arbitrary families of non-empty sets, and for finite families over a finite set of points. By Theorems~23 and~24 of Lutz and Wolter it holds for families of non-empty regular closed sets in $\mathbb R^n$, $n\ge1$. (Their Figure~6
+prints the entry $\PPI\circ\PO$ as $\{\PO,\PP\}$; it has to be $\{\PO,\PPI\}$, as in the table above.) This answers, negatively, the case $L_{\mathrm{RCC5}}(\mathcal{RS})$ and its finite version, which they list as open.
+\item The only existential restriction used is $\exists\PO$.
+\item The two-variable fragment of first-order logic with unary predicates over a strict partial order \emph{together with} a relation $D$ as in Lemma~\ref{lem:od} is undecidable, in general and in the finite, already for sentences of quantifier rank two.
+The Lean proof of this form (\texttt{FO2Rank.general}, \texttt{FO2Rank.finite}) is by Astra~6.3. \emph{Nothing} is claimed about a partial order without $D$.
+\item The decidable fragments of this project are not affected: concepts without $\forall\PO$, and concepts without $\exists\PP$, $\exists\PO$, $\forall\DR$. The encoding uses $\forall\PO$, $\exists\PO$ and $\forall\DR$, and lies in neither.
+\end{enumerate}
+
+\section{Earlier work}\label{sec:earlier}
+\paragraph{RCC5.} Lutz and Wolter prove undecidability for classes of models that have suitable suprema for sets of two and three regions (their Theorem~25), in particular for the model of all non-empty regular closed sets. For arbitrary models they leave it open.
+Gabrielli's thesis (\emph{Investigation of the Tradeoff between Expressiveness and Complexity in Description Logics with Spatial Operators}, University of Verona, 2009) states the undecidability of $\ALCI$ and
+$\mathcal{ALCI}_{\mathrm{RCC8}}$ as Theorem~4.11. The proof given there takes the undecidability for the structures of all regular closed sets from Lutz and Wolter (Propositions~4.20 and~4.21 there) and transfers it by a correspondence of
+logics (Lemma~4.47). We have not found in it an argument for the step from those structures to arbitrary models, which for RCC5 is the case that was open. The step is not automatic: the translation of Lutz and Wolter, applied unchanged to
+arbitrary models, turns the unsatisfiable $\mathbf{S5}^3$-formula $p\wedge\neg\Diamond_1p$ into a formula with a model of four regions, three disjoint ones and their union (found by Astra~6.3; \texttt{Transfer.translated\_sets} in Lean).
+This is no objection to their theorem, which assumes suprema. We know of no earlier complete proof for arbitrary models of RCC5, but our search was limited, and we would be glad to be corrected.
+
+\paragraph{RCC8.} The undecidability of $\mathcal{ALCI}_{\mathrm{RCC8}}$ is \emph{not new}. It is Corollary~6 of Lutz and Wolter, whose class $\mathcal{RS}$ consists of all structures that satisfy the RCC8 table. The finite version is their Corollary~20; the
+formula printed for it keeps (5.13), which forces an infinite chain, presumably by oversight. Both versions also follow from Theorems~\ref{thm:gen} and~\ref{thm:fin}: read $\DR$ as $\mathsf{DC}$ or $\mathsf{EC}$ and $\PP$ as $\mathsf{TPP}$ or
+$\mathsf{NTPP}$ in one direction, and as $\mathsf{DC}$ and $\mathsf{TPP}$ in the other.
+
+\paragraph{The technique.} Reductions from counter machines, runs represented as paths, and positions along a discrete order are all standard in this area. We have not found the combination used here, in which ``nested or disjoint, never overlapping'' fixes the position of
+one region on two unrelated chains and one overlap carries both to the next configuration, but we do not claim that it is new.
+
+\section{Names in the Lean files}\label{sec:lean}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}ll@{\quad}ll@{}}\toprule
+here & Lean (\texttt{namespace RCC5Undec}) & here & Lean\\\midrule
+$\enc_\bot,\enc_\top$ & \texttt{enc .bot}, \texttt{enc .top} & Lemma~\ref{lem:start} & \texttt{at\_start}\\
+axioms & \texttt{chainAx}, \texttt{botAx}, \texttt{topAx}, \texttt{posAx} & Lemma~\ref{lem:zero} & \texttt{at\_zero}\\
+(S) & \texttt{next}, \texttt{trans}, \texttt{stateAx} & machines & \texttt{step}, \texttt{conf}, \texttt{Halts}\\
+Lemmas~\ref{lem:cmp}, \ref{lem:bot} & \texttt{cmp}, \texttt{cmp\_same}, \texttt{bot\_unique} & Lemma~\ref{lem:step} & \texttt{at\_step}\\
+Lemma~\ref{lem:walk} & \texttt{walk2}, \texttt{walk3}, \texttt{walk\_lt'} & Proposition~\ref{prop:run} & \texttt{one\_step}, \texttt{run\_sim}\\
+Lemma~\ref{lem:idx} & \texttt{idx\_near}, \texttt{idx\_below} & Corollary~\ref{cor:sound} & \texttt{not\_halts\_of\_sat}, \texttt{halts\_of\_finSat}\\
+Lemma~\ref{lem:updown} & \texttt{idx\_up2/3}, \texttt{idx\_dn2/3} & Section~\ref{sec:compl} & \texttt{OD}, \texttt{J}, \texttt{axioms\_ok}, \texttt{enc\_ok}\\
+Lemma~\ref{lem:at} & \texttt{at\_of} & Theorems~\ref{thm:gen}, \ref{thm:fin} & \texttt{enc\_general}, \texttt{enc\_sets}, \texttt{enc\_finite}\\\bottomrule
+\end{tabular}\end{center}
+{\sloppy These names are in \texttt{UndecidableStandalone.lean} (no imports). The review added separate files, which import it: \texttt{CM2.general}, \texttt{CM2.finite} (Dudenhefner's machines), \texttt{Certification.finite\_sets} (finite families of sets),
+\texttt{Certification.position\_unique}, \texttt{FO2Rank.general}, \texttt{FO2Rank.finite} (item~4) and \texttt{Transfer.translated\_sets} (Section~\ref{sec:earlier}). Not in Lean: the undecidability of the halting problem itself, item~1 of Section~\ref{sec:cons},
+the regular closed sets of item~2, and the remarks on RCC8.\par}
+\end{document}

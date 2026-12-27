@@ -9,6 +9,43 @@ slides, the explainers, the approach pages) are corrected in place.
 
 ---
 
+## 2026-12-26
+
+### E6. "The decidability of ALCI_RCC8 remains open" and "the undecidability of L_RCC8 does not transfer to ALCI_RCC8" — false; ALCI_RCC8 was shown undecidable in 2006
+
+*Found by Claude Opus 5.6 while writing up the undecidability of ALCI_RCC5.*
+
+**What we said.** The note `papers/LRCC8_vs_ALCIRCC8.tex` (April 2026) argues that Lutz and Wolter's undecidability proof needs the geometry
+of regular closed sets in the plane and does not carry over to the composition-table semantics. The README, the overview, the slides and `CLAUDE.md` list ALCI_RCC8 as open.
+
+**What is true.** Lutz and Wolter prove undecidability for a range of classes of models. One of them, `RS`, consists of *all* structures that satisfy the RCC8 composition
+table with equality as identity. That is the semantics of ALCI_RCC8, and Corollary 6 of their paper (LMCS 2(2:5), 2006) names it. The direction of
+their proof that leads from a model to a tiling (Lemma 8) uses the composition table only. Our note had restricted their theorem to models over ℝⁿ and then argued
+against a transfer that was not needed. Corollary 20 is the finite version. The formula printed for it keeps their (5.13), which forces an
+infinite chain; this looks like an oversight, and the finite statement also follows from the RCC5 result.
+
+**Where it stood.**
+
+| place | state |
+|---|---|
+| `papers/LRCC8_vs_ALCIRCC8.tex` | erratum box on page 1; the text is left as it was |
+| `README.md` (status; the table of logics) | corrected |
+| `papers/overview_arxiv.tex`, `papers/talk_ALCIRCC5.tex` | a dated note at the front; the passages themselves are not yet revised |
+| `CLAUDE.md` | corrected by the status paragraph of 2026-12-26 |
+| `CONVERSATION.md` | history; corrected by the entry of 2026-12-26 |
+| the PDFs inside the release tags | **not corrected** — the tags predate this |
+
+**What it changes.** The comparison of the two constructions in that note, and its account of what Wessel's report did first, are not affected. Its Proposition 5, the
+remark after it and its conclusion on ALCI_RCC8 are wrong. The error is the one of E3 and E4 again: a statement about a paper that is in this repository, made without reading the theorem in full.
+
+### The full logic: superseded, not wrong
+
+Until this day the documents said that the decidability of ALCI_RCC5 was open. It is undecidable ([`papers/undecidability/`](papers/undecidability/README.md)).
+The documents should also have named Nicoletta Gabrielli's thesis (University of Verona, 2009), whose Theorem 4.11 states the undecidability of both
+ALCI_RCC5 and ALCI_RCC8; it was unknown to the project until the review of 26 December 2026. How its proof relates to ours is discussed in Section 6 of the paper.
+
+---
+
 ## 2026-11-11
 
 Found in one outside session (Claude Fable 5.2, at Michael Wessel's request).

@@ -1,4 +1,15 @@
-# ALCI_RCC5 Decidability — an AI-assisted attack on a 20-year-old open problem
+# ALCI_RCC5 — an AI-assisted attack on a 20-year-old open problem
+
+> ## The answer (26 December 2026): undecidable
+>
+> Concept satisfiability in ALCI_RCC5 is **undecidable**, in general and in finite models.
+>
+> **Paper: [`papers/undecidability/undecidability.pdf`](papers/undecidability/undecidability.pdf)** (7 pages) ·
+> [everything else about it](papers/undecidability/README.md): Lean files, checks, review, companion manuscript on two-variable logic
+>
+> Both reductions from two-counter machines are checked in Lean 4. A second AI system (Astra 6.3, OpenAI) reviewed the proof, rebuilt the
+> Lean files and found no gap. **No human expert has reviewed it yet.** The decidable fragments below are not affected. What the older
+> texts in this repository say about the full logic being open is superseded; they are being revised.
 
 Is concept satisfiability in **ALCI_RCC5** (the description logic *ALCI* with
 the RCC5 spatial relations as roles, under abstract composition-table
@@ -7,9 +18,8 @@ work ([report7.pdf](papers/report7.pdf); the family is defined and the open
 problem stated there, alongside the earlier
 [report4](papers/report4.pdf)–[report6](papers/report6.pdf)). This
 repository documents a sustained, adversarially-reviewed attack on it,
-conducted by AI assistants under human direction. The full question is
-**still open**, and the attack on it is machine-checked only in part. **One
-_sub_-question is settled outright: for the ∀PO-free fragment there is now a
+conducted by AI assistants under human direction. The answer is **no**: see
+the box above. **For the ∀PO-free fragment the answer is yes: there is a
 decision procedure the Lean kernel checks end to end** — written up on its own in
 [**`papers/pofree_fragment_arxiv.pdf`**](papers/pofree_fragment_arxiv.pdf).
 
@@ -17,22 +27,25 @@ decision procedure the Lean kernel checks end to end** — written up on its own
   <img src="papers/report7_figure10_grid.png" width="760" alt="An RCC8 network isomorphic to a 3x3 grid (Wessel 2002/2003, report7 Figure 10)">
 </p>
 
-<p align="center"><em>Wessel's 2002/2003 construction of an RCC8 network isomorphic to an n×n grid (<a href="papers/report7.pdf">report7</a>, Fig. 10) — found by a Lisp enumerator program and rendered with CLIM (MCL), not drawn by hand. Such grid models <strong>exist</strong> — yet no concept term is known that <strong>forces</strong> one. That gap (the "coincidence obstruction") is exactly why the problem has resisted both a decidability and an undecidability proof for two decades.</em></p>
+<p align="center"><em>Wessel's 2002/2003 construction of an RCC8 network isomorphic to an n×n grid (<a href="papers/report7.pdf">report7</a>, Fig. 10) — found by a Lisp enumerator program and rendered with CLIM (MCL), not drawn by hand. Such grid models <strong>exist</strong> — yet no concept term is known that <strong>forces</strong> one. That gap (the "coincidence obstruction") is why the attempts to encode a grid failed. The undecidability proof of December 2026 does not close it: it encodes the run of a counter machine, which is a path and needs no grid.</em></p>
 
 > **Disclaimer.** The papers and code here were produced by AI assistants
-> (Claude Opus 4.6/4.7/4.8, Claude Fable 5, Claude Opus 5 and, for the
-> 2026-11-11 work, Claude Fable 5.2 / Anthropic; GPT-5.4, GPT-5.4 Pro, GPT-5.5,
-> GPT-5.6 Pro, GPT-5.6 Sol and Astra 6 / OpenAI),
+> (Claude Opus 4.6/4.7/4.8, Claude Fable 5, Claude Opus 5, for the
+> 2026-11-11 work Claude Fable 5.2, and for the undecidability proof Claude Opus 5.6 / Anthropic;
+> GPT-5.4, GPT-5.4 Pro, GPT-5.5, GPT-5.6 Pro, GPT-5.6 Sol, Astra 6 and Astra 6.3 / OpenAI),
 > prompted and directed by Michael Wessel. They have **not** been peer-reviewed or verified by
-> human domain experts, and are offered as a **discussion piece**. Standing
-> label for the **full logic**: **strongly supported, not certified**. The
-> **∀PO-free fragment** is a machine-certified exception — see the status
-> section — as are the RCC5 normal form, the soundness pipeline, and the
-> abstraction's faithfulness.
+> human domain experts, and are offered as a **discussion piece**. Checked in
+> Lean: the two reductions behind the undecidability of the full logic, the
+> decision procedure for the **∀PO-free fragment**, the RCC5 normal form, the
+> soundness pipeline, and the abstraction's faithfulness.
 
-## Read this first: the paper
+## Read this first
 
-**Everything of substance is in the overview paper** —
+**The answer to the main question** is in
+[**`papers/undecidability/undecidability.pdf`**](papers/undecidability/undecidability.pdf).
+
+**The history up to November 2026** is in the overview paper. It was written while the
+question was open, and where it says so it is superseded —
 [**PDF**](papers/overview_arxiv.pdf) · [source](papers/overview_arxiv.tex).
 It is self-contained: the history (Cohn 1993, Wessel 2002/2003, Lutz &
 Wolter 2006), why every known undecidability reduction fails, why concrete
@@ -83,8 +96,29 @@ dated audit trail in [CONVERSATION.md](CONVERSATION.md), the Lean history in
 
 ## Status
 
-**Where things stand (2026-11-11).** Decidability of **full** ALCI_RCC5 (and
-ALCI_RCC8) **remains open**. The **∀PO-free fragment is decided**, by a decision
+### 2026-12-26 — The full logic is undecidable
+
+*Claude Opus 5.6, at Michael's request; reviewed the same day by Astra 6.3. No human expert has reviewed it.
+Everything is in [`papers/undecidability/`](papers/undecidability/README.md).*
+
+- **The result.** For every two-counter machine there is a concept that is satisfiable iff the machine runs forever, and one that has a
+  finite model iff it halts (`enc_general`, `enc_finite` in [`formal/Undecidable.lean`](formal/Undecidable.lean)). So satisfiability is
+  Π⁰₁-complete and finite satisfiability is Σ⁰₁-complete. That halting is undecidable is cited, not checked in Lean.
+- **How.** A counter is the position of a region along a chain, fixed by "nested or disjoint, never overlapping" — the bare `∀PO` on which
+  the decidability attempts had been stuck. One overlap between consecutive configurations moves the positions on two chains by exactly the required amount.
+- **Earlier work.** Nicoletta Gabrielli's thesis (Verona, 2009, Theorem 4.11) already states that ALCI_RCC5 and ALCI_RCC8 are undecidable. For RCC5 we have
+  not found in its proof an argument for the step from the model of all regular closed sets to arbitrary models. Details are in Section 6 of the paper; corrections are welcome.
+- **ALCI_RCC8 was already known to be undecidable** (Lutz & Wolter 2006, Corollary 6). This repository said the opposite: [`ERRATA.md`](ERRATA.md), E6.
+- **What it means for the earlier work here.** The certified decidable fragments stand; the encoding lies outside both
+  ([`formal/FragmentCheck.lean`](formal/FragmentCheck.lean)). The conditional reduction for the full logic (`decidableSat_of_finScheme`) is still a
+  theorem, but no computable list of candidates can satisfy its premise, so the route through F6 to a decision procedure is closed.
+- **Two-variable logic.** Over strict partial orders with a disjointness relation inherited by smaller elements it is undecidable, in general and in the finite
+  (`FO2Rank.general`, `FO2Rank.finite`, by Astra 6.3). Over a partial order **alone** general satisfiability is still open, and so is the fragment L∥ of the entry of 2026-11-11.
+
+### The status before that
+
+**Where things stood (2026-11-11; superseded on the full logic and on ALCI_RCC8 by the entry above).** Decidability of **full** ALCI_RCC5 (and
+ALCI_RCC8) was taken to be open. The **∀PO-free fragment is decided**, by a decision
 procedure checked end to end in Lean with fragment membership as its only
 hypothesis, and written up on its own in
 [`papers/pofree_fragment_arxiv.pdf`](papers/pofree_fragment_arxiv.pdf). Also
@@ -514,7 +548,7 @@ narrower theorem paper — is the standing open work, exactly what the
 ## Complexity landscape
 
 RCC*k* relation sets coarsen as *k* decreases; RCC1–3 are decidable
-(Wessel), RCC5/RCC8 are the open cases. (Full detail: Table 1 of the paper.)
+(Wessel), RCC5 and RCC8 are undecidable. (Table 1 of the overview paper still lists both as open.)
 
 | Logic | Base relations | Concept satisfiability |
 |---|---|---|
@@ -527,8 +561,8 @@ RCC*k* relation sets coarsen as *k* decreases; RCC1–3 are decidable
 | ALCI_RCC5, L∥ with vertical witnesses only | see [`papers/poset_bridge/`](papers/poset_bridge/README.md) | decidable, in 2-NExpTime (by import through the poset bridge; unreviewed) |
 | ALCI_RCC5, L∥, finite satisfiability | as above | decidable, in 2-NExpTime (by import; unreviewed) |
 | ALCI_RCC5, L∥ | as above | **open** — the same problem as two-variable logic over strict partial orders with unary predicates |
-| ALCI_RCC5 (full) | {DR, PO, EQ, PP, PPI} | **open**; PSpace-hard; contains L∥ |
-| ALCI_RCC8 | eight RCC8 relations | **open**; ExpTime-hard |
+| ALCI_RCC5 (full) | {DR, PO, EQ, PP, PPI} | **undecidable**, also in finite models ([`papers/undecidability/`](papers/undecidability/README.md), December 2026; Lean-checked reductions) |
+| ALCI_RCC8 | eight RCC8 relations | **undecidable** (Lutz & Wolter 2006, Corollary 6); also in finite models |
 
 The uncertified routes rely on the **patchwork property** of RCC5/RCC8 (Renz &
 Nebel 1999): path-consistent atomic networks are globally consistent. The
