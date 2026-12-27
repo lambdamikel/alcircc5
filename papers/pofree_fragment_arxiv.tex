@@ -64,24 +64,21 @@
 \author{Michael Wessel\\
 \small LambdaMikel@Home \quad\textbullet\quad \texttt{miacwess@gmail.com}\\[0.45em]
 \small with AI assistants:\\
-\small Claude Opus~4.6, Opus~4.7, Opus~4.8, Fable~5, Opus~5, Fable~5.2 \;(Anthropic)\\
+\small Claude Opus~4.6, Opus~4.7, Opus~4.8, Fable~5, Opus~5, Fable~5.2, Opus~5.6 \;(Anthropic)\\
 \small GPT-5.4, GPT-5.4~Pro, GPT-5.5, GPT-5.6~Pro, GPT-5.6~Sol, Astra~6 \;(OpenAI)}
-\date{September 2026; revised October and November 2026}
+\date{September 2026; last revised December 2026}
 
 \begin{document}
 \maketitle
-\begin{center}\fbox{\parbox{0.92\textwidth}{\small \textbf{Note added on 26 December 2026.} The full logic, called open in this paper, is \textbf{undecidable}, in general and in finite models (\texttt{papers/undecidability/} in the
-repository; not yet reviewed by a human expert). The results of this paper stand: the undecidability proof uses $\forall\PO$, which the fragment excludes.}}\end{center}
-
 \begin{abstract}
 $\ALCIRCC{5}$ is the description logic $\ALCI$ whose roles are the five RCC5
 relations---equality, proper part, proper superpart, partial overlap and
 disjointness---read as a total, converse-coherent labelling of pairs of
 elements that obeys the RCC5 composition table, with equality as identity.
-Whether concept satisfiability in this logic is decidable has been open since
-Wessel's report of 2002/2003. We prove that it is decidable for the fragment
+Concept satisfiability in this logic is undecidable, as a companion paper
+shows. We prove that it is decidable for the fragment
 in which negation normal form contains no universal restriction over partial
-overlap. Everything else stays: existential overlap, both quantifiers over
+overlap, the constructor with which the undecidability proof stores its counters. Everything else stays: existential overlap, both quantifiers over
 disjointness and over both directions of proper part, and arbitrary nesting;
 the fragment has no finite model property. The decision procedure computes a
 greatest fixed point over a finite space of \emph{cone signatures}, each a
@@ -99,14 +96,13 @@ and the equivalence of the abstract semantics with a semantics of plain
 sets---is formalized in Lean~4 as an executable decision procedure with no
 \texttt{sorry} and fragment membership as its only hypothesis. By a
 representation theorem of Lutz and Wolter the result also holds for
-substructure semantics over regular closed regions of $\reals^n$. An October
-2026 revision adds a certified extension, following an external review by
-Astra~6: concepts that do contain $\forall\PO$ are also decided, provided
-$\exists\PP$, $\exists\PO$ and $\forall\DR$ are absent, by erasing each
-$\forall\PO$ restriction, which is vacuous there --- the first slice containing
-$\forall\PO$ whose decidability is machine-checked. A November 2026 revision
-records what lies just outside: a fragment of the full logic whose
-satisfiability problem is an open problem of two-variable logic. The search
+substructure semantics over regular closed regions of $\reals^n$. We also
+describe the surroundings of the fragment: a certified extension due to a
+review by Astra~6, in which $\forall\PO$ may occur if
+$\exists\PP$, $\exists\PO$ and $\forall\DR$ do not; a fragment whose
+satisfiability problem is an open problem of two-variable logic; and the full
+logic, where $\forall\PO$ makes the difference between decidable and
+undecidable. The search
 space is doubly exponential, so the contribution is a decidability theorem, not
 a practical reasoner.
 \end{abstract}
@@ -134,7 +130,11 @@ logic was introduced~\cite{Wessel2003}. Lutz and Wolter, who studied the
 corresponding modal logics systematically, named it ``perhaps the most
 interesting candidate'' for a decidable and still useful spatial
 logic~\cite{LutzWolter2006}, and proved that the neighbouring logics they
-could settle are undecidable.
+could settle are undecidable. In December 2026 this project found that
+$\ALCIRCC{5}$ is undecidable as well, in general and in finite
+models~\cite{UndecidabilityPaper}; the proof is checked in Lean and was reviewed by a second AI
+system, but not yet by a human expert. So the question is which part of the logic can be decided. This paper gives an
+answer: everything except the universal restriction over partial overlap.
 
 \paragraph{Why the problem is hard.} Two features combine. First,
 \emph{totality}: every two elements of a model stand in some RCC5 relation,
@@ -159,14 +159,16 @@ with unrestricted negation this condition is polarity-sensitive---no
 $\forall\PO$ in positive and no $\exists\PO$ in negative position---because
 $\neg\exists\PO.D$ normalizes to $\forall\PO.\neg D$. The cut is narrower than
 it may look: $\PO$ remains in the language, $\exists\PO.C$ is unrestricted, and
-all four quantifiers over $\PP$, $\PPI$ and $\DR$ remain, as does the failure
-of the finite model property. The reason this boundary is the right one is
+all quantifiers over $\PP$, $\PPI$ and $\DR$ remain, as does the failure
+of the finite model property. The reason for this boundary is
 simple to state. Whenever a composition entry offers several relations for a
 pair, it offers $\PO$ among them, and putting such a pair at $\PO$ costs
 nothing---unless some formula objects to a $\PO$ edge. The only formula that
 can is $\forall\PO.D$. In the fragment, the maximally overlapping completion
 of whatever the existential demands force is always available, and the proof
-below is organized around that fact.
+below is organized around that fact. With $\forall\PO.\neg C$, on the other hand, one can say that every
+$C$-region is nested with the given region or disjoint from it. This is
+enough to encode counters (\S\ref{ssec:undec}).
 
 \paragraph{Where the construction comes from.} The model built in the
 soundness proof has the shape of Wessel's \emph{split-forest} representation:
@@ -209,7 +211,8 @@ Section~\ref{ssec:splitforest} explains the idea and the relationship.
 \paragraph{Relation to the overview, and to an earlier draft.} This paper is
 the focused companion of an overview of the whole $\ALCIRCC{5}$
 project~\cite{Overview}, which records the history, the routes that failed, the
-open full-logic problem and the methodology. The division into two papers was
+undecidability of the full logic and the methodology. The undecidability proof has a paper of its
+own~\cite{UndecidabilityPaper}. The division into overview and fragment paper was
 recommended by a cold review of that overview by GPT-5.6~Sol, which also
 drafted a focused paper along these lines~\cite{GPT56SolReview}. We adopted the
 recommendation. The present text was written afresh from the Lean artifact
@@ -226,9 +229,7 @@ $C$ has no positive $\forall\PO$ and no negative $\exists\PO$, and $D$ has no
 positive $\exists\PO$ and no negative $\forall\PO$. No complexity
 classification is claimed beyond a doubly exponential upper bound
 (\S\ref{sec:complexity}), and the literal procedure is far too expensive to
-run on any but tiny inputs. Decidability of the full logic remains open; it
-is at least as hard as an open problem of two-variable logic
-(\S\ref{ssec:bridge}).
+run on any but tiny inputs.
 
 %% ====================================================================
 \section{Preliminaries}
@@ -979,11 +980,13 @@ acceptances on a transcription of the control layer. And the obvious repair,
 requiring all witnesses of a signature to be pairwise compatible across $\PO$,
 is refuted by the satisfiable
 $C_{\mathrm{sat}}=\exists\PP.(A\sqcap\forall\PO.A)\sqcap\exists\PP.\neg A$,
-whose two witnesses must be nested, not overlapping. A decision procedure for
-the full logic has to reason about the relations \emph{among} contemporaneous
-witnesses, not only along the edges that created them---including part-of
+whose two witnesses must be nested, not overlapping. What the test misses are the
+relations \emph{among} contemporaneous witnesses, as opposed to the edges that created
+them---including part-of
 relations between witnesses that were both born by overlap ($K_2$,
-\S\ref{ssec:bridge}).
+\S\ref{ssec:bridge}). It can be sharpened, but no terminating test can be made complete: the
+unsatisfiable concepts of the full logic are recursively
+enumerable~\cite[Thm.~28]{LutzWolter2006} and not decidable.
 
 \subsection{What lies just outside: the incomparability fragment}
 \label{ssec:bridge}
@@ -1021,9 +1024,10 @@ standard and is not formalized. With it, satisfiability in
 $\mathcal L_{\parallel}$ and satisfiability of two-variable logic over strict
 partial orders with unary predicates are the same problem up to computable
 translations. General satisfiability of that logic is
-open~\cite{MarzecTendera2026}. A decision procedure for $\ALCIRCC{5}$ would
-decide it (\code{decidablePSat\_of\_full}); no reduction the other way is
-known. $\mathcal L_{\parallel}$ is not contained in the fragment
+open~\cite{MarzecTendera2026}. The undecidability of $\ALCIRCC{5}$ does not settle it, because
+that proof also needs the disjointness relation (\S\ref{ssec:undec}). (The theorem
+\code{decidablePSat\_of\_full}, which turns a decision procedure for $\ALCIRCC{5}$ into one
+for this logic, is correct, but its premise is now known to be false.) $\mathcal L_{\parallel}$ is not contained in the fragment
 of this paper, since it uses $\forall\PO$; its part without
 $\forall\PO.C\sqcap\forall\DR.C$ is, and Theorem~\ref{thm:main} decides it
 (\code{decidablePSat\_noAllInc}).
@@ -1062,6 +1066,30 @@ of~\cite[\S5]{SzwastTendera2018}). That infinity can be forced without mentionin
 $\PP$ or $\PPI$ was already observed, with a different concept,
 in~\cite[\S5.2]{Wessel2003}. Both use $\forall\PO$, and neither has a model
 of the shape built in \S\ref{sec:soundness}.
+
+\subsection{With \texorpdfstring{$\forall\PO$}{forall-PO}: undecidability}
+\label{ssec:undec}
+
+The companion paper~\cite{UndecidabilityPaper} reduces the halting problem of two-counter
+machines to $\ALCIRCC{5}$. We sketch how, since the sketch shows what the fragment
+excludes. Five concept names in rotation, called colours, enforce a \emph{chain} of regions $c_0,c_1,\dots$
+with $c_k\,\PO\,c_{k+1}$ and $c_k\,\PP\,c_l$ for $l\ge k+2$: chain regions are never disjoint, and
+they overlap only if their colours are neighbours, so all other pairs are nested. A configuration of the machine
+is a region $z$ outside the chain that overlaps chain regions of one colour only and contains none. From
+$\comp(\PO,\PP)=\{\PO,\PP\}$ it follows that $z$ overlaps the chain at some place $p$, is disjoint from
+the regions well below $p$, and is a proper part of the regions well above it. This place is the counter value; it is not visible in the type of
+$z$, which contains only $p$ modulo~5. If two such regions overlap, their places differ by
+at most~3, by the downward closure of disjointness, so the demand for an overlapping region with the next colour
+moves the place by exactly one. A second chain, unrelated to the first, holds the second
+counter, and one overlap serves both.
+
+Every step uses $\forall\PO$, in the form ``nested or disjoint''. This is what the maximally overlapping completion
+of \S\ref{sec:soundness} rules out: there, every pair that is not forced overlaps, and no region has a
+place. By Theorem~\ref{thm:main}, every undecidability proof for $\ALCIRCC{5}$ has to use
+$\forall\PO$. The encoding also uses $\exists\PO$, $\forall\DR$, $\forall\PP$ and $\forall\PPI$, and therefore lies
+outside $\mathcal D$ too (\code{not\_pofree}, \code{not\_dfrag} in \texttt{formal/FragmentCheck.lean}). It lies
+outside $\mathcal L_{\parallel}$, since it uses $\forall\PO$ without $\forall\DR$. Whether the
+concepts without $\forall\DR$, or without $\forall\PP$ or $\forall\PPI$, are decidable is not known.
 
 %% ====================================================================
 \section{The formalization}
@@ -1133,6 +1161,9 @@ Boundary concepts, \S\ref{ssec:bridge} & \code{k2\_sat},
   \code{k2\_witnesses\_nested}, \code{ccyc\_unsat}, \code{ccycErased\_sat},
   \code{spiralConcept\_sat}, \code{spiralConcept\_infinite},
   \code{spiralConcept\_noExVert} (\texttt{PosetBridge.lean})\\
+Undecidability of the full logic, \S\ref{ssec:undec} & \code{enc\_general}, \code{enc\_finite}
+  (\texttt{Undecidable.lean}); \code{not\_pofree}, \code{not\_dfrag}
+  (\texttt{FragmentCheck.lean})\\
 \bottomrule
 \end{tabular}
 \caption{Results and their Lean declarations, all in
@@ -1227,7 +1258,8 @@ argument, by a fifth~\cite{Astra6Review}.
 \end{itemize}
 No review found a counterexample to the theorem. The material of
 \S\ref{ssec:bridge} was added in November 2026 by a single model session. It is
-not a review and has not itself been reviewed.
+not a review and has not itself been reviewed. The undecidability proof sketched in
+\S\ref{ssec:undec} was reviewed separately~\cite{UndecidabilityPaper}.
 
 %% ====================================================================
 \section{Complexity and practicality}
@@ -1255,7 +1287,8 @@ without blocking, re-implemented from Wessel's MiDeLoRa
 system~\cite{Wessel2008} with equality as identity
 (\texttt{src/midelora\_tableau.py}). By a paper proof that has not been
 reviewed it is sound and complete for the \emph{full} logic, and it does not
-terminate on satisfiable concepts all of whose models are infinite.
+terminate on satisfiable concepts all of whose models are infinite. By the undecidability of
+the full logic, no sound and complete procedure for it terminates on every input.
 
 %% ====================================================================
 \section{Why reuse failed, and what \texorpdfstring{$\forall\PO$}{forall-PO} breaks}
@@ -1289,23 +1322,16 @@ alternative to repairing the reuse route~\cite{GPT56Sol}.
 What $\forall\PO$ breaks is then easy to name. The unfolding labels every
 residual pair $\PO$, and without $\forall\PO$ no residual pair is constrained.
 With $\forall\PO$, the relations among contemporaneous witnesses matter, as
-$C_{\mathrm{bad}}$ and $C_{\mathrm{joint}}$ show, and a construction for the
-full logic has to choose them jointly. Two directions look promising: control
-states that carry a complete RCC5 matrix among representatives of
-simultaneously live demands, whose completeness is where a bound on joint width
-would have to be proved; and regular or automatic presentations of models. A
-third was to recast ordered-disjoint structures as a single strict order on two
-copies of the domain, with an involution that keeps the copies synchronized,
-which brings the problem close to two-variable logic with one transitive
-relation. General satisfiability of that logic is itself
-open~\cite{SzwastTendera2018,MarzecTendera2026}, and the full logic already
-contains its partial-order case with unary predicates (\S\ref{ssec:bridge});
-as a route to a decision procedure this lead is withdrawn. The second and third
-were suggested by GPT-5.6~Sol's review~\cite{GPT56SolReview}. Any candidate
+$C_{\mathrm{bad}}$ and $C_{\mathrm{joint}}$ show, and a construction would have to choose
+them jointly. Earlier versions of this section listed directions in which one might extend the
+method to the full logic: control states with a complete RCC5 matrix among simultaneously live
+demands, regular or automatic presentations of models, and a synchronized
+two-copy encoding in a single order. None of them can succeed for the whole language, since it is
+undecidable: for every sound scheme of finite, checkable
+certificates there are satisfiable concepts without a certificate. They remain possible
+approaches to larger fragments. A candidate
 must reject $C_{\mathrm{bad}}$ and $C_{\mathrm{cyc}}$ and accept
-$C_{\mathrm{sat}}$, $K_2$ and the spiral concept; and a method that decides the
-full logic also decides two-variable logic over strict partial orders with
-unary predicates.
+$C_{\mathrm{sat}}$, $K_2$ and the spiral concept, as far as these lie in its language.
 
 %% ====================================================================
 \section{Related work}
@@ -1321,7 +1347,9 @@ logics of topological relations. For RCC5 they proved the representation and
 logic-equivalence results used above (Theorems~23 and~24), recursive
 enumerability of the logics of general structures (Theorem~28), and
 undecidability for classes of structures closed under certain suprema
-(Theorem~25); they left the general case open. They also remarked that dropping
+(Theorem~25); they left the general case open. It is undecidable~\cite{UndecidabilityPaper}; a
+thesis by Gabrielli~\cite{Gabrielli2009} had stated this in 2009, with a proof in which we found no argument for
+the step from the structure of all regular closed regions to arbitrary structures. Lutz and Wolter also remarked that dropping
 $\PO$ has been argued to leave a useful formalism for geographic applications,
 pointing to work of Shapirovsky and Shehtman on a single inclusion
 modality~\cite{ShapirovskyShehtman2005}; that remark concerns usefulness and
@@ -1362,9 +1390,9 @@ when the relation is a partial order~\cite{MarzecTendera2026}. The
 partial-order case with unary predicates only is, up to computable
 translations, the satisfiability problem of a syntactic fragment of
 $\ALCIRCC{5}$ that is not contained in the one decided here
-(\S\ref{ssec:bridge}; unreviewed), so the synchronized two-copy encoding of
-\S\ref{sec:reflection} would at best relate two open problems. No reduction of
-$\ALCIRCC{5}$ to a two-variable logic is known. An earlier version of this
+(\S\ref{ssec:bridge}; unreviewed). If the partial order comes with a disjointness relation
+that is inherited by smaller elements, as in ordered-disjoint structures, two-variable logic with unary
+predicates is undecidable~\cite{UndecidabilityPaper}. An earlier version of this
 paper cited \cite{SzwastTendera2013} as a decidability theorem; the correction
 is recorded in \texttt{ERRATA.md}.
 
@@ -1396,7 +1424,7 @@ specifically.
   \item \textbf{GPT-5.4~Pro} (OpenAI) reviewed the two-tier construction and
     exposed the overlap gap that located the fragment's boundary.
     \textbf{GPT-5.5} re-derived the fragment independently in a cold attack on
-    the open problem, and its regular-cover analysis produced the
+    the full problem, and its regular-cover analysis produced the
     ordered-disjoint normal form. \textbf{GPT-5.6~Pro} gave the canonical set
     representation $\eta$~\cite{GPT56TechNote}.
   \item \textbf{GPT-5.6~Sol} (OpenAI) designed the cone scheme: retire node
@@ -1414,6 +1442,9 @@ specifically.
     versions had been withdrawn, and proved and formalized the poset bridge and
     the boundary concepts of \S\ref{ssec:bridge}
     (\texttt{formal/PosetBridge.lean}). This work has not been reviewed.
+  \item \textbf{Claude~Opus~5.6} (Anthropic) found the undecidability proof for the full logic in
+    December 2026, checked in Lean that its encoding lies outside the fragment, and revised this paper
+    accordingly.
   \item \textbf{Three fresh model sessions} reviewed the formalization cold
     (\S\ref{ssec:reviews}); their findings are incorporated.
 \end{itemize}
@@ -1421,7 +1452,7 @@ specifically.
 \paragraph{How this text relates to the draft.} GPT-5.6~Sol's draft is archived
 unmodified with its review~\cite{GPT56SolReview}. The recommendation to write a
 focused paper, and its outline---normal form, scheme, completeness, soundness,
-decision theorems, formalization, open problem---are that review's. The text is
+decision theorems, formalization, discussion of the full logic---are that review's. The text is
 not: it was written anew from the Lean sources, and it departs from the draft
 where our own checks led elsewhere. It credits Lutz and Wolter's Theorem~23 for
 the set representation, which the draft listed among its contributions; it marks
@@ -1441,8 +1472,10 @@ spelling of comments, and it has not changed since. The November 2026
 revision---the corrections listed in \texttt{ERRATA.md},
 \texttt{formal/PosetBridge.lean} and the note in
 \texttt{papers/poset\_bridge/}---was made after that tag and carries the tag
-\texttt{release-2026-11-11}. Cite that tag or its commit hash, not the moving
-\texttt{master} branch; \texttt{ERRATA.md} lists what has been corrected since
+\texttt{release-2026-11-11}. The December 2026 revision, with
+\texttt{formal/Undecidable.lean}, \texttt{formal/FragmentCheck.lean} and \S\ref{ssec:undec}, is later than both
+tags; for it, cite a commit hash, not the moving
+\texttt{master} branch. \texttt{ERRATA.md} lists what has been corrected since
 each release. The review and draft are in
 \texttt{papers/gpt-5.6-latest-overview-paper-review-and-recommendation/}, and
 the overview is \texttt{papers/overview\_arxiv.tex}.
@@ -1459,7 +1492,7 @@ review.
 \begin{thebibliography}{99}
 
 \bibitem{BaaderRydval2020}
-F.\ Baader and M.\ Rydval.
+F.\ Baader and J.\ Rydval.
 \newblock Description logics with concrete domains and general concept
   inclusions revisited.
 \newblock In \emph{Proc.\ IJCAR}, volume 12166 of LNCS, pages 413--431.
@@ -1552,14 +1585,27 @@ M.\ Wessel.
 \newblock Dissertation, Technische Universit\"at Hamburg-Harburg, 2008.
 \newblock \url{https://doi.org/10.15480/882.832}
 
+\bibitem{Gabrielli2009}
+N.\ Gabrielli.
+\newblock \emph{Investigation of the Tradeoff between Expressiveness and
+  Complexity in Description Logics with Spatial Operators}.
+\newblock PhD thesis, University of Verona, 2009.
+
 %% --- project documents ---
+
+\bibitem{UndecidabilityPaper}
+Claude Opus~5.6 and M.\ Wessel.
+\newblock Concept satisfiability in $\ALCIRCC{5}$ is undecidable, in general and in
+  finite models.
+\newblock December 2026. With Lean files, checks and the review by Astra~6.3.
+\newblock \url{https://github.com/lambdamikel/alcircc5/tree/master/papers/undecidability}
 
 \bibitem{Overview}
 M.\ Wessel (with AI assistants).
-\newblock Can agentic AI settle a 20-year-old description logic problem? On the
-  decidability of $\ALCIRCC{5}$: a machine-checked decidable fragment and a map
-  of what remains open.
-\newblock Overview paper, September 2026.
+\newblock Can agentic AI settle a 25-year-old description logic problem?
+  $\ALCIRCC{5}$ is undecidable: the reduction, a machine-checked decidable
+  fragment, and a record of the search.
+\newblock Overview paper, December 2026.
 \newblock \url{https://github.com/lambdamikel/alcircc5/blob/master/papers/overview_arxiv.pdf}
 
 \bibitem{TwoTierQuotient}

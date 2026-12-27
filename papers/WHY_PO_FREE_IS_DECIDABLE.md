@@ -1,7 +1,7 @@
 # Why the ∀PO-Free Fragment Is Decidable — A Guide for the Tableau-Minded
 
 > **📄 The full explainer is the typeset PDF:
-> [`why_po_free_decidable.pdf`](why_po_free_decidable.pdf)** (21 pp) ·
+> [`why_po_free_decidable.pdf`](why_po_free_decidable.pdf)** (20 pp) ·
 > [LaTeX source](why_po_free_decidable.tex). The certified result itself is
 > written up as a focused paper:
 > [`pofree_fragment_arxiv.pdf`](pofree_fragment_arxiv.pdf).
@@ -23,24 +23,26 @@ can honestly say "yes, I believe that."
 
 ## The gist
 
-ALCI_RCC5 models are complete graphs with a composition law, and they are
-legitimately infinite — so deciding satisfiability means bounding the free
-("live") content of a **finite certificate** for a possibly-infinite model.
-The composition table transports DR/PP/PPI deterministically along the
-part-of order (four singleton cells), but **no single composition forces PO**
-(several constraints together can). That algebraic asymmetry is the heart of
-the story: universal obligations over DR/PP/PPI are trackable in a finite
-vocabulary, whereas a single `∀PO` sends witnesses "wandering" in a way that
-provably defeats the two-tier route's finite certificate. **Ban `∀PO` and both
-argued proof routes close** — the two-tier quotient (chain-and-phase) and the
-ordered-disjoint normal form (structural). On the fragment, the live-width
-bound that the full logic's certificate route needs (F6) is *argued at theorem
-level* rather than conjectured — though the procedure that was finally
-certified needs no width bound at all — and the boundary of this argument is
-one constructor wide. The PDF develops
-all of this.
+Concept satisfiability in ALCI_RCC5 is undecidable (December 2026; explained in
+[`why_full_logic_undecidable.pdf`](why_full_logic_undecidable.pdf)). Remove one
+constructor, the universal restriction `∀PO.D`, and it becomes decidable.
 
-## Current status (2026-11-11)
+Models are complete graphs with a composition law, and they may have to be
+infinite, so a decision procedure needs a finite certificate for a possibly
+infinite model. The composition table transports DR, PP and PPI deterministically
+along the part-of order (four singleton cells), so universal obligations over
+them can be tracked in a finite vocabulary. No single composition forces PO
+(several constraints together can), and wherever the table leaves a choice, PO is
+one of the options. So one can always let two regions overlap, **unless a
+formula objects to overlap, and only `∀PO` can**. With `∀PO` one can say "nested
+or disjoint", which gives a region an exact position on a chain, and positions can
+count.
+
+The explainer goes through two arguments in prose, the two-tier quotient
+(chain-and-phase) and the ordered-disjoint normal form, and describes the third
+route, the one that is checked in Lean.
+
+## Current status (2026-12-26)
 
 **Certified decidable across all four quadrants**, including the mixing one
 (∃PO + ∃PP) that was open when this note was first written. Three capstones in
@@ -83,8 +85,7 @@ the signature space is doubly exponential.
 every RCC5 structure is representable by regions (Theorem 23) — so the certified
 abstract-versus-sets equivalence is a machine-checked special case — and that
 the logic coincides with its substructure logic over regular closed regions of
-ℝⁿ (Theorem 24), so the fragment result holds verbatim there too. Neither says
-anything about decidability.
+ℝⁿ (Theorem 24), so the fragment result holds verbatim there too.
 
 **Extension (2026-10-08).** An external review by Astra 6 proved — and the
 artifact now certifies (`erase_equisat`, `decidableSat_dfrag`, §299) — that
@@ -92,10 +93,8 @@ the boundary moves past `∀PO`-freeness itself: concepts *containing* `∀PO`
 are also decided, provided `∃PP`, `∃PO` and `∀DR` are absent, by erasing each
 `∀PO.D` to `⊤` and running the certified procedure. Inside that fragment the
 `∀PO` restrictions are provably vacuous (the witness forest has *no* PO pair
-at all), so this is a calibrated extension, not a dent in the boundary story:
-each exclusion is necessary for the erasure argument (`wp136`), and the
-full-logic obstruction is untouched. In a second slice, decided by import
-(below), `∀PO` is not vacuous.
+at all); each exclusion is necessary for the erasure argument (`wp136`). In a
+second slice, decided by import (below), `∀PO` is not vacuous.
 
 **Just outside the fragment (2026-11-11; unreviewed).** One further session
 left the certified results untouched and changed what is known next to them.
@@ -104,8 +103,7 @@ The concepts that use `∃DR` only inside `∃PO.C ⊔ ∃DR.C` and `∀PO` only
 over strict partial orders with unary predicates (`poset_bridge`,
 `patsys_to_rcc5` in [`formal/PosetBridge.lean`](../formal/PosetBridge.lean);
 one textbook normal-form step is not formalized). General satisfiability of
-that logic is open, so the full logic contains an open problem of two-variable
-logic; no reduction the other way is known. Through that bridge two slices
+that logic is open, and the undecidability of the full logic does not settle it. Through that bridge two slices
 containing `∀PO` are decided by published theorems, not by this project and
 not in Lean, and in one of them a `∀PO` conjunct can change the answer. (So
 it can in the oldest decided slice of all: ALCI_RCC3 of the 2003 report, read
@@ -116,7 +114,11 @@ that contains `∀PO`), and a cited theorem on two-variable logic had been
 withdrawn. See [`ERRATA.md`](../ERRATA.md) and
 [`poset_bridge/README.md`](poset_bridge/README.md).
 
-*Full-logic* decidability stays **open**.
+The full logic is **undecidable** (26 December 2026;
+[`undecidability/`](undecidability/README.md), checked in Lean, reviewed by a
+second AI system, not yet by a human expert). The encoding uses `∀PO` and lies
+outside this fragment and outside the erasure fragment
+([`formal/FragmentCheck.lean`](../formal/FragmentCheck.lean)).
 
 The precise, per-claim breakdown (Lean-certified vs. machine-checked vs. argued)
 is the PDF's "What is certified…" section; the step-by-step provenance is
@@ -132,14 +134,15 @@ is the PDF's "What is certified…" section; the step-by-step provenance is
    PO breaks it
 5. **Route 2** — the ordered-disjoint normal form (structural), and why its
    tableau terminates
-6. Why this argument stops exactly at `∀PO`-freeness — not "horizontal vs.
-   vertical" — and what is known beyond it
+6. The boundary: why `∀PO` and not another constructor, what happens with it,
+   and what is known in between
 7. The proof ledger, the per-claim status table, and a one-paragraph summary
 
 ---
 
-*Companions:* [`WHY_ITS_HARD.md`](../WHY_ITS_HARD.md) (the
-full problem, non-technical) ·
+*Companions:* [`why_full_logic_undecidable.pdf`](why_full_logic_undecidable.pdf)
+(why the full logic is undecidable) · [`WHY_ITS_HARD.md`](../WHY_ITS_HARD.md) (the
+whole story, non-technical) ·
 [`two_tier_quotient_ALCIRCC5.tex`](two_tier_quotient_ALCIRCC5.tex) (Route 1 in
 full) · [`overview_arxiv.pdf`](overview_arxiv.pdf) (the overview paper) ·
 [`ERRATA.md`](../ERRATA.md) (corrections) ·

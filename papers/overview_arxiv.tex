@@ -13,10 +13,10 @@
 \emergencystretch=3em
 \usepackage{xcolor}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
-  pdftitle={Can Agentic AI Settle a 20-Year-Old Description Logic Problem? On the Decidability of ALCI-RCC5: a Machine-Checked Decidable Fragment and a Map of What Remains Open},
-  pdfauthor={Michael Wessel (with AI assistants: Claude Opus 4.6-4.8, Claude Fable 5, Claude Opus 5, Claude Fable 5.2/Anthropic and GPT-5.4, GPT-5.4 Pro, GPT-5.5, GPT-5.6 Pro, GPT-5.6 Sol, Astra 6/OpenAI)},
+  pdftitle={Can Agentic AI Settle a 25-Year-Old Description Logic Problem? ALCI-RCC5 Is Undecidable: the Reduction, a Machine-Checked Decidable Fragment, and a Record of the Search},
+  pdfauthor={Michael Wessel (with AI assistants: Claude Opus 4.6-4.8, Claude Fable 5, Claude Opus 5, Claude Fable 5.2, Claude Opus 5.6/Anthropic and GPT-5.4, GPT-5.4 Pro, GPT-5.5, GPT-5.6 Pro, GPT-5.6 Sol, Astra 6, Astra 6.3/OpenAI)},
   pdfsubject={Description logics; qualitative spatial reasoning; decidability of concept satisfiability},
-  pdfkeywords={description logics, ALCI, RCC5, region connection calculus, qualitative spatial reasoning, decidability, concept satisfiability, patchwork property, Lean, interactive theorem proving, AI-assisted mathematics}}
+  pdfkeywords={description logics, ALCI, RCC5, region connection calculus, qualitative spatial reasoning, undecidability, decidable fragments, concept satisfiability, counter machines, Lean, interactive theorem proving, AI-assisted mathematics}}
 
 \newcommand{\ALCIRCC}[1]{\mathcal{ALCI}_{\mathrm{RCC#1}}}
 \newcommand{\ALCRCC}[1]{\mathcal{ALC}_{\mathrm{RCC#1}}}
@@ -55,6 +55,8 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{maintheorem}{Main Theorem}
+\newtheorem*{maincorollary}{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
@@ -67,74 +69,58 @@
 %%   ACM-class: F.4.1; I.2.4; I.2.3
 %% ====================================================================
 
-\title{Can Agentic AI Settle a 20-Year-Old\\ Description Logic Problem?\\[0.35em]
-\large On the Decidability of $\ALCIRCC{5}$: a Machine-Checked\\
-Decidable Fragment and a Map of What Remains Open}
+\title{Can Agentic AI Settle a 25-Year-Old\\ Description Logic Problem?\\[0.35em]
+\large $\ALCIRCC{5}$ Is Undecidable: the Reduction, a Machine-Checked\\
+Decidable Fragment, and a Record of the Search}
 
 \author{Michael Wessel\\
 \small LambdaMikel@Home \quad\textbullet\quad \texttt{miacwess@gmail.com}\\[0.45em]
 \small with AI assistants:\\
-\small Claude Opus~4.6, Opus~4.7, Opus~4.8, Fable~5, Opus~5, Fable~5.2 \;(Anthropic)\\
-\small GPT-5.4, GPT-5.4~Pro, GPT-5.5, GPT-5.6~Pro, GPT-5.6~Sol, Astra~6 \;(OpenAI)}
-\date{September 2026; revised October and November 2026}
+\small Claude Opus~4.6, Opus~4.7, Opus~4.8, Fable~5, Opus~5, Fable~5.2, Opus~5.6 \;(Anthropic)\\
+\small GPT-5.4, GPT-5.4~Pro, GPT-5.5, GPT-5.6~Pro, GPT-5.6~Sol, Astra~6, Astra~6.3 \;(OpenAI)}
+\date{December 2026}
 
 \begin{document}
 \maketitle
-\begin{center}\fbox{\parbox{0.92\textwidth}{\small \textbf{Note added on 26 December 2026.} The question of this paper is answered: concept satisfiability in $\ALCIRCC{5}$ is \textbf{undecidable}, in general and in finite models
-(\texttt{papers/undecidability/} in the repository; reductions checked in Lean, reviewed by a second AI system, not yet by a human expert). This paper gives the state of November 2026. Where it calls the
-full logic open, it is superseded. $\ALCIRCC{8}$, also called open here, was shown undecidable by Lutz and Wolter in 2006 (their Corollary~6; \texttt{ERRATA.md}, E6). The decidable fragments and the Lean
-results reported here stand. No computable list of candidates can satisfy the premise of the conditional reduction for the full logic.}}\end{center}
 
 \begin{abstract}
-Whether concept satisfiability in $\ALCIRCC{5}$---the description logic
-$\mathcal{ALCI}$ with the RCC5 base relations as roles under
-\emph{abstract composition-table} semantics---is decidable has been open
-since Wessel's 2002/2003 work. This paper reports a
-sustained, adversarially-reviewed attack on the problem, conducted by AI
-assistants under human direction and machine-checked in part. We do not
-settle the question. What we establish is: (i) an unconditionally decidable
-fragment---the concepts whose negation normal form contains no universal
-restriction $\forall\PO$---whose decision procedure is \emph{machine-checked
-in Lean~4}, on raw input and under set semantics, with fragment membership
-its only hypothesis; the result concerns concept satisfiability only (the
-fragment is not closed under negation, so it does not by itself decide
-subsumption or reasoning with general TBoxes), it has survived three
-independent cold reviews of its formalization, and it is a decidability
-theorem, not a practical procedure, the search space being doubly
-exponential; (ii) a machine-certified RCC5 normal form---a strict order for
-$\PP$, a downward-hereditary disjointness for $\DR$, $\PO$ residual---whose
-set-representation half re-proves in the kernel a representation theorem of
-Lutz and Wolter; (iii) for the full logic, a machine-checked
-\emph{conditional} reduction (a complete enumeration of certificates for a
-fixed, verified checker would decide satisfiability), together with an
-explicit account of the steps, argued but \emph{not} proved, that lead to
-its premise from a bounded ``live width'' of models (property~F6)---the open
-gap of one certificate architecture, and the same horizontal-coordination
-obstruction that the known grid-style undecidability attempts meet, not a
-proven reduction of the problem to a single lemma; (iv) a \emph{prototype
-reasoner}---a cover-tree tableau that reproduces, $23$ years on, the GIS
-concept taxonomy of the original report and agrees with an independent
-oracle across a $911$-case suite, though it is now known to be incomplete
-(\S\ref{sec:reasoners}); and (v)
-an honest map of the routes
-tried, the dead ends, and the missing hard pieces. A later addition,
-machine-checked but not yet reviewed, relates the full logic to an open
-problem: a syntactic fragment of $\ALCIRCC{5}$ has the satisfiability problem
-of two-variable logic over strict partial orders with unary predicates, whose
-decidability is open, so a decision procedure for $\ALCIRCC{5}$ would decide
-that problem too (\S\ref{ssec:bridge}). The fragment result is
-also published on its own, as a focused companion paper. We also report,
-candidly, on
-the methodology---adversarial ``cold review,'' machine verification, and
-a human-in-the-loop workflow---and on what frontier AI could and could
-not do.
+Is concept satisfiability decidable in $\ALCIRCC{5}$, the description logic
+$\mathcal{ALCI}$ whose roles are the five RCC5 relations, interpreted by the
+RCC5 composition table? The question goes back to Wessel's reports of
+2002/2003, and Lutz and Wolter listed it as open in 2006. This paper reports
+the answer and the search that led to it. The search was carried out by AI
+assistants under human direction. \emph{The logic is undecidable, in general
+and in finite models.} The proof is a reduction from two-counter machines that
+needs no grid. A counter value is the position of a region along a chain of
+regions; ``nested or disjoint, never overlapping'' makes this position exact,
+and one overlap between consecutive configurations changes it by exactly $+1$,
+$0$ or $-1$, on both counter chains at once. Both reductions are checked in
+Lean~4, and a second AI system reviewed them; no human expert has done so yet.
+Around this result the paper collects:
+(i)~the known undecidability proofs for neighbouring logics, the standard
+reductions that fail here, and the reasons why this one was overlooked,
+although an early form of the idea stands in the log of April~2026;
+(ii)~a decidable fragment, the concepts whose negation normal form contains no
+universal restriction $\forall\PO$, with a decision procedure checked in
+Lean~4 on raw input and under set semantics (a decidability theorem, not a
+practical procedure), and some decidable slices beyond it;
+(iii)~a machine-checked normal form for RCC5 structures: a strict order for
+$\PP$, a disjointness for $\DR$ that is inherited by parts, and $\PO$ for all
+other pairs;
+(iv)~the attempts to decide the full logic, the counterexamples that ended
+them, and what the undecidability result says about their last open premise;
+(v)~two reasoners, one of which has a proof of soundness and completeness and
+therefore cannot terminate on every input; and
+(vi)~a candid account of the method, adversarial review between AI systems,
+machine checking and human direction, including eight months in which most of
+the effort went into proving the opposite of what is true.
 \end{abstract}
 
 \medskip
 \noindent\textbf{Keywords:} description logics; $\ALCI$; RCC5; region
-connection calculus; qualitative spatial reasoning; decidability; concept
-satisfiability; patchwork property; interactive theorem proving (Lean);
-AI-assisted mathematics.
+connection calculus; qualitative spatial reasoning; undecidability; counter
+machines; decidable fragments; concept satisfiability; interactive theorem
+proving (Lean); AI-assisted mathematics.
 
 \smallskip
 \noindent\textbf{ACM CCS:} Theory of computation $\rightarrow$ Description
@@ -156,32 +142,36 @@ methodologies $\rightarrow$ Spatial and physical reasoning.
 \label{ssec:ai-disclaimer}
 
 The mathematical content of this paper was produced by AI assistants
-(Anthropic's Claude Opus~4.6, 4.7 and 4.8, Claude Fable~5 and~5.2 and Claude
-Opus~5; and OpenAI's GPT-5.4, GPT-5.4~Pro, GPT-5.5, GPT-5.6~Pro,
-GPT-5.6~Sol and Astra~6), prompted, steered, and
-reviewed by Wessel, who posed the problem,
-supplied the central intuitions and directions, orchestrated the
-review--repair cycles, and takes responsibility for the framing.
-\textbf{The results are unverified by human domain experts and should be
-read as AI-generated conjectures supported by machine checking and
-computational evidence---not as established theorems}, with the explicit
-exceptions of the parts stated to be kernel-checked in Lean~4 (the
-soundness pipeline, the abstraction's faithfulness, the RCC5 normal form,
-and---since 2026-08-29---the decision procedure for the $\forall\PO$-free
-fragment), which are machine-verified. We are deliberate about this labelling
-throughout, and it is not uniform: the standing one-line status for the
-\emph{full logic} is \emph{strongly supported, not certified}---a label for
-the arguments toward the conditional reduction, not for decidability itself,
-which is open---whereas the
-$\forall\PO$-free fragment is \emph{machine-certified}, its formalization's
-adequacy having been examined by three independent cold reviews
-(\S\ref{ssec:conescheme}). What remains at risk there is what remains at
-risk in any formalization---that a definition misrepresents the intended
-object---which is why those reviews targeted the definitions, and why the
-concrete-semantics question was converted into a theorem rather than left to
-reviewer confidence. We regard the AI systems as
-having made contributions of a kind that, in a human collaborator, would
-warrant co-authorship, and we discuss this in \S\ref{sec:agentic}.
+(Anthropic's Claude Opus~4.6, 4.7 and 4.8, Claude Fable~5 and~5.2, Claude
+Opus~5 and Claude Opus~5.6; and OpenAI's GPT-5.4, GPT-5.4~Pro, GPT-5.5,
+GPT-5.6~Pro, GPT-5.6~Sol, Astra~6 and Astra~6.3), prompted, steered, and
+reviewed by Wessel, who posed the problem, supplied the central intuitions and
+directions, orchestrated the review--repair cycles, and takes responsibility
+for the framing.
+
+\textbf{No human domain expert has verified the results.} The labels in this
+paper are therefore not uniform, and we are deliberate about them:
+\begin{itemize}
+  \item The two reductions behind the undecidability theorem, the decision
+    procedure for the $\forall\PO$-free fragment, the RCC5 normal form and the
+    other results marked so in Table~\ref{tab:status} are
+    \emph{machine-checked} in Lean~4. What remains at risk there is what
+    remains at risk in any formalization: that a definition misrepresents the
+    intended object. The reviews of these parts were aimed at the definitions
+    for this reason, and the relation to concrete set semantics was turned
+    into a theorem instead of being left to a reviewer's judgement. The
+    undecidability of the halting problem for two-counter machines is cited,
+    not checked in Lean.
+  \item Everything else is an argument in prose, supported by review and by
+    computation, and should be read as such.
+\end{itemize}
+The arguments of the earlier versions of this paper \emph{for} decidability of
+the full logic carried the label ``strongly supported, not certified''. They
+aimed at a false statement. The label was right about the second half and wrong
+about the first, and \S\ref{sec:agentic} says what we take from that. We regard
+the AI systems as having made contributions of a kind that, in a human
+collaborator, would warrant co-authorship, and discuss this in the same
+section.
 
 \subsection{A motivating example: what the logic does}
 \label{ssec:example}
@@ -225,16 +215,17 @@ inference is about membership, never identity.)
 Two things survive into the rest of the paper. First, this is the
 \emph{reasoning service}---classification---and it reduces, as all such
 services do, to one decision problem: \emph{concept satisfiability}
-($C\sqsubseteq D$ iff $C\sqcap\neg D$ is unsatisfiable), whose decidability
-is exactly what is open. Second, even this benign inference already leans
-on the RCC5 composition table; the whole difficulty is that the \emph{same}
-table is, on other inputs, too loose to force what one would need
-(\S\ref{ssec:whyhard}). The full taxonomy this example lives in is the one
+($C\sqsubseteq D$ iff $C\sqcap\neg D$ is unsatisfiable). This is the problem
+that is undecidable in general. Second, even this benign inference leans on
+the RCC5 composition table, and on a universal restriction over $\PO$: the
+Alster overlaps no country, so a country around Hamburg must contain it. The
+undecidability proof uses the same step, ``it may not overlap, so it is
+nested'', again and again (\S\ref{ssec:reduction}). The full taxonomy this example lives in is the one
 our reasoner recomputes $23$ years on (\S\ref{sec:reasoners},
 Figures~\ref{fig:gis}--\ref{fig:gis-reasoner}); how the tableau actually
 derives the \textsf{GermanCity} inference is spelled out there.
 
-\subsection{Why the problem is hard, in one page}
+\subsection{Why the problem was hard, in one page}
 \label{ssec:whyhard}
 
 RCC5 relates two regions by exactly one of five relations: equal ($\EQ$),
@@ -271,165 +262,180 @@ differently.
     the danger.
 \end{itemize}
 
-A finite decision procedure must record, at each interface of a model,
-the genuine branching it cannot reconstruct---the \emph{live width}. Many
-forced edges are \emph{shadows} (implied by composition from edges
-already present) and cost nothing; live width counts only the rest. The
-finite-certificate architecture pursued in most of this work turns on one
-property:
+Both directions of the question seemed to run into the horizontal axis.
+
+\emph{A decision procedure} has to describe infinite models by finite means. At
+each interface of a model it must record the branching that it cannot
+reconstruct, the \emph{live width}. Many forced edges are \emph{shadows},
+implied by composition from edges already present, and cost nothing; live width
+counts only the rest. The architecture pursued in most of this work turned on
+one property:
 
 \begin{quote}
 \textbf{(F6)} Is the live width of models bounded by a computable
 function of the input concept?
 \end{quote}
 
-If yes---and if a further uniformization step, argued but not proved, goes
-through (\S\ref{ssec:approach-lean})---the certificate space is finite and
-satisfiability is decidable.
-And here is the knife's edge: the looseness F6 must tame is the
-\emph{same horizontal-coordination obstruction} that has blocked every
-known attempt to prove the problem \emph{undecidable}. To force
-undecidability one would encode a rigid coordinate grid, which needs
-\emph{clean, reusable coincidence}---a horizontal addressing scheme
-reused across the grid. Individual horizontal edges \emph{can} be pinned
-to a single value by the joint closure of several constraints
-(Remark~\ref{rem:pojoint}), but no concept is known to make such
-coincidence \emph{reusable} rather than one-off (the ``coincidence
-obstruction'' Wessel identified in 2002/2003). Turn that looseness into a
-computable bound and one gets decidability by \emph{this} route;
-circumvent it to reuse coincidence and force a grid and one gets
-undecidability. The two open directions face the same obstruction from
-two sides---a \emph{shared} wall, not a theorem that F6's failure would
-by itself \emph{entail} undecidability (\S\ref{sec:conclusion})---which
-is why neither has been settled in over twenty years.
+\emph{An undecidability proof}, it was thought, has to encode a coordinate grid,
+and a grid needs \emph{coincidence}: the region reached by going right and then
+up must be the region reached by going up and then right. The composition table
+can force two occurrences apart but gives no reusable way to force them
+together (the ``coincidence obstruction'' that Wessel identified in 2002/2003).
+Every grid-style attempt failed at this point. Earlier versions of this paper
+concluded that the two directions meet the same wall from two sides, and that
+this explains why the question had stayed open.
+
+The conclusion was wrong, because the premise about undecidability proofs was
+wrong. A two-counter machine has a \emph{linear} run, so nothing has to coincide.
+What it needs is a way to store a number of unbounded size and to change it by
+exactly one. A universal restriction over $\PO$ provides that: a region that may
+not overlap the regions of a chain, except those of one colour, has a definite
+position on the chain, and a region overlapping it has nearly the same position.
+The relation that decision procedures could not control is the one that counts.
+\S\ref{ssec:reduction} gives the construction and \S\ref{ssec:escaped} the
+reasons why it was missed.
 
 \subsection{Scope, contributions, and structure}
 \label{ssec:scope}
 
-This is both a technical report and a discussion piece. It is,
-specifically, an \emph{overview and status map}: it states the results
-and their verification level but leaves the full proofs to the cited work
-packages and formal artifacts. Its contributions are:
+This is an \emph{overview}: it states the results and their level of
+verification, explains the central ideas, and leaves the full proofs to the
+cited papers and formal artifacts. Its contributions are:
 \begin{enumerate}
-  \item An unconditionally decidable \emph{$\forall\PO$-free} fragment,
-    with a decision procedure machine-checked in Lean~4
-    (\S\ref{ssec:approach-finite}, \S\ref{ssec:conescheme}), and an RCC5
-    \emph{normal form} with both directions machine-certified
-    (\S\ref{ssec:approach-regcov}). The fragment result is also written up
-    on its own, as a focused paper~\cite{PofreeFragmentPaper}.
-  \item For the full logic, a machine-checked \emph{conditional} reduction
-    (a complete enumeration of certificates for a fixed, verified checker
-    $\Rightarrow$ decidable), with the unproved steps from property~F6 to
-    its premise displayed rather than assumed (\S\ref{ssec:approach-lean}).
-  \item The identification of F6 as the shared \emph{obstruction} facing
-    both that certificate route and the known grid-style undecidability
-    attempts (\S\ref{ssec:whyhard}, \S\ref{sec:conclusion})---a shared
-    obstruction, not a proof that either direction reduces to it.
-  \item An honest, technique-organized account of every route tried, the
-    counterexamples that killed the wrong ideas, and the lessons
-    (\S\ref{sec:approaches}), so that others need not repeat them.
-  \item A candid methodology report on adversarial AI-assisted
-    mathematics (\S\ref{sec:agentic}).
-  \item (November 2026; machine-checked, not yet reviewed.) A bridge between
-    a syntactic fragment of the logic and two-variable logic over strict
-    partial orders, which shows that the full logic contains the unary case
-    of an open problem of that literature, and through which two slices are
-    decided by published theorems (\S\ref{ssec:bridge}).
+  \item The undecidability of $\ALCIRCC{5}$, in general and in finite models:
+    the reduction, explained; how it compares with counter-machine reductions
+    in neighbouring logics; and why it was overlooked
+    (\S\ref{ssec:reduction}--\S\ref{ssec:technique}). The full proof is in a
+    separate paper~\cite{UndecidabilityPaper}.
+  \item A decidable \emph{$\forall\PO$-free} fragment, with a decision
+    procedure machine-checked in Lean~4 (\S\ref{ssec:approach-finite},
+    \S\ref{ssec:conescheme}), and an RCC5 \emph{normal form} with both
+    directions machine-checked (\S\ref{ssec:approach-regcov}). The fragment
+    result is also written up on its own~\cite{PofreeFragmentPaper}.
+  \item A bridge between a syntactic fragment of the logic and two-variable
+    logic over strict partial orders, through which two further slices are
+    decided by published theorems. The general satisfiability problem of that
+    fragment is still open (\S\ref{ssec:bridge}).
+  \item An account, organized by technique, of the routes tried for deciding
+    the full logic, of the counterexamples that ended them, and of what they
+    left behind (\S\ref{sec:approaches}).
+  \item Two reasoners, and a proof of soundness and completeness for the
+    tableau of Wessel's MiDeLoRa system, which does not terminate on every
+    input and, as is now known, could not (\S\ref{sec:reasoners}).
+  \item A report on adversarial AI-assisted mathematics that includes its
+    largest error of judgement (\S\ref{sec:agentic}).
 \end{enumerate}
 
-\paragraph{Two papers.} The most recent cold review of this overview
-(GPT-5.6~Sol, September 2026)~\cite{GPT56SolReview} recommended separating
-the one finished result from the research program around it, and we have
-followed that recommendation. The $\forall\PO$-free fragment, the normal
-form it rests on, and its formalization are presented as a self-contained
-paper~\cite{PofreeFragmentPaper}; this overview remains the status report,
-the history, the map of failed and open routes, and the methodology.
+\paragraph{Three papers.} The undecidability proof~\cite{UndecidabilityPaper}
+and the $\forall\PO$-free fragment~\cite{PofreeFragmentPaper} are self-contained
+papers of their own. Splitting off the fragment was the recommendation of a cold
+review by GPT-5.6~Sol (September 2026)~\cite{GPT56SolReview}. This overview keeps
+the context, the history, the record of the failed routes, and the method.
 
 The paper is organized as follows.
-\S\ref{sec:status} states, in largely non-technical terms, where the
-problem stands.
+\S\ref{sec:status} states, in largely non-technical terms, what is known.
 \S\ref{sec:history} gives the history ($\mathcal{ALCI}_{\mathrm{RCC}}$
 from Cohn~1993 through Wessel~2002/2003 and Lutz--Wolter~2006) and
-carefully distinguishes our object from the neighbouring logics that
-\emph{are} known undecidable.
+distinguishes our object from the neighbouring logics whose undecidability was
+known.
 \S\ref{sec:fofragments} views the problem as first-order satisfiability
-and asks whether it falls inside a decidable fragment of first-order
-logic---it does not, and the deepest reason (totality) previews the
-central obstruction; conversely, one fragment of the logic \emph{is} a
-two-variable logic over partial orders, whose decidability is open.
-\S\ref{sec:undec} explains why the standard undecidability reductions
-fail.
-\S\ref{sec:approaches}---the core of the paper---surveys the approaches
-\emph{by technique}: naive tableaux and blocking, finite-model and
-reduction attempts, the split-forest idea, the automata route, the Lean
-line culminating in F6, the regular-cover pivot, and the bridge to
-two-variable logic over partial orders.
+and asks why no known decidable fragment of first-order logic contains it;
+conversely, one fragment of the logic \emph{is} a two-variable logic over
+partial orders, whose decidability is open.
+\S\ref{sec:undec} is about undecidability: the standard reductions that fail,
+the one that works, why it escaped us, and what is new about it.
+\S\ref{sec:approaches} surveys the approaches to decidability \emph{by
+technique}: naive tableaux and blocking, finite-model and
+reduction attempts, the decidable fragment, the split-forest idea, the automata
+route, the Lean line culminating in F6, the regular-cover pivot, and the bridge
+to two-variable logic over partial orders.
 \S\ref{sec:reasoners} describes the working reasoners and a GIS example.
 \S\ref{sec:agentic} reports on the AI methodology.
-\S\ref{sec:conclusion} concludes with what was learned, what would move
-the needle, an honest estimate of the chances of closing F6, and the
-project's actual wins.
+\S\ref{sec:conclusion} concludes with what was learned and what is open.
 
 %% ====================================================================
 \section{Current status: where the problem stands}
 \label{sec:status}
 
-\emph{Decidability of $\ALCIRCC{5}$ concept satisfiability remains open}
-(the closely related $\ALCIRCC{8}$ likewise, but it is not our focus
-here). Literature checks in July, September and November~2026 found no
-published resolution. Of the closest neighbours, the topological logics of
-\S\ref{sec:history} are decided in the other direction, and two-variable
-logic over a partial order, whose unary case the full logic contains, is
-itself open (\S\ref{ssec:bridge}). What the present work adds is not an
-answer but one settled fragment, a machine-checked surround, and a map.
+\emph{Concept satisfiability in $\ALCIRCC{5}$ is undecidable, in general and in
+finite models} (December 2026). For $\ALCIRCC{8}$ undecidability has been known
+since 2006~\cite[Cor.~6]{LutzWolter2006}; earlier versions of this paper called it
+open, which was a misreading on our side (\S\ref{ssec:lutzwolter}).
 
-\paragraph{The settled result---a decidable fragment.} Satisfiability of
-$\ALCIRCC{5}$ concepts whose negation normal form contains no universal
-restriction $\forall\PO.D$ is decidable, and the \code{Decidable} instance is
-\textbf{machine-checked in Lean~4} with fragment membership as its only
-hypothesis---on raw input, where the condition reads ``no $\forall\PO$ in
-positive and no $\exists\PO$ in negative position'', and under concrete set
-semantics (\S\ref{ssec:conescheme}). Three independent cold reviews of the
-formalization found no counterexample. Its scope is exactly that: bare
-concept satisfiability. The fragment is not closed under negation, so a
-subsumption $C\sqsubseteq D$ is decided only when $C\sqcap\neg D$ stays in
-the fragment, and internalizing a general TBox introduces $\forall\PO$. The
-procedure is a decidability theorem, not a practical reasoner.
+\paragraph{The main result.} For every two-counter machine $M$ there is a concept
+that is satisfiable if and only if $M$ runs forever, and a second one that has a
+finite model if and only if $M$ halts. Both equivalences are checked in Lean~4
+(\code{enc\_general}, \code{enc\_finite}). They hold for abstract
+composition-table models and equally for families of non-empty sets. The
+undecidability of halting for two-counter machines is cited. The proof was found
+by Claude Opus~5.6 and reviewed on the same day by Astra~6.3, a model of another
+company, which rebuilt the Lean files and found no gap. \emph{No human expert has
+reviewed it yet.} Satisfiability is therefore $\Pi^0_1$-complete and finite
+satisfiability $\Sigma^0_1$-complete; membership in the first case is
+Theorem~28 of Lutz and Wolter. A thesis of 2009~\cite{Gabrielli2009} already
+states the undecidability of $\ALCIRCC{5}$; we found no argument in it for the step
+that was open, and we know of no earlier complete proof
+(\S\ref{ssec:technique}).
 
-\paragraph{What is certified} (machine-checked, Lean~4, zero
-\code{sorry}):
+\paragraph{What is decidable.} The result leaves the decidable fragments of this
+project untouched.
 \begin{itemize}
-  \item the decision procedure for the $\forall\PO$-free fragment just
-    described, and a one-sided \textsc{unsat} test for the \emph{full}
-    logic (sound, not complete);
+  \item Satisfiability of concepts whose negation normal form contains no
+    universal restriction $\forall\PO.D$ is decidable, and the \code{Decidable}
+    instance is \textbf{machine-checked in Lean~4} with fragment membership as its
+    only hypothesis: on raw input, where the condition reads ``no $\forall\PO$ in
+    positive and no $\exists\PO$ in negative position'', and under set semantics
+    (\S\ref{ssec:conescheme}). Three independent cold reviews of the
+    formalization found no counterexample. The scope is bare concept
+    satisfiability. The fragment is not closed under negation, so a subsumption
+    $C\sqsubseteq D$ is decided only when $C\sqcap\neg D$ stays in the fragment,
+    and internalizing a general TBox introduces $\forall\PO$. The procedure is a
+    decidability theorem, not a practical reasoner.
+  \item The PO-erasure extension decides a fragment $\mathcal D$ that does contain
+    $\forall\PO$, but not $\exists\PP$, $\exists\PO$ or $\forall\DR$; also in Lean.
+  \item $\ALCIRCC{3}$, read inside $\ALCIRCC{5}$, has been decided since
+    2003~\cite{Wessel2003}.
+  \item Through the poset bridge (\S\ref{ssec:bridge}), two published theorems on
+    two-variable logic with one transitive relation decide two slices of the
+    fragment $\mathcal L_{\parallel}$: its concepts with vertical witnesses
+    only~\cite{SzwastTendera2018}, and finite satisfiability of all of
+    it~\cite{PrattHartmann2018}. The bridge is checked in Lean; the translation
+    steps around it are standard but not formalized, and we did not check the cited
+    proofs.
+\end{itemize}
+The encoding uses $\exists\PO$, $\forall\PO$, $\forall\DR$, $\forall\PP$ and
+$\forall\PPI$ and lies in none of these fragments.
+
+\paragraph{What else is machine-checked} (Lean~4, no \code{sorry}):
+\begin{itemize}
   \item the \emph{RCC5 normal form}, \emph{both directions}: every
     strong-$\EQ$ RCC5 network is an ordered-disjoint structure---a strict
     partial order for $\PP$ with a downward-closed disjointness for
     $\DR$, $\PO$ residual---and every ordered-disjoint structure is an
-    RCC5 frame realized by sets (Theorem~\ref{thm:normalform}); that RCC5
+    RCC5 frame realized by sets (Theorem~\ref{thm:normalform}). That RCC5
     structures are representable by regions is a theorem of Lutz and
-    Wolter~\cite[Thm.~23]{LutzWolter2006}, and what is new here is the
-    explicit construction and its kernel-checked proof;
-  \item for the full logic, the \emph{soundness} of a finite-certificate
-    pipeline (a valid finite certificate unfolds to a genuine RCC5 model of
-    the concept) and the \emph{faithfulness} of the finite-\emph{type}
-    (Hintikka, possibly infinitary) abstraction;
-  \item a \emph{conditional} reduction: if a fixed, verified finite checker
-    is complete for some computable enumeration of certificate codes, then
-    satisfiability is decidable. A conditional theorem is certified as a
-    conditional; its premise is not;
-  \item (November 2026, not yet reviewed) the \emph{poset bridge}: a
-    syntactic fragment $\mathcal L_{\parallel}$ of $\ALCIRCC{5}$ is
-    equisatisfiable, also over finite models, with the tense logic of strict
-    partial orders with an incomparability modality; with it, a satisfiable
-    concept without $\exists\PP$ or $\exists\PPI$ all of whose models are
-    infinite, and the boundary concepts $K_2$ and $C_{\mathrm{cyc}}$
-    (\S\ref{ssec:bridge}).
+    Wolter~\cite[Thm.~23]{LutzWolter2006}; what is new here is the
+    explicit construction and its kernel-checked proof. The undecidability proof
+    builds its models with this theorem;
+  \item a one-sided \textsc{unsat} test for the full logic, sound and not
+    complete;
+  \item the \emph{soundness} of a finite-certificate pipeline for the full logic
+    (a valid finite certificate unfolds to a genuine RCC5 model of the concept)
+    and the \emph{faithfulness} of the finite-\emph{type} (Hintikka, possibly
+    infinitary) abstraction;
+  \item two \emph{conditional} theorems about deciding the full logic, whose
+    premises are now known to be unsatisfiable by any computable object (next
+    paragraph);
+  \item the poset bridge, a satisfiable concept without $\exists\PP$ or
+    $\exists\PPI$ all of whose models are infinite, and the boundary concepts
+    $K_2$ and $C_{\mathrm{cyc}}$ (\S\ref{ssec:bridge}).
 \end{itemize}
 
-\paragraph{What is argued but not proved.} The certificate architecture of
-the Lean line needs a premise that has not been established, and the route
-to it that this work pursued has two unproved steps:
+\paragraph{What the result closes.} The attempts to decide the full logic ended in
+a conditional theorem: if a fixed, verified finite checker is complete for some
+\emph{computable} enumeration of certificate codes, then satisfiability is
+decidable. The theorem stands, and it now reads in the other direction: there is no
+such enumeration. The route to its premise that this work pursued,
 \[
   \text{F6}
   \;\overset{?}{\Longrightarrow}\;
@@ -437,67 +443,52 @@ to it that this work pursued has two unproved steps:
   \;\overset{?}{\Longrightarrow}\;
   \text{complete finite candidate lists}
   \;\overset{\text{Lean}}{\Longrightarrow}\;
-  \text{decision procedure}.
+  \text{decision procedure},
 \]
-F6 (Definition~\ref{def:f6}) is a computable bound on the live width of
-models; the argument that W2$'$, once refined, folds into F6 is prose; and
-the suggestion that unbounded ``identity-selector minors'' are the
-\emph{only} way F6 can fail is a candidate characterization with
-finite-network evidence, not a theorem. F6 is the open gap \emph{of this
-architecture}: its failure would not by itself close off decidability by
-some other representation (\S\ref{sec:conclusion}), and its truth is not
-known to be necessary.
+cannot be completed: either F6 (Definition~\ref{def:f6}), a computable bound on
+the live width of models, is false, or one of the two steps marked ``?'' is. We
+have not determined which. More is true. The checker is sound, so the concepts for
+which \emph{some} certificate is accepted form a recursively enumerable set of
+satisfiable concepts; the set of all satisfiable concepts is not recursively
+enumerable. Hence some satisfiable concepts have no accepted certificate at all, of
+any size, and the same holds for every other sound scheme of finite, checkable
+certificates.
 
-\paragraph{Published results the argument relies on.} Lutz and Wolter
-prove that $\ALCIRCC{5}$---their $\LRCC{5}(\mathit{RS})$---coincides with
-the substructure logic of regular closed regions in $\reals^n$ and is
-recursively enumerable~\cite[Thms.~24, 28]{LutzWolter2006}, so
-satisfiability is $\Pi^0_1$. Earlier versions of this paper presented the
-$\Pi^0_1$ placement as a new observation; it is not
-(\S\ref{ssec:lutzwolter}).
+\paragraph{Computational evidence.} The prototype reasoner (the cover-tree
+tableau) agrees with an independent oracle across a $911$-case suite---$99$
+labelled regression cases and $812$ comparison runs---and it reproduces, $23$ years
+later, the GIS subsumption taxonomy of Wessel's original report
+(\S\ref{sec:reasoners}). It is incomplete: it rejects the satisfiable concept $K_2$
+of \S\ref{sec:reasoners}, and in April 2026 an earlier version of it was shown to
+accept unsatisfiable concepts. Its subsumption verdicts are \textsc{unsat} answers,
+so each is evidence only where something independent agrees with it. A second
+program, a tableau without blocking with a paper proof of soundness and
+completeness, agrees with it on the whole suite. It does not terminate on every
+input, and by the main result no sound and complete procedure can.
+For the undecidability proof, separate programs test the axioms in the intended set models of 63
+machines, and solve the networks of regions that the axioms force along claimed
+runs: of 378 claims for one and two counters, exactly the correct ones have a
+solution.
 
-\paragraph{What follows by import, and is not certified.} Through the bridge,
-two published theorems on two-variable logic with one transitive relation
-decide two slices: $\mathcal L_{\parallel}$ concepts with vertical witnesses
-only~\cite{SzwastTendera2018}, and finite satisfiability of all of
-$\mathcal L_{\parallel}$~\cite{PrattHartmann2018}. General satisfiability in
-$\mathcal L_{\parallel}$ is the unary case of an open problem of two-variable
-logic over partial orders~\cite{MarzecTendera2026}, so the full logic is at
-least as hard as that problem. The translation steps are standard but not
-formalized, and we did not check the cited proofs (\S\ref{ssec:bridge}).
-
-\paragraph{Empirical evidence.} A prototype reasoner (the cover-tree
-tableau; no completeness theorem is claimed) agrees with an independent
-oracle across a $911$-case suite---$99$ labelled regression cases and $812$
-comparison runs---and
-it reproduces, $23$ years later, the GIS subsumption
-taxonomy of Wessel's original report (\S\ref{sec:reasoners}). It is
-evidence, not a decision theorem, and it is incomplete: it rejects the
-satisfiable concept $K_2$ of \S\ref{sec:reasoners}, and in April 2026 an
-earlier version of it was shown to accept unsatisfiable concepts. Its
-subsumption verdicts are \textsc{unsat} answers, so each is evidence only where
-something independent agrees with it. A second program, a tableau without
-blocking that has a paper proof of soundness and completeness and no
-termination guarantee, agrees with it on the whole suite
-(\S\ref{sec:reasoners}).
-
-\paragraph{The honest bottom line.} After roughly thirty repair rounds and
-twenty-two adversarial reviews, one fragment is settled with a
-kernel-checked decision procedure --- and, since October 2026, extended by a
-certified corollary to a slice containing $\forall\PO$, and, since November
-2026, joined by two slices decided through published theorems on two-variable
-logic, by a bridge which also shows that the full problem contains an open
-problem of that literature; the local RCC5 algebra the proof attempts
-needed is characterized, and its normal form certified; and the remaining
-difficulty of the principal certificate architecture is located precisely,
-with the steps that are still only argued marked as such. We offer the work
-not as a resolution but as a status report and a research handoff on a
-problem open for more than two decades.
+\paragraph{What is open.}
+\begin{itemize}
+  \item A review of the undecidability proof by a human expert.
+  \item Satisfiability in $\mathcal L_{\parallel}$, which is satisfiability of
+    two-variable logic with unary predicates over strict partial orders, an open
+    problem of its own literature~\cite{MarzecTendera2026}. The undecidability
+    proof does not touch it: it needs the disjointness relation and its
+    inheritance by parts, which a partial order does not provide.
+  \item The exact border between the decidable and the undecidable fragments.
+    The encoding uses all four universal restrictions $\forall\PO$, $\forall\DR$,
+    $\forall\PP$ and $\forall\PPI$. Without the first the logic is decidable; what
+    happens without one of the other three we do not know.
+  \item The complexity of the $\forall\PO$-free fragment, and a procedure for it
+    that can be run.
+\end{itemize}
 
 \paragraph{The status levels, at a glance.} Throughout this paper we keep
 five verification levels distinct; Table~\ref{tab:status} is the key, and
-the prose above and below assigns each result to one level. Conflating
-them is the single easiest way to misread the project.
+the prose above and below assigns each result to one level.
 
 \begin{table}[!htbp]
 \centering
@@ -507,47 +498,47 @@ them is the single easiest way to misread the project.
 \toprule
 \textbf{Status} & \textbf{Examples} & \textbf{What the label means}\\
 \midrule
-\emph{Lean-certified} & the decision procedure for the \emph{whole}
-$\forall\PO$-free fragment, on raw input and under set semantics
-(\code{decidableFSat}, \code{decidableSat\_cone}, \code{decidableSetSat})
-and its PO-erasure extension to the fragment $\mathcal D$, which contains
-$\forall\PO$ (\code{decidableSat\_dfrag}); the one-sided full-logic
-\textsc{unsat} test; the both-direction
-ordered-disjoint normal form; certificate soundness; finite-\emph{type}
-Hintikka faithfulness; the conditional reductions of
-\S\ref{ssec:approach-lean}, \emph{as conditionals}; the poset bridge for
-$\mathcal L_{\parallel}$, an infinity axiom inside that fragment, and
-the boundary concepts $K_2$, $C_{\mathrm{cyc}}$ (\S\ref{ssec:bridge};
-unreviewed) & kernel-checked theorem
-names with a stated axiom footprint; the hypotheses of a conditional are not
-thereby certified\\
+\emph{Lean-certified} & the two reductions from two-counter machines
+(\code{enc\_general}, \code{enc\_sets}, \code{enc\_finite}); the decision procedure
+for the \emph{whole} $\forall\PO$-free fragment, on raw input and under set
+semantics (\code{decidableFSat}, \code{decidableSat\_cone},
+\code{decidableSetSat}) and its PO-erasure extension to the fragment
+$\mathcal D$, which contains $\forall\PO$ (\code{decidableSat\_dfrag}); the
+one-sided full-logic \textsc{unsat} test; the both-direction ordered-disjoint
+normal form; certificate soundness; finite-\emph{type} Hintikka faithfulness; the
+conditional theorems of \S\ref{ssec:approach-lean}, \emph{as conditionals}; the
+poset bridge for $\mathcal L_{\parallel}$, an infinity axiom inside that fragment,
+and the boundary concepts $K_2$, $C_{\mathrm{cyc}}$ (\S\ref{ssec:bridge}) &
+kernel-checked theorem names with a stated axiom footprint; the hypotheses of a
+conditional are not thereby certified\\
 \addlinespace
-\emph{Published} & representation of RCC5 structures by regular closed
-regions; recursive enumerability~\cite[Thms.~23, 24, 28]{LutzWolter2006};
-for two-variable logic with one transitive relation, decidability with
-transitively guarded existentials~\cite{SzwastTendera2018} and over finite
-models~\cite{PrattHartmann2018} &
-an external theorem, cited\\
+\emph{Published} & undecidability of halting for two-counter
+machines~\cite{Minsky1967,Dudenhefner2022}; undecidability of $\ALCIRCC{8}$,
+representation of RCC5 structures by regular closed regions, recursive
+enumerability of the valid $\ALCIRCC{5}$
+formulas~\cite[Cor.~6, Thms.~23, 24, 28]{LutzWolter2006}; for two-variable logic
+with one transitive relation, decidability with transitively guarded
+existentials~\cite{SzwastTendera2018} and over finite
+models~\cite{PrattHartmann2018} & an external theorem, cited\\
 \addlinespace
-\emph{Theorem-level} (not certified) & the fragment's two unformalized
-\emph{arguments} and their $K(C_0)$ bound; the W2$'$ refinement; the local
-extension and cross-policy results; the two slices of
+\emph{Theorem-level} (not certified) & $\Pi^0_1$- and
+$\Sigma^0_1$-completeness, and undecidability over the regular closed regions of
+$\reals^n$; the fragment's two unformalized \emph{arguments} and their $K(C_0)$
+bound; the local extension and cross-policy results; the two slices of
 $\mathcal L_{\parallel}$ decided by import through the bridge; soundness and
 completeness, without termination, of the reference tableau
-(Theorem~\ref{thm:midelora}) & a proof in a
-named work package or note, often with finite probes\\
+(Theorem~\ref{thm:midelora}) & a proof in a named paper, work package or note,
+often with finite probes\\
 \addlinespace
 \emph{Empirical} & the cover-tree tableau (incomplete: $K_2$); the reference
-reasoner's implementation; the cross-validation suites; the
-finite model verifier; finite RCC5 networks with unbounded identity-selector
-minors (\texttt{wp44}) & test evidence or finite diagnostics only\\
+reasoner's implementation; the cross-validation suites; the finite model verifier;
+finite RCC5 networks with unbounded identity-selector minors (\texttt{wp44}) &
+test evidence or finite diagnostics only\\
 \addlinespace
-\emph{Open} & F6; whether identity-selector minors are its only obstruction;
-completeness of any certificate scheme for the full logic; the
-automatic-cover property; the cone scheme's architectural $\forall\PO$ gap;
-general satisfiability in $\mathcal L_{\parallel}$, which is that of
-two-variable logic over strict partial orders with unary predicates;
-full decidability & no proof claimed\\
+\emph{Open} & general satisfiability in $\mathcal L_{\parallel}$, which is that of
+two-variable logic over strict partial orders with unary predicates; the border
+between decidable and undecidable fragments; the complexity of the
+$\forall\PO$-free fragment; which step of the F6 route fails & no proof claimed\\
 \bottomrule
 \end{tabular}
 \caption{The five verification levels used throughout. The paragraphs of
@@ -620,8 +611,8 @@ and $\ALCIRCC3$ has $\{\DR,\mathsf{ONE},\EQ\}$ (with $\mathsf{ONE}$ =
 one---$\mathsf{ONE}=\{\PP,\PPI,\PO\}$, $\mathsf{O}=\{\mathsf{ONE},\EQ\}$,
 $\mathsf{SR}=\{\DR,\mathsf{O}\}$---so the family forms a granularity
 lattice. The three coarsest logics are \emph{decidable}
-(Wessel~\cite{Wessel2003}); $\ALCIRCC5$ and $\ALCIRCC8$ are the open cases
-this paper concerns. The full landscape is Table~\ref{tab:complexity}
+(Wessel~\cite{Wessel2003}); $\ALCIRCC5$ and $\ALCIRCC8$, which his report left
+open, are both undecidable. The full landscape is Table~\ref{tab:complexity}
 (\S\ref{sec:history}).
 
 \paragraph{Strong versus weak $\EQ$.} Two semantics for $\EQ$ appear in
@@ -634,9 +625,7 @@ problem, and the more expressive one: Wessel observed that under strong
 $\EQ$, from $\ALCIRCC3$ upward the \emph{difference role}
 $R_D =_{\mathrm{def}} N_R\setminus\{\EQ\}$ becomes definable, so
 \emph{nominals} are encodable ($i\sqcap\forall R_D.\neg i$ forces $i$ to
-name a single element)---a reminder of how narrow the margin to
-undecidability is (adding a $\downarrow$-binder would cross it, cf.\
-\S\ref{sec:wessel-grid}). The choice costs no generality for decidability:
+name a single element). The choice costs no generality for the decision problem:
 Wessel showed decidability under the weak semantics would carry over to the
 strong one, and conversely a weak-$\EQ$ model collapses to a strong one by
 internalizing $\EQ$ as identity in the TBox, so the two satisfiability
@@ -688,7 +677,9 @@ either \emph{unforced} (the branches never join) or \emph{fatal}
 (recursion collapses it to \textsc{unsat}), never a clean forced
 grid---not a blanket ``EQ cannot be forced,'' and not a claim that no
 merge is ever satisfiable. That one-sidedness---composition forces apart
-but not (usefully) together---is the real horizontal asymmetry.
+but not (usefully) together---is the real horizontal asymmetry. It explains why
+grids fail. It does not touch the reduction of \S\ref{ssec:reduction}, which never
+needs two regions to coincide.
 \end{remark}
 
 There is one further asymmetry, and it is the one the split-forest
@@ -735,13 +726,12 @@ This does not cover every source of nesting. A concept can force two
 $\DR$ between them with $\forall\PO.D\sqcap\forall\DR.D$ ($K_2$,
 \S\ref{sec:reasoners}); chained, this gives unsatisfiable cycles and concepts
 with only infinite models and no vertical existential
-(\S\ref{ssec:bridge}; the first such concept is in~\cite{Wessel2003}). Whether structure forced in that way always folds is
-not known. The remaining difficulty is horizontal in origin---and,
-crucially, while \emph{individual} horizontal edges can be pinned (by the
-joint closure of several constraints, Remark~\ref{rem:pojoint}), no concept
-is known to \emph{force an unboundedly wide rigid} horizontal pattern.
-Whether one can is, in substance, what F6 asks. A decision procedure must record only the
-horizontal branching it cannot reconstruct:
+(\S\ref{ssec:bridge}; the first such concept is in~\cite{Wessel2003}). The same
+device, used on a chain, gives exact positions and thereby undecidability
+(\S\ref{ssec:reduction}). Before this was known, the difficulty was described from
+the side of a decision procedure: such a procedure must record the horizontal
+branching it cannot reconstruct, and the question was whether that amount is
+bounded.
 
 \begin{definition}[Shadows, live width, and F6]\label{def:f6}
 In a model, or in a finite presentation of one, an edge is a
@@ -757,7 +747,12 @@ of some presentation of a model of $C_0$ is bounded by a computable
 function of $C_0$.
 \end{definition}
 
-\section{History of $\ALCIRCC{}$ and why the known results do not settle it}
+\noindent F6 was the target of most of the work reported in
+\S\ref{sec:approaches}. It may be false, or it may be true without leading to a
+decision procedure; that both F6 and the steps from it to a decision procedure hold
+is excluded by the undecidability of the logic (\S\ref{ssec:approach-lean}).
+
+\section{History of $\ALCIRCC{}$ and the neighbouring results}
 \label{sec:history}
 
 \subsection{Cohn's 1993 proposal}
@@ -789,7 +784,9 @@ $\ALCIRCC2$ and $\ALCIRCC3$ are decidable because their composition tables
 are deterministic or near-deterministic, admitting reduction to standard DL
 techniques (for $\ALCIRCC3$ under strong $\EQ$, via the definable
 difference role). The two finest logics---$\ALCIRCC5$ ($\PSPACE$-hard) and
-$\ALCIRCC8$ ($\EXPTIME$-hard)---were left as the central open problem.
+$\ALCIRCC8$ ($\EXPTIME$-hard)---were left as the central open problem. Both are
+now known to be undecidable, $\ALCIRCC8$ since 2006 and $\ALCIRCC5$ by the
+reduction of \S\ref{ssec:reduction}.
 
 \begin{table}[t]
 \centering
@@ -808,15 +805,14 @@ $\ALCIRCC5$, $\forall\PO$-free & RCC5 without $\forall\PO$   & \textbf{decidable
 $\ALCIRCC5$, fragment $\mathcal D$ & no $\exists\PP$, $\exists\PO$, $\forall\DR$ & \textbf{decidable} (certified; \S\ref{ssec:conescheme}) \\
 $\ALCIRCC5$, $\mathcal L_{\parallel}$ without $\exists\PO$ & see \S\ref{ssec:bridge} & decidable, in 2-\textsc{NExpTime} (by import) \\
 $\ALCIRCC5$, $\mathcal L_{\parallel}$ & see \S\ref{ssec:bridge} & \textbf{open}; finite satisfiability decidable (by import) \\
-$\ALCIRCC5$ (full)          & $\{\DR,\PO,\EQ,\PP,\PPI\}$    & \textbf{open}; $\PSPACE$-hard \\
-$\ALCIRCC8$                 & RCC8 (eight relations)         & \textbf{open}; $\EXPTIME$-hard \\
+$\ALCIRCC5$ (full)          & $\{\DR,\PO,\EQ,\PP,\PPI\}$    & \textbf{undecidable}, also in finite models (\S\ref{ssec:reduction}) \\
+$\ALCIRCC8$                 & RCC8 (eight relations)         & \textbf{undecidable}, also in finite models \cite{LutzWolter2006} \\
 \bottomrule
 \end{tabular}
 \caption{The complexity landscape of the $\ALCIRCC{}$ family (concept
 satisfiability, strong $\EQ$). RCC$k$ relation sets coarsen as $k$
 decreases; $\ALCIRCC1$--$\ALCIRCC3$ were shown decidable by
-Wessel~\cite{Wessel2003}, while $\ALCIRCC5$ and $\ALCIRCC8$ are the
-standing open cases. The two $\mathcal L_{\parallel}$ rows rest on published
+Wessel~\cite{Wessel2003}. The two $\mathcal L_{\parallel}$ rows rest on published
 theorems applied through a machine-checked bridge; they are not themselves
 certified.}
 \label{tab:complexity}
@@ -839,10 +835,11 @@ composition-based role inclusion axioms:
     unqualified number restrictions ($\mathcal{ALCN}_{\mathcal{RA}_{SG}}$)
     makes it undecidable again.
 \end{itemize}
-$\ALCIRCC{5}$ sits precisely in the gap: its role box is
+$\ALCIRCC{5}$ sits between these results: its role box is
 non-deterministic (unlike $\ALC_{\mathcal{RA}_{SG}}$) but
 has the patchwork property (unlike
-$\ALC_{\mathcal{RA}}/\ALC_{\mathcal{RA}}^\ominus$).
+$\ALC_{\mathcal{RA}}/\ALC_{\mathcal{RA}}^\ominus$). The patchwork property does not
+make it decidable.
 
 \begin{remark}[Key difficulties]
 $\ALCIRCC{5}$ has none of the properties that standard DL
@@ -916,9 +913,11 @@ at the coincidence point---too many options.  Wessel concluded:
 to \emph{enforce} the depicted model(s) by means of a concept term.''
 \end{quote}
 Wessel further observed that adding a hybrid logic binding operator
-$\downarrow$ (nominals) would immediately yield undecidability,
-confirming that the coincidence condition is the \emph{precise
-boundary}.  His explicit grid frame is reproduced here as
+$\downarrow$ would immediately yield undecidability, since it can state the
+coincidence condition. It was natural to read this as saying that coincidence is
+the \emph{precise} boundary, and earlier versions of this paper did. For grid
+encodings it is; for undecidability it is not (\S\ref{ssec:reduction}). His
+explicit grid frame is reproduced here as
 Figure~\ref{fig:rcc8grid}, and the merge obstruction that blocks enforcing
 it as Figure~\ref{fig:merge}.
 
@@ -945,7 +944,7 @@ Wessel thus independently developed, three to four years before
 Lutz--Wolter, the RCC8 description-logic analogues of these
 ingredients---the even-odd chain, an explicit two-dimensional
 $\TPP/\NTPP$ grid, and the first identification of the coincidence
-gap as the decisive obstacle.  Lutz--Wolter later obtained
+gap as the obstacle to a grid encoding.  Lutz--Wolter later obtained
 undecidability by a \emph{different} route---a linearized tiling
 enumeration (their~\S5, following Marx--Reynolds) that sidesteps the
 two-dimensional coincidence rather than enforcing it---so this is
@@ -956,30 +955,44 @@ proof on Wessel's constructions.
 \label{ssec:lutzwolter}
 
 Lutz and Wolter~\cite{LutzWolter2006} studied \emph{modal logics
-of topological relations}, denoted $\LRCC{8}$, $\LRCC{5}$, etc.
-These have the same \emph{syntax} as $\ALCIRCC{}$ but are
-interpreted over \emph{topological models}: the domain elements
-are regular closed subsets of a topological space (typically~$\reals^n$).
+of topological relations}, denoted $\LRCC{8}$, $\LRCC{5}$, etc. They have the
+same \emph{syntax} as $\ALCIRCC{}$. Their \emph{semantics} is a parameter: a class
+of region structures. For the class $\mathcal{RS}$ of \emph{all} structures that
+satisfy the composition table, $\LRCC{5}(\mathcal{RS})$ is exactly $\ALCIRCC{5}$ and
+$\LRCC{8}(\mathcal{RS})$ is exactly $\ALCIRCC{8}$. Other classes contain the
+structures of regular closed subsets of a topological space, such as~$\reals^n$.
 They proved:
 \begin{itemize}
-  \item $\LRCC{8}$ is \textbf{undecidable} (their~\S5: a linearized
-    $\NTPP$-chain enumeration of tile positions, following
-    Marx--Reynolds, whose faithfulness relies on the geometry of
-    $\reals^n$; no two-dimensional grid coincidence is enforced).
-  \item $\LRCC{5}(\mathit{RS}^\exists)$ is \textbf{undecidable}
-    (reduction from $S5^3$ via supremum regions).
-  \item $\LRCC{5}(\mathit{RS})$ is \textbf{open}. Lutz and Wolter
-    explicitly wrote (p.~31): ``Perhaps the most interesting
-    candidate is $L_{RCC5}(RS)$ [\ldots] to which the reduction
-    exhibited in Section~8 does not apply.''
+  \item $\LRCC{8}$ is \textbf{undecidable} for a large family of classes, and
+    $\mathcal{RS}$ is one of them (their Corollary~6). The proof enumerates the
+    positions of a tiling along a chain of non-tangential proper parts, following
+    Marx and Reynolds; no two-dimensional coincidence is enforced. Its key lemma
+    uses the RCC8 composition table only, so it applies to $\ALCIRCC{8}$. Their
+    Corollary~20 is the version for finite structures. (The formula printed for it
+    keeps the conjunct~(5.13), which forces an infinite chain, presumably by
+    oversight.)
+  \item $\LRCC{5}(\mathcal{RS}^\exists)$, for structures in which certain sets of
+    two and three regions have suprema, is \textbf{undecidable} (their Theorem~25,
+    by reduction from $\mathbf{S5}^3$).
+  \item $\LRCC{5}(\mathcal{RS})$ they left \textbf{open}, writing (p.~31):
+    ``Perhaps the most interesting candidate is $L_{RCC5}(RS)$ [\ldots] to which
+    the reduction exhibited in Section~8 does not apply.''
 \end{itemize}
 
-The logic $\ALCIRCC{5}$ is exactly $\LRCC{5}(\mathit{RS})$:
-arbitrary complete-graph models with composition-table semantics.
-The problem has been recognized as open by leading researchers
-since 2006.
+\paragraph{A misreading, corrected.} Until December~2026 this project held that
+the undecidability of $\LRCC{8}$ relies on the geometry of $\reals^n$ and does not
+transfer to $\ALCIRCC{8}$, and called $\ALCIRCC{8}$ open. A whole note in the
+repository argues for this. It is wrong: the class $\mathcal{RS}$ is mentioned in
+the statement of Corollary~6. The error is recorded as E6 in \texttt{ERRATA.md}.
+It had a price beyond the wrong statement. A correct reading would have shown an
+undecidability proof in the abstract semantics that works on a \emph{chain}, for
+the closest relative of our logic.
 
-\paragraph{What they did prove about it.} Their paper establishes three
+\paragraph{The case they left open} is $\ALCIRCC{5}$: arbitrary complete-graph
+models with composition-table semantics. \S\ref{ssec:reduction} answers it,
+negatively, together with its finite version.
+
+\paragraph{What they proved about $\ALCIRCC{5}$.} Their paper establishes three
 facts about exactly this logic, and they should be credited wherever they
 are used. By their Theorem~23, every general RCC5 structure---a nonempty set
 with a converse- and composition-closed labelling in which $\EQ$ is
@@ -997,7 +1010,8 @@ argument uses its explicit form. The equivalence of abstract and set
 semantics certified in \S\ref{ssec:conescheme} is a machine-checked special
 case of their Theorem~23, with an explicit construction. And every
 satisfiability result stated here for the abstract semantics---the
-fragment's decidability in particular---holds verbatim for substructure
+undecidability of the full logic and the decidability of the fragment
+alike---holds verbatim for substructure
 semantics over regular closed regions of $\reals^n$, by their Theorem~24. It
 does not transfer to the \emph{full} structures that contain every regular
 closed region, which form a different logic. (One sentence of their
@@ -1016,7 +1030,7 @@ RCC5 structures. And it names the decidability of the substructure logics
 Reading the finite companion as the logic of the finite structures, the finite
 case is decidable for the fragment $\mathcal L_{\parallel}$, by a theorem of
 Pratt-Hartmann applied through the bridge (\S\ref{ssec:bridge}); for the full
-logic it remains open.
+logic it is undecidable (\S\ref{ssec:reduction}).
 
 \paragraph{The route they suggested, and how it differs from the one taken
 here.} Their concluding section asks for ``a decidable and still useful
@@ -1074,6 +1088,20 @@ can always be discharged by putting the pair at $\PO$ unless some formula can
 object, and the only formula that can is $\forall\PO.D$. Dropping $\PO$
 wholesale would buy that property too, but at more cost than is necessary.
 
+\paragraph{Gabrielli (2009).} Gabrielli's thesis on description logics with
+spatial operators~\cite{Gabrielli2009} states the undecidability of $\ALCIRCC{5}$
+and $\ALCIRCC{8}$ as its Theorem~4.11. We learned of it in December~2026. The proof
+takes the undecidability for the structures of \emph{all} regular closed sets from
+Lutz and Wolter (Propositions~4.20 and~4.21 there) and transfers it by a
+correspondence of logics. For RCC8 this agrees with their Corollary~6. For RCC5 the
+case that was open is the step from those structures to arbitrary models, and we
+found no argument for it in the thesis. The step is not automatic. The translation
+of Lutz and Wolter, applied without change to arbitrary models, turns an
+unsatisfiable $\mathbf{S5}^3$-formula into a concept that has a model with four
+regions (found by Astra~6.3, checked in Lean~\cite{UndecidabilityPaper}). This is no
+objection to their theorem, which assumes suprema. So the statement is older than
+our proof; an earlier complete proof for arbitrary models is not known to us.
+
 \paragraph{Prior consideration of restricted fragments, by the present
 author.} Report7~\cite{Wessel2003} contains a section headed ``Restricted
 Decidable Fragments of $\ALCIRCC{5}$ and $\ALCIRCC{8}$?'' (\S5.3), which is
@@ -1089,12 +1117,10 @@ Neither is the $\forall\PO$-free fragment, and by the witness above neither
 technique could yield it.
 
 \paragraph{On priority and citation.} Two honest caveats, in both
-directions. First, Wessel proved \emph{neither} decidability nor
+directions. First, Wessel's reports proved \emph{neither} decidability nor
 undecidability of $\ALCIRCC{5}$ or $\ALCIRCC{8}$: report7 constructs the
-grid models and pins the coincidence obstruction as the precise boundary,
-but stops there, explicitly leaving both problems open. The contribution
-was to \emph{locate} the wall, not to breach it. Second, and less
-comfortably: the Lutz--Wolter paper does not cite report7, although it was
+grid models and names the coincidence obstruction, but stops there, explicitly
+leaving both problems open. Second, and less comfortably: the Lutz--Wolter paper does not cite report7, although it was
 a publicly available official technical report of the University of Hamburg
 (2002/2003) that already developed the $\ALCIRCC{}$ description logics, the
 even-odd counter construction, the explicit two-dimensional $\TPP/\NTPP$
@@ -1105,11 +1131,11 @@ there, and ``despite several efforts, to the best of our knowledge no results
 have been obtained so far''~\cite[p.~2]{LutzWolter2006}. Report7 is where
 results of exactly that kind had been obtained. We record
 this as a matter of \emph{priority}, not of dependence---their
-undecidability proof takes a genuinely different (topological, linearized)
+undecidability proof takes a genuinely different (linearized)
 route and in no way relies on report7---but the overlap in ingredients was
 substantial and the material was findable.
 
-\subsection{Concrete-domain approaches, and why they do not settle it}
+\subsection{Concrete-domain approaches, and why they are a different matter}
 \label{sec:concrete-domains}
 
 A natural objection is that decidability of description logics with RCC
@@ -1173,11 +1199,15 @@ consistency at $\EXPTIME$-complete for $\omega$-admissible $\mathcal D$
 extended the constraint-automaton method to \emph{inverse} roles and
 functional role names with $\EXPTIME$ membership---the closest published
 result to $\ALCIRCC{}$, yet still within the concrete-domain formalism.
-None settles $\ALCIRCC5$ or $\ALCIRCC8$: the composition-based role box
+None applies to $\ALCIRCC5$ or $\ALCIRCC8$: the composition-based role box
 allows quantification over the spatial relations themselves, and the
 complete-graph semantics is not a concrete-domain constraint. The two
-lines are complementary---attributes versus relationships---which is why
-twenty years of progress on the former left the latter open.
+lines---attributes versus relationships---now also differ in their answer. With
+RCC5 as a concrete domain, reasoning is decidable; with RCC5 as roles, it is not.
+One paper of the concrete-domain line is close to our proof in method:
+Baader and Rydval's reduction from two-register machines to $\ALC(\mathcal D)$ with
+an increment predicate~\cite{BaaderRydvalDL2020}, discussed in
+\S\ref{ssec:technique}.
 
 %% ====================================================================
 
@@ -1193,14 +1223,15 @@ $r,s$ and every $t\notin\comp(r,s)$, the \emph{forbidden triangle}
 $\forall x\,y\,z\;\neg\bigl(R_r(x,y)\wedge R_s(y,z)\wedge R_t(x,z)\bigr)$---while
 the concept $C_0$ becomes a sentence $\exists x\,\mathrm{ST}(C_0,x)$ under the
 standard modal translation. Thus $C_0$ is satisfiable iff
-$T_{\mathrm{RCC5}}\cup\{\exists x\,\mathrm{ST}(C_0,x)\}$ has a model. If this
-theory fell inside a \emph{decidable fragment} of first-order logic we would
-be done---a natural first thing to try, and, at coarser granularity, exactly
+$T_{\mathrm{RCC5}}\cup\{\exists x\,\mathrm{ST}(C_0,x)\}$ has a model. A natural
+first thing to try is to place this theory inside a \emph{decidable fragment} of
+first-order logic. At coarser granularity that is exactly
 how the decidable family members fell: report7 settles $\ALCIRCC3$ by
-precisely this route (below). At RCC5 it does not work; the surface reasons
-vary by fragment, but the deepest one---the one that defeats even the
-fragments tailor-made for relational theories like this---is the same
-totality that underlies F6.
+precisely this route (below). At RCC5 it fails for every fragment we looked at, and
+since the logic is undecidable we now know that it must. The comparison is still
+worth having. It shows which feature of $\ALCIRCC5$ each fragment lacks, and the
+feature that defeats even the fragments tailor-made for relational theories like
+this one is totality, which the undecidability proof uses in every step.
 
 Two invariants of $\ALCIRCC{5}$ models constrain which fragment could contain
 it.
@@ -1244,8 +1275,7 @@ $\ALCIRCC5$ lacks. Worse, the ternary step is into
 hostile territory---the three-variable fragment $\mathrm{FO}^3$ is already
 \emph{undecidable} (it captures the equational theory of relation
 algebras~\cite{TarskiGivant1987})---so variable-counting alone offers no
-route: any decidability must come from the \emph{shape} of the axioms, not
-their arity.
+route.
 
 One qualification matters. The concept side \emph{is} two-variable: the modal
 language over the RCC5 relations has the expressive power of the two-variable
@@ -1263,7 +1293,10 @@ for a single partial order, where it is conjectured
 decidable~\cite{MarzecTendera2026}. \S\ref{ssec:bridge} shows that a
 syntactic fragment of $\ALCIRCC{5}$ is equisatisfiable with the unary case of
 that logic. So this fragment of first-order logic does not capture
-$\ALCIRCC{5}$; the containment runs the other way.
+$\ALCIRCC{5}$; the containment runs the other way. Adding to the partial order a
+second relation, a disjointness that smaller elements inherit, gives the full class
+of RCC5 structures, and with it undecidability (\S\ref{ssec:reduction}). For the
+partial order alone the question remains open.
 
 \emph{Prefix classes (Bernays--Sch\"onfinkel--Ramsey and relatives).} The
 standard translation of nested modalities produces unbounded
@@ -1342,44 +1375,45 @@ here~\cite{GanzingerMeyerVeanes1999}, so even the most sympathetic extension
 supplies no decision procedure.
 
 \paragraph{The lesson.} The surface reasons vary---arity, prefix shape, atom
-shape, the finite model property---but those are boundary mismatches that
-fragment engineering could in principle negotiate. The failure that matters
+shape, the finite model property. The failure that matters
 is the guarded family's, and there the culprit is \emph{totality}, i.e.\ the
 complete Gaifman graph: the one axiom of $T_{\mathrm{RCC5}}$ no guard can
-carry, and the one obstruction no choice of fragment removes, because it is
-a property of the \emph{models}, not of the axioms' syntax. It is precisely
-the obstruction F6 names from the width side and \texttt{wp78} from the
-cover side; the FO-fragment view rediscovers it from classical model theory.
-One family is not defeated by totality: two-variable logic over a fixed class
-of orders speaks about every pair of elements directly. It supplies no
-decision procedure either---its relevant case is open
-(\S\ref{ssec:bridge})---but it is where techniques for total, transitive
-structures have been developed, and the full logic contains its unary case. The
-FO-fragment view
-also tells us which tools are the wrong ones: guardedness and locality
-(Gaifman, Hanf) are exactly what totality defeats, so the productive
-machinery is the totality-tolerant kind---Ehrenfeucht--Fra\"iss\'e /
-back-and-forth and the composition method over bounded \emph{tuple}
-profiles---which is the ``correct room'' the keystone analysis independently
-points to (\S\ref{sec:conclusion}).
+carry. It is a property of the \emph{models}, not of the axioms' syntax. Totality
+makes ``nested or disjoint'' expressible: since every two regions are related, to
+forbid overlap is to leave only nesting and disjointness. In a guarded logic,
+forbidding overlap would leave the pair unrelated, and nothing would follow. In
+hindsight this section locates the strength of the logic at the right place; we
+read it for a long time only as an account of what a decision procedure had to
+overcome. One family is not defeated by totality: two-variable logic over a fixed
+class of orders speaks about every pair of elements directly
+(\S\ref{ssec:bridge}).
 
 %% ====================================================================
 
-\section{Why standard undecidability reductions fail}
+\section{Undecidability: the reductions that fail, and the one that works}
 \label{sec:undec}
 
+This section has two halves. The first
+(\S\ref{ssec:blocked}--\S\ref{sec:domino-attempt-rcc8}) collects the standard ways
+to prove a description logic undecidable, and shows where each of them breaks down
+for $\ALCIRCC{5}$. It was written while the question was open, and its analysis of
+the individual reductions stands. The second half gives the reduction that works
+(\S\ref{ssec:reduction}), asks why it was missed, by us and as far as we know by
+others (\S\ref{ssec:escaped}), and says what is new about it and what is not
+(\S\ref{ssec:technique}).
+
+\subsection{Blocked reduction routes}
+\label{ssec:blocked}
 
 Undecidability proofs for description logics use a variety of
 techniques: grid encoding ($\naturals \times \naturals$ domino
 tiling, requiring functional roles or number restrictions),
 reduction from the Post Correspondence Problem (PCP), reduction
 from context-free grammar (CFG) intersection, or simulation of
-$S5^3$ via geometric constructions.
+$\mathbf{S5}^3$ in structures closed under suprema.
 $\ALCIRCC{5}$ lacks the features that each of these techniques
 exploits: it has no functional roles, no number restrictions,
-no arbitrary role box, and no geometric coincidence conditions.
-
-\subsection{Blocked reduction routes}
+no arbitrary role box, and no suprema.
 
 \begin{table}[t]
 \centering
@@ -1391,12 +1425,13 @@ no arbitrary role box, and no geometric coincidence conditions.
 $\naturals \times \naturals$ domino & Graded modalities + transitivity & Number restrictions \\
 $\ALC_{\mathcal{RA}}$ \cite{Wessel2001RA} & Post Correspondence Problem & Arbitrary role axioms \\
 $\ALC_{\mathcal{RA}}^\ominus$ \cite{Wessel2000RA} & Non-empty CFG intersection & Non-disjoint roles \\
-$\ALCIRCC{8}$ (Wessel) & Grid via $\TPP/\NTPP$ & $\TPP/\NTPP$ distinction \\
-$\LRCC{8}$ (Lutz--Wolter) & Linearized topological enumeration & Topological rigidity \\
-$\LRCC{5}(\mathit{RS}^\exists)$ & $S5^3$ via supremum regions & Supremum closure \\
+$\ALCIRCC{8}$ (Wessel, not completed) & Grid via $\TPP/\NTPP$ & $\TPP/\NTPP$ distinction \\
+$\ALCIRCC{8}$ (Lutz--Wolter) \cite{LutzWolter2006} & Tiling enumerated along one chain & $\TPP/\NTPP$ distinction \\
+$\LRCC{5}(\mathcal{RS}^\exists)$ \cite{LutzWolter2006} & $\mathbf{S5}^3$ via supremum regions & Suprema \\
 \bottomrule
 \end{tabular}
-\caption{Why standard undecidability reductions fail for $\ALCIRCC{5}$.}
+\caption{Undecidability reductions for neighbouring logics, and the feature each of
+them uses that $\ALCIRCC{5}$ does not have.}
 \label{tab:blocked}
 \end{table}
 
@@ -1407,9 +1442,9 @@ Renz and Nebel's analysis~\cite{RenzNebel1999}; for RCC5 it is the content
 of Theorem~\ref{thm:normalform}). The \textbf{patchwork property} is a
 different statement: consistent networks that agree on their overlap
 amalgamate into one consistent network, the form in which it enters
-concept-level reasoning~\cite{LutzMilicic2007}. Neither property by itself
-blocks grid encodings---RCC8 has both, and Lutz and Wolter's RCC8 logics over
-regular closed regions are undecidable~\cite{LutzWolter2006}. What blocks
+concept-level reasoning~\cite{LutzMilicic2007}. Neither property is a sign of
+decidability---RCC8 has both, and $\ALCIRCC{8}$ is
+undecidable~\cite{LutzWolter2006}. What blocks
 the attempts below is the coincidence obstruction of
 \S\ref{sec:wessel-grid}.
 
@@ -1490,7 +1525,9 @@ $\ALCIRCC{8}$ might rescue the construction: a direct successor
 distinguishable, so perhaps the level-2 collapse can be avoided.
 We attempt the analogue and show that while it escapes the RCC5
 failure mode, it fails for a different reason---Wessel's
-\emph{coincidence obstruction}~\cite{Wessel2003}.
+\emph{coincidence obstruction}~\cite{Wessel2003}. (The failure concerns this
+encoding only. $\ALCIRCC{8}$ is undecidable by Lutz and Wolter's proof, which
+encodes the tiling in another way.)
 
 \medskip\noindent\textbf{The schema.} Let $\textsf{Corner}$ be the
 concept that isolates a node from all non-$\EQ$ neighbors:
@@ -1584,32 +1621,404 @@ distinct grid cells distinct.
 
 \begin{remark}
 The failure mode is structurally different from the RCC5 one but
-traces back to the same root cause.  Lutz--Wolter's $\LRCC{8}$
-reduction \emph{circumvents} the coincidence obstruction rather than
-enforcing it: they linearize the plane into a single $\NTPP$-chain
-(the Marx--Reynolds enumeration) and recover the vertical direction
+traces back to the same root cause. Lutz and Wolter's proof for RCC8
+\emph{circumvents} the coincidence obstruction instead of
+overcoming it: it enumerates the positions of the plane along a single
+$\NTPP$-chain (following Marx and Reynolds) and recovers the vertical direction
 from the enumeration, so no ``north-of-east $=$ east-of-north''
-coincidence has to be forced; the geometry of $\reals^n$ only has to
-keep that linear encoding faithful~\cite{LutzWolter2006}.  No such rigidity is available in
-the abstract RCC8 semantics of $\ALCIRCC{8}$: a pure composition
-table allows corner points to merge freely, and the $\TPPI/\NTPPI$
-distinction---while useful locally for a direct/indirect
-separation at level~2---cannot be chained to enforce an unbounded
-$\naturals \times \naturals$ grid.  This matches the open-problem
-status of $\ALCIRCC{8}$ decidability noted in~\cite{LutzWolter2006}
-and further discussed in~\cite{Wessel2003}.
+coincidence has to be forced~\cite{LutzWolter2006}. The proof works in the
+abstract semantics as well. An earlier version of this remark said the opposite,
+and took the failure of the domino attempt as a sign that $\ALCIRCC{8}$ might be
+decidable. The right conclusion from the comparison was a different one: where a
+\emph{grid} cannot be forced, a \emph{chain} may do.
 \end{remark}
+
+\subsection{The reduction that works}
+\label{ssec:reduction}
+
+The full proof is in~\cite{UndecidabilityPaper}. This subsection explains it in
+enough detail to be reconstructed.
+
+\paragraph{What has to be encoded.} A \emph{two-counter machine} is a finite list
+of instructions. $\mathtt{inc}\;r\;q$ adds one to counter $r$ and goes to
+instruction $q$. $\mathtt{dec}\;r\;q_z\;q_n$ goes to $q_z$ if counter $r$ is zero;
+otherwise it subtracts one and goes to $q_n$. Whether such a machine halts is
+undecidable~\cite{Minsky1967,Dudenhefner2022}. A configuration is an instruction
+number with two counter values, and it has exactly one successor. A run is therefore
+a \emph{path}. To describe it we need a place to store an unbounded number, a test
+for zero, and a step that changes a number by exactly one. We do not need a grid, and
+no two regions ever have to coincide.
+
+\paragraph{A chain.} Take five names $C_0,\dots,C_4$, read modulo~5 and called
+colours, and require everywhere
+\[
+ C_i\sqsubseteq\forall\DR.\neg C_j \;\;(\text{all }j),\qquad
+ C_i\sqsubseteq\forall\PO.\neg C_j \;\;(j\neq i\pm1),\qquad
+ C_i\sqsubseteq\exists\PO.C_{i+1},
+\]
+and that no region has two colours. (``Everywhere'' is expressible by a concept,
+because the five relations are jointly exhaustive.) Two regions whose colours are not
+neighbours are neither disjoint nor overlapping, so they are \emph{nested}. Add a
+bottom region $c_0$ of colour $0$ that contains no coloured region and overlaps none
+of colour~$4$. Following the witnesses from there gives regions
+$c_0,c_1,c_2,\dots$ with
+\[
+   c_k\,\PO\,c_{k+1}\qquad\text{and}\qquad c_k\,\PP\,c_l\ \text{ for all } l\ge k+2 .
+\]
+The point of this construction is that the chain has a \emph{next} region. With
+$\PP$ alone one cannot say ``next'', because $\PP$ is transitive. Here the next region
+is the one that overlaps. (This is the ``spiral'' of two-variable logic,
+\S\ref{ssec:bridge}, with a first element and five colours.)
+
+\paragraph{A position.} A configuration is a region $z$ of its own. It gets a name
+$U_i$ for one of the five colours, with
+\[
+ U_i\sqsubseteq\exists\PO.C_i,\qquad
+ U_i\sqsubseteq\forall\PO.\neg C_j\;\;(j\neq i),\qquad
+ U_i\sqsubseteq\forall\PPI.\neg C_j\;\;(\text{all }j).
+\]
+So $z$ overlaps a chain region of colour $i$, say $c_p$. It overlaps none of another
+colour, and it contains none at all. Towards all other colours $z$ is \emph{nested or
+disjoint}, and nested can only mean ``inside''. Now look along the chain.
+\begin{itemize}
+  \item A region $c_l$ with $l\ge p+2$ contains $c_p$. Since
+    $\comp(\PO,\PP)=\{\PO,\PP\}$, it contains $z$ or overlaps it. Of $c_{p+2}$ and
+    $c_{p+3}$ neither has colour $i$, so overlap is excluded, and $z$ lies inside
+    both; hence $z$ lies inside every $c_l$ with $l\ge p+2$.
+  \item A region $c_l$ with $l\le p-2$ lies inside $c_p$. So $z$ is not inside it,
+    does not contain it, and for $l=p-2,p-3$ does not overlap it. It is disjoint
+    from these, and hence from all smaller ones.
+\end{itemize}
+(The region of colour $i$ that $z$ overlaps need not be one of the $c_k$; the proof
+gives every such region an index on the chain as well.)
+Therefore $z$ has a definite \emph{position} $p$ on the chain, and $p$ is the value of
+the counter. The number is unbounded although the labels of $z$ come from a finite
+set. It is not stored in the labels. It is stored in the relations of $z$ to the
+chain. (Only $p$ modulo~5 is in the label.)
+
+\paragraph{One step.} Let $z$ be at position $p$, let $z'$ be at position $p'$, and
+let the two overlap. If $p'\ge p+4$, then $c_{p+2}$ contains $z$ and is disjoint from
+$z'$, so $z$ and $z'$ are disjoint, a contradiction. By symmetry,
+\[ |p-p'|\le 3 . \]
+Of the seven numbers $p-3,\dots,p+3$, exactly one has the residue of $p+1$ modulo~5,
+exactly one that of $p$, and exactly one that of $p-1$. So if $z$ satisfies
+$\exists\PO.U_{i+1}$, the witness is at position $p+1$ \emph{exactly}. This is the
+``plus one'', and it is also why there are five colours: with four, $p+1$ and $p-3$
+would be confused.
+
+\paragraph{Zero.} A region at position $p$ that overlaps the bottom $c_0$ has $p$
+divisible by~5 because of the colour, and it is disjoint from $c_0$ if $p\ge2$. So
+$p=0$. No test for ``not zero'' is needed: a wrong decrement of~$0$ would have to lead
+to one of the positions $0,\dots,3$ with a colour that only $4,9,\dots$ have.
+
+\paragraph{Two counters.} Take two chains with separate names $C^0_i,C^1_i$ and
+$U^0_i,U^1_i$. \emph{The chains are not related to each other in any way.} A
+configuration region carries one $U^0$-name and one $U^1$-name, so it has a position
+on both. The instruction $q\colon\mathtt{inc}\;0\;q'$ becomes, for all colours $i,j$,
+\[
+  Q_q\sqcap U^0_i\sqcap U^1_j\;\sqsubseteq\;
+  \exists\PO.\bigl(Q_{q'}\sqcap U^0_{i+1}\sqcap U^1_j\bigr),
+\]
+and the other instructions are treated in the same way. The witness $z'$ is
+\emph{one} region, and the step argument applies to the pair $z,z'$ once for each
+chain. This is where the two counters are kept together. Nothing is communicated
+between the chains, and nothing has to be. Figure~\ref{fig:reduction} shows a model.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\begin{scope}[x=0.42cm,y=0.46cm]
+ \foreach \l/\r in {0/{$z\,\DR\,c_0$},1/{$z\,\DR\,c_1$},2/{$z\,\PO\,c_2$},3/{$z\,\PP\,c_3$},4/{$z\,\PP\,c_4$}}{
+  \pgfmathsetmacro{\e}{2*\l}\pgfmathsetmacro{\t}{2*\l+3}\pgfmathsetmacro{\y}{\l}
+  \draw[line width=3.2pt,black!45] (-1.6,\y)--(\e,\y);
+  \draw[line width=3.2pt,black!45] (\t-0.35,\y)--(\t+0.35,\y);
+  \node[anchor=east] at (-1.8,\y) {$c_\l$};
+  \node[anchor=west] at (12.2,\y) {\r};}
+ \foreach \a/\b in {2.05/2.6,3.4/4.6,5.4/5.95}{\draw[line width=4pt,blue!75!black] (\a,-1.3)--(\b,-1.3);}
+ \foreach \a/\b in {4.05/4.6,5.4/6.6,7.4/7.95}{\draw[line width=4pt,orange!90!black] (\a,-2.3)--(\b,-2.3);}
+ \node[anchor=east] at (-1.8,-1.3) {$z$};\node[anchor=east] at (-1.8,-2.3) {$z'$};
+ \node[anchor=west] at (12.2,-1.3) {position 2};\node[anchor=west] at (12.2,-2.3) {position 3};
+ \draw[densely dotted] (2,-2.8)--(2,4.5) (6,-2.8)--(6,4.5);
+ \node at (5.6,-4.1) {(a) one chain, two configurations};
+\end{scope}
+\begin{scope}[shift={(9.75,-0.72)},x=1.12cm,y=1.12cm]
+ \foreach \i in {0,1,2,3}{
+   \draw[black!50] (\i,-0.7)--(\i,2.3); \node[anchor=south] at (\i,2.3) {$c^0_\i$};}
+ \foreach \i in {0,1,2}{
+   \draw[black!50] (-0.7,\i)--(3.3,\i); \node[anchor=west] at (3.3,\i) {$c^1_\i$};}
+ \foreach \x/\y/\s/\c in {0/0/solid/blue!75!black,1/0/dashed/orange!90!black,2/0/solid/blue!75!black,2/1/dashed/orange!90!black,1/1/solid/blue!75!black}{
+   \draw[thick,\s,draw=\c,fill=\c,fill opacity=0.08] (\x-0.56,\y-0.56) rectangle (\x+0.56,\y+0.56);}
+ \foreach \x/\y/\n in {0/0/0,1/0/1,2/0/2,2/1/3,1/1/4}{\node[fill=white,inner sep=1.5pt] (b\n) at (\x,\y) {$z_\n$};}
+ \draw[-{Stealth[length=4pt]},thick] (b0)--(b1); \draw[-{Stealth[length=4pt]},thick] (b1)--(b2);
+ \draw[-{Stealth[length=4pt]},thick] (b2)--(b3); \draw[-{Stealth[length=4pt]},thick] (b3)--(b4);
+ \node at (1.5,-1.05) {(b) two chains, a run};
+\end{scope}
+\end{tikzpicture}
+\caption{The encoding, in sets of points. \emph{(a)}~The chain region $c_l$ (grey) is
+everything up to $2l$ and a small piece around $2l+3$, which makes it overlap its
+successor and lie inside all later ones. The region $z$ lies between the dotted lines
+and leaves out the small pieces of $c_0$ and $c_1$. It is disjoint from $c_0$ and
+$c_1$, overlaps $c_2$, and lies inside $c_3$ and $c_4$: it is at position~2. The
+region $z'$ is at position~3, and $z$ and $z'$ overlap. \emph{(b)}~Two counters. The
+regions of the first chain are half-planes bounded by the vertical lines, those of the
+second chain half-planes bounded by the horizontal lines (their small extra pieces are
+not drawn). A configuration is a box that crosses one line of each kind. The boxes
+$z_0,\dots,z_4$ are a run with counter values $(0,0),(1,0),(2,0),(2,1),(1,1)$;
+consecutive boxes overlap. The picture looks like a grid, but the run is a single path
+through it, and no two regions are ever required to coincide.}
+\label{fig:reduction}
+\end{figure}
+
+\begin{maintheorem}[\cite{UndecidabilityPaper}; Lean: \code{enc\_general},
+\code{enc\_sets}, \code{enc\_finite}]
+For every two-counter machine $M$ one can compute two $\ALCIRCC{5}$ concepts. The first
+is satisfiable if and only if $M$ does not halt. The second is satisfiable in a finite
+model if and only if $M$ halts. The same holds for families of non-empty sets instead
+of abstract models.
+\end{maintheorem}
+
+\noindent Hence concept satisfiability and finite concept satisfiability in
+$\ALCIRCC{5}$ are undecidable; they are $\Pi^0_1$-complete and
+$\Sigma^0_1$-complete. By Theorems~23 and~24 of Lutz and
+Wolter~\cite{LutzWolter2006} the result carries over to families of non-empty regular
+closed sets in $\reals^n$. For the direction from runs to models one writes down
+regions as in Figure~\ref{fig:reduction}; that they form a model is the RCC5 normal
+form (Theorem~\ref{thm:normalform}). For finite models each chain gets a largest region,
+and a third chain counts the steps of the run. A halting run then fits into a finite
+model, and a run that does not halt needs infinitely many positions on the third chain.
+
+\paragraph{What the proof uses.} Three facts of the composition table: $\PP$ is
+transitive; a part of $x$ is disjoint from everything $x$ is disjoint from; and what
+overlaps $x$ overlaps or is contained in everything that contains $x$. One existential
+restriction, $\exists\PO$. And, as the source of all exactness, the bare universal
+restriction $\forall\PO$, which says ``nested or disjoint''. Without $\forall\PO$ every
+pair whose composition cells allow $\PO$ may be made $\PO$, positions cannot be
+enforced, and the logic is decidable (Theorem~\ref{thm:pofree}).
+
+The same proof gives a statement about first-order logic. Two-variable logic with
+unary predicates, over a strict partial order $<$ and a symmetric irreflexive relation
+$D$ such that $x<y$ and $D(y,z)$ imply $D(x,z)$, is undecidable, in general and in the
+finite. A Lean proof of this form is due to Astra~6.3. Nothing follows for a partial
+order without~$D$.
+
+\paragraph{How far it has been checked.} Both equivalences of the theorem are proved in
+Lean~4 from the definition of the logic used throughout this project
+(\texttt{formal/Undecidable.lean}), and once more in a file without imports. The
+undecidability of halting is cited. Astra~6.3 wrote a referee report, rebuilt the files,
+translated Dudenhefner's machines into ours in Lean, and found no gap; it corrected
+several statements in the text around the proof. Two of its remarks are warnings for
+readers of this subsection: the bound~$3$ is attained, so an overlap without the colours
+does \emph{not} move a position by at most one; and a region at position~$0$ need not
+overlap the bottom, only the converse holds. No human expert has read the proof yet.
+
+\subsection{Why it was missed}
+\label{ssec:escaped}
+
+The proof is short, and nothing in it is advanced. It uses three entries of the
+composition table and a machine model of the 1960s, and it could have been found in
+2003. So the question why it was not is worth more than a paragraph of regret. For our
+own project the record allows an answer, because every session is logged
+(\texttt{CONVERSATION.md}).
+
+\paragraph{1. ``Undecidable'' was taken to mean ``encodes a grid''.} The 2003 report
+constructed grid models and asked whether a concept can enforce them. The answer was no,
+because of the coincidence obstruction, and this shaped everything that followed. The
+domino attempts above, the search for a rigid pattern, and the ``knife's edge'' of
+earlier versions of this paper all assume that whoever wants to prove undecidability must
+make two paths meet. A counter machine has only one path. The coincidence obstruction is
+real, and it is still there; the proof does not overcome it but has no use for it.
+
+\paragraph{2. The right idea was proposed in the first week and dropped.} On
+1~April~2026 Wessel asked about two independent chains and then said: ``we can encode a
+counter in each `track'{}''. The answer of the AI (Claude) was that ``the two counters are
+independent; synchronizing them requires cross-chain communication beyond $\forall\PO$ at
+matching depths''. The day's notes on counter machines consist of one sentence:
+``verifying that a counter changed by exactly $\pm1$ requires comparing chain lengths,
+which is counting in disguise''. On 19~April a list of remaining options named
+``Counter-machine via PP-chains'' again, with the verdict ``Blocked by the absence of
+PP-discreteness''; a second version of the list gives as the reason ``no zero-test''. It
+went on: ``None of these look promising. The honest recommendation
+is to stop attacking undecidability and invest in the decidability side instead.'' These
+were judgements about a few encodings, and they were recorded as judgements about the
+logic. In the more than eight months that followed we find no further mention of counter
+machines in the repository. All three reasons were wrong. No lengths are compared; the
+chain is discrete, through $\PO$ and not through $\PP$; and the test for zero is the
+easiest part of the proof.
+
+\paragraph{3. What was missing was one region.} It would be wrong to say that the proof
+was within reach on 1~April. In the April picture a counter is written \emph{along} its
+chain, in the labels of the chain regions, and a configuration consists of two places on
+two chains. Then the chains do have to be compared, and the objection is justified. In
+the reduction a configuration is a third thing, a region outside both chains. The value of
+a counter is not written anywhere; it is the place where that region lies. Two places on
+two chains need to be synchronized. One region with two places does not.
+
+\paragraph{4. Two days later the positions were there as well.} On 3~April the paper on the
+two-tier quotient~\cite{TwoTierQuotient} gave a counterexample to its own architecture. It is a chain
+$d_0\,\PP\,d_1\,\PP\,\cdots$ whose even members ask for $\exists\PO.A$ and whose odd members
+say $\forall\PO.\neg A$. A model needs a new witness $w_k$ for every even place, and $w_k$ is
+disjoint from $d_i$ for $i<2k$, overlaps $d_{2k}$, and lies inside $d_i$ for $i>2k$. These
+are regions with an exact position on a chain, enforced by $\forall\PO$, which is the central
+object of the reduction in \S\ref{ssec:reduction}. One thing is different. In a
+pure $\PP$-chain the odd members separate the witnesses from each other, so $w_k$ and
+$w_{k+1}$ are disjoint and nothing can step from one to the next. If neighbouring members of
+the chain overlap, a step becomes possible. The example was called the ``$\PO$ gap''. The paper
+listed ways to close it, and the two pages of notes, on counters and on positions, were never
+put side by side.
+
+\paragraph{5. The operator that does the work was filed as an obstacle.} From then
+on, every decision procedure of this project broke at the bare $\forall\PO$. The fragment
+theorem excludes it. The concepts $C_{\mathrm{bad}}$ and $C_{\mathrm{joint}}$, the gap of
+the cone scheme, and the counterexamples to the certificate architectures all contain it
+(\S\ref{ssec:conescheme}, \S\ref{ssec:approach-lean}). We described it as the operator
+that ``can object'' to an overlap and asked how a procedure could cope with it. We did not
+ask what it can \emph{say}. It says ``in or out'', for every region of a chain at once,
+and that is a comparison of a number with every other number. If a construct defeats every
+decision procedure, one should try to compute with it.
+
+\paragraph{6. By November all the parts were in the repository.} The answer to ``absence
+of PP-discreteness'' is the spiral, an infinite ascending chain in which every region has
+a next one, produced without $\exists\PP$. The project had it, checked in Lean, on
+11~November (\S\ref{ssec:bridge}). The concept $K_2$, in which two regions generated side
+by side are forced to be nested, was found on the same day. Both were read as test cases
+that a decision procedure has to pass.
+
+\paragraph{7. Failures were counted on one side only.} When a reduction failed, this was
+noted as evidence for decidability. When a decidability proof failed, this was noted as a
+gap to be repaired. On 19~April the log counts eleven approaches to decidability and no
+serious attempt at undecidability; the ratio did not improve much later. General arguments
+were found for why reductions \emph{should} fail: constraints in this logic involve at most
+three elements at a time; consistent networks amalgamate; the constraint satisfaction
+problems over RCC5 have a complexity dichotomy. The argument from Ramsey's theorem was
+called ``the strongest evidence yet for decidability'' on 1~April: an infinite model contains
+large uniform parts, and uniformity is the opposite of the ``positional diversity'' that an
+encoding needs. The large uniform parts exist. In the encoding they are the chains, where any
+two regions that are not neighbours are nested, and it is the uniform chain that gives every
+other region its position.
+None of this was evidence. Tiling problems consist of local constraints too. RCC8 has a
+composition table of the same kind, and its consistent networks amalgamate as well, and
+$\ALCIRCC{8}$ is undecidable. That fact had been in print since 2006, and we had misread it
+(\S\ref{ssec:lutzwolter}); the list of 19~April even asks for ``a non-grid reduction'' for
+RCC8 as something that ``hasn't been tried''.
+
+\paragraph{8. The tests could not show it.} Agreement on $911$ small concepts, and on
+thousands of random ones, is evidence that programs agree with each other and with the
+semantics. It says nothing about decidability, since any finite set of concepts is
+decidable. The text of earlier versions said so in places, but the confidence of the
+project was fed by these numbers all the same.
+
+\paragraph{And outside this project?} The question was in print from 2002/2003 on. Lutz
+and Wolter called the decidability of $\LRCC{5}(\mathcal{RS})$ and related logics one of
+their most intriguing open problems, and observed that their own reduction, from a
+three-dimensional product logic, needs suprema that arbitrary models do not have. One
+thesis states the result, with a proof that in our reading does not cover arbitrary
+models (\S\ref{ssec:lutzwolter}). We do not know how many people have worked on the
+problem without publishing, so we cannot say that everybody overlooked this reduction. We
+can say that we have found no trace of it, and that the reductions in the neighbourhood
+all carry two- or three-dimensional structure. A hint was available: Hampson and Kurucz
+remark about their own reductions for bimodal logics that representing runs of counter
+machines ``apparently requires less control over neighbouring grid-points than tilings or
+Turing machine runs, and so this technique is possibly more
+versatile''~\cite{HampsonKurucz2015}.
+
+\paragraph{How it was found.} On 26~December~2026 Wessel asked a model that had not worked
+on the project before, Claude Opus~5.6, to check its state and to close the gap in the
+decidability proof if possible. The model tried to understand why the bare $\forall\PO$ had
+resisted every procedure, asked what ``nested or disjoint'' enforces along a chain, and
+arrived at positions. Wessel's first reaction was the April objection: two counters are
+needed, and how are the chains synchronized? The answer is in point~3.
+
+\subsection{What is new about the technique, and what is not}
+\label{ssec:technique}
+
+Reductions from counter machines are standard for modal, temporal and description
+logics, and so is the representation of a run as a path. The question is how a counter
+value is stored, and what guarantees that it changes by exactly one.
+Table~\ref{tab:counters} compares the cases we found.
+
+\begin{table}[t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{0.25\textwidth}L{0.36\textwidth}L{0.31\textwidth}@{}}
+\toprule
+\textbf{A counter value is} & \textbf{Examples} & \textbf{The step ``$\pm1$'' comes from}\\
+\midrule
+the \emph{number} of marked points in a column, a block of a word, or a sequence of
+intervals &
+bimodal product logics \cite{HampsonKurucz2015,HampsonKikotKurucz2016};
+the logic of subintervals \cite{MarcinkowskiMichaliszyn2010};
+interval logic with lossy counters \cite{MontanariPuppisSala2010} &
+matching the points of consecutive configurations one by one (exactly, or up to losses)\\
+\addlinespace
+a \emph{data value} attached to an individual &
+$\ALC(\mathcal D)$ with the predicate ``$+1$'' \cite{BaaderRydvalDL2020} &
+the concrete domain, in which ``$+1$'' is given\\
+\addlinespace
+the \emph{position} of one region on a chain built inside the model &
+the reduction of \S\ref{ssec:reduction} &
+one overlap, with colours modulo~5; no ``$+1$'' is given and nothing is matched\\
+\bottomrule
+\end{tabular}
+\caption{How reductions from counter machines store a counter.}
+\label{tab:counters}
+\end{table}
+
+\paragraph{Not new} are the machine model, the run as a path, colours modulo a constant to
+tell neighbours apart, and the chain itself, which is a form of the spiral known from
+two-variable logic~\cite{SzwastTendera2018,MarzecTendera2026}. One individual per
+configuration, linked to the next by a role, is exactly the form of Baader and Rydval's
+reduction. The difference is that there the numbers and their successor come from the
+concrete domain.
+
+\paragraph{New, to our knowledge,} is the way in which an exact ``$+1$'' is obtained from
+purely qualitative relations. No relation of RCC5 says ``next'' or ``one more''. The
+exactness comes from combining a relation that is all-or-nothing towards a chain (``nested
+or disjoint'') with a coarse bound (``overlapping regions are at most three positions
+apart'') and a finite colouring that is finer than the bound. The second point is that the
+construction does not depend on the number of counters: since all values belong to the same
+region, one overlap carries any number of them along, and the chains can remain unrelated.
+This is why the synchronization problem, on which the April attempt was given up, does not
+arise.
+
+Separated from RCC5, the method needs four things: (i)~a discrete chain $c_0,c_1,\dots$;
+(ii)~a way to say of an element that every member of the chain is on one of two sides of
+it, except for a bounded number near the change; (iii)~a relation $S$ such that elements
+separated by a member of the chain are never in relation $S$; and (iv)~enough colours. We
+expect that this can be used for other sets of jointly exhaustive relations. We have not
+tried.
+
+\paragraph{Limits of the claim.} We searched the literature on modal logics of space and
+intervals, product logics, two-variable logic on ordered structures and description logics
+with concrete domains, and read the cited papers for the way in which they store counters.
+That is a limited search, made within a day, and by the kind of system that had missed
+Lutz and Wolter's Corollary~6 for months. The \emph{theorem} is not the first of its kind on
+paper either, given the statement in Gabrielli's thesis. What we claim is the first complete
+proof for arbitrary models known to us, by a method we have not found elsewhere. We would be
+glad to be corrected.
 
 %% ====================================================================
 
 \section{Overview of approaches, by technique}
 \label{sec:approaches}
 
-We organize the attack by \emph{technique}, in roughly the order tried,
-not by round or date. Each subsection follows the same shape: the
+This section describes the attempts to find a decision procedure, organized by
+\emph{technique}, in roughly the order tried. Each subsection has the same shape: the
 high-level idea; the concrete techniques investigated; where and why they
 fail (with the examples that made the failure clear); pointers to the
 papers, probes, and reasoners; and the lessons.
+
+For the full logic all of these attempts had to fail, since there is no decision
+procedure (\S\ref{ssec:reduction}). We keep the section for three reasons. Parts of the
+work succeeded: the $\forall\PO$-free fragment (\S\ref{ssec:conescheme}), the normal
+form (\S\ref{ssec:approach-regcov}) and the bridge to two-variable logic
+(\S\ref{ssec:bridge}) are theorems, and the undecidability proof is built on the last
+two. The failures show where the difficulty sits, and
+it is the same place each time: an unbounded amount of information in the horizontal
+relations. And most of the methods apply to fragments and to neighbouring logics, where
+the question is not settled. In the text, ``F6'' (Definition~\ref{def:f6}) names the
+bound that every method needed. It is a property of one certificate format; what the
+theorem says about it is stated in \S\ref{ssec:approach-lean}.
 
 \subsection{Naive tableaux and blocking}
 \label{ssec:approach-tableaux}
@@ -1631,8 +2040,9 @@ method is not lost, only non-terminating: a tableau that keeps the whole
 complete graph, choosing for every fresh node its relation to every existing
 node, is sound and complete for this logic by a paper proof
 (Theorem~\ref{thm:midelora}). It answers on every unsatisfiable concept and on
-every concept with a finite model. What is missing is a sound blocking
-condition. Our most refined implementation with blocking is the
+every concept with a finite model. What cannot be added is a blocking condition that
+makes it terminate and keeps it sound and complete, for that would be a decision
+procedure. Our most refined implementation with blocking is the
 \emph{cover-tree tableau} (\S\ref{sec:reasoners}), which blocks on \emph{exact
 occurrences} and is incomplete.
 
@@ -1699,8 +2109,7 @@ bounded---a forced constraint can span a chain of any length.
 \emph{Profile} blocking records a node's type together with the multiset
 of its relations to a bounded context
 (\texttt{src/profile\_blocking\_*.py}); but the context that actually
-determines future obligations is not bounded a priori---this is F6 in
-disguise. \emph{Double} blocking (the $\mathcal{SHIQ}$ device: block only
+determines future obligations is not bounded a priori. \emph{Double} blocking (the $\mathcal{SHIQ}$ device: block only
 when a node \emph{and its predecessor} jointly repeat an ancestor pair,
 which is what one needs for inverse roles) addresses point~2's
 predecessor sensitivity but not the forced-edge and extension problems
@@ -1727,10 +2136,15 @@ seams.
 had by \emph{local} blocking, because the relational completion is
 \emph{global}: what may be reused depends on the whole graph, and forced
 edges plus dormant universals make ``the whole graph'' irreducible to any
-fixed-arity local view. The way out is to stop trying to block a complete
+fixed-arity local view. By the undecidability theorem this is not a matter of the right
+summary: \emph{no} computable summary of a node's context works for all concepts. The
+encoding shows what a summary would have to contain. Two configurations with the same
+label can be at positions $p$ and $p+5$, and the difference may matter arbitrarily
+late. The next idea was to stop trying to block a complete
 graph and instead \emph{separate} the tree skeleton from the global
 relational completion, controlling the latter by the RCC5 patchwork
-property. That is the split-forest idea (\S\ref{ssec:approach-splitforest}).
+property (\S\ref{ssec:approach-splitforest}). It works for the
+$\forall\PO$-free fragment.
 
 \subsection{Finite-model and reduction attempts}
 \label{ssec:approach-finite}
@@ -1756,8 +2170,10 @@ finite-cluster and MSO routes both stumble on the same rock: collapsing a
 $\PP$-chain is fine (Lemma~\ref{lem:pathauto}), but the \emph{horizontal}
 width across clusters is not bounded, and MSO cannot define an unbounded
 horizontal matching---so a correct encoding again presupposes a width
-bound. Every ``make it finite'' variant reduces to producing a computable
-live-width bound, i.e.\ to F6 (Definition~\ref{def:f6}).
+bound. Every ``make it finite'' variant came down to producing a computable
+live-width bound (Definition~\ref{def:f6}). For the full logic none of these variants can
+be completed: a computable, satisfiability-preserving translation into MSO over trees
+would decide the logic.
 
 \paragraph{The win.} One fragment escapes unconditionally. In the two-tier
 quotient, $\PO$ is the \emph{only} relation whose recurrence along a chain
@@ -1843,17 +2259,21 @@ quadrants (horizontal, ascending-vertical, descending-vertical) and on a
 witness for the \emph{mixed} quadrant.
 Remark~\ref{ssec:pofree-quadrants} records \emph{that} construction: the
 finite certificate, the four quadrants, and the constructive round-robin
-uniformization (\code{rr\_covers}) that turns the full logic's open
-``W2$'$'' oracle into a kernel-checked theorem once $\forall\PO$ is removed.
+uniformization (\code{rr\_covers}) that turns the
+``W2$'$'' premise of the full-logic route into a kernel-checked theorem once
+$\forall\PO$ is removed.
 The mixed quadrant was closed, and the whole fragment re-certified by a
 different route, on 2026-08-29 (\S\ref{ssec:conescheme}); that route has
-since been through three independent cold reviews. None of it bears on the
-full logic---F6 is forced \emph{by} $\forall\PO$, which the fragment removes.
+since been through three independent cold reviews. None of it carries over to the
+full logic, because each step uses that $\forall\PO$ is absent.
 
 \paragraph{Lesson.} Finiteness is the wrong target: models are
 legitimately infinite (unbounded $\PP$-towers are satisfiable, and infinity
-can be forced without any vertical existential, \S\ref{ssec:bridge}). The right
-target is a finite \emph{presentation} of a possibly-infinite model.
+can be forced without any vertical existential, \S\ref{ssec:bridge}). The
+target has to be a finite \emph{presentation} of a possibly-infinite model. For the
+fragment such presentations exist. For the full logic there is no format of finite
+presentations that is checkable and covers every satisfiable concept, since otherwise
+satisfiability would be recursively enumerable (\S\ref{ssec:approach-lean}).
 
 \subsection{The $\forall\PO$-free fragment, certified: the cone scheme
 (2026-08-29)}
@@ -1916,7 +2336,10 @@ no joint realizability across a signature's several demands is ever required,
 because every cross-relation between distinct children is the residual and the
 residual costs nothing. What is lost when $\forall\PO$ returns is therefore not
 one case of one induction but the residual default itself --- which is the same
-boundary Remark~\ref{rem:pojoint} locates from the side of joint forcing. The capstone is
+boundary Remark~\ref{rem:pojoint} locates from the side of joint forcing. The
+undecidability proof confirms this reading from the other side: its first move is to
+forbid $\PO$ between a region and almost all of a chain, and everything else follows
+from the loss of that default. The capstone is
 \[
   \code{decidableSat\_cone} : \code{POFree}\ C_0 \to \code{Decidable}
   (\code{Satisfiable}\ C_0),
@@ -2029,18 +2452,15 @@ relates exactly the pairs with no common lower bound, realized by principal
 down-sets (\code{odMax}, \code{odMax\_largest}, \code{pdown\_*}) --- splits
 overlap into \emph{forced by a represented common part} versus
 \emph{optional}, with a concept (\texttt{wp136}) satisfiable only when some
-overlap has \emph{no} represented common part; that split is new vocabulary
-for the full-logic problem and feeds the pair-matrix mosaic lead of
-\S\ref{sec:conclusion}.
+overlap has \emph{no} represented common part.
 
-The honest label, and it differs from this paper's standing one: the
+The label for this result: the
 $\forall\PO$-free fragment is \emph{machine-certified} --- the Lean kernel
 checks the decision procedure with fragment membership as its only hypothesis
 --- and its formalization's adequacy has been examined by three independent
-cold reviews without a counterexample. The project's blanket \emph{strongly
-supported, not certified} applies to the \emph{full logic}, and to the two
-unformalized arguments of \S\ref{ssec:approach-finite}; it does not apply to
-this result, and earlier drafts of this section were wrong to carry it over.
+cold reviews without a counterexample. The two older
+arguments of \S\ref{ssec:approach-finite} are not formalized and rest on informal
+review only.
 
 \begin{remark}[The superseded first route: four quadrants and a round-robin
 kernel]\label{ssec:pofree-quadrants}
@@ -2054,8 +2474,8 @@ of \S\ref{ssec:conescheme}, which uses none of the machinery below.
 
 It is recorded because the material is not superseded as \emph{mathematics}:
 the four-quadrant taxonomy is a real classification of how demands interact in
-the fragment, and the round-robin device answers the uniformization question
-the full logic leaves open. It is also the clearest place to see \emph{why} the
+the fragment, and the round-robin device answers, for the fragment, the uniformization
+question on which the full-logic route depended. It is also the clearest place to see \emph{why} the
 fragment is tractable at all.
 
 \textbf{The certificate, and the decision loop.} A certificate is a
@@ -2124,21 +2544,18 @@ so the phases never conflict and the round-robin schedule is always realizable.
 That is the exact sense in which removing $\forall\PO$ lets the cross-relations
 coordinate for free.
 
-\textbf{Why the boundary is exactly here, and the honest labels.} The
-construction stops precisely at $\forall\PO$-freeness because F6---the full
-logic's open live-width property in the principal certificate
-architecture---is \emph{forced by} $\forall\PO$: it is a
-$\forall\PO$ obligation that can watch a kernel's emitted horizontal edges and
-so demand a bounded, coordinated interface across phases. Remove that one
-constructor and the coordination F6 abstracts becomes free, which is what every
-device above cashes in. Scope of \emph{this route}, stated exactly: the three
+\textbf{Why the boundary is exactly here, and the labels.} The
+construction stops at $\forall\PO$-freeness because only a
+$\forall\PO$ obligation can watch a kernel's emitted horizontal edges and
+so demand a coordinated interface across phases. Remove that one
+constructor and the coordination becomes free, which is what every
+device above cashes in. With it, the coordination needed is unbounded and not
+computable. Scope of \emph{this route}, stated exactly: the three
 \emph{pure} quadrants are certified \emph{generally}, each with a non-vacuous
 satisfiable witness (\code{Cvert}, \code{Ccar}, \code{Calt}, \code{Clin},
 \code{Cdesc}); the \emph{mixed} quadrant's certificate, encoding, and decision
 are certified only on a witness. Its general extraction was never completed;
 \S\ref{ssec:conescheme} above is what replaced it.
-
-
 
 \emph{Correction (2026-08-28).} An earlier version of this sentence called that
 extraction ``scoped, not open''. That was an overclaim and is withdrawn: two
@@ -2152,9 +2569,7 @@ and is independent of that route; see Remark~\ref{rem:pofree-gap}. The certified
 no longer unreviewed: three independent cold reviews (2026-08-29) attacked its
 trusted base, its completeness direction and its soundness direction, and none
 found a counterexample or a defect in the fragment result. The two
-\emph{arguments} of Theorem~\ref{thm:pofree} remain unformalized, and the
-standing ledger presumption (\S\ref{sec:agentic}) continues to apply to them,
-and to every full-logic claim in this paper.
+\emph{arguments} of Theorem~\ref{thm:pofree} remain unformalized.
 
 \medskip
 \textbf{Why it failed, and what that generalizes to.} The four disciplines
@@ -2210,7 +2625,11 @@ missing (horizontal) edges by the RCC5 patchwork property. Tree-like
 presentations of infinite models are the classical gateway to
 decidability: once a logic has a tree-model property, automata or
 type-elimination usually finish the job. The bet was that this setting,
-despite its complete relational graph, still admits such a presentation.
+despite its complete relational graph, still admits such a presentation. It does,
+and for the $\forall\PO$-free fragment the bet paid off completely
+(\S\ref{ssec:conescheme}). For the full logic the presentation exists as well, but it
+does not lead to a decision procedure: the horizontal completion carries the
+undecidable part.
 
 \begin{figure}[t]
 \centering
@@ -2272,15 +2691,16 @@ the \emph{upward} direction of disjointness (a superpart of a disjoint
 region is unconstrained). The genuine branching a finite presentation must
 record---the live width (Definition~\ref{def:f6})---is this horizontal
 residue and nothing else, which is why F6 is a statement about horizontal
-crowds alone.
+crowds alone. The undecidability proof lives in this residue too. In the encoding a
+configuration region sits below almost all of each chain, and the runs, the zero test
+and the exact step are all carried by $\PO$.
 
 \paragraph{Why it does not, by itself, decide.} The split forest gives the
 \emph{shape} of models; it does not give a terminating \emph{search}.
 Turning ``a tree-like model of this shape exists'' into ``an algorithm can
 decide whether one exists'' requires a \emph{finite abstraction} of the
 (still infinite) split forest---and that finite-abstraction problem is
-exactly where the next two families live, and where the difficulty
-concentrates.
+exactly where the next two families live. For the full logic it has no solution.
 
 \paragraph{What survived, and how (a reflection, 2026-08).}
 \label{par:splitforest-survived}
@@ -2361,7 +2781,7 @@ demand words be the forest, and check the labels against it. That move is
 available only once $\forall\PO$ is removed, for the reason
 \S\ref{ssec:conescheme} gives: only then is the residual default free. For
 the full logic the finite-abstraction problem of the preceding paragraph is
-still there, and F6 is still exactly its residue. The fresh-occurrence
+unsolvable. The fresh-occurrence
 unfolding itself cannot serve there: it never makes one horizontally generated
 witness a part of another, which $K_2$ and the spiral concept require
 (\S\ref{ssec:bridge}). What the fragment shows is
@@ -2435,12 +2855,21 @@ enrichment is unboundedly large; quotient the profiles---provably lossy;
 guess canonically---needs an unproven uniformization) are each blocked by
 facts the construction itself establishes. So the tree automaton was
 replaced by a mosaic / type-elimination procedure directly on the
-infinitary abstraction (\S\ref{ssec:approach-lean}). The keystone survived
-the change untouched: Theorem~B's finite-abstraction adequacy is F6 in
-automaton clothing.
+infinitary abstraction (\S\ref{ssec:approach-lean}). The change did not touch the
+missing step: Theorem~B's finite-abstraction adequacy is the same requirement in
+automaton terms. We can now say more. Theorems~A--C together would be a decision procedure, so
+for the full logic one of them is false, in this formulation and in every other in which the
+finite abstractions can be computed. Theorem~A was found sound by every review. What fails is
+Theorem~B, or the claim of Theorem~C that an automaton can recognize exactly the valid
+abstractions. These are the two places where the reviews found the gaps.
 
 \subsection{The Lean line and F6}
 \label{ssec:approach-lean}
+
+This was the most advanced attempt at a decision procedure for the full logic, and it is
+the one about which the undecidability theorem says most. What was proved on the way
+remains true: the checker described below is sound, and an accepted certificate yields a
+model. What was hoped for, that enough certificates exist, is false.
 
 \paragraph{The mathematical basis, and the pivot that produced it.} The Lean
 development is \emph{not} an automaton---and that is the point of a
@@ -2472,7 +2901,7 @@ branch is exactly what a B\"uchi/parity acceptance condition checks. Here
 every $\exists R.D$ is instead fulfilled by a witness \emph{already present
 in the catalogue}, so there are no promissory obligations, no eventualities,
 and hence no acceptance condition to decide---the one task only an automaton
-did well. Decidability then reduces to enumerating finite catalogues and
+did well. Satisfiability would then be decided by enumerating finite catalogues and
 checking each by a finite composition test, with no automaton in the loop.
 This is the construction that was formalized in Lean over rounds~19--30.
 
@@ -2534,12 +2963,9 @@ present in the catalogue, so there are no promissory obligations and hence
 no parity/eventuality condition of the kind the tree automaton needed.
 
 It was on this construction, finally explicit and free of hidden choices,
-that the remaining difficulty of this architecture localized to two named properties:
+that what was missing could be named:
 \textbf{F6} (Definition~\ref{def:f6}, a computable live-width bound) and a
-uniformization property \textbf{W2$'$}. One test of this format is
-outstanding: whether it admits a certificate for the spiral concept of
-\S\ref{ssec:bridge}, whose models are infinite without any vertical
-existential. It has not been tried.
+uniformization property \textbf{W2$'$}.
 
 \begin{definition}[Uniformization, W2$'$]\label{def:w2prime}
 Extraction reads a finite certificate off a model by summarizing each
@@ -2566,7 +2992,7 @@ of these sits a fixed, non-oracular Boolean checker of first-order finite
 certificate data, proved sound, from which decidability follows by finite
 search---modulo one premise, that this checker be complete for some
 computable assignment of finite candidate lists. F6 together with a refined
-W2$'$ is the argued route to that premise; the argument is not formalized.
+W2$'$ was the argued route to that premise. The premise cannot be met.
 
 \begin{theorem}[Conditional decidability]\label{thm:conditional}
 Suppose a computable function assigns to every concept $C_0$ a finite list
@@ -2577,11 +3003,30 @@ checker (an accepted code unfolds to a genuine RCC5 model of $C_0$), and the
 faithfulness of the Hintikka abstraction are \emph{machine-checked in
 Lean~4} (\code{decidableSat\_of\_finScheme}, \code{finAccept\_sound},
 \code{satisfiable\_iff\_hintikkaP}; zero \texttt{sorry}). The supposition is
-open.
+false (Corollary below).
 \end{theorem}
 
-\noindent The route to the supposition that this line pursued starts from
-property~F6, and two of its steps are argued, not proved:
+\noindent The implication is correct and its conclusion is false. Read backwards it is an
+impossibility result, and this is how it should be read now.
+
+\begin{maincorollary}
+There is no computable function that assigns to every concept a finite list of
+certificate codes containing an accepted one whenever the concept is satisfiable.
+Moreover, there are satisfiable concepts for which \emph{no} certificate code is
+accepted. The same is true of every other format of finite certificates with a sound and
+computable acceptance test.
+\end{maincorollary}
+
+\noindent\emph{Proof.} The first statement is Theorem~\ref{thm:conditional} together with
+the undecidability of the logic. For the second, enumerate all codes and collect the
+concepts for which some code is accepted. This set is recursively enumerable, and by
+soundness it contains satisfiable concepts only. If it contained all of them,
+satisfiability would be recursively enumerable. Unsatisfiability is recursively
+enumerable by Lutz and Wolter~\cite[Thm.~28]{LutzWolter2006}, so the logic would be
+decidable.\hfill$\square$\medskip
+
+The route to the supposition that this line pursued started from
+property~F6, and two of its steps were argued, not proved:
 \[
   \text{F6}
   \;\overset{?}{\Longrightarrow}\;
@@ -2591,14 +3036,15 @@ property~F6, and two of its steps are argued, not proved:
   \;\overset{\text{Lean}}{\Longrightarrow}\;
   \text{decision procedure}.
 \]
-Earlier versions of this paper stated the theorem as ``F6 implies
+Since there is no decision procedure, at least one of F6 and the two marked implications
+is false. We have not determined which. Earlier versions of this paper stated the theorem as ``F6 implies
 decidability'', with only its soundness half certified, and called F6 the
 sole open premise. That folded two unformalized implications into the
 statement. The twenty-first review~\cite{GPT56SolReview} separated them,
 and we have adopted its decomposition.
 
-\paragraph{The keystone, sharpened.} Two cold attacks on F6 turned the
-vague ``bounded width'' into a precise dichotomy. The naive ways to force
+\paragraph{Two attacks on F6, read again.} In July two cold attacks tried to
+\emph{refute} F6 by a concept that forces unbounded width. The naive ways to force
 width---shell half-graphs, prefix pumps, single-chain $\PO$-gaps---all
 \emph{collapse} to finite catalogues (they have $O(1)$ separator cover, a
 carried memory slot suffices). The sharp obstruction is an unbounded
@@ -2610,97 +3056,66 @@ of unbounded hitting number. In plain terms: $n$ separate
 because each is the \emph{unique} reason some specific pair stays apart---so
 a finite catalogue, which can only hold boundedly many such witnesses, is
 overrun exactly when a concept forces $n$ of them for every $n$. The
-conjecture that came out of these attacks is that this is the \emph{only}
-obstruction---that F6 fails exactly when some concept forces such minors.
-That is a candidate characterization, not a theorem: no argument shows that
-minors are the only way width can grow, and the finite networks that exhibit
-them are not known to be forced by any concept. And W2$'$
-(Definition~\ref{def:w2prime}), which looked like a second obstacle, was
-shown false in its coarse form but, by an argument that is not formalized,
-repairable by a state refinement whose size is bounded \emph{by F6}---so that
-it \emph{folds into} F6, leaving, on that argument, a single open question
+conjecture that came out of these attacks was that F6 fails exactly when some concept
+forces such minors. No concept was found that does, and this was counted in favour of
+F6. W2$'$
+(Definition~\ref{def:w2prime}) was
+shown false in its coarse form and argued to be
+repairable by a state refinement whose size is bounded by F6
 (\texttt{fable5\_width\_barrier/}, \texttt{cold\_review\_f6\_w2prime/};
-probes \texttt{wp35}--\texttt{wp44}, incl.\ \texttt{wp44}: arbitrary RCC5
-glue steps \emph{can} have unbounded separator cover, so any F6 proof must
-use $\ALCIRCC{5}$-forceability, not RCC5-consistency alone).
+probes \texttt{wp35}--\texttt{wp44}).
 
-\paragraph{The problem is $\Pi^0_1$, and F6 weakens to its qualitative
-core.} One further observation sharpens what F6 must deliver. It is not
-new: Lutz and Wolter prove that $\LRCC{5}(\mathit{RS})$, which is
-$\ALCIRCC{5}$, is recursively enumerable~\cite[Thm.~28]{LutzWolter2006}.
-Earlier versions of this paper presented it as new
-(\S\ref{ssec:lutzwolter}); we re-derive it here because the dovetailing
-argument below consumes its explicit form. As \S\ref{sec:fofragments} sets up, the semantics is finitely
+These attacks looked for one interface that has to carry unboundedly much at the same
+time. The encoding of \S\ref{ssec:reduction} shows another possibility, which had not
+been considered. In its models a configuration region has boundedly many neighbours that
+matter for the next step, and what is unbounded is its \emph{position}: the distance, along
+the chain, from the bottom region where the zero test is made. This information is not
+visible in any bounded summary of an interface, since two regions with the same labels can
+have positions that differ by a multiple of~5. The question ``can two occurrences with
+the same bounded description be treated alike?'' has the answer no, and the reason is
+arithmetic. Whether these models also have unbounded live width in the sense of
+Definition~\ref{def:f6}, so that F6 itself is what fails, we have not worked out.
+
+\paragraph{The exact degree of undecidability.} Satisfiability in $\ALCIRCC5$ is
+$\Pi^0_1$-complete. That it is \emph{in} $\Pi^0_1$, in other words that unsatisfiability is
+recursively enumerable, is due to Lutz and
+Wolter~\cite[Thm.~28]{LutzWolter2006}; earlier versions of this paper presented it as new
+(\S\ref{ssec:lutzwolter}). As \S\ref{sec:fofragments} sets up, the semantics is finitely
 \emph{first-order} axiomatizable (the theory $T_{\mathrm{RCC5}}$ plus the
-standard translation of $C_0$), over \emph{arbitrary} carriers---exactly what
-the carrier-polymorphic satisfiability of the Lean development means.
-
-Concretely this is a \emph{computable reduction to plain first-order
-satisfiability}: each $C_0$ maps to the single sentence $\bigwedge
+standard translation of $C_0$), over \emph{arbitrary} carriers, which is what
+the carrier-polymorphic satisfiability of the Lean development means. So each $C_0$ maps to
+the single sentence $\bigwedge
 T_{\mathrm{RCC5}}\wedge\exists x\,\mathrm{ST}(C_0,x)$, which has a first-order
-model iff $C_0$ is satisfiable. And first-order satisfiability is itself
-$\Pi^0_1$---the co-r.e.\ side of Church's undecidability theorem, which is
-G\"odel completeness in action: unsatisfiability equals refutability, and FO
-refutations enumerate. So satisfiability is \emph{in} $\Pi^0_1$---and this is
-an upper bound only: we establish \emph{membership}, not $\Pi^0_1$-hardness
-(a \emph{decidable} problem is also in $\Pi^0_1$). It shares its
-\emph{ceiling} with the domino problem, but we do not show it as hard, so the
-``knife's edge'' (\S\ref{ssec:whyhard}) is a suggestive analogy here, not a
-completeness result. The \emph{reduction} alone would not even fix this
-ceiling: a non-first-order model condition---well-foundedness, finiteness,
-anything genuinely second-order---could push it higher; the finite
-axiomatization is what keeps the reduction a single sentence.
+model iff $C_0$ is satisfiable, and by G\"odel's completeness theorem the
+unsatisfiable sentences can be enumerated. That it is $\Pi^0_1$-\emph{hard} is the
+reduction of \S\ref{ssec:reduction}: non-halting of two-counter machines is
+$\Pi^0_1$-complete. Finite satisfiability is dually $\Sigma^0_1$-complete: finite models can
+be enumerated and checked, and halting reduces to it.
 
-The consequence for the keystone is best seen through the missing
-\emph{dual}. A $\Pi^0_1$ problem is decidable iff it is \emph{also}
-recursively enumerable, and completeness hands us one such
-side---enumerability of \textsc{unsat}---for free. The classical way to get
-the \emph{other} side, enumerability of \textsc{sat}, is the \emph{finite
-model property} (enumerate finite models), the textbook route ``recursively
-axiomatizable $+$ finite model property $\Rightarrow$ decidable''---a
-principle report7 itself already invoked, en route to a bounded variant of
-these logics~\cite{Wessel2003}. But
-$\ALCIRCC{5}$ has \emph{no} finite model property (\S\ref{sec:fofragments}:
-a $\PP$-tower needs an infinite model, as does the spiral concept of
-\S\ref{ssec:bridge}), so that route is shut (for the fragment
-$\mathcal L_{\parallel}$ of \S\ref{ssec:bridge} \emph{finite} satisfiability is
-decidable by an imported theorem, which does not help with general
-satisfiability for the same reason),
-and enumerating \textsc{sat} the honest way means enumerating \emph{finite
-certificates for possibly-infinite models}---which, for \emph{this}
-certificate scheme, is \emph{qualitative} F6: every satisfiable concept
-has \emph{some} finite certificate accepted by our checker, \emph{with no
-computable bound demanded}. One dovetails such a certificate enumeration
-(its checker the already-certified \code{finAccept\_sound}) against the
-enumeration of FO refutations; on every input, one side must eventually
-fire. This is a \emph{sufficient} route, not the recursion-theoretic
-minimum: decidability is equivalent only to the existence of \emph{some}
-sound, decidable, complete certificate relation, and completeness of
-\emph{this particular} split-forest/live-width checker is not known to be
-necessary. So F6 weakens from its
-\emph{quantitative} form (a live-width bound \emph{computable} from
-$C_0$---the target behind most of the width-accounting defects the reviews
-found) to the \emph{qualitative} core just isolated, and the computable bound
-then returns for free \emph{a posteriori}.
+Earlier versions placed the problem ``at the same ceiling as the domino problem'' and called
+the comparison suggestive. It is exact. Those versions went on to argue as follows. A
+$\Pi^0_1$ problem is decidable iff satisfiability is \emph{also} recursively enumerable. The
+usual way to that, the finite model property, is not available, since a $\PP$-tower needs an
+infinite model. Therefore one has to enumerate finite certificates for possibly infinite
+models, and the ``qualitative core'' of F6 is that every satisfiable concept has one, with
+no bound required. The argument is right, and by the corollary above its last clause is
+false. The two halves of the reasoning were both available in July: that decidability
+is equivalent to the existence of such certificates, and that nothing was known which forces
+them to exist. We drew only the hopeful conclusion.
 
-The generic dovetailing combinator is machine-checked
+The dovetailing step---a decision procedure from an enumeration of refutations and an
+enumeration of certificates---is machine-checked as a generic combinator
 (\code{formal/SemiDecidability.lean}, zero \code{sorry}), with its four
 hypotheses---checker soundness, refutation soundness, certificate
-completeness, and first-order completeness---carried as fields rather than
-instantiated: the Lean contains no formal first-order proof system. A concrete
-refutation calculus for this logic now exists outside the Lean: the tableau
+completeness, and first-order completeness---carried as fields. For the full logic the
+field ``certificate completeness'' cannot be filled. For a fragment in which every
+satisfiable concept has a finite certificate it can be used as it stands, and the tableau
 without blocking of \S\ref{ssec:midelora}, shown on paper to close on every
-unsatisfiable concept. It could instantiate the refutation side of the
-combinator once its soundness is formalized; that has not been done. The FO
-transcription it rests on---that the axioms above carve out exactly the
+unsatisfiable concept, would serve as the refutation side. The first-order
+transcription---that the axioms above carve out exactly the
 Lean frame conditions, and that the standard translation matches the
 certified satisfaction relation---is cross-checked in \code{wp84}
-(exhaustively for domains up to three points). Two honest caveats: the
-qualitative core of F6 is \emph{untouched}, so this reshapes the target
-rather than hitting it; and the $\Pi^0_1$ placement adds one standard
-external theorem (G\"odel completeness) to those the argument already
-invokes (the RCC5 patchwork property; parity-automaton emptiness in the
-historical automata route). No complexity bound is claimed or implied.
+(exhaustively for domains up to three points).
 
 \subsection{The regular-cover pivot}
 \label{ssec:approach-regcov}
@@ -2755,10 +3170,8 @@ conflict relation inherited along it is the order skeleton of a prime event
 structure~\cite{NielsenPlotkinWinskel1981}. The order is reversed---causality
 runs from a region to its parts, because disjointness is inherited
 downward---with $\DR$ as conflict and $\PO$ as concurrency, and without the
-finite-causes axiom, which region structures need not satisfy. The most
-recent cold review pointed out the correspondence~\cite{GPT56SolReview}; we
-have not yet used it, but the theory of event-structure unfoldings and their
-finite presentations is a natural place to look for tools.
+finite-causes axiom, which region structures need not satisfy. A
+cold review pointed out the correspondence~\cite{GPT56SolReview}. We have not used it.
 
 With it come free amalgamation of ordered-disjoint structures, an exact
 one-point extension criterion, and exact uniform/non-uniform cross-policy
@@ -2766,30 +3179,33 @@ characterizations---theorem-level results with finite probes, which
 between them cover the local algebra the route needed
 (\texttt{rcc5\_local\_amalgamation\_theory},
 \texttt{regular\_cover\_route\_pivot/}, probes \texttt{wp45}--\texttt{wp83}).
-The route independently re-derives Theorem~\ref{thm:pofree}.
+The route independently re-derives Theorem~\ref{thm:pofree}. The normal form is also the
+part of this route that the undecidability proof uses: the model that belongs to a run is
+given by an order and a disjointness relation, and by the theorem nothing about
+composition has to be checked.
 
-\paragraph{Why it is a better map, not a shorter path.} Its own keystone
-(a bounded coherent regular-cover property) is F6 relabelled, and the
-route concedes, after working through the local algebra, that the remainder
-``cannot be a purely local RCC5 composition problem.'' Because RCC5
-relations are total, every model's Gaifman graph is complete, so a
-one-dimensional $\PP$-chain already has unbounded clique number and
-treewidth; no off-the-shelf guarded or bounded-treewidth cover theorem
-applies, and the keystone would need a bespoke cover theorem for complete
-edge-coloured regular structures. The pivot is the right vocabulary for a
-future attack---but it does not move the summit.
+\paragraph{Why it could not decide the logic.} The property this route needed was that every
+satisfiable concept has a model that is the unfolding of a \emph{regular} cover. If the
+covers of a given format can be enumerated, and if one can check whether the unfolding is a
+model of the concept, then this property fails for some satisfiable concept, by the
+corollary of \S\ref{ssec:approach-lean}. The same holds for word-automatic and
+tree-automatic presentations, which earlier versions suggested as the next step: their
+first-order theories are decidable, so the check is possible, and hence there are
+satisfiable $\ALCIRCC5$ concepts without an automatic model. (The argument is indirect; we
+have not written down such a concept.) The route had reported, after working
+through the local algebra, that the remainder ``cannot be a purely local RCC5 composition
+problem''. That was correct.
 
 
 \subsection{The other direction: a two-variable logic \emph{inside} \texorpdfstring{$\ALCIRCC5$}{ALCI\_RCC5}}
 \label{ssec:bridge}
 
-\emph{Added November~2026. This subsection reports the work of one session
-and has not been reviewed; by the record of \S\ref{sec:agentic}, presume it
-contains a defect. Its Lean statements are kernel-checked. Its statements
-about the literature rest on the cited papers, of which at least the abstracts
-and introductions were read.}
+\emph{Added November~2026, revised in December. The Lean statements of this subsection are
+kernel-checked, and the undecidability proof uses the file they are in. The subsection as a
+whole has not been reviewed. Its statements about the literature rest on the cited papers,
+of which at least the abstracts and introductions were read.}
 
-The fragments above fail to contain $\ALCIRCC5$. One extension of
+The first-order fragments of \S\ref{sec:fofragments} fail to contain $\ALCIRCC5$. One extension of
 $\mathrm{FO}^2$ stands in the opposite relation to it. Let
 $\mathrm{FO}^2[<]$ be two-variable logic interpreted over structures in which
 one distinguished relation $<$ is a strict partial order, so that transitivity
@@ -2843,14 +3259,21 @@ formalized.
 
 \medskip\noindent\textbf{Consequence (Lean:
 \code{decidablePSat\_of\_full}, \code{decidablePatSat\_of\_full}).}
-\emph{A decision procedure for $\ALCIRCC5$ concept satisfiability yields one
+\emph{A decision procedure for $\ALCIRCC5$ concept satisfiability would yield one
 for sentences of that normal form over strict partial orders, and so, by the
-unformalized normal-form step, for $\mathrm{FO}^2[<]$ with unary predicates.
-An undecidability proof for the latter would make $\ALCIRCC5$
-undecidable.}\medskip
+unformalized normal-form step, for $\mathrm{FO}^2[<]$ with unary predicates.}\medskip
 
-So the full logic contains the unary case of a problem that is open in its own
-literature. What Marzec and Tendera single out as the critical
+This is a true implication whose premise is now known to be false
+(\S\ref{ssec:reduction}). It says nothing about $\mathrm{FO}^2[<]$: undecidability passes
+from a fragment to the whole logic and not back. \emph{Whether $\mathrm{FO}^2[<]$, and with it
+$\mathcal L_{\parallel}$, is decidable remains open.} What the undecidability proof shows is
+which extension is too much. It needs a bare $\forall\PO$, that is, it has to tell overlap
+from disjointness. In terms of orders: two-variable logic with unary predicates over a strict
+partial order together with a disjointness relation that smaller elements inherit is
+undecidable, in general and in the finite, and by the normal form these structures are exactly
+the RCC5 structures.
+
+What Marzec and Tendera single out as the critical
 core~\cite{MarzecTendera2026}---universal constraints that force every
 $\alpha$-element and every $\beta$-element to be comparable, together with
 incomparable witnesses---reads in RCC5 as
@@ -2858,10 +3281,10 @@ $\alpha\sqsubseteq\forall\PO.\neg\beta\sqcap\forall\DR.\neg\beta$ and
 $\alpha\sqsubseteq\exists\PO.\beta\sqcup\exists\DR.\beta$, imposed globally. It
 has no $\exists\PP$ and no $\exists\PPI$, and it uses the composition table in
 one deterministic way only: two regions that may be neither $\PO$ nor $\DR$
-must be nested, and nesting is transitive. No reduction in the other direction
-is known. The downward closure of $\DR$ (Proposition~\ref{prop:drdown})
-relates up to four regions at once and is not obviously expressible over a single
-transitive relation, so $\ALCIRCC5$ may be strictly harder.
+must be nested, and nesting is transitive. The downward closure of $\DR$
+(Proposition~\ref{prop:drdown}) has no counterpart in this core, and in the
+undecidability proof it is what makes positions exact: a region at position $p$ is
+disjoint from everything far below, and so is everything inside those regions.
 
 \paragraph{What the literature then gives.} Two slices of $\ALCIRCC5$ are
 decided \emph{by import} through the bridge theorem. Neither is
@@ -2883,7 +3306,8 @@ $\forall\PO$ conjuncts are erased (\code{ccyc\_unsat},
 conflict is the cycle. (b)~Finite satisfiability of $\mathcal L_{\parallel}$ is
 decidable in 2-\textsc{NExpTime}~\cite{PrattHartmann2018}. Neither slice
 contains $C_{\mathrm{bad}}$ or $C_{\mathrm{joint}}$, whose $\forall\PO$ is
-bare.
+bare. Statement~(b) stands in contrast to the full logic, where finite satisfiability is
+undecidable.
 
 \paragraph{The other coarsening: $\ALCIRCC3$.} $\mathcal L_{\parallel}$ merges
 $\PO$ with $\DR$ and keeps the order. Wessel's $\ALCIRCC3$ merges $\PO$, $\PP$
@@ -2906,7 +3330,8 @@ answer in it: $\exists\mathsf{ONE}.A\sqcap\forall\mathsf{ONE}.\neg A$ is
 unsatisfiable and becomes satisfiable when its $\forall\PO$ conjunct is erased.
 Both coarsenings go through two-variable logic. Without the order the class of
 structures is two-variable definable, and the logic is decidable. With the
-order it is not, and the question is the open one above. In both, the
+order and without disjointness, the question is the open one above. With both, the logic is
+undecidable. In the two coarsenings, the
 structure that realizes a coarse model labels the merged pairs $\PO$: the
 relation that nothing but $\forall\PO$ can object to
 (\S\ref{ssec:conescheme}) is again what makes the reading work.
@@ -2950,9 +3375,13 @@ model is the integers with $a<b$ iff $a+2\le b$, coloured modulo~$5$
 (Figure~\ref{fig:spiral}). The
 chain it forces is still a $\PP$-chain, consistent with
 Lemma~\ref{lem:pathauto}, but it is forced by excluding $\PO$ and $\DR$, not
-by asking for $\PP$. Whether the
-certificate format of \S\ref{ssec:approach-lean} admits a certificate for this
-concept has not been tested, and is the natural next test of F6.
+by asking for $\PP$.
+
+The spiral is the first ingredient of the undecidability proof. The chain of
+\S\ref{ssec:reduction} is a spiral with a first element, made with a bare $\forall\PO$. In
+November we treated it as a concept that a decision procedure would have to survive. Its
+other property is the one that mattered: it is an infinite ascending chain in which every
+region can point to the \emph{next} one, by overlap.
 
 \begin{figure}[t]
 \centering
@@ -3011,28 +3440,25 @@ $K_2=\exists\PO.(A\sqcap\forall\PO.\neg B\sqcap\forall\DR.\neg B)\sqcap
 $a\subset b$ that both overlap it, and in every model its two witnesses are
 nested (\code{k2\_sat}, \code{k2\_witnesses\_nested}). It is
 $C_{\mathrm{sat}}$ moved sideways: witnesses generated horizontally that must
-be related vertically. With the spiral and $C_{\mathrm{cyc}}$ it extends the
-test of \S\ref{ssec:conescheme} that a certificate scheme for the full logic
-has to pass: reject $C_{\mathrm{bad}}$, $C_{\mathrm{joint}}$ and
-$C_{\mathrm{cyc}}$; accept $C_{\mathrm{sat}}$, $K_2$ and the spiral. The
+be related vertically. Any refutation test or certificate scheme that is meant to go beyond
+the $\forall\PO$-free fragment can be tried on these concepts: it should reject
+$C_{\mathrm{bad}}$, $C_{\mathrm{joint}}$ and
+$C_{\mathrm{cyc}}$, and accept $C_{\mathrm{sat}}$, $K_2$ and the spiral. None can be right
+on all concepts. The
 fresh-occurrence unfolding with residual $\PO$ produces no model of $K_2$ or
 of the spiral, because it never makes one horizontal witness a part of
 another. $K_2$ is also the concept on which the cover-tree tableau fails
 (\S\ref{sec:reasoners}).
 
-\paragraph{What this changes, and what it does not.} It does not move
-decidability. It isolates one clean component of the horizontal-coordination
-difficulty: a sublanguage with no $\exists\PP$, no $\exists\PPI$, no use of
-the downward closure of $\DR$ and no non-singleton composition cell is already
-an open problem. A decidability proof for $\ALCIRCC5$ has to decide it on the
-way, and a proof strategy that would not can be set aside. The partial results
-on that side also point away from the split-forest picture. The fragment's
-models are made maximally $\PO$; for sentences whose witnesses are all
-incomparable, Marzec and Tendera show that models can be taken with bounded
-antichains, that is, maximally \emph{comparable}. Whether that survives the
-addition of a downward-closed disjointness is untried. F6, the architectural
-gap for a bare $\forall\PO$, and the interaction of $\DR$'s downward closure
-with $\forall\PO$ are untouched. Sources: \texttt{formal/PosetBridge.lean}
+\paragraph{What this contributes.} Before December the bridge was a lower bound of an
+unusual kind: a decision procedure for $\ALCIRCC5$ would have decided an open problem on the
+way. Now that there is no such procedure, the bridge marks the border. On one side is
+$\mathcal L_{\parallel}$, where overlap and disjointness are not told apart and the question
+is open. On the other side is the full language, where a bare $\forall\PO$ tells them apart and
+the question is settled. The partial results of Marzec and Tendera belong to the first
+side: for sentences whose witnesses are all
+incomparable, they show that models can be taken with bounded
+antichains~\cite{MarzecTendera2026}. Sources: \texttt{formal/PosetBridge.lean}
 ($1{,}354$ lines, importing the certified artifact; no \code{sorry}), the note
 in \texttt{papers/poset\_bridge/}, and the probe \texttt{wp137}.
 
@@ -3044,7 +3470,9 @@ The project ships three programs: a prototype tableau on the split-forest
 foundation; the retracted quasimodel procedure, kept as an oracle; and, since
 November 2026, a reference tableau without blocking. The first two are tested,
 not proved, and each is known to be incomplete. The third has a paper proof of
-soundness and completeness and does not terminate on every input.
+soundness and completeness and does not terminate on every input. By the undecidability
+theorem every program for the full logic must be deficient in one of these ways: it is
+wrong on some concept, or it gives no answer on some concept.
 
 \paragraph{The cover-tree tableau.} \texttt{src/cover\_tree\_tableau.py}
 ($\approx 770$ lines) is an operational, incomplete concept-satisfiability
@@ -3094,10 +3522,8 @@ witnesses, so it cannot arise in the $\forall\PO$-free fragment. An
 experimental repair, which admits nesting among the witnesses of a node and
 checks them jointly, is in the code behind a flag that is off by default. It
 removes these wrong verdicts and changes none of the $35$ built-in or $911$
-suite verdicts, which is evidence and not a proof. A terminating procedure
-that is sound and complete for the full logic would also decide the open
-problem of \S\ref{ssec:bridge}, so no such patch should be expected to make
-the tableau a decision procedure.
+suite verdicts, which is evidence and not a proof. No patch can make the tableau both
+terminating and correct on all concepts.
 
 \paragraph{A reference reasoner without blocking (November 2026;
 unreviewed).} \texttt{src/midelora\_tableau.py} re-implements in Python the
@@ -3227,9 +3653,9 @@ concept-level exploitation of the seams the reviews located; note that
 \emph{nominals} themselves \emph{are} definable under strong $\EQ$, so it is
 the binder, not nominals, that is missing). This is not
 a proof---no amount of it can be---but it is the reason we regard the
-soundness side of the arguments as well tested. It is not evidence that the
-full logic is decidable: that question is open, and by \S\ref{ssec:bridge} a
-proof would also decide an open problem of two-variable logic.
+soundness side of the arguments as well tested. It was never evidence that the
+full logic is decidable, although it had that effect on us
+(\S\ref{ssec:escaped}, point~8).
 
 \paragraph{A GIS example spanning 23 years.} The tableau recomputes the
 GIS concept taxonomy of Wessel's original report~\cite{Wessel2003} (its
@@ -3281,7 +3707,7 @@ The first reasoner for this logic is older than the present project. It is the
 prover Wessel wrote for the $\ALCIRCC{}$ family in his MiDeLoRa system, and it
 turns out to be the right reference point for everything in this section: with
 one adjustment to its treatment of $\EQ$ it is sound and complete, and the one
-thing it lacks is termination.
+thing it lacks is termination. For this logic no reasoner can have all three.
 
 \paragraph{The system.} MiDeLoRa (``Michael's Description Logic Reasoner
 Framework'') was written between 2003 and 2005 in Common Lisp, as part of the
@@ -3559,13 +3985,13 @@ false model. It has no caching and no backjumping, both of which MiDeLoRa has,
 and it emits no proof object, so an \textsc{unsat} answer is as trustworthy as
 the code.
 
-\paragraph{What this is, and is not.} It is not a step toward decidability.
-That unsatisfiability is recursively enumerable is Lutz and Wolter's
-Theorem~28 (\S\ref{ssec:lutzwolter}); what is added is a concrete calculus
-with a proof, and a program that runs. Termination is blocking, and a sound
-blocking condition is the open problem of \S\ref{ssec:approach-tableaux}: by
-\S\ref{ssec:bridge}, a terminating version would also decide two-variable
-logic over strict partial orders with unary predicates. Two next steps are
+\paragraph{What this is.} That unsatisfiability is recursively enumerable is Lutz and
+Wolter's Theorem~28 (\S\ref{ssec:lutzwolter}); what is added is a concrete calculus
+with a proof, and a program that runs. Since the logic is undecidable, this is the best that
+a correct reasoner can do in principle: refute every unsatisfiable concept, find every finite
+model, and give no answer on some of the concepts that have only infinite models. A
+\emph{sound} blocking condition may still be worth having, since it would let the reasoner
+accept some of those. Two next steps are
 natural and have not been taken. Formalizing Lemma~\ref{lem:guides} in Lean
 would turn a finite closed tableau into a kernel-checkable certificate of
 unsatisfiability, which the certified one-sided test of
@@ -3582,6 +4008,12 @@ as it stands in MiDeLoRa, twenty-three years later.
 
 We report candidly on the workflow, because the methodology may outlast
 the mathematics.
+
+\paragraph{The short answer to the title.} Yes, with the reservation that no human expert
+has checked the result yet. The question was settled by an AI model, in the opposite sense to
+the one that this project had pursued from April to December, and by an argument that uses
+nothing we did not know in April. The rest of this section describes how the work was organized, what went wrong, and
+what we would do differently.
 
 \paragraph{The loop.} Wessel posed the problem, supplied the central
 intuitions and directions (the split-forest decomposition, the
@@ -3602,9 +4034,8 @@ task (cold-reviewing a finished manuscript is a different, arguably easier
 job than authoring one). The robust finding, independent of which model is
 sharper, is that \emph{neither is self-sufficient}: both write fluent
 long-context formal mathematics, both fail to reliably self-review, both
-at times declared results ``closed'' prematurely, and neither produced the
-decisive original idea. What carried the project was the loop, not any
-single model.
+at times declared results ``closed'' prematurely. (This paragraph describes the months up
+to July 2026.)
 
 \paragraph{An auditable record, for honest attribution.} Because ``who
 contributed what'' is exactly the question that AI-assisted work makes
@@ -3622,11 +4053,43 @@ to inspection.
 finding: a \emph{cold} reviewer consistently found defects that a
 \emph{warm} reviewer (primed by the construction) missed---including, on
 this project, unsoundness proofs and scope errors that two hot audits had
-passed over. Across twenty-two reviews, a defect or overclaim was found in
+passed over. Across the twenty-two reviews up to October, a defect or overclaim was found in
 all but three --- the twenty-second, an audit of the certified fragment by
-Astra~6, was the first to find nothing to correct in what it reviewed. We recommend cold, cross-lineage adversarial review as a
+Astra~6, was the first to find nothing to correct in what it reviewed. The twenty-third, by
+Astra~6.3, examined the undecidability proof; it found no gap in the proof and corrected
+several statements in the text around it. We recommend cold, cross-lineage adversarial review as a
 default intermediate step in AI-assisted mathematics, not an optional
-one.
+one. It has a blind spot, which is the subject of the next paragraph.
+
+\paragraph{Eight months in the wrong direction.} From April to December the working
+assumption of this project was that $\ALCIRCC{5}$ is decidable. The label on the claim was
+``strongly supported, not certified''. The caution was in the second half of the label. The
+first half was wrong. How the reduction was missed is told in
+\S\ref{ssec:escaped}; here we ask what in the \emph{method} allowed it.
+
+\emph{Every review answered the question it was asked.} The question was: is this proof
+correct? The answer was almost always no, with a witness, and each time the gap was judged
+repairable and the theorem ``most likely true''. No review was asked whether the statement
+might be false, and none suggested it. One research packet in July listed a forcing
+construction towards undecidability as the third of four targets.
+
+\emph{A row of repaired gaps was read as progress.} Ten reviews in a row found a defect in
+the full-logic argument, and each defect was repaired by a new idea. We described this as
+convergence. A true theorem can have a history like this. So can a false one, and
+the feature that should have been weighed is that the gap kept returning in the same place,
+with the same shape: local checks did not add up to a global model. The log notes the
+recurrence several times. It was recorded as a property of our proofs, and it was a property of
+the logic.
+
+\emph{Work was allocated by confidence, and confidence came from the work.} After April almost
+all effort went to one side. This produced more partial results on that side, and they in turn
+made the other side look less likely.
+
+What we would do differently is cheap. Put the same effort, and a separate model, on the
+negation of the conjecture. State before each attempt what its failure would count for. When a
+line of attack is dropped, record \emph{what exactly} was shown to be impossible; ``none of
+these look promising'' was not a result. And ask a model that has not worked on the problem not
+only to review, but also to start again.
 
 \paragraph{Don't trust, verify.} We tried to cross-check every
 load-bearing claim against something mechanical: self-contained Python probes
@@ -3642,7 +4105,7 @@ constraint (Remark~\ref{rem:pojoint})---and, with it, that the informal
 ``$\PO$ is never forced'' intuition had been stated too strongly. Both were
 corrected, and the distinction between single-step and joint forcing is now
 made explicit throughout. That an error of this kind survived into a tagged
-manuscript is exactly why the standing label is \emph{not certified}: the
+manuscript is exactly why the label was \emph{not certified}: the
 machine checks, not the model's (or the author's) confidence, are the ground
 truth. A seventeenth review---cold, scope-aware, and told explicitly that
 this is an overview---then confirmed the joint-forcing correction had landed
@@ -3690,20 +4153,32 @@ defects would have passed; the third is a failure to read our own record
 before restating it. All three are listed in the repository's
 \texttt{ERRATA.md}~\cite{Errata2026}. The work of November---the bridge of
 \S\ref{ssec:bridge} and the reference reasoner of
-\S\ref{sec:reasoners}---has not been reviewed, and the ledger's presumption
-applies to it in full.
+\S\ref{sec:reasoners}---has not been reviewed as such; the undecidability proof uses the Lean
+file of the bridge. A sixth erratum was found together with that proof: this paper and a separate
+note had denied that Lutz and Wolter's undecidability theorem covers $\ALCIRCC8$. It does
+(\S\ref{ssec:lutzwolter}).
 
-\paragraph{What frontier models did well, and did not.} Both models
+\paragraph{What frontier models did well, and did not.} The models
 sustained long-context, rigorous, multi-round formal development and
 produced genuinely useful adversarial reviews and machine-checkable
-artifacts. What was \emph{not} demonstrated is the decisive novel
-idea---no model cracked F6, and the honest expectation is that none will
-by the incremental means used here. The models excel at rigorous
-local formalization and at finding flaws; the genuinely new keystone is
-where human insight (or a qualitatively different search) is still
-required. We regard the AI contributions as co-authorship-grade in a
+artifacts. They excel at rigorous
+local formalization and at finding flaws. Earlier versions of this paper went on to say that no
+model had produced a decisive new idea, and that none was to be expected by the means used
+here. That prediction was wrong. The idea of the undecidability proof, one region
+whose places on two chains are the two counters, is a model's. Wessel had suggested counters on
+two chains eight months before; what was missing is the region that carries both. It was
+also a model, an earlier one of the same family, that had dismissed the approach in April, in
+one sentence, and nobody asked for the reasons.
+
+Once the idea was there, the infrastructure of the preceding months made the rest fast. The
+definition of the logic, the normal form that turns orders into models, and the equivalence with
+set semantics were already in Lean. The reduction was formalized on top of them, reviewed by a
+model of another vendor, corrected and published on the same day. We regard the AI contributions
+as co-authorship-grade in a
 human collaborator; we also regard the human's role---problem, intuition,
-direction, and the discipline of honest labelling---as indispensable.
+direction, and the insistence on honest labelling---as indispensable. In December it consisted
+of one request, to see whether a fresh model could close the gap, and one question,
+how the two chains are synchronized.
 
 \paragraph{A failure mode worth naming: productive-looking thrashing.} The
 sharpest negative finding is not an error but a \emph{pattern} of errors the
@@ -3737,7 +4212,7 @@ The judgement that the moment had arrived was the human's, and we do not know
 how to automate it.
 
 \paragraph{A worked example: a seed became a fragment.} The clearest single
-piece of evidence for the value of the loop is not the F6 work but the
+piece of evidence for the value of the loop is the
 $\forall\PO$-free fragment (\S\S\ref{ssec:approach-finite}--\ref{ssec:conescheme}), and it is worth
 being precise about the \emph{shape} of that contribution. Wessel
 supplied a seed whose consequences he could not compute in advance: collapse
@@ -3753,8 +4228,7 @@ defined by exactly where the seed stops working. No single participant
 produced this: human intuition chose \emph{which} idea to chase, the
 construction turned it into a real object, and the cold review caught the gap
 the construction had missed. That is the loop of this paper exhibited on a
-concrete result rather than asserted---and it is the honest, bounded form of
-the title question. Not that agentic AI settled the open problem, but that a
+concrete result rather than asserted: a
 human--model loop turned a vague structural hunch into a decidable fragment
 with a machine-checked \emph{decision procedure} that \emph{none} of the
 participants,
@@ -3776,187 +4250,75 @@ contribution is unambiguous either way.
 \section{Summary and conclusion}
 \label{sec:conclusion}
 
-\paragraph{What we learned.} One sub-question of a problem open for more
-than two decades was settled outright: the $\forall\PO$-free fragment is
-decidable, by a procedure the Lean kernel checks end to end, on raw input and
-under concrete set semantics, with fragment membership its only hypothesis
-(\S\ref{ssec:conescheme}). The full problem was \emph{not} reduced to one
-lemma. What was achieved there is a map: for the principal certificate
-architecture the remaining gap sits at a bounded live width (F6) and a refined
-uniformization, with the soundness side and the final step machine-checked and
-the two steps between them only argued. F6 names the same
-horizontal-coordination obstruction that has blocked every known attempt to
-prove the problem undecidable---a \emph{shared} obstruction, not a proof that
-F6's failure would entail undecidability. The local RCC5 algebra those
-attempts needed is characterized, and its normal form certified. Adversarial
-cold review plus machine verification is a repeatable methodology for this
-kind of work.
+\paragraph{The answer.} Concept satisfiability in $\ALCIRCC5$ is undecidable, in general and in
+finite models. With the results of 2003 and 2006 this completes the picture for the family:
+$\ALCIRCC1$, $\ALCIRCC2$ and $\ALCIRCC3$ are decidable, $\ALCIRCC5$ and $\ALCIRCC8$ are not. The
+step from decidable to undecidable happens where the part-of order becomes visible next to
+disjointness.
 
-\paragraph{What would move the needle.} F6 is a \emph{definability}
-question---can a formula \emph{force} unbounded rigid horizontal
-structure?---so the tools that fit are model-theoretic: locality
-(Gaifman/Hanf), Ehrenfeucht--Fra\"iss\'e / back-and-forth over bounded
-tuple profiles, the composition method, and bounded-model machinery. The
-concrete positive target is a \emph{selector-sharing lemma}: that many
-same-profile selector gadgets must coalesce, so unbounded
-identity-selector minors cannot be forced. The concrete negative target
-\emph{for static F6} is a concept forcing such minors; this would refute
-the bounded-live-width certificate architecture, but not, by itself,
-settle undecidability---an undecidability theorem would require an
-\emph{additional} reduction showing how those minors encode a tiling or
-other undecidable computation.
-Ordinary locality alone is insufficient because horizontal degree is
-unbounded; this is the ``correct room,'' not a solved problem.
+\paragraph{What this project produced.}
+\begin{enumerate}
+  \item \emph{The undecidability proof} (\S\ref{ssec:reduction}, \cite{UndecidabilityPaper}):
+    both reductions checked in Lean, reviewed by a second model, not yet by a human expert. The
+    same proof covers two-variable logic with unary predicates over a partial order with an
+    inherited disjointness relation.
+  \item \emph{A decidable fragment.} Satisfiability of $\forall\PO$-free concepts is decided by a
+    procedure that is verified in Lean, on raw input and for concrete set semantics
+    (\S\ref{ssec:conescheme}, \cite{PofreeFragmentPaper}). It has gone through five reviews
+    without a counterexample. The extension $\mathcal D$ admits $\forall\PO$ where it can be
+    erased.
+  \item \emph{The RCC5 normal form} (Theorem~\ref{thm:normalform}): composition-closed networks
+    are partial orders with an inherited disjointness, checked in Lean. The first two results
+    both rest on it.
+  \item \emph{The bridge to two-variable logic} (\S\ref{ssec:bridge}), with two slices of the logic
+    decided by imported theorems, and an infinity axiom that does not mention $\PP$.
+  \item \emph{A sound certificate checker for the full logic}, checked in Lean, that is
+    necessarily incomplete (\S\ref{ssec:approach-lean}).
+  \item \emph{Reasoners}: a reference tableau that is sound and complete by a paper proof and
+    does not always terminate (\S\ref{ssec:midelora}), and the faster cover-tree tableau, which is
+    known to be incomplete and reproduces the GIS taxonomy of the 2003 report
+    (\S\ref{sec:reasoners}).
+  \item \emph{A record} of how all this was found, including eight months of work on a false
+    conjecture (\S\S\ref{ssec:escaped}, \ref{sec:agentic}).
+\end{enumerate}
 
-The twenty-first review~\cite{GPT56SolReview} added three leads worth
-recording, and a gate for all of them. First, a finite state that carries a
-complete RCC5 matrix among representatives of simultaneously live demands---a
-pair-matrix mosaic---addresses directly what the cone scheme lacks, namely
-relation choices among contemporaneous witnesses; its completeness is where a
-bound on joint width would return. Second, an ordered-disjoint structure can
-be recast as a single strict partial order on two copies of its domain, with
-disjointness recorded as edges from the left copy to the right. The order's
-transitivity and the downward inheritance of disjointness then both become
-transitivity of that one order, which moves the question near two-variable
-logic with one transitive relation. The encoding also needs an involution that
-keeps the two copies synchronized, and the logic it points to is not known to
-be decidable: the review cited the 2013 claim~\cite{SzwastTendera2013}, which
-its authors withdrew~\cite{SzwastTendera2018}. As a route to decidability this
-lead is withdrawn. Third, the event-structure reading of the normal form
-(\S\ref{ssec:approach-regcov}) opens the literature on regular unfoldings. The
-gate is the pair of boundary concepts of \S\ref{ssec:conescheme}: any new local
-rule must reject $C_{\mathrm{bad}}$ and still accept $C_{\mathrm{sat}}$. Since
-November 2026 it must also accept $K_2$ and the spiral concept and reject
-$C_{\mathrm{cyc}}$ (\S\ref{ssec:bridge}).
+\paragraph{What is open.}
+\begin{itemize}
+  \item \emph{Review by human experts.} The reductions are checked by the Lean kernel, and the
+    remaining risk lies in definitions and in the cited theorem about counter machines.
+    It is small, but it is not for us to declare it zero.
+  \item \emph{Two-variable logic over a single partial order}, and with it
+    $\mathcal L_{\parallel}$, where overlap and disjointness are not told apart
+    (\S\ref{ssec:bridge}). Nothing here answers this question.
+  \item \emph{The other fragments.} The encoding uses all four universal restrictions
+    $\forall\PO$, $\forall\DR$, $\forall\PP$, $\forall\PPI$ and the single existential
+    $\exists\PO$. Without $\forall\PO$ the logic is decidable. What happens without one of the
+    other three we do not know. It is also open how few concept names, and what quantifier
+    depth, suffice for undecidability.
+  \item \emph{The complexity of the decidable fragment.} Our procedure is far from
+    practical, and we have no matching lower bound.
+  \item \emph{Other calculi.} The conditions under which the technique works are listed at the end of
+    \S\ref{ssec:technique}. Whether other families of qualitative relations meet them has not been
+    tried.
+\end{itemize}
 
-\paragraph{What the bridge adds (November 2026, unreviewed).} The relationship
-to two-variable logic runs the other way, and exactly: the concepts that
-cannot see how incomparability splits into overlap and disjointness have the
-satisfiability problem of two-variable logic over strict partial orders with
-unary predicates, which is open (\S\ref{ssec:bridge}; one textbook
-normal-form step is not formalized). A decision procedure for $\ALCIRCC5$
-would therefore settle the unary case of that open problem; the full logic is
-at least as hard as it, and no reduction in the other direction is known. Two
-consequences for the search follow. A proof strategy
-that would not by itself settle that problem cannot settle this one. And the
-techniques developed there are candidates here; whether they survive the
-addition of a downward-closed disjointness has, so far as we know, not been
-tried.
-
-\paragraph{The chances of closing F6.} We are frank: they are low, and
-re-treading the ground covered here will not change that. F6 is the crux on
-which this architecture turns---though, strictly, even
-$\mathrm{F6}\Rightarrow$ decidability is only argued, two of its steps being
-unformalized (\S\ref{ssec:approach-lean}), and a \emph{failure} of
-F6 would refute \emph{this} certificate route without by itself proving
-undecidability (the logic could still be decidable by some representation
-this width measure does not control). The two independent cold attacks
-converged on the same wall---evidence that the problem is correctly
-\emph{mapped}, not that it is about to yield. It would be a poor use of effort to
-reconstruct the split-forest, automata, Lean, or regular-cover
-developments; the value of what remains is a genuinely new
-definability-theoretic idea, or a machine-assisted search of a different
-kind (below).
-
-\paragraph{The sharpened target: automatic covers, not static width.} The
-target has since shifted, and it is worth stating precisely, because it
-changes \emph{where} to dig without changing the difficulty. Static F6 (a
-\emph{computable} width bound) is now understood as \emph{sufficient but not
-necessary}: identity selectors have unbounded static
-separator cover yet are word-automatic (GPT-5.6~Pro's technical
-note~\cite{GPT56TechNote}), so static F6 could
-\emph{fail} with the logic still decidable. The recursion-theoretic
-\emph{equivalent} of decidability is weaker than any particular checker:
-that \emph{some} fixed sound, decidable, complete certificate relation
-accept exactly the satisfiable concepts (equivalently, by the $\Pi^0_1$
-observation of \S\ref{ssec:approach-lean}, that every satisfiable concept
-have \emph{some} finite certificate). Completeness of \emph{this}
-split-forest/live-width checker is a \emph{sufficient} target, not known
-to be necessary; and the most promising sufficient route is now the
-\emph{automatic-cover} target: \emph{every satisfiable concept has a
-tree-automatic model}, which yields decidability by the same dovetailing and,
-unlike static F6, \emph{admits} such selectors. By \S\ref{ssec:bridge} this
-statement, restricted to the fragment $\mathcal L_{\parallel}$, would already
-decide two-variable logic over strict partial orders with unary predicates;
-the spiral concept is its first test case. This is a better
-map---a standard object (automatic structures) with mature theory, and the
-width-specific obstruction defused. It is not, however, a shorter climb: one
-still owes a \emph{positive} existence statement over all satisfiable
-concepts, and the hard gap is unchanged---``the bare pattern is automatic''
-is not ``every concept-forced model is uniformly automatic,'' and totality
-(complete Gaifman graphs, \texttt{wp78}) still blocks every off-the-shelf
-cover theorem. So the honest estimate is unmoved: better-mapped, with standard
-tools and a fully certified base camp, but the summit is where it was---and
-the crispest target, qualitative F6, is decidability itself in other clothes.
-
-\paragraph{The wins.} Independent of F6, this project produced:
-(i) an unconditionally \emph{decidable fragment}, the $\forall\PO$-free
-concepts---and, since 2026-08-29, a \emph{machine-certified decision
-procedure} for it (\code{decidableFSat}, \code{decidableSat\_cone},
-\code{decidableSetSat}), covering all four quadrants, taking raw input, sound
-and complete for concrete set semantics, attacked by three independent
-cold reviews without a counterexample, audited without a defect in the Lean by
-two further reviews, and extended (2026-10-08, certified) to the
-erasable-$\forall\PO$ fragment $\mathcal D$ --- the first certified decidable
-slice containing $\forall\PO$; (ii) a machine-\emph{certified} RCC5
-normal form; (iii) a
-machine-checked \emph{conditional} reduction for the full logic (complete
-finite candidate lists for a verified checker $\Rightarrow$ decidable), whose
-premise is open and whose argued route from F6 is displayed step by step;
-(iv) a \emph{working, empirically tested prototype reasoner}---the
-cover-tree tableau (\S\ref{sec:reasoners}), agreeing with an independent
-quasimodel oracle across a $911$-case suite, known to be incomplete
-(\S\ref{sec:reasoners}), and reproducing $23$ years later
-the full GIS subsumption taxonomy of Wessel's original report ($21/21$);
-(v) a sharp \emph{map} of the problem with a named toolbox; and
-(vi) a candid \emph{methodology} for adversarial AI-assisted mathematics; and,
-from November 2026 and not yet reviewed, (vii) a machine-checked bridge from a
-syntactic fragment of the logic to two-variable logic over strict partial
-orders, with two slices decided by import and an infinity axiom inside that
-fragment (\S\ref{ssec:bridge}); and (viii) a reference
-tableau without blocking, sound and complete by a paper proof and not
-terminating (\S\ref{ssec:midelora}).
-
-Three of these are the project's flagship artifacts, and they are
-complementary rather than ranked. The certified decision procedure for the
-fragment (item~i) is the one result here that is \emph{finished}: a theorem,
-not a reduction, with nothing left conditional. The rest of the Lean
-development (items~ii--iii) is a \emph{certified} surround for the open
-problem: the kernel guarantees the soundness pipeline and the abstraction's
-faithfulness contain no gap, while F6 itself stays outside. The
-reasoner (item~iv) is the \emph{empirical} counterpart: a real,
-terminating implementation, run on thousands of concepts, that agrees with
-an independent implementation on its $911$-case suite and reproduces
-a two-decade-old published taxonomy. Neither proves decidability, and we
-do not claim more for the evidence than it supports: the retracted quasimodel
-reasoner did reject a satisfiable concept, manuscripts as written did accept
-unsatisfiable ones, and the tableau accepted twelve unsatisfiable concepts
-until a review found them in April and rejects a satisfiable concept that its
-suite did not contain. What the record shows is that every such failure traced
-to a specific defect---repaired in the manuscripts; in the tableau repaired in
-April, and for the November defect removed so far only by an experimental
-check that is not proved complete---and none to a counterexample to the
-conjecture that the full logic is decidable. By \S\ref{ssec:bridge} that
-conjecture implies the unary case of the conjecture
-of~\cite{MarzecTendera2026}.
-
-\paragraph{Is this a scientific contribution?} We believe so, with the
-labelling kept honest: not a resolution of the open problem, but one
-fragment settled outright with a kernel-checked decision procedure, a
-certified normal form, a precise and partly machine-checked map of where one
-certificate architecture's remaining gap lies, working tools, and an honest
-account of an AI-assisted attack and its dead ends. That is
-an accurate and, we think, respectable terminal state for a discussion
-piece on a problem open for over two decades.
+\paragraph{Is this a scientific contribution?} If the proof stands up to expert reading, it
+answers a question that was posed in 2002 and that Lutz and Wolter counted in 2006 among the most
+intriguing open problems left by their work, and it does so by a method that, to our knowledge, is new
+(\S\ref{ssec:technique}). The fragment result and the normal form are contributions of a more
+ordinary kind. We also consider the record a contribution. A negative answer that was missed
+for months, with every step of the search in the open, can be studied; most such
+episodes leave no trace.
 
 \paragraph{If nothing else: a demonstration, addressed to our peers.}
-Whatever the eventual fate of the mathematics, this report is at minimum an
-expressive demonstration of what frontier AI models could do in serious
-formal research at the time of writing (August to November~2026): sustain a months-long,
-adversarially-reviewed attack on a twenty-year-old open problem, author and
+This report is also a demonstration of what frontier AI models could do in serious
+formal research at the time of writing (April to December~2026): sustain a months-long,
+adversarially-reviewed attack on a 25-year-old open problem, author and
 repair proofs across some thirty rounds, catch one another's defects with
-machine-checked witnesses, drive the surviving core into a kernel-checked
-Lean development, and ship working reasoners along the way.
+machine-checked witnesses, drive a decidable fragment into a kernel-checked
+Lean development, and in the end find a short proof that the goal of the whole effort
+was unreachable. It is equally a demonstration of how long they, and we, could be
+wrong together.
 Every description-logic researcher---indeed every logician and
 mathematician doing serious work---should be aware that this is what the
 instruments can now do. Ignoring these capabilities does not advance
@@ -3967,9 +4329,8 @@ Appendix~\ref{app:dl2026} documents, rejected on grounds that engaged
 neither the mathematics nor the message. We record it here again, in the
 open.
 
-\paragraph{Outlook: the human is the bottleneck.} Although the key
-insights, intuitions, and directional choices came from the human, each
-round still required the human to orchestrate, review, and rewrite the
+\paragraph{Outlook.} Each
+round required the human to orchestrate, review, and rewrite the
 prompts---and at that cadence roughly eighty rounds consumed about four
 months. Autonomous sub-agents \emph{directing} the research could
 plausibly automate the diminishing-delta local work (formalization, local
@@ -3979,17 +4340,19 @@ worth attempting for one reason this project is unusually well-suited to
 it: the objective is clearly defined and \emph{machine-verifiable in
 Lean}. A closed, adversarial loop---propose, formalize, let the kernel
 accept or reject---has a built-in ground-truth oracle, exactly the guard
-the manual cold-review methodology provided. The honest caveat: Lean
-verifies \emph{proofs}, not the \emph{truth of a conjecture}, so such a
-loop can tighten the certified surround, but the summit---full
-decidability---still needs a genuine idea; orchestration alone is unlikely
-to supply it.
+the manual cold-review methodology provided. One caveat has become concrete: Lean
+verifies \emph{proofs}, not the \emph{truth of a conjecture}. A loop that is given
+only the conjecture can polish a surround of true lemmas for a false theorem indefinitely,
+as ours did. It should be given the conjecture and its negation, with equal resources.
 
 \paragraph{Materials.} The machine-checked development is
 \texttt{formal/Round19Transport.lean}, \texttt{formal/RCC5NormalForm.lean},
 \texttt{formal/ForcingReduction.lean}, \texttt{formal/SemiDecidability.lean},
-\texttt{formal/POFreeLift.lean}, and \texttt{formal/PosetBridge.lean}, which
-imports the last (see \texttt{LEAN.md}); the
+\texttt{formal/POFreeLift.lean}, \texttt{formal/PosetBridge.lean}, which
+imports the last, and \texttt{formal/Undecidable.lean}, which imports both (see
+\texttt{LEAN.md}); the undecidability paper with a self-contained Lean file, the checks, the
+review by Astra~6.3 and its manuscript on two-variable logic are in
+\texttt{papers/undecidability/}~\cite{UndecidabilityPaper}; the July
 status report and the F6/W2$'$ analysis are in
 \texttt{papers/fable5\_width\_barrier/}; the decidable fragment in the focused companion
 paper~\cite{PofreeFragmentPaper}, with its earlier arguments in
@@ -4013,20 +4376,44 @@ tag \texttt{release-2026-09-14} marks the two papers and the Lean artifact as
 they stood on 2026-10-08; its Lean sources extend those at the earlier tag
 \texttt{certified-fragment-2026-08-29} by \S\S299--300 (the certified
 PO-erasure extension) and differ otherwise only in the spelling of comments.
-\emph{This version of the paper is later than that tag} and carries the tag
-\texttt{release-2026-11-11}. The material of November
+The tag \texttt{release-2026-11-11} marks the state of November. \emph{The undecidability
+result and this version of the paper are later than both tags.} The result was published in
+commit \texttt{95e91a0} of 26~December 2026; versions of this paper before that date treat the
+decidability of the full logic as open. The material of November
 2026---\texttt{ERRATA.md}, \texttt{formal/PosetBridge.lean},
 \texttt{src/midelora\_tableau.py}, the probes
 \texttt{wp137}--\texttt{wp139}, and the corresponding corrections to both
 papers---was added after the earlier tag, whose PDFs still carry the
-statements that \texttt{ERRATA.md} corrects. For reproducibility cite
-\texttt{release-2026-11-11} (or its commit hash), not the mutable
+statements that \texttt{ERRATA.md} corrects. For reproducibility cite a
+commit hash, not the mutable
 \texttt{master} branch. The September tag supersedes
 \texttt{arxiv-candidate-2026-07-18}, which predates the $\forall\PO$-free
 fragment's certification (\S\ref{ssec:conescheme}) and the cold reviews of
 it. Filenames below are relative to the repository root.
-Tables~\ref{tab:artifacts} and~\ref{tab:artifacts-nov} map each principal
+Tables~\ref{tab:artifacts-dec}, \ref{tab:artifacts} and~\ref{tab:artifacts-nov} map each principal
 claim to its verification level, its file or Lean theorem, and its probe.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{0.235\textwidth}L{0.135\textwidth}L{0.40\textwidth}L{0.09\textwidth}@{}}
+\toprule
+\textbf{Claim} & \textbf{Status} & \textbf{File / Lean theorem} & \textbf{Probe}\\
+\midrule
+$\ALCIRCC5$ undecidable & Lean-certified reduction; halting problem cited & \texttt{formal/Undecidable.lean}: \code{enc\_general}, \code{enc\_sets} & \texttt{checks/}\\
+$\ALCIRCC5$ undecidable in finite models & as above & \texttt{formal/Undecidable.lean}: \code{enc\_finite} & \texttt{checks/}\\
+The form for two-variable logic & as above & \texttt{papers/undecidability/lean/FO2Rank.lean}: \code{FO2Rank.general}, \code{FO2Rank.finite} & ---\\
+The encoding lies outside the decided fragments & Lean-certified & \texttt{formal/FragmentCheck.lean} & ---\\
+$\ALCIRCC8$ undecidable & Published & \cite[Cor.~6]{LutzWolter2006} & ---\\
+No complete finite certificates; no automatic models for all satisfiable concepts & Consequence & \S\S\ref{ssec:approach-lean}, \ref{ssec:approach-regcov} & ---\\
+\bottomrule
+\end{tabular}
+\caption{Result-to-artifact map: undecidability. Here \texttt{checks/} is
+\texttt{papers/undecidability/checks/}. None of this has been read by a human expert, apart
+from the published result on $\ALCIRCC8$.}
+\label{tab:artifacts-dec}
+\end{table}
 
 \begin{table}[!htbp]
 \centering
@@ -4040,9 +4427,9 @@ Certificate soundness & Lean-certified & \texttt{Round19Transport.lean}: \code{f
 Hintikka faithfulness & Lean-certified & \texttt{Round19Transport.lean}: \code{satisfiable\_iff\_hintikkaP} & ---\\
 RCC5 normal form (both directions) & Lean-certified & \texttt{RCC5NormalForm.lean}: \code{toOrderedDisjoint}, \code{sub\_iff\_le}, \code{eta\_injective}; \texttt{POFreeLift.lean}: \code{odNet\_frame}, \code{odNet\_odOfModel}, \code{setRel\_odNet} & \texttt{wp47}, \texttt{wp88}\\
 $\forall\PO$-free lift core & Lean-certified & \texttt{POFreeLift.lean}: \code{lift\_cc}, \code{unf\_is\_frame} & \texttt{wp86}\\
-Complete candidate lists\,$\Rightarrow$\,decidability & Lean-certified, as a conditional (premise open) & \texttt{Round19Transport.lean}: \code{decidableSat\_of\_finScheme} & ---\\
+Complete candidate lists\,$\Rightarrow$\,decidability & Lean-certified, as a conditional (premise false) & \texttt{Round19Transport.lean}: \code{decidableSat\_of\_finScheme} & ---\\
 Generic dovetailing combinator & Lean-certified, as a conditional (hypotheses are fields) & \texttt{SemiDecidability.lean}: \code{decidableSat} & \texttt{wp84}\\
-Recursive enumerability ($\Pi^0_1$) & Published & \cite[Thm.~28]{LutzWolter2006}; re-derived in \S\ref{ssec:approach-lean} & \texttt{wp84}\\
+Recursive enumerability ($\Pi^0_1$) & Published & \cite[Thm.~28]{LutzWolter2006} & \texttt{wp84}\\
 \addlinespace
 $\forall\PO$-free \textbf{decidability}, NNF input & Lean-certified & \texttt{POFreeLift.lean}: \code{decidableSat\_cone} & \texttt{wp133}, \texttt{wp134}\\
 \quad\ldots on \emph{raw} input & Lean-certified & \texttt{POFreeLift.lean}: \code{decidableFSat}, \code{nnfP\_correct} & ---\\
@@ -4077,9 +4464,8 @@ Table~\ref{tab:artifacts-nov}.}
 \textbf{Claim} & \textbf{Status} & \textbf{File / Lean theorem} & \textbf{Probe}\\
 \midrule
 The two \emph{arguments} for the fragment ($K(C_0)$, extraction) & Theorem-level & \texttt{papers/po\_free\_fragment\_ALCIRCC5}; the certified route above is a \emph{third}, and uses neither & \texttt{wp87}\\
-Identity-selector minors as the F6 obstruction & Open (finite-network evidence) & \texttt{papers/fable5\_width\_barrier} & \texttt{wp44}\\
+Identity-selector minors as the F6 obstruction & Not determined (finite networks only) & \texttt{papers/fable5\_width\_barrier} & \texttt{wp44}\\
 Cover-tree tableau & Empirical; incomplete ($K_2$) & \texttt{src/cover\_tree\_tableau.py} (911-case cross-validation; experimental repair behind a flag, off by default) & \texttt{wp137}, \texttt{wp138}\\
-Static F6; automatic-cover; full decidability & Open & --- (no proof claimed) & ---\\
 \addlinespace
 Poset bridge ($\mathcal L_{\parallel}$ and strict partial orders; also finite models) & Lean-certified (unreviewed) & \texttt{PosetBridge.lean}: \code{poset\_bridge}, \code{poset\_bridge\_fin}, \code{patsys\_to\_rcc5} & \texttt{wp137}\\
 Full-logic decision $\Rightarrow$ decision for the poset logic & Lean-certified, as a conditional & \texttt{PosetBridge.lean}: \code{decidablePSat\_of\_full}, \code{decidablePatSat\_of\_full} & ---\\
@@ -4094,11 +4480,11 @@ General satisfiability in $\mathcal L_{\parallel}$ & Open & --- (two-variable lo
 \bottomrule
 \end{tabular}
 \caption{Result-to-artifact map, continued. First group: unformalized
-arguments, empirical artifacts and open items. Note the split between the
+arguments and empirical artifacts. Note the split between the
 fragment rows of the two tables: the fragment \emph{theorem} is certified, by
 a route that uses neither the $K(C_0)$ bound nor the extraction argument,
 while those two \emph{arguments} remain unformalized. Second group: the
-additions of November 2026. None of them has been reviewed. The Lean names are in
+additions of November 2026, which have not been reviewed. The Lean names are in
 \texttt{formal/PosetBridge.lean}, which was added after tag
 \texttt{release-2026-09-14}; ``by import'' means decided by a published
 theorem applied through the machine-checked bridge, with the translation not
@@ -4113,16 +4499,20 @@ The $\ALCIRCC{}$ family was introduced by Wessel in the first phase of his
 doctoral work, at the University of Hamburg, under the DFG project
 ``Description Logics and Spatial Reasoning'' (grant NE~279/8-1); the author
 was additionally supported by a \emph{Grundstipendium} of the University of
-Hamburg from 1999 to 2001. The decidability question was left open there. He
+Hamburg from 1999 to 2001. The decidability of $\ALCIRCC5$ and $\ALCIRCC8$ was left open
+there. He
 completed his doctorate in 2008 at Hamburg University of Technology, on the
 practical side of the subject~\cite{Wessel2008}; the tableau of that
 dissertation is the reference reasoner of \S\ref{ssec:midelora}. The
 present investigation was carried out by AI assistants---Claude
-Opus~4.6, 4.7 and 4.8, Claude Fable~5 and~5.2 and Claude Opus~5 (Anthropic),
-and GPT-5.4, GPT-5.4~Pro, GPT-5.5, GPT-5.6~Pro, GPT-5.6~Sol and Astra~6
+Opus~4.6, 4.7 and 4.8, Claude Fable~5 and~5.2, Claude Opus~5 and Claude Opus~5.6 (Anthropic),
+and GPT-5.4, GPT-5.4~Pro, GPT-5.5, GPT-5.6~Pro, GPT-5.6~Sol, Astra~6 and Astra~6.3
 (OpenAI)---under the
 author's direction, across many rounds of proposal, adversarial review, and
-revision; GPT-5.4
+revision. \textbf{Claude Opus~5.6} found the undecidability proof, formalized it, and wrote
+the December revision of this paper. \textbf{Astra~6.3} reviewed the proof, connected it in Lean
+with Dudenhefner's machines, and proved the form for two-variable
+logic~\cite{UndecidabilityPaper}. GPT-5.4
 Pro contributed the split-forest semantics and cover-tree tableau
 formalization, GPT-5.5 the repaired decidability manuscripts and the
 majority of the formal proofs, and GPT-5.6~Pro the canonical set
@@ -4138,7 +4528,7 @@ node reuse altogether, keeping the finite scheme only as a control graph and
 unfolding every non-$\EQ$ existential to a fresh occurrence. That single
 change turned the five obligations that had cost four refuted disciplines
 into structural facts. Claude~Opus~5 carried out that Lean development.
-GPT-5.6~Sol also wrote the most recent cold review of this
+GPT-5.6~Sol also wrote the September review of this
 overview~\cite{GPT56SolReview}, which recommended splitting the finished
 fragment result into a focused paper and supplied a first draft of one; the
 companion paper~\cite{PofreeFragmentPaper} was then written afresh by
@@ -4150,8 +4540,8 @@ them into the Lean artifact. Claude~Fable~5.2 (November 2026) found that a
 theorem cited here had been withdrawn and that the cover-tree tableau is
 incomplete, and contributed the poset bridge with its Lean file and the
 reference reasoner with its paper
-proof~\cite{PosetBridgeNote,MideloraNote}; none of that work has been
-reviewed. The $\forall\PO$-free (PO-coherent) fragment
+proof~\cite{PosetBridgeNote,MideloraNote}. The undecidability proof builds on that Lean
+file. The $\forall\PO$-free (PO-coherent) fragment
 of \S\ref{ssec:approach-finite} has a specific lineage worth recording: the
 human author seeded it with the \emph{PP-kernel} idea (collapse
 same-type occurrences on a $\PP$-chain into a kernel node with a reflexive
@@ -4282,7 +4672,7 @@ C.\ Lutz and M.\ Mili\v{c}i\'{c}.
 \newblock \emph{Journal of Automated Reasoning}, 38:227--259, 2007.
 
 \bibitem{BaaderRydval2020}
-F.\ Baader and M.\ Rydval.
+F.\ Baader and J.\ Rydval.
 \newblock Description logics with concrete domains and general concept
   inclusions revisited.
 \newblock In \emph{Proc.\ IJCAR}, volume 12166 of LNCS, pages 413--431.
@@ -4300,6 +4690,62 @@ S.\ Demri and T.\ Gu.
 \newblock Robustness of constraint automata for description logics with
   concrete domains.
 \newblock In \emph{Proc.\ CSL}, volume 363 of LIPIcs, 2026.
+
+\bibitem{BaaderRydvalDL2020}
+F.\ Baader and J.\ Rydval.
+\newblock Description logics with concrete domains and general concept
+  inclusions revisited (extended abstract).
+\newblock In \emph{Proc.\ 33rd Int.\ Workshop on Description Logics (DL~2020)},
+  CEUR Workshop Proceedings, vol.\ 2663, 2020.
+
+%% --- Undecidability; reductions from counter machines ----------------
+
+\bibitem{UndecidabilityPaper}
+Claude Opus~5.6 and M.\ Wessel.
+\newblock Concept satisfiability in $\ALCIRCC{5}$ is undecidable, in general and in
+  finite models.
+\newblock December 2026. With Lean files, checks and the review by Astra~6.3.
+\newblock \url{https://github.com/lambdamikel/alcircc5/tree/master/papers/undecidability}
+
+\bibitem{Minsky1967}
+M.\,L.\ Minsky.
+\newblock \emph{Computation: Finite and Infinite Machines}.
+\newblock Prentice-Hall, 1967.
+
+\bibitem{Dudenhefner2022}
+A.\ Dudenhefner.
+\newblock Certified decision procedures for two-counter machines.
+\newblock In \emph{Proc.\ FSCD 2022}, volume 228 of LIPIcs, 16:1--16:18, 2022.
+\newblock \url{https://doi.org/10.4230/LIPIcs.FSCD.2022.16}
+
+\bibitem{Gabrielli2009}
+N.\ Gabrielli.
+\newblock \emph{Investigation of the Tradeoff between Expressiveness and Complexity in
+  Description Logics with Spatial Operators}.
+\newblock PhD thesis, University of Verona, 2009.
+
+\bibitem{HampsonKurucz2015}
+C.\ Hampson and A.\ Kurucz.
+\newblock Undecidable propositional bimodal logics and one-variable first-order
+  linear temporal logics with counting.
+\newblock arXiv:1407.1386, 2014; revised 2015.
+
+\bibitem{HampsonKikotKurucz2016}
+C.\ Hampson, S.\ Kikot, and A.\ Kurucz.
+\newblock The decision problem of modal product logics with a diagonal, and faulty
+  counter machines.
+\newblock arXiv:1509.02060, 2015.
+
+\bibitem{MarcinkowskiMichaliszyn2010}
+J.\ Marcinkowski and J.\ Michaliszyn.
+\newblock The last paper on the {H}alpern--{S}hoham interval temporal logic.
+\newblock arXiv:1010.4529, 2010.
+
+\bibitem{MontanariPuppisSala2010}
+A.\ Montanari, G.\ Puppis, and P.\ Sala.
+\newblock Maximal decidable fragments of {H}alpern and {S}hoham's modal logic of
+  intervals.
+\newblock In \emph{Proc.\ ICALP 2010}, volume 6199 of LNCS. Springer, 2010.
 
 %% --- Decidable fragments of first-order logic -----------------------
 
@@ -4777,8 +5223,7 @@ GPT-5.6 Sol (OpenAI), prompted by M.\ Wessel.
 M.\ Wessel (with AI assistants).
 \newblock Deciding the $\forall\PO$-free fragment of $\ALCIRCC{5}$:
   ordered-disjoint models, cone schemes, and a proof checked in Lean~4.
-\newblock Companion paper, September 2026; revised October and November
-  2026.
+\newblock Companion paper, September 2026; last revised December 2026.
 \newblock \url{https://github.com/lambdamikel/alcircc5/blob/master/papers/pofree_fragment_arxiv.pdf}
 
 \bibitem{GPT56Pro}
@@ -4806,11 +5251,21 @@ International Workshop on Description Logics (DL~2026) and rejected. We
 record the episode---and dissent from the decision---not merely out of
 grievance but because it bears directly on this paper's subject: how a
 research community engages with an AI-assisted attack on one of its own
-long-standing open problems. The submission was labelled as this paper
+long-standing open problems.
+
+\emph{Added in December~2026.} One thing has to be said before everything else. The abstract
+contained the sentence ``We hereby claim: $\ALCIRCC{5}$ is decidable''. \textbf{That claim was
+false}, as \S\ref{ssec:reduction} shows. The reviewers did not say that it was false, and one of
+them believed it. But they said that it had not been established, and they were right not to let
+it into the proceedings. The rest of this appendix was written in the summer of 2026, when we
+still expected the claim to be true. We leave it in place, because it is part of the record and
+because its remarks on how the submission was handled do not depend on the outcome.
+
+ The submission was labelled as this paper
 labels its full-logic claims (\emph{strongly supported, not certified}, an AI-assisted
 discussion piece), and its stated motivation, twice, was to raise
 awareness of the emerging capabilities of agentic AI for description-logic
-research. We contend it was rejected on the wrong basis.
+research. We contended that it was rejected on the wrong basis.
 
 \begin{enumerate}
   \item \textbf{The technical objections targeted the optional appendix.}
@@ -4860,11 +5315,9 @@ research. We contend it was rejected on the wrong basis.
     under-disclosure, not for science.
 \end{enumerate}
 
-We grant one point: a single introductory sentence (``We hereby claim:
-$\ALCIRCC{5}$ is decidable'') read more assertively than the surrounding,
-carefully hedged text supported, and a constructive ``tone this down and
-resubmit'' would have been met immediately. That does not carry the
-verdict. There is, finally, a recursive irony: the rejected abstract had
+We granted one point at the time: that the sentence quoted above read more assertively than the
+surrounding, carefully hedged text supported, and that a constructive ``tone this down and
+resubmit'' would have been met immediately. We now grant more than that. There is, finally, a recursive irony: the rejected abstract had
 warned, by name, about the failure modes---network effects,
 not-invented-here bias, dismissive reviewing---that the rejection then
 illustrated. The deeper concern is not one abstract's fate but that

@@ -1,564 +1,292 @@
-# Why This Problem Is Hard — A High-Level Guide
+# Why This Problem Was Hard, and What the Answer Is
 
-*A plain-language companion to the ALCI_RCC5 decidability project. No
-symbols, no proofs — just the ideas, and an honest account of why the
-central question has stayed open across dozens of rounds. If you have
-never seen a description logic, start here.*
+*A plain-language companion to the ALCI_RCC5 project. No proofs and almost no
+symbols. If you have never seen a description logic, start here.*
 
-*Revised November 2026. What this guide says about "the one open
-question" applies to the approach this project took, not to every possible
-approach; where it used to say more, it has been corrected. One piece of the
-problem is settled outright (§11), and has its own paper:
-[`papers/pofree_fragment_arxiv.pdf`](papers/pofree_fragment_arxiv.pdf).*
-
-> **Added 26 December 2026: the question is answered, and the answer is no.** There is no such procedure. A description can be made to imitate a
-> computer program so that an arrangement of regions exists exactly if the program never stops, and nothing can decide that in general. See
-> [`papers/undecidability/`](papers/undecidability/README.md). The guide below was written while the question was open and explains why the attempts to find a procedure got stuck. The
-> place where they got stuck, "overlap forbidden, but nested or disjoint allowed", is the place the proof uses. The piece settled in §11 is not affected.
+*Rewritten on 26 December 2026, the day the question was answered. Earlier
+versions of this guide explained why the question was open, and leaned towards
+the wrong answer. They are in the repository's history; §8 says what was wrong
+with them.*
 
 ---
 
-## 1. The question, in one breath
+## 1. The question
 
-We have a little language for describing **regions in space** — think
-of blobs, disks, countries, rooms — and how they fit together. You can
-say things like "every region touching the kitchen also touches the
-hallway," or "there is a park that is discrete from every building." The
-question is embarrassingly simple to state and stubbornly hard to
-answer:
+There is a small language for describing **regions**: blobs, disks, countries,
+rooms, and how they fit together. In it one can say things like "every region
+that overlaps the kitchen also overlaps the hallway", or "there is a park that
+is separate from every building". The question about this language is easy to
+state:
 
-> **Is there an automatic procedure that, given any such description,
-> always halts and correctly says whether the description is
-> satisfiable — whether *some* arrangement of regions fits it?**
+> **Is there an automatic procedure that takes any such description, always
+> stops, and correctly says whether *some* arrangement of regions fits it?**
 
-"Satisfiable" just means *consistent*: not self-contradictory. "Every
-region is discrete from itself" is unsatisfiable (a region always equals
-itself). Most descriptions are subtler, and the subtle ones are where
-the difficulty lives.
+A description that fits no arrangement contradicts itself. "This region is
+inside that one, and separate from it" is an easy example. Most contradictions
+are better hidden.
 
-The catch is that a consistent description might only be satisfied by an
-**infinite** arrangement — infinitely many regions. A computer can't
-draw infinitely many regions. So the real question becomes: *can we
-always represent the infinite arrangement by a finite blueprint that a
-computer can check?* Sometimes yes, sometimes the blueprint itself is
-forced to be infinite, and telling the two cases apart is the whole
-game.
+Michael Wessel asked the question in 2002. **The answer is no.** There is no
+such procedure, and there never will be one. It is not that we have not found
+it: it cannot exist. This guide explains how one can know such a thing, why
+the answer took so long, and what can be done all the same.
+
+*How sure is this?* The proof is checked by a computer, line by line, and a
+second AI system from another company went through it and found no gap. **No
+human expert has reviewed it yet.** If you are one, you are very welcome.
 
 ---
 
-## 2. The five ways two regions can relate
+## 2. Five ways two regions can relate
 
-Everything is built from **five basic relationships** between two
-regions. This is called RCC5. Picture two blobs:
+Everything is built from five relationships. Take two blobs.
 
-- **DR** — *discrete*: they don't share any point (two separate disks).
-- **PO** — *partial overlap*: they share some area, but neither is
-  inside the other (two overlapping disks, like a Venn diagram).
-- **PP** — *proper part*: one is strictly inside the other (a coin on a
-  table — the coin is a proper part of the table).
-- **PPI** — the reverse of PP (the table contains the coin).
-- **EQ** — *equal*: they're the same region.
+- **Separate** (DR): they share no point.
+- **Overlap** (PO): they share something, and neither is inside the other.
+- **Inside** (PP): the first is part of the second, like a coin on a table top.
+- **Around** (PPI): the reverse; the table top around the coin.
+- **Equal** (EQ): the same region.
 
-Two facts about these five will matter enormously later:
+Two facts matter.
 
-1. **They're exhaustive and exclusive.** Any two distinct regions stand
-   in *exactly one* of these relationships. There's no "sort of" — pick
-   two blobs and the answer is one of the five.
-2. **They compose.** If you know how A relates to B, and how B relates to
-   C, that *constrains* how A relates to C. Example: if the coin is
-   inside the table (PP), and the table is discrete from the moon (DR),
-   then the coin is discrete from the moon (DR) — you didn't have to look
-   at the coin and the moon directly; it was forced. This "composition"
-   is the engine of the whole subject, and — as we'll see — it is forced
-   in some directions but wide open in others. That asymmetry is the
-   crack the whole problem falls into.
+1. **Exactly one of the five holds** for any two regions. There is no "unknown"
+   and no "unrelated".
+2. **They force each other.** If the coin is inside the table top, and the
+   table top is separate from the moon, then the coin is separate from the
+   moon. Nobody has to say so. If the coin overlaps a stain and the stain is
+   inside the table cloth, then the coin overlaps the cloth or lies inside it;
+   it cannot be separate from it.
+
+From these two facts follows the sentence on which everything below turns:
+
+> **If two regions are forbidden to overlap, they are nested or separate.**
+> There is nothing in between.
 
 ---
 
-## 3. The model: a forest of nested regions with cross-links
+## 3. How can one know that a procedure does not exist?
 
-The central idea of this project — and the reason the author's original
-intuition has stayed useful across twenty-plus rounds — is a particular
-way of *shaping* the arrangement of regions, called the **split-forest
-model**. It's worth understanding because both the hope and the
-difficulty come straight from its shape.
+By an old trick. No procedure can look at an arbitrary computer program and
+always tell correctly whether the program will ever stop. This goes back to Alan
+Turing in 1936. It is a theorem, not a lack of ideas.
 
-Organize the regions along **two axes**:
+Now suppose that for every program we can write a description such that
 
-- **The vertical axis — nesting.** PP and PPI (inside / contains) behave
-  like a **family tree**. A region, its bigger container, that
-  container's bigger container, and so on. Draw the big regions near the
-  top and their parts hanging below, and the "inside-of" relationships
-  become tree branches. This is a clean, well-understood shape.
+> *an arrangement of regions fits the description exactly if the program runs
+> forever.*
 
-- **The horizontal axis — side-by-side.** DR and PO (discrete / overlap)
-  are the relationships *between* things that aren't nested in each
-  other — cousins in the family tree, sitting side by side. These are
-  the "cross-links."
+Then a procedure for descriptions would also be a procedure for programs, and
+that one does not exist. So all we have to do is to **make regions imitate a
+computer**.
 
-So the picture is a **family tree of nested regions (vertical), with
-cross-links between cousins (horizontal).** Almost everything about why
-the problem is hard is captured by one sentence: **the vertical axis is
-tame and the horizontal axis is wild.**
+The computer may be a very simple one. It is enough to have two counters,
+each holding a whole number, and a short program that can add one, subtract
+one, and ask whether a counter is zero. Such machines can compute everything
+that a real computer can, only slowly.
+
+So the question becomes: *how do you store a number in a heap of blobs, and how
+do you add one?*
 
 ---
 
-## 4. The tame axis: infinite ladders and the loop trick
+## 4. A ruler made of regions
 
-Suppose your description forces an endless vertical ladder: this region
-has a bigger container, which has a bigger container, forever. That's an
-infinite arrangement — a computer can't draw it.
+Take regions c0, c1, c2, … arranged so that each one **overlaps the next** and
+is **inside all later ones**. They form a growing sequence, a bit like a set of
+nested bowls where each bowl sticks out of the next one by a small corner. The
+description can enforce such a sequence. (It gives the regions five colours in
+rotation, forbids separation, and allows overlap only between neighbouring
+colours. All others must then be nested.)
 
-But there's a classic rescue, and it *works*: the **loop trick**
-(technically, "blocking"). Since the language can only say finitely many
-things, eventually two rungs of the ladder look **exactly alike** —
-same description, same demands. When that happens, you stop drawing new
-rungs and just *loop back*: "the rest continues like this." A finite
-diagram with a loop stands in for the infinite ladder.
+This is our ruler. Now take another region z that is not part of the ruler, and
+allow it to overlap ruler regions of one colour only. Towards all the others it
+is, by the sentence above, nested or separate. A little thought shows what
+happens:
 
-One subtlety, and it's a real trap the project fell into and climbed out
-of: when you loop, you must **not** say the two look-alike rungs are the
-*same region* (EQ). If you glue a rung to an earlier one, you'd be saying
-a region is a proper part of itself, which is nonsense. The loop is a
-bookkeeping device — "continue like this" — not a claim that the ladder
-actually closes into a ring. Get that wrong and everything collapses;
-get it right and infinite ladders become finite blueprints.
+- the small ones at the beginning are **separate** from z;
+- the big ones further along go **around** z;
+- in between there is one place where z sits.
 
-**Bottom line: ladders are tamed.** Loops handle them. That does not make
-every description that asks only for containers and parts easy — statements
-about overlap can still force such witnesses into an impossible circle (§11) —
-but the ladder itself is not where the problem lives.
+So z has a **position on the ruler**, and the position is a number. It can be
+seven or seven million. Nothing is written on z; the number is in how z
+relates to the ruler.
 
----
+**Adding one.** Ask z for a neighbour w that *overlaps* it. If w sat far
+further along, some ruler region between them would go around z and be separate
+from w. Then z and w would be separate too, and they are not. So w is at most
+three steps away, in one direction or the other. And if we also ask that w has
+the *next* colour, only one of these places is left: exactly one step further.
 
-## 5. The wild axis: why "discrete" only propagates one way
+**Asking for zero.** If z overlaps the first region of the ruler, it is at zero.
 
-Now the horizontal axis, and the exact asymmetry that makes the problem
-hard.
-
-Recall composition forces some relationships. Here's the crucial pair:
-
-- **Into the parts (deterministic).** If a big region is discrete from a
-  faraway blob, then *every region inside it* is also discrete from that
-  blob — forced, no choice. (A coin inside a table that's far from the
-  moon is also far from the moon.) "Discrete" rains **down into the
-  parts** automatically.
-
-- **Into the wholes (a free choice).** The reverse does *not* hold. If a
-  small region is discrete from a blob, its bigger containers might be
-  discrete from the blob, might overlap it, might swallow it — all three
-  are possible. Being bigger, a container can reach out and touch things
-  the small region didn't. "Discrete" does **not** propagate up into the
-  wholes; there the arrangement gets to *choose*.
-
-This one-directional determinism is the source of both the hope and the
-heartbreak. It's genuinely powerful — it's why the split-forest works at
-all — but it's only *half* a determinism. And every failed proof in this
-project's history failed by quietly assuming the other half was also
-forced when it wasn't.
+That is the whole mechanism. A
+[separate explainer](papers/why_full_logic_undecidable.pdf) shows it with
+pictures.
 
 ---
 
-## 6. Shadows: the good news hiding inside the bad
+## 5. Two counters
 
-Here's the beautiful consequence of that downward determinism. Suppose a
-region has to be discrete from some blob. Then all of *its* parts inherit
-that "discrete" relationship **for free** — you didn't choose it, the
-composition forced it. We call such a forced, inherited relationship a
-**shadow**.
+We need two numbers, and they have to change together. This sounds as if two
+rulers had to be kept in step, and for months we believed that this cannot be
+done. It need not be done. Use **two rulers that have nothing to do with each
+other**, and let one region z sit on both. Its place on the first ruler is the
+first number, its place on the second ruler is the second.
 
-Shadows are wonderful for finiteness, because a shadow doesn't need to be
-*stored* or *checked* independently — it's recoverable from the
-relationships that caused it. If a blueprint has ten thousand shadow
-relationships, they cost nothing; they're implied.
+It is like a point on a map. It has a longitude and a latitude at the same
+time, and nobody has to synchronize the two axes.
 
-So the real measurement of "how big is the blueprint" is not the total
-number of relationships a region has — it's the number of **live**
-(non-shadow, genuinely chosen) relationships. Call that the **width**.
-For the approach this project took, the decidability question comes down to:
-
-> **Does the width stay bounded, or can a description force it to grow
-> without limit?**
-
-If width is always bounded — and two further steps that have been argued
-but not yet proved also hold — the blueprint is always finite, and the
-problem is decidable. If some description forces unbounded width, this
-whole approach fails for that description. That would not by itself make
-the problem undecidable: a different kind of blueprint might still work.
-
-This is the open problem the project calls **F6**.
+One step of the program is one new region w that overlaps z and has the right
+colour on each ruler. A program that runs forever becomes an endless string of
+overlapping regions, and a program that stops makes the description
+contradictory.
 
 ---
 
-## 7. A concrete near-miss (and why it teaches the right lesson)
+## 6. What the answer means, and what it does not mean
 
-Recently we tried hard to *break* F6 — to build a description that forces
-unbounded width. The construction (nicknamed the "alternating-color gap
-tower") builds a vertical ladder where each rung has a side-blob, cleverly
-arranged so that one special region at the bottom — call it the **spy** —
-is forced to be discrete from *every* side-blob up the ladder. We proved,
-by machine, that the spy really is forced to have more and more discrete
-neighbors as the ladder grows: no clever rearrangement can avoid it.
-
-For a moment it looked like a counterexample. Then we measured *what kind*
-of width it was — and every one of those growing relationships turned out
-to be a **shadow**. The spy's connection to each faraway blob is forced by
-composition down the ladder; none of it is a live, independent choice. The
-**live** width stayed flat — bounded — no matter how tall the ladder got.
-
-So the attack failed, but it failed in the most informative way possible:
-it showed that the natural way to make a region "see" unboundedly many
-things produces only shadows. The five-relation composition table seems to
-*conspire* to convert forced structure into shadows. That's not a proof
-that width is always bounded — but it's real evidence, and it sharpens
-exactly what a genuine counterexample would need: not a region with many
-neighbors (always shadows), but a genuinely **live crowd** — many regions
-packed into one spot whose mutual relationships are all free choices that
-can't be simplified or merged away.
+- **It does not mean that descriptions cannot be analysed.** For very many of
+  them the answer is easy, and programs find it. It means that no program can
+  be right on *all* of them and always stop.
+- **One half can be done.** There is a procedure that discovers every
+  contradiction sooner or later. If the description is consistent, that
+  procedure may run forever, and while it runs you do not know whether it is
+  about to finish.
+- **Some consistent descriptions cannot be certified.** One would like a finite
+  blueprint for every possible arrangement, something that can be written down
+  and checked. Whatever kind of blueprint one invents, as long as checking it is a
+  mechanical job, some consistent descriptions have none. Looking for such a
+  blueprint was the main occupation of this project.
+- **Finite arrangements do not help.** The question whether some *finite*
+  arrangement fits is undecidable too.
+- **It is about descriptions in general.** The language needs all of its
+  "everything that …" statements for this proof, above all "everything I
+  overlap is such-and-such". Without that one, the picture changes completely.
 
 ---
 
-## 8. Why the obvious argument for "width is bounded" doesn't close
+## 7. What can be decided
 
-Here is the intuition almost everyone reaches (and it's a good one): *the
-language has only finitely many things to say, so it can only distinguish
-finitely many kinds of region. Sooner or later you must reuse an old
-region instead of inventing a new one — you "run out of colors." So the
-width can't grow forever.*
+**Drop one phrase, and there is a procedure.** Take away the ability to say
+"*everything that I overlap* is such-and-such". Then the problem is decidable,
+and the procedure is verified by a computer. The reason fits in two sentences.
+Whenever the rules leave open how two regions relate, one can let them overlap,
+*unless some statement objects to overlap*. Only the dropped phrase can object.
 
-This is exactly right on the **vertical** axis — it's the loop trick, and
-it's why ladders are tame. The trouble is that it does **not**
-automatically carry over to the **horizontal** axis, and the reason is
-subtle enough that it has fooled every attempt:
+The arrangements that this procedure builds have the shape that Michael Wessel
+had in mind from the beginning, the **split forest**: family trees of nested
+regions, with overlap and separation as cross-links between the branches. Containment
+is the vertical direction, the cross-links are the horizontal one.
 
-- **The "run out of colors" clock is nesting depth.** Each time you climb
-  the ladder, you use up a little of the description's finite complexity,
-  so eventually it repeats and you loop. The clock that "runs out" is
-  *vertical depth*.
+The ruler of §4 is made with exactly the dropped phrase. So the border between
+"there is a procedure" and "there is none" has been approached from both sides
+and has become quite narrow.
 
-- **But horizontal crowds don't climb the ladder.** A bunch of side-by-side
-  regions all sit at the *same* nesting depth. Adding one more to the crowd
-  doesn't tick the vertical clock at all. So the argument that "you run out
-  of power going up" says nothing about "how wide the crowd at one level can
-  get."
+Two remarks. The verified procedure is a proof that a procedure exists; it is
+far too slow to be used. And there are other corners with an answer: the coarser
+logic of the 2003 report, which does not distinguish overlap from containment, and
+a few more ([details](papers/pofree_fragment_arxiv.pdf)).
 
-- **And here's the vicious circle.** To *reuse* an old region instead of
-  making a new one, it's not enough that they be described alike. Because
-  every region relates to every other (the arrangement is a complete
-  network), reusing a region means committing to how it relates to
-  *everything already built* — and that new commitment can clash with the
-  composition rules even when the descriptions match. So the thing you'd
-  need to bound isn't just "how many descriptions" (finite, easy) but "how
-  many descriptions **together with their web of relationships to the
-  current crowd**" — and *that* number depends on how big the crowd is,
-  which is the very thing you're trying to bound. The argument chases its
-  own tail.
-
-Breaking a circle like this needs a **measure that shrinks as the crowd
-grows** — a horizontal clock. Every attempt so far has reached for the
-*vertical* clock (nesting depth), which provably doesn't move when the
-crowd widens. That mismatch — vertical clock, horizontal problem — is F6
-in one sentence, and it's why a dozen "here's a proof that width is
-bounded" arguments have all sprung the same leak (technically: reused
-regions spawn fresh demands at the *same* depth, so the recursion never
-bottoms out).
-
-**Our honest read:** width is *probably* bounded — the shadow evidence
-points that way, and no one has built a genuine live crowd that grows —
-but "probably" is not "proved," and the missing piece is a genuinely new
-*horizontal* measure, not another dressing-up of the vertical one.
+**What is still open.** One part of the language never distinguishes "overlaps"
+from "is separate from", only "nested" from "not nested". It is the same as a
+logic that others have studied for more than ten years, statements with two
+variables about a single ordering. Whether there is a procedure for it is not
+known. The proof described here says nothing about it, because the ruler needs
+separation.
 
 ---
 
-## 9. The punchline: the counterexample and the proof look like the same question — and so does *un*decidability
+## 8. Why it took so long
 
-Recently we chased the missing piece from the other side: instead of
-trying to *prove* the crowd stays small, we tried hard to *build* a
-description that forces a crowd to grow forever. Following that all the
-way to the floor turned up the most clarifying thing in this whole story,
-and it's worth stating plainly.
+The proof is short, and nothing in it is advanced. It could have been found in
+2003. It is worth knowing why it was not.
 
-**First surprise: the scaffolding is free.** You might think the hard part
-is whether a giant side-by-side crowd can *exist* at all. It can, trivially.
-Take any collection of blobs and, for each pair, just declare them either
-overlapping or discrete — any pattern you like. Every such pattern is a
-perfectly legal spatial arrangement (when nothing is nested inside
-anything else, no pattern of overlap and disjointness can break the
-composition rules). So a crowd of a thousand
-distinct side-by-side regions is no problem to *draw*. The obstacle is not
-"can such a crowd exist."
+**Undecidable was taken to mean "it can draw a grid".** The usual way to
+imitate a computer is to write its memory, row by row, on squared paper. Then
+going right and up has to lead to the same square as going up and right. The
+2003 report showed that this language cannot force two regions to be the same,
+so it cannot make squared paper. That is correct, and we took it as the end of
+the matter. But a machine with two counters has no memory to write down. It has
+only a history, one step after the other, and a string of regions is enough.
 
-**Second surprise: asking for more blobs doesn't force one — for the same
-reason ladders loop.** Recall the loop trick that tamed the vertical axis: run a
-nesting-ladder long enough and, with only finitely many things to say, two
-rungs eventually look identical, so you loop instead of continuing forever.
-The exact same pigeonhole applies *sideways*. Try to force an endless
-side-by-side chain of blobs, and two of them eventually carry the same
-description with compatible surroundings — at which point nothing stops you
-from declaring them *the same blob* and closing the chain into a small loop.
-So the language cannot force
-a runaway crowd merely by *asking* for more and more blobs; the crowd folds
-back on itself.
+**A good idea was dropped too early.** In the first days of this project, on
+1 April 2026, Michael suggested storing counters on two chains. The AI
+answered that the chains cannot be synchronized. That was true for one way of
+doing it. It was written down as if it were true for all of them. The idea was
+dismissed once more on 19 April, and after that nobody came back to it for eight
+months. Meanwhile the missing half lay in one of our own papers. On 3 April it
+described regions that each have an exact place on a chain, as an example that a
+certain procedure cannot handle. We called it a gap and tried to close it.
 
-**A correction (November 2026).** An earlier version said side-by-side chains
-fold "just like nested ones". Not every chain does. There is a description
-with five colours — each region asks for a neighbour of the next colour and
-one of the previous colour that it overlaps or is separate from, and regions
-two colours apart are forbidden to overlap or to be separate — that is
-consistent, asks for no container and no part, and is satisfied only by
-infinite arrangements (machine-checked). Regions two steps apart are forced
-to be nested, the nesting can only run one way, and so the chain never
-returns. It is not a crowd: at most two of its regions are ever side by side.
-So it leaves the width question where it was. What it shows is that infinity
-can be forced by *forbidding* relations, not only by asking for containers.
-That is not a new discovery. The 2003 report that posed this problem already
-contains such a description (its Figure 12): it mentions neither "part of" nor
-"contains", and forces an endless ladder by ruling out the other possibilities
-at each step. The five-colour one is a second example, taken from the
-literature on two-variable logic, and the first to be machine-checked. The
-earlier version of this guide overlooked both.
+**The hopeful signs were real, but they were about something else.** A long
+nested ladder can be replaced by a loop: "from here on it continues like this".
+Many relationships are forced, so they cost nothing to record; the earlier
+versions of this guide called them *shadows*. And every attempt to force a big
+crowd of independent regions failed. From all this we concluded that the
+arrangements stay simple. "Width is probably bounded", this guide said. But
+in the ruler nothing looks complicated either. The relationships there are
+very regular. What makes them powerful is that a region's place among
+infinitely many others is a number, and that no loop can tell place 7 from
+place 12, since both have the same colour.
 
-This last point is no longer just a hunch. An outside reviewer of this work
-(itself an AI, from a different lab) checked it *exhaustively*: following any
-chain of "how this relates to that relates to the next," and asking when such
-a chain can ever loop back on itself, one finds that **every loop is a nesting
-loop** — there is no purely *sideways* loop that resists folding. Put plainly:
-a sideways chain always either folds into a small cycle, or it stops being
-sideways and turns into a nesting chain (for ladders that were asked for, the
-loop trick tames this; for a ladder forced sideways, as in the correction
-above, whether our blueprints can represent it has not been tested).
-That closes off a whole family of "maybe the crowd can grow this way" attempts
-in one stroke. It does *not* settle the real question — that is about *width*,
-not chains — but it is a clean, checkable fact that hardens exactly this leg of
-the argument.
+**One wall, seen from two sides?** An earlier version of this guide had a favourite
+sentence: the failure to prove the problem decidable and the failure to prove
+it undecidable are one and the same wall, because the five relations are too
+loose to pin anything down. It was a good story, and it was wrong. The
+statement "I overlap no region of this kind" pins down a great deal. It was the
+statement that broke each of our procedures. We looked at it as an obstacle and
+did not ask what one could build with it.
 
-**What it would take.** To stop a *crowd* from folding, every blob in it would need
-a permanent, *unique address* — a fixed coordinate — so that no two could
-ever be quietly identified. That's rigid coordination: a spatial grid, a
-ruler, a coordinate system. And here is the wall: **the five relations look
-too loose to assign addresses.** We checked the entire relationship-composition
-table exhaustively. The *only* single steps that pin a relationship down to one
-forced answer all run through the *nesting* (vertical) axis — and nesting is
-exactly the axis that produces free "shadows," not live crowd. On the
-side-by-side axis no single step forces a value. Several constraints
-*together* can: two entries of the table can have only "overlap" in common.
-But such a pin is a one-off arrangement, not a reusable address, and nobody
-has found a way to turn the one into the other. That is the lever the
-language seems to lack.
+**Failures were counted on one side only.** When an attempt to prove
+undecidability failed, we took it as a sign that the problem is decidable. When
+an attempt to prove decidability failed, we repaired it. There were more than
+twenty rounds of repair.
 
-One more pin exists, and it points the other way: forbid both side-by-side
-relations between two kinds of region, and any two such regions *must* be
-nested. That pins nesting, not a side-by-side address.
-
-**So the two questions look like one.** "Build a description that forces a
-runaway crowd" and "prove no description can" appear to be the single
-question: *can this language force rigid, unbounded, side-by-side
-coordinates?* If yes, width is unbounded and this whole approach fails; if
-no, width is bounded and this approach can go through, once its remaining
-argued steps are proved. That the two really are one question is itself a
-conjecture, not a theorem — but a well-posed one.
-
-**And now the real punchline.** That *same* question is why nobody has managed
-to prove the problem **undecidable** either. To prove a logic undecidable, you
-typically make it encode an unlimited computation — which needs an unlimited,
-rigidly-coordinated grid to write the computation on. Twenty years ago it was
-already noticed that nobody could make this language pin such a grid: the
-relations seemed too loose to force the "coordinates line up" condition that a
-grid requires.
-That is the very same looseness we just ran into. So the decades-long failure
-to prove the problem *decidable* and the decades-long failure to prove it
-*undecidable* look **not like two separate mysteries but like one wall seen
-from two sides.** Both run into the same fact about these five relationships:
-**they seem too loose to pin rigid side-by-side structure.** Bounding that
-looseness would close this project's route to decidability; exploiting it
-would be a first step towards undecidability, which would still need an
-actual grid. It is a shared obstacle, not a proof that settling one side
-settles the other.
-
-**A second reason, found in November 2026.** Part of this language — the
-descriptions that never tell "overlapping" from "separate", only "nested"
-from "not nested" — is, exactly, a logic studied elsewhere for over a decade:
-statements with two variables about one ordering. Whether that logic is
-decidable is itself open; a 2013 proof was withdrawn by its authors in 2018.
-So our problem contains theirs: a procedure for ours would decide theirs, and
-if theirs is undecidable, so is ours. Nothing is known in the other
-direction. (This result is machine-checked and has not yet been reviewed.)
-
-We did not resolve it — nobody has in twenty years. But the attempt turned a
-vague "the horizontal axis is hard" into a crisp target, approachable from
-both sides, for a future solver (human or machine). That, again, is
-the kind of durable clarity this project produces even while the headline
-question stays open.
+If there is a lesson, it is this: when every attempt to tame something breaks at
+the same place, find out what that place can *do*.
 
 ---
 
-## 10. The sibling that turned out not to be independent: uniformization (W2')
+## 9. What this project is
 
-There's a smaller sibling problem worth a sentence. When you compress a
-real arrangement into a finite blueprint, you label each region with a
-finite "summary" (its description plus a little local relational
-information). **Uniformization** is the claim that regions with the same
-summary are truly interchangeable — that the blueprint captures
-everything that matters. We measured this and it holds about 98.6% of the
-time at the coarsest summary; the other 1.4% needs a slightly richer
-summary. Crucially, getting this wrong can only ever make the procedure
-*too cautious* (reject something that was actually fine) — it can never
-make it accept something false. So W2' threatens completeness, never
-correctness, and it comes with a known repair menu. It's the manageable
-one.
-
-**Update (July 2026): it stopped being a separate problem.** A cold attack
-built the exact 5-point arrangement where the coarse summary fails — two
-regions with identical summaries that no single completion can serve, split
-by their relation to a *third* region outside the summary's view. So the
-coarse form of W2' is simply **false**. But the same probe showed the repair
-is a bounded refinement of the summary, and the bound it needs is F6's. So,
-by an argument that has not yet been formalized, **W2' folds into F6**: for
-this approach there is one open problem rather than two.
+- **A question asked by a human, worked on by AI systems.** Michael Wessel posed
+  the problem, supplied the central picture and steered the work. The proofs,
+  programs and texts were written by several generations of AI models from two
+  companies.
+- **An adversarial method.** Every claim was given to a fresh reviewer with the
+  task of breaking it. Of the first twenty-two reviews, all but three found
+  something. Reviewers who knew nothing about how a proof had come about found
+  more than those who did.
+- **Machine-checked where it counts.** The undecidability proof, the procedure
+  for the smaller language, and the link to the logic of orderings are checked by
+  the proof assistant Lean. What a computer cannot check is whether the
+  definitions say what we mean. That is what human readers are needed for.
+- **A complete record.** The wrong turns are in the repository as well, dated and
+  mostly explained. [`ERRATA.md`](ERRATA.md) lists the corrections to published
+  statements.
 
 ---
 
-## 11. The meta-story: what this project actually is
+## 10. In one paragraph
 
-Zoom out. The technical question for the *full* logic — decidable or not — is
-still open. But
-the *project* has produced something real along the way, and it's worth
-stating plainly.
-
-- **An adversarial method.** Every proposed proof was handed to a fresh,
-  skeptical reviewer whose job was to break it. Across twenty-two such reviews,
-  all but three found a genuine flaw --- and the twenty-second, an external
-  audit of the decided fragment (October 2026), was the first to find nothing
-  to correct at all — usually a place where an argument
-  *assumed* the hard thing instead of establishing it. A
-  recurring lesson: a **cold** reviewer (one with no memory of how the
-  proof was built) consistently found flaws that a warm reviewer, primed
-  by the construction, missed. That is a general lesson about verifying
-  hard arguments, not just about this problem.
-
-- **A decided fragment, which locates the difficulty exactly.** As of
-  August 2026, drop one construct — the ability to say "*everything I
-  partially overlap satisfies D*" — and the problem is **decidable**, with a
-  machine-checked decision procedure whose only hypothesis is membership in
-  that fragment (it has its own paper,
-  [`papers/pofree_fragment_arxiv.pdf`](papers/pofree_fragment_arxiv.pdf)).
-  An October 2026 review by Astra 6 then pushed the line a little further, and
-  the machine checks that too: descriptions *may* say "every region
-  overlapping this one is such-and-such" after all, provided they never ask
-  for an overlapping or containing witness and never universally constrain
-  disjoint regions --- because then the overlap statements are provably
-  toothless and can be erased.
-  That is not a side result; it is one sharp statement of where
-  the difficulty of the full problem lives, and the reason is worth one
-  sentence. Whenever the composition rules leave a pair's relation open, you
-  can always settle it as "partially overlapping" — *unless some formula can
-  object to a partial overlap*, and the only formula that can is exactly the
-  one the fragment removes. So in the fragment the lazy arrangement, which
-  declares only what is forced and defaults everything else to overlap, is
-  **always** a valid world; nothing ever has to be coordinated. (The world it
-  builds has exactly the shape of §3 — a forest of nested regions with
-  cross-links — now built directly instead of extracted from a given
-  arrangement.) Put that
-  construct back and the default dies, and with it the freedom that made
-  everything else fall out. Whatever makes the full problem hard, it is not
-  nesting, disjointness or size on their own — it needs that one universal.
-
-- **A second address for the difficulty (November 2026; not yet reviewed).**
-  The part of the language that cannot tell overlap from disjointness is, by a
-  machine-checked translation, the two-variable logic of a single ordering, in
-  the version that speaks only of properties of single regions. That logic's
-  decidability is open, so the full problem contains a known open problem. Two
-  corners are decided by theorems from that literature — when only containers
-  and parts are asked for, and when only finite arrangements are wanted. Those
-  two are imported, not machine-checked here. In the first of them an
-  "everything I overlap" statement changes the answer. The oldest decided case
-  of that kind is the coarser three-relation logic of the 2003 report, which
-  glues "overlaps", "part of" and "contains" into one relation: it sits inside
-  the five-relation language in the same way, and was decided back then.
-
-- **A machine-checked core.** The most recent phase rebuilt the sound
-  half of the argument inside a **proof assistant** (Lean) — software
-  that mechanically checks every logical step and refuses to accept a gap.
-  The result is a large development with *zero* unproven steps for the
-  parts it covers: the pipeline from "finite blueprint" to "actual
-  arrangement of regions satisfying the description" is now verified by
-  machine, end to end, including the fact that the blueprint's arrangement
-  is a genuine RCC5 world and that it models the logic. For the fragment
-  just described the machine now contains the *whole* result — a decision procedure,
-  not just a sound half — and it has been attacked three times by independent
-  cold reviewers, and audited twice more (September and October 2026), without
-  a counterexample. What it does **not** contain, for
-  the full problem, is F6, bounded width, or the steps that would lead from
-  it to a decision procedure. They appear only as the *conditions* of
-  conditional theorems, deliberately left unproven, because proving them is
-  the open mathematics, and faking them with an assumption would defeat the
-  point.
-
-- **A precise map of the frontier.** Perhaps the most durable output: for
-  the approach this project took, we know *exactly* where the difficulty
-  is. It is concentrated into one crisp statement (horizontal width stays
-  bounded) and the steps that link it to a decision procedure; the rest of
-  the approach is settled or mechanically checked. A future solver on this
-  route doesn't have to understand the whole edifice; they have to crack one
-  well-posed statement about horizontal crowds. A different route might
-  avoid it altogether. Since November 2026 there is also a route-independent
-  landmark: any decision procedure for the full problem must decide the
-  two-variable ordering logic described above.
-
-That last point is the real deliverable if the decidability question
-itself never resolves: **the difficulty of this approach has been located
-precisely, and explained plainly enough to hand to someone new.** Twenty
-rounds ago the difficulty was a fog. Now it has an address.
+Regions relate in five ways, and forbidding one of them, overlap, leaves only
+"nested" or "separate". With this one can build a ruler out of regions, give any
+other region a position on it, and move that position by exactly one. Two rulers
+and one string of regions imitate a computer with two counters. So a procedure
+that decides all descriptions would decide which programs stop, and that is
+impossible. The idea was missed for so long because "imitating a computer" was
+taken to mean "drawing a grid". If one gives up the phrase "everything that I overlap", the problem
+becomes solvable, and there is a verified procedure for it.
 
 ---
 
-## 12. The one-paragraph summary for the person in a hurry
+**Where to go next**
 
-Regions in space relate in five ways, and those relations *compose* —
-but composition forces things only in one direction (down into parts,
-not up into wholes). That asymmetry splits every arrangement into a tame
-vertical axis (nesting, which infinite-loops away neatly) and a wild
-horizontal axis (side-by-side crowds). For the approach taken here, the
-decidability question is whether those horizontal crowds must stay small. They *look* like they
-must — every attempt to force a big crowd produces only "shadow"
-relationships that cost nothing — but the clean argument for it keeps
-failing because it measures the wrong axis: it uses nesting-depth to bound
-crowd-width, and crowds don't add depth. Chasing it from the other side
-revealed why it's so stubborn: a big crowd is easy to *draw* but seems
-impossible to *force*, because side-by-side crowds fold back on themselves —
-and stopping the fold would need rigid coordinates the five relations seem
-too loose to pin. (A side-by-side *chain* can be made endless without
-coordinates, by forbidding relations; that produces a hidden ladder, not a
-crowd.) So "build a runaway crowd" and
-"prove none exists" look like one question, and the same looseness is what
-has stopped anyone proving the problem *undecidable* (nobody has pinned a
-computation-grid either). The project machine-checked the parts of its
-approach around that bounded-crowd fact and gathered real evidence that it
-is true. One thing *did* fall:
-remove a single construct — the ability to say "everything I partially
-overlap satisfies this" — and the problem becomes decidable, with a
-machine-checked procedure to prove it, which is one sharp statement of where
-the difficulty actually lives. And part of the language turned out to be a
-known open problem of two-variable logic, so the full question is at least as
-hard as that one. Whether the crowd fact
-holds is the open question for this approach; whether it is the only way to
-the answer, nobody knows.
+| If you want … | read |
+|---|---|
+| the proof, explained with pictures | [`papers/why_full_logic_undecidable.pdf`](papers/why_full_logic_undecidable.pdf) |
+| the proof itself (7 pages) and the Lean files | [`papers/undecidability/`](papers/undecidability/README.md) |
+| why the smaller language is decidable | [`papers/why_po_free_decidable.pdf`](papers/why_po_free_decidable.pdf) |
+| the whole story, with history and references | [`papers/overview_arxiv.pdf`](papers/overview_arxiv.pdf) |
 
----
-
-*This document is a companion to the technical write-ups in `papers/` and
-the machine-checked developments in `formal/` — `POFreeLift.lean` (the
-decided fragment), `PosetBridge.lean` (the link to two-variable logic,
-importing it), `Round19Transport.lean` (the full-logic soundness pipeline),
-and `RCC5NormalForm.lean`. Corrections to earlier versions are listed in
-[`ERRATA.md`](ERRATA.md). It is deliberately
-informal; where it and the formal artifacts disagree, the formal artifacts
-win.*
-
-*Last revised 2026-11-11: §9 corrected (sideways chains do not always fold)
-and §11 extended (the link to two-variable logic). Earlier: 2026-10-08 (the
-Astra 6 extension) and 2026-09-14, to state the F6 claims as claims about one
-approach (following a cold review of the overview paper) and to correct §9's
-"overlap is never forced". The full problem is still open; §§1–9 are otherwise
-unchanged by the fragment result, because F6 only matters where the construct
-the fragment removes occurs.*
+*This guide is informal. Where it and the formal files disagree, the formal files
+are right.*

@@ -1,7 +1,8 @@
 # Approach: The Lean formalization line and F6
 
-> **Superseded in part (26 December 2026).** The full logic is undecidable: [`papers/undecidability/`](../../papers/undecidability/README.md). This page describes an attempt to
-> decide it. The Lean theorems it reports stand, but no computable list of candidates can satisfy the premise of the conditional reduction.
+> **The outcome (26 December 2026).** The full logic is undecidable: [`papers/undecidability/`](../../papers/undecidability/README.md). This page describes an attempt to
+> decide it. The Lean theorems it reports stand, but the last step of the plan cannot be carried out: no computable list of candidates can satisfy the premise of the
+> conditional reduction, and at least one of the two statements it was to follow from, F6 and the step from F6 to complete lists, is false. Which one is not known.
 
 **Idea.** Move the load-bearing soundness argument into the Lean 4 kernel,
 which refuses to accept a gap — removing the "prose proof assumed the hard
@@ -25,7 +26,7 @@ fulfilment**: every `∃R.D` is fulfilled by a witness already present in the
 catalogue, so there are no eventualities and hence no parity/acceptance
 condition to decide — the one job only an automaton did well. Decidability
 then reduces to enumerating finite catalogues and checking each by a finite
-composition test. This is the construction formalized in Lean (rounds 19–30);
+composition test. That was the plan. This is the construction formalized in Lean (rounds 19–30);
 it rests on the **split-forest normal form**, the shared semantic foundation
 ([`../SplitForest/`](../SplitForest/Overview.md)) that the automata route also
 consumed. (Unlike the retracted early quasimodel in
@@ -68,32 +69,29 @@ Hintikka-realizability); and a **non-oracular, decision-grade reduction**
 whose one remaining premise is a computable, complete enumeration of bounded
 finite certificates.
 
-**What remains open.** That premise. The route to it this line pursued runs
+**What was missing.** That premise. The route to it that this line pursued ran
 through **F6** (bounded live width) and a refined uniformization W2′, and both
-steps are argued, not proved: F6 ⇒? refined W2′ ⇒? complete enumeration
-⇒(Lean) decision. That identity-selector minors are the *only* way F6 can fail
-is a conjecture with finite-network evidence.
+steps were argued, not proved: F6 ⇒? refined W2′ ⇒? complete enumeration
+⇒(Lean) decision. By the undecidability theorem the chain breaks somewhere before its last arrow. The picture behind F6 was that no
+concept can force an unbounded crowd of regions whose mutual relations all matter at one place. In the undecidability proof `∀PO` compares each
+configuration with every region of two infinite chains, which is the kind of unbounded comparison that F6 was meant to exclude. Whether F6 in its exact formulation is
+what fails has not been worked out.
 
-Two tests added on 2026-11-11 (unreviewed): a certificate scheme for the full
-logic must accept `K2` and the spiral concept and reject `C_cyc`. Whether the
-`Round19Transport` certificate format admits a certificate for the spiral
-concept — infinite models, no `∃PP`/`∃PPI` — has not been tested. And any
-decision procedure for the full logic decides two-variable logic over strict
-partial orders with unary predicates, itself open
-(`formal/PosetBridge.lean`).
+The two test concepts of 11 November (`K2` and the spiral concept, both satisfiable) remain useful as tests for any partial method, as does
+`C_cyc`, which is unsatisfiable.
 
 **The problem is Π⁰₁** — Lutz & Wolter's Theorem 28 (2006), which the project
 rederived and at first presented as new. The composition-table semantics
 is finitely first-order axiomatizable and ALCI embeds by the standard
 translation over arbitrary carriers, so by Gödel completeness UNSAT is r.e.
-and SAT is in **Π⁰₁** (membership; no hardness claim). Hence decidability needs
+and SAT is in **Π⁰₁**. Since December 2026 it is known to be Π⁰₁-*complete*, by the reduction from two-counter machines. In July the
+project concluded from membership alone that decidability needs
 only *qualitative* F6 (every satisfiable concept has *some* finite certificate,
-**no computable bound**): dovetail a certificate enumeration against an
-FO-refutation enumeration. `formal/SemiDecidability.lean` formalizes the
+with no computable bound): dovetail a certificate enumeration against an
+FO-refutation enumeration. The conclusion is correct, and by the completeness result it now reads the other way round: no sound and mechanically
+checkable format gives every satisfiable concept a finite certificate. `formal/SemiDecidability.lean` formalizes the
 generic dovetailing combinator (`decidableSat`), with its four premises as
-hypothesis fields, and `quantitative_free` recovers the bound a posteriori. This reshapes the keystone — retiring the width-accounting
-obligations — but does **not** settle it: qualitative F6 is untouched, and the
-Proposition adds one external theorem (Gödel completeness). See
+hypothesis fields. See
 [`../../LEAN.md`](../../LEAN.md) § "The Π⁰₁ observation."
 
 Full treatment: overview paper, §"The Lean line and F6"; the
@@ -110,6 +108,6 @@ the Lean) is in [`../../LEAN.md`](../../LEAN.md).
 **Probes:** WP34 (Lean mirror), WP39–WP44 (F6/W2′ cold attacks), WP84 (Π⁰₁ FO
 transcription) in [`verification/python/`](../../verification/python/).
 
-**Result.** A *certified surround* for a still-open problem: it kernel-checks
-the soundness half and the shape of the decision procedure, but does **not**
-prove decidability — the antecedent F6 is untouched.
+**Result.** Sound finite certificates for the full logic, checked in Lean, and no
+decision procedure, because there is none. The methods learned here (one normative Lean file, a fixed checker, a premise that no oracle can
+satisfy) carried over to the certified fragment and to the undecidability proof.

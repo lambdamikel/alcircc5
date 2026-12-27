@@ -28,4 +28,6 @@ automata route".
 
 **Result.** Cleanly isolates this route's remaining gap as Theorem B (≈ F6),
 using standard external tools (patchwork property; Vardi parity-automaton
-emptiness), but the adequacy keystone is unproved.
+emptiness). Theorem B was never proved, and since 26 December 2026 it is known that it cannot
+be: emptiness of these automata is decidable, and the full logic is undecidable
+([`papers/undecidability/`](../../papers/undecidability/README.md)).

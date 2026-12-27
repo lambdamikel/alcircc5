@@ -9044,6 +9044,25 @@ points.
 
 ## 2026-12-26 — the full logic is undecidable
 
+In short:
+
+- **Request.** Michael asks a new model, Claude Opus 5.6, to check the project and to
+  close the remaining gap in the decidability proof.
+- **Result.** The gap cannot be closed. ALCI_RCC5 is undecidable, in general and in
+  finite models, by a reduction from two-counter machines. Checked in Lean.
+- **Michael's objection**, the one that had stopped the idea in April: how are the two
+  chains synchronized? They are not. One region has a position on both.
+- **Review** by Astra 6.3, first on the web, then in Codex with Lean. No gap. It
+  points to a thesis of 2009 that already states the theorem.
+- **The decided fragments** are checked against the new result and stand.
+- **ALCI_RCC8** turns out to have been undecidable since 2006; our note of April was wrong.
+- **Publication** on GitHub the same day, at Michael's request.
+- **Rework** of the overview, the explainers, the fragment paper, the slides and the
+  README; a new explainer; a new part of the overview on why the reduction was missed.
+- **Open:** a review by a human expert, and two-variable logic over a partial order alone.
+
+The longer account:
+
 Michael started a session with a new model, Claude Opus 5.6, and asked it to
 check the state of the project and to see whether the gaps in the decidability
 proof for the full logic could be closed. The existing Lean files rebuilt
@@ -9083,3 +9102,33 @@ What stands: the certified fragments, the normal form, the bridge to
 two-variable logic over a partial order, whose general satisfiability problem
 is still open. What is over: the search for a decision procedure for the full
 logic. No human expert has reviewed the undecidability proof yet.
+
+### The same day: the documents reworked
+
+After the result was published (commit `95e91a0`), Michael asked for "a clean
+rework of the overview and explainer papers", for a new explainer, and for a
+substantial new part of the overview on why this reduction had escaped the project
+and what is new about its technique. His own summary was "so it seems that
+EVERYBODY overlooked this reduction". The overview does not go quite as far:
+nobody can know who tried it without publishing, and Gabrielli's thesis states the
+result. What the record does show is worse for us than for others. Michael
+proposed on 1 April to "encode a counter in each 'track'" and was told by Claude that the counters
+could not be synchronized. On 3 April the paper on the two-tier quotient
+contained, as a counterexample to its own architecture, a chain with regions that have
+an exact position on it. The two notes were never put side by side. On 19 April
+the recommendation was "to stop attacking undecidability", and for eight months
+counter machines were not mentioned again. His question that day, "so basically we have been running
+down the wrong path since april...? on overly hasty conclusion?", has the answer yes, with
+one qualification: the decided fragment, the normal form and the bridge were found on
+that path, and the Lean proof of undecidability is built on the files of the last two.
+
+Two corrections made while writing. The paper on lossy counters and interval logic (ICALP 2010)
+is by Montanari, Puppis and Sala; the session had first given other names. And the
+titles now say "25-year-old problem" instead of 20, after Michael asked why; the
+question dates from 2002, and the idea of using the spatial relations as modalities from
+Cohn's paper of 1993.
+
+The appendix of the overview on the DL 2026 rejection now begins with the statement
+that the claim in the rejected abstract, that ALCI_RCC5 is decidable, was false.
+The README was rewritten around the answer; its earlier dated entries are in
+`STATUS_HISTORY.md`.

@@ -28,7 +28,8 @@ membership the only hypothesis; three cold reviews of the formalization and
 two later audits (GPT-5.6 Sol, Astra 6) found no counterexample. By Lutz & Wolter's Thm 24 the result also holds for
 substructures of regular closed regions of ℝⁿ. For the full logic the same
 scheme gives only a sound refutation test: obligations from non-singleton
-compositions (e.g. `C_bad`, `C_joint`) are out of its reach.
+compositions (e.g. `C_bad`, `C_joint`) are out of its reach. More than a one-sided test cannot be had there: the full
+logic is undecidable ([`papers/undecidability/`](../../papers/undecidability/README.md)).
 
 **Since 2026-11-11 (unreviewed).** The fresh-occurrence unfolding never makes
 one horizontal witness a part of another, so it cannot produce a model of `K2`

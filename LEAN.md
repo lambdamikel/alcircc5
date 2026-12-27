@@ -1,7 +1,8 @@
 # The Lean formalization
 
-This file records the concrete Lean 4 formalization effort for the
-$\mathcal{ALCI}_{\mathrm{RCC5}}$ decidability project. It is the detailed
+This file records the concrete Lean 4 formalization effort for
+$\mathcal{ALCI}_{\mathrm{RCC5}}$: the undecidability proof for the full logic, the decision procedure for the
+fragment without `∀PO`, and the earlier work towards a decision procedure for the full logic, which cannot exist. It is the detailed
 counterpart to the high-level summaries in `README.md` and the overview
 paper; those abstract the Lean work and point here.
 
@@ -16,7 +17,7 @@ paper; those abstract the Lean work and point here.
 >
 > Build, in `formal/`, with Lean 4.33.1: `lean -o POFreeLift.olean POFreeLift.lean`, then with `LEAN_PATH=.` the same for `PosetBridge` and `Undecidable`, then `lean FragmentCheck.lean`.
 
-> ### ⚠ Read this first (last updated 2026-11-11)
+> ### ⚠ About the rest of this file
 >
 > **The narrative below is a chronological log. Its main run ends 2026-07-24,
 > with two later sections (E4--E6, 2026-08-02 … 08-06; `PosetBridge.lean`,
@@ -26,7 +27,7 @@ paper; those abstract the Lean work and point here.
 > `POFreeLift.lean` at ~9,290 lines; it is now 46,032, with 2,404 declarations,
 > 0 sorries / 0 warnings / 0 `sorryAx`).
 >
-> **Current position.**
+> **The fragment and the other earlier results.**
 > 1. The ∀PO-free fragment is **certified decidable across all four quadrants**,
 >    including the mixed one. Capstones: `decidableFSat` (raw input),
 >    `decidableSat_cone` (NNF), `decidableSetSat` (concrete sets) — fragment
@@ -49,7 +50,7 @@ paper; those abstract the Lean work and point here.
 > 5. **Three independent cold reviews** (2026-08-29) attacked the trusted base,
 >    completeness and soundness; none found a counterexample or a defect in the
 >    fragment result. The remaining caveat is complexity, not correctness:
->    decidable, **not runnable**. Full-logic decidability stays open.
+>    decidable, **not runnable**.
 > 6. **2026-09-14.** A fourth, source-level review (GPT-5.6 Sol) found no Lean
 >    defect. Prior art now credited: Lutz & Wolter (2006) Thm 23 (RCC5 structures
 >    are representable by regions — `satisfiable_iff_set` is a machine-checked
@@ -57,8 +58,8 @@ paper; those abstract the Lean work and point here.
 >    of regular closed regions of ℝⁿ), and Thm 28 (r.e. — the "Π⁰₁ observation"
 >    below is theirs). The fragment has its own paper,
 >    `papers/pofree_fragment_arxiv.pdf`. `Round19Transport`'s decision theorem is
->    a *conditional* whose premise is open; F6 is the argued, unformalized route
->    to that premise, not the premise itself.
+>    a *conditional*; since December 2026 it is known that its premise cannot be satisfied
+>    by any computable list of candidates.
 > 7. **2026-10-08.** A 22nd review (Astra 6) audited the fragment argument and
 >    found **no gap**; its PO-erasure theorem is now formalized here as §299:
 >    `decidableSat_dfrag` / `decidableSetSat_dfrag` decide the fragment 𝒟
@@ -78,30 +79,29 @@ paper; those abstract the Lean work and point here.
 >    incomparability (`poset_bridge`, `poset_bridge_fin`), hence — by a textbook
 >    normal-form step that is not formalized — with two-variable logic over
 >    strict partial orders with unary predicates (`patsys_to_rcc5`). General
->    satisfiability there is open, so the full logic contains an open problem;
->    no reduction in the other direction is known. Also Lean-checked: an
+>    satisfiability there is open. (The full logic, which contains it, is undecidable; that does
+>    not settle this question.) Also Lean-checked: an
 >    infinity axiom with no `∃PP`/`∃PPI` (`spiralConcept_*`), `k2_sat` (the
 >    concept the cover-tree tableau wrongly rejects), `ccyc_unsat` /
 >    `ccycErased_sat`. Not Lean-checked: the two slices decided by import
 >    through the bridge. See the last section and
 >    `papers/poset_bridge/README.md`; corrections in `ERRATA.md`.
 >
-> **For the current state, read `ASSEMBLY_DESIGN.md` §§266–298** and the head
-> status paragraph of `CLAUDE.md`, not this file.
+> **For the design of the fragment's proof, read `ASSEMBLY_DESIGN.md` §§266–298**
+> or the fragment paper, `papers/pofree_fragment_arxiv.pdf`.
 
-**One-line status (full logic):** the *soundness* half of the decidability
-argument and the *faithfulness* of the finite Hintikka abstraction are
-kernel-checked (zero `sorry`); a *decision-grade, non-oracular* reduction
-is certified down to a single open premise — a complete enumeration of
-certificates for a fixed checker — to which bounded width (F6) is the argued
-but unformalized route. Nothing here proves decidability of the full logic.
-Standing label for the full logic: **strongly supported, not certified**; the
-∀PO-free fragment is machine-certified (box above).
+**Status in one paragraph.** Full logic: **undecidable**, in general and in finite models. Lean checks the reductions from two-counter
+machines (`Undecidable.lean`); that halting is undecidable for these machines is a textbook theorem and is cited. ∀PO-free fragment: **decidable**,
+with a kernel-checked decision procedure (`POFreeLift.lean`). `Round19Transport.lean`: finite certificates for the full logic are sound, and the Hintikka
+abstraction is faithful; both remain true and are useful for showing that a given concept *is* satisfiable, but no such certificate format can be
+complete. No human expert has reviewed any of this.
 
 ## The artifacts
 
 | File | Lines | Axioms | What it is |
 |---|---|---|---|
+| `formal/Undecidable.lean` | 1,582 | `propext`, `Classical.choice`, `Quot.sound` | **The undecidability proof** (2026-12-26). Two-counter machines, the concept `enc g M`, and for every machine `enc_general : Satisfiable (enc .bot M) ↔ ¬ Halts M`, `enc_sets` (over families of non-empty sets), `enc_finite : FinSatisfiable (enc .top M) ↔ Halts M`. Imports `POFreeLift` and `PosetBridge`, so its `Satisfiable` is the one that `decidableSat_cone` decides on the fragment. Zero `sorry`. |
+| `formal/FragmentCheck.lean` | 14 | same | `not_pofree`, `not_dfrag`: the concepts `enc g M` lie outside both certified fragments, so the two results do not collide. |
 | `formal/Round19Transport.lean` | ~5,300 | `propext`, `Quot.sound` (+ `ofReduceBool` in `native_decide` witnesses only) | The normative development: certificate transport → S-layer closure → catalogue → logic layer → abstraction-completeness → non-oracular decision-grade reduction. Zero `sorry`. |
 | `formal/RCC5NormalForm.lean` | 231 | `propext` (forward); `+ Classical.choice` (one converse direction) | The RCC5 normal form, **both directions**, arbitrary domains. Forward (`toOrderedDisjoint`): every strong-EQ RCC5 network is an ordered-disjoint structure (PP = strict partial order, DR = downward-closed disjointness) — `propext` only. Converse (GPT-5.6 Pro's canonical set representation, `papers/final_paper_gpt_5.6_review/`; verified in wp88): `eta` maps each x to the non-disjoint pairs with a coordinate ≤ x; `sub_iff_le` (order reproduced) and `eta_injective` are **fully constructive (zero axioms)**, `disj_iff_eta_disjoint` needs `Classical.choice` only for the "sets-disjoint ⟹ D" direction. So the biconditional holds on arbitrary domains. |
 | `formal/ForcingReduction.lean` | ~145 | `propext`, `Quot.sound`, `Classical.choice` | The forcing reduction (Obs. 7.5 formalized): `F6_fin` holds iff no satisfiable concept forces an unbounded rigid horizontal crowd — modulo the width-crowd adequacy lemma, carried as a hypothesis field (not an axiom). |
@@ -144,10 +144,10 @@ certificate unfolds to a genuine RCC5 model of the concept) and the
 **faithfulness** of the Hintikka abstraction (the type-level certificate
 loses nothing relative to models). What is *not* proved — deliberately —
 is the **completeness / finite-realizability** direction: that every
-satisfiable concept admits a *bounded* finite certificate. That is the
-open mathematics (F6, bounded width; and the uniformization W2′, which
-folds into F6). The kernel checking the soundness proofs says nothing
-about whether that open premise holds.
+satisfiable concept admits a *bounded* finite certificate. While the project was looking for a
+decision procedure this was the missing step (F6, bounded width; and the uniformization W2′, which
+folds into F6). It cannot be supplied: since the logic is undecidable, for every computable
+bound some satisfiable concepts have no certificate within it. This section and the next describe that development as it was carried out.
 
 ## The progression (rounds 19–30)
 
@@ -193,7 +193,7 @@ added.
   labelling carrying it (`←` soundness, `→` `model_hintikkaP` — every
   model's own satisfaction relation is a Hintikka labelling). So the
   type-system certificate loses nothing relative to models.
-  `CompletenessObligation` *states* — but does not prove — the one open
+  `CompletenessObligation` *states* — but does not prove — the one remaining
   target: every satisfiable concept admits a *finite* catalogue + plan +
   Hintikka labelling. Its hard sub-parts are F6 and W2′.
 - **R26 — a decision-grade reduction (later corrected).** `BoundedDecider`
@@ -249,6 +249,9 @@ over arbitrary carriers (exactly the round-27 carrier-polymorphic
 `Satisfiable`). By Gödel completeness, UNSAT is r.e.; so SAT sits at Π⁰₁ — the
 domino problem's level.
 
+*(Since December 2026: SAT is Π⁰₁-complete, so it is not r.e., and no complete format of
+finite certificates exists. What follows is the reasoning of July.)*
+
 Consequence: decidability ⟺ SAT is *also* r.e. ⟺ every satisfiable concept has
 *some* finite certificate, **with no computable bound demanded.**
 `formal/SemiDecidability.lean` formalizes the dovetailing schema. Its four
@@ -276,8 +279,8 @@ no-mathlib artifact); `SemiDecidability.lean` formalizes the *reduction* that
 consumes it. The natural next stone (recorded, not laid): a Gödel-numbering
 of `FinCatalog` codes to instantiate `certB` concretely, plus a bridge lemma
 finScheme ⟹ DovetailScheme, which would make the "strictly weaker premise"
-ordering itself kernel-checked. Standing label unchanged: strongly
-supported, not certified.
+ordering itself kernel-checked. (All of this is the state of July. Qualitative F6, in the sense of a finite certificate for every
+satisfiable concept in some checkable format, is now known to fail.)
 
 ## The fragment certification campaign (2026-07-22, round A)
 
@@ -975,25 +978,19 @@ design work):
 
 The pattern across both: the kernel confirmed there is no *soundness*
 defect, and the cold reviews found real *interface* gaps — which R27–R30
-then closed, leaving the reduction honest and pinned to exactly the open
-mathematics.
+then closed, leaving the reduction honest and pinned to exactly the premise that was missing.
 
-## Honest boundary
+## What these rounds amount to
 
-The Lean development is a *certified surround* for a still-open problem.
-It kernel-checks the soundness pipeline, the abstraction's faithfulness,
-and the shape of a non-oracular decision procedure; it does **not** prove
-decidability **of the full logic**. The single remaining premise of the
-decision-grade reduction — a computable, complete enumeration of bounded
-finite certificates — is open; the route to it argued here goes through
-F6 ∧ W2′, the open mathematics, unmoved by any amount of the formalization
-above. Rounds 26–30 are themselves
-unreviewed; on this project's ledger, presume a future review finds
-something in them.
+*(Rewritten on 26 December 2026.)* Rounds 19–30 kernel-check the soundness of finite certificates for the
+full logic, the faithfulness of the abstraction, and a conditional: a computable, complete list of candidate certificates would give a decision
+procedure. The project spent the summer on that premise. It is now known that no such list exists, because the
+logic is undecidable. The theorems are correct as stated; the conditional simply has no use for the full logic. For the fragment without `∀PO` the corresponding premise holds, and the next section records how it was proved. Rounds 26–30
+have not been reviewed.
 
-*The boundary above is about the **full** logic. The section below records
+*The section above is about the **full** logic. The section below records
 a genuine theorem-level result on a **fragment** — the ∀PO-free fragment
-is now certified decidable — which does not touch the full-logic F6.*
+is now certified decidable — which is not affected by the undecidability of the full logic.*
 
 ## THE ∀PO-FREE FRAGMENT IS DECIDABLE (E4–E6, 2026-08-02 … 08-06)
 
@@ -1074,8 +1071,7 @@ crowd. The fragment **removes `∀PO`**, and the vertical uniformization
 (`rr_covers`) is constructive *precisely because* `∀PO` is absent (all the
 cross-relations that would need coordinating are `PO`, which is never
 forced and never propagates a `∀`). So the fragment result is honest and
-self-contained, and it leaves F6 for the full logic exactly where the
-"Honest boundary" above puts it: open.
+self-contained, and it says nothing about the full logic. (As written in August 2026. The full logic has since been shown undecidable, and `∀PO` is indeed what the proof uses.)
 
 ### Honest labels
 
@@ -1084,7 +1080,7 @@ self-contained, and it leaves F6 for the full logic exactly where the
 - **Mixing**: certificate machinery + encoding + a complete decision
   certified on the concrete witness `Cmix`; the general extraction is a
   scoped (not open) formalization.
-- **Full logic `ALCI_RCC5`**: decidability **open** (F6), as above.
+- **Full logic `ALCI_RCC5`**: decidability **open** (F6) at that time; undecidable, as is now known.
 
 These fragment theorems are **unreviewed**; the project ledger's
 presumption (a future cold review finds something) applies to them in
@@ -1112,8 +1108,9 @@ LEAN_PATH=. $L PosetBridge.lean              # ~2 s
 ```
 
 General satisfiability on the two-variable side is open (`ERRATA.md`, E1). So
-these theorems show that the full logic contains an open problem; by
-themselves they decide nothing new.
+these theorems show that the full logic contains that open problem; by
+themselves they decide nothing. The undecidability of the full logic does not answer it, since the proof
+tells overlap and disjointness apart, which L∥ cannot do.
 
 1,354 lines, exit 0, 0 errors / 0 warnings / 0 sorries, no `axiom`, no
 `native_decide`.

@@ -17,7 +17,8 @@ under-designed (the round-19/20 lesson).*
 > only hypothesis in each, zero `sorry`. Three independent cold reviews found
 > no counterexample; a fourth, source-level review (2026-09-09) found no Lean
 > defect (§298).
-> Full-logic decidability remains **open**.
+> The full logic is **undecidable** (26 December 2026, [`papers/undecidability/`](papers/undecidability/README.md)); where this log
+> calls it open, it is out of date.
 >
 > **Where to read.** The route that certified it is the **cone scheme**,
 > §§267–298 — start at §267. The focused write-up is

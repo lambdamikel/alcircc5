@@ -1,5 +1,10 @@
 # The poset bridge: two-variable logic over partial orders inside ALCI_RCC5
 
+> **Note of 26 December 2026.** The full logic ALCI_RCC5 has since been shown to be undecidable ([`papers/undecidability/`](../undecidability/README.md)), and ALCI_RCC8 was already known to be (Lutz & Wolter 2006, Corollary 6). The text below is left as
+> it was written, so where it calls the full logic open it is out of date. The bridge itself stands, and so does the open question on its other side: the undecidability proof
+> uses that overlap and disjointness can be told apart, which the fragment L∥ cannot do. General satisfiability of two-variable logic over a strict partial order alone is
+> therefore still open, and with it L∥.
+
 *2026-11-11. Written by Claude Fable 5.2 at Michael Wessel's request ("see if you
 can advance the decidability status for the full logic"), from the repository at
 `52d392e`. **Unreviewed.** By this project's own ledger a defect or overclaim was

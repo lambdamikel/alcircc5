@@ -19,7 +19,8 @@ New consumer (2026-11-11, unreviewed): `formal/PosetBridge.lean` reads a
 strict partial order as an ordered-disjoint structure with *empty*
 disjointness. In this page's vocabulary the full problem is then: two-variable
 logic over a strict partial order, plus a disjointness relation that is
-downward closed.
+downward closed. In December 2026 exactly this form was proved undecidable (`FO2Rank.general` and
+`FO2Rank.finite`, by Astra 6.3, in [`papers/undecidability/`](../../papers/undecidability/README.md)); over a strict partial order alone the question is open.
 
 **Why it is a better map, not a shorter path.** Its own keystone — a
 bounded-cover / bounded-width property — is provably *not* a local
@@ -39,6 +40,6 @@ theorem).
 **Probes:** WP45–WP83 in [`verification/python/`](../../verification/python/).
 
 **Result.** The local algebra this route needed is characterized, and its
-normal form **certified**; the global keystone of the certificate route (F6) is
-unmoved. The right vocabulary for a future
-solver — not closer to the summit.
+normal form **certified**. A bounded cover for every satisfiable concept cannot exist in a form that would give a decision procedure, since the full
+logic is undecidable. The vocabulary, however, was the right one: the undecidability proof
+builds its models as ordered-disjoint structures, that is, in this normal form.

@@ -7,7 +7,7 @@
 \usepackage{xcolor}
 
 \hypersetup{pdftitle={Why the forall-PO-Free Fragment Is Decidable},
-  pdfauthor={Michael Wessel --- with Claude (Opus 4.8, Opus 5, Fable 5.2; Anthropic)}}
+  pdfauthor={Michael Wessel --- with Claude (Opus 4.8, Opus 5, Fable 5.2, Opus 5.6; Anthropic)}}
 
 \newcommand{\ALCIRCC}{\ensuremath{\mathcal{ALCI}_{\mathrm{RCC5}}}}
 \newcommand{\DR}{\ensuremath{\mathsf{DR}}}
@@ -28,94 +28,48 @@
 (Anthropic)\thanks{Opus~4.8 wrote this explainer in July 2026; Opus~5 revised
 it in August after the fragment was machine-certified, in September after
 a further cold review, and in October after the Astra~6 review; Claude
-Fable~5.2 corrected and updated it in November 2026. The routes it describes
+Fable~5.2 corrected and updated it in November 2026; Claude Opus~5.6 revised it
+in December 2026, after the full logic had been shown undecidable. The routes it describes
 are due to several models and are attributed individually in
 \S\ref{sec:ledger}.}}
-\date{2026-08-29, revised 2026-09-14, 2026-10-08 and 2026-11-11}
+\date{August 2026, last revised 26 December 2026}
 
 \begin{document}
 \maketitle
-\begin{center}\fbox{\parbox{0.92\textwidth}{\small \textbf{Note added on 26 December 2026.} The full logic, called open here, is \textbf{undecidable} (\texttt{papers/undecidability/} in the repository; not yet reviewed by a human
-expert). The proof uses $\forall\PO$, so the fragment explained here is not affected.}}\end{center}
-
 \begin{center}
-\fbox{\parbox{0.92\textwidth}{\itshape
-A companion to the $\ALCIRCC$ decidability project, pitched one level
-more technical than \code{WHY\_ITS\_HARD.md}: for a reader who knows
-basic description logics, tableau calculi, and blocking, but not
-automata theory or model theory. The goal is not to walk you through
-the proofs --- it is to put enough intuition and enough hard, checkable
-facts in front of you that you can honestly say ``yes, I believe
-that.''
+\fbox{\parbox{0.92\textwidth}{
+\textbf{What this is about.} Concept satisfiability in $\ALCIRCC$ is \textbf{undecidable}
+(December 2026; explained in \code{papers/why\_full\_logic\_undecidable.pdf}). It becomes
+\textbf{decidable} if one constructor is removed, the universal restriction $\forall\PO.D$,
+``everything I partially overlap satisfies $D$''. This text explains why that is so.
 
 \smallskip
-\textbf{Honesty note (updated 2026-08-29):} the fragment is now
-\textbf{machine-certified decidable across all four quadrants}, including
-the mixing one ($\exists\PO+\exists\PP$) that was open when this explainer
-was first written. The capstones are in Lean~4
-(\code{formal/POFreeLift.lean}, ${\sim}45{,}400$ lines, \textbf{zero
-sorries}, axioms \code{propext}/\code{Classical.choice}/\code{Quot.sound}):
-\code{decidableFSat} on \emph{raw} input with negation,
-\code{decidableSat\_cone} on NNF concepts, and \code{decidableSetSat} under
-\emph{concrete set} semantics --- with fragment membership the only
-hypothesis in each. They were reached by a \emph{third} route, distinct from
-the two argued in this explainer: a finite control graph of signatures, a
-monotone elimination to a greatest fixed point, and a fresh-occurrence
-unfolding in which no node is ever reused. It does not use the $K(C_0)$
-bound, so the two arguments here remain theorem-level and independently
-worth reading. Three independent cold reviews (2026-08-29) attacked the
-trusted base, completeness, and soundness respectively, and \textbf{none
-found a counterexample or a defect in the fragment result}. \emph{Full-logic}
-decidability stays \textbf{open}. One caveat is complexity, not correctness:
-the procedure is decidable but \textbf{not runnable}, the signature space being
-doubly exponential. This supersedes the 2026-08-06 ``three of four quadrants''
-status; see \code{ASSEMBLY\_DESIGN.md} \S\S267--297.
+\textbf{For whom.} For readers who know basic description logics, tableau calculi and
+blocking, but not automata theory or model theory. It does not walk you through the
+proofs. It is meant to give you enough intuition and enough checkable facts that you can
+say ``yes, I believe that''.
 
 \smallskip
-\textbf{Update (2026-09-14):} the certified result now has its own focused
-paper, \code{papers/pofree\_fragment\_arxiv.pdf}. Two published theorems of Lutz
-and Wolter (2006) are credited there and here: every RCC5 structure is
-representable by regions (their Theorem~23, of which the certified
-abstract-versus-sets equivalence is a special case), and the logic coincides
-with its substructure logic over regular closed regions of $\mathbb{R}^n$
-(Theorem~24), so the fragment result holds verbatim in that topological
-reading too.
+\textbf{How sure is it?} The theorem is checked in Lean~4 (\code{formal/POFreeLift.lean},
+$46{,}032$ lines, no \code{sorry}, axioms \code{propext}, \code{Classical.choice},
+\code{Quot.sound}), with fragment membership as the only hypothesis: \code{decidableFSat} for
+raw input with negation, \code{decidableSat\_cone} for concepts in negation normal form,
+\code{decidableSetSat} for families of sets. Five reviews by AI systems found no
+counterexample and no defect in the fragment result; no human expert has reviewed it. The
+certified proof is a \emph{third} route, different from the two that are explained in detail
+here; those two are arguments in prose (\S\ref{sec:ledger}, \S\ref{sec:status}). The
+undecidability of the full logic is also checked in Lean, and has not been reviewed by a human
+expert either.
 
 \smallskip
-\textbf{Update (2026-10-08):} an external review by Astra~6 proved, and the
-artifact now certifies (\code{erase\_equisat}, \code{decidableSat\_dfrag},
-\S299), a strict extension: concepts \emph{containing} $\forall\PO$ are also
-decided, provided $\exists\PP$, $\exists\PO$ and $\forall\DR$ are absent ---
-erase each $\forall\PO.D$ to $\top$ and run the certified procedure. Inside
-that fragment the $\forall\PO$ restrictions are provably vacuous (the witness
-forest has no $\PO$ pair at all), so the boundary story of this explainer is
-unchanged: $\forall\PO$ is harmless exactly where it cannot bite. (Since
-2026-11-11 a slice in which it does bite is decided by import; see the next
-update.)}}
-\end{center}
+\textbf{Decidable is not the same as runnable.} The certified procedure ranges over a space of doubly
+exponential size. It proves that a procedure exists, and it is of no practical use.
 
-\begin{center}
-\fbox{\parbox{0.92\textwidth}{\itshape
-\textbf{Update (2026-11-11; unreviewed):} one further session changed what is
-known just \emph{outside} the fragment; nothing certified here is affected
-(\code{POFreeLift.lean}, now $46{,}032$ lines, is unchanged). (i)~The concepts
-that use $\exists\DR$ only inside $\exists\PO.C\sqcup\exists\DR.C$ and
-$\forall\PO$ only inside $\forall\PO.C\sqcap\forall\DR.C$ have the same
-satisfiability problem as two-variable logic over strict partial orders with
-unary predicates (Lean: \code{poset\_bridge}, \code{patsys\_to\_rcc5} in
-\code{formal/PosetBridge.lean}; one textbook normal-form step is not
-formalized). General satisfiability of that logic is open, so the full logic
-contains an open problem of two-variable logic; no reduction the other way is
-known. (ii)~Through that bridge two slices containing $\forall\PO$ are decided
-by published theorems --- not by this project and not in Lean --- and in one
-of them a $\forall\PO$ conjunct can change the answer, unlike in the erasure
-fragment above. (iii)~Outside the fragment infinity needs no vertical witness.
-That was already in the 2003 report (its \S5.2); a second such concept, with no
-$\exists\PP$ and no $\exists\PPI$ and inside the fragment of~(i), is now
-Lean-checked. (iv)~The cover-tree tableau is incomplete: it answers
-\textsc{unsat} on a satisfiable concept that contains $\forall\PO$; and a
-cited theorem on two-variable logic turned out to have been withdrawn. See
-\code{ERRATA.md} and \code{papers/poset\_bridge/README.md}.}}
+\smallskip
+\textbf{The paper} on this result is \code{papers/pofree\_fragment\_arxiv.pdf}. Two theorems of
+Lutz and Wolter (2006) belong to the picture: every RCC5 structure is representable by
+regions (Theorem~23), and the logic coincides with its substructure logic over the regular closed
+regions of $\mathbb{R}^n$ (Theorem~24), so the result holds in that reading too.}}
 \end{center}
 
 \section{The claim}\label{sec:claim}
@@ -150,9 +104,9 @@ Read the fine print, because it is generous. The fragment
 \end{itemize}
 
 The \emph{only} thing removed is the universal restriction over partial
-overlap. That is a strikingly thin excision, and the whole story of
-this document is why the difficulty that has defeated every full-logic
-attempt is concentrated in exactly that one constructor.
+overlap. That is a strikingly thin excision. With this constructor the logic can encode the run
+of a two-counter machine, and without it there is a decision procedure. The story of
+this document is what it is about the other constructors that makes them harmless.
 
 A calibration point that matters: the fragment is \textbf{not} a toy
 that dodges the hard diagnostics. The concept
@@ -164,8 +118,8 @@ $x\mathbin{\PP}y$ and $y\mathbin{\DR}z$ \emph{force} $x\mathbin{\DR}z$
 ($\Comp(\PP,\DR)=\{\DR\}$), and then $\forall\DR.\neg A$ kills the
 required $z\!:\!A$. Every naive tableau that ignores forced edges
 accepts it wrongly. So a decision procedure for the fragment must still
-do genuine composition-table reasoning; it just never has to fight the
-one battle that has defeated every full-logic attempt.
+do genuine composition-table reasoning; it just never meets the
+constructor that can count.
 
 \section{The setting, and why your tableau instincts don't directly
 apply}\label{sec:setting}
@@ -200,9 +154,9 @@ future obligations.'' Here a node's future obligations depend on its
 relations to \emph{the whole graph built so far} (Fact~1), which no
 fixed-arity local summary captures. The project tried subset blocking,
 triangle blocking, quadruple types, profile blocking, double blocking
---- each fails on a concrete diagnostic. This is not a technicality; it
-is the same obstruction the full logic's open width question (F6) runs
-into.
+--- each fails on a concrete diagnostic. This is not a technicality. For the full
+logic no computable blocking condition can be right, since the logic is undecidable; for
+the fragment, something better than a local comparison of nodes has to be found.
 
 \emph{Without} blocking, the tableau instinct does work, as a semi-decision
 procedure. The complete-graph tableau of Wessel's MiDeLoRa system, with $\EQ$
@@ -211,8 +165,7 @@ and on every concept with a finite model, and runs forever exactly on the
 satisfiable concepts all of whose models are infinite (a paper proof,
 unreviewed, typeset in the overview paper and in
 \code{papers/midelora\_calculus/}; a Python re-implementation is
-\code{src/midelora\_tableau.py}). Termination is blocking, and a sound
-blocking condition for the full logic is the open problem.
+\code{src/midelora\_tableau.py}). For the full logic, no sound and complete procedure can stop on every input.
 
 So the fragment result has to earn its termination some other way. That
 way is the \emph{finite-certificate architecture}, and it is worth
@@ -296,16 +249,12 @@ is the whole game. The key observation is that most of a certificate's
 edges cost nothing: an edge whose value is \emph{forced} by composition
 from other edges (a ``shadow'') need not be stored or chosen --- it is
 recoverable. What must be bounded is the number of \textbf{live} edges:
-genuinely free choices attached to each part of the certificate. The
-conjecture that every satisfiable $\ALCIRCC$ concept admits a
-presentation of computably bounded live width is \textbf{F6} --- the
-open keystone of the project's principal full-logic certificate route. It
-is \emph{not} itself a Lean hypothesis: the certified conditional theorem
-assumes a complete enumeration of certificates, and F6 is the argued but
-unformalized route to that premise. \textbf{The $\forall\PO$-free fragment
-is the place where a live-width bound is proved} (at theorem level, by
-both routes below) rather than conjectured --- though the route that
-finally certified the fragment needs no width bound at all.
+genuinely free choices attached to each part of the certificate. For the
+$\forall\PO$-free fragment both routes below give a computable bound (as arguments in prose; the
+route that finally certified the fragment needs no width bound at all). For the full
+logic the project spent months on the same property, under the name \textbf{F6}. That could not
+lead to a decision procedure: for an undecidable logic there is no format of finite,
+checkable certificates that covers every satisfiable concept.
 
 With the architecture fixed, both proofs of the fragment theorem can be
 stated in one sentence each:
@@ -418,7 +367,7 @@ the root; $\forall\PP.\neg A$ strikes $\PP$, $\forall\DR.\neg A$
 strikes $\DR$, and $\rho(\mathrm{root},e)=\PO$ is \emph{forced} (and
 the concept is satisfiable --- $x=\{1,2\}$, $y=\{1,2,3\}$,
 $e=\{2,3,4\}$). So the fragment can steer edges \emph{into} $\PO$. Why
-is that safe, when steering was the full logic's downfall? Because a
+is that safe, when steering of edges is what the counters of the full logic are made of? Because a
 forced $\PO$ edge is \textbf{doubly inert}. \emph{Logically inert:} the
 only constructor that fires on a $\PO$ edge --- at either endpoint;
 $\PO$ is self-converse and the safety test is two-sided --- is
@@ -455,12 +404,11 @@ $R$-neighbors around predictably:
   not transported determinately in \emph{either} vertical direction
   (the two non-singleton cells), and $\PO$ is never created by any
   single composition --- so the obligation must be re-verified against
-  a set of neighbors that the algebra refuses to pin down. The
-  recurring failure shape across this project's twenty-two-review
-  history --- jointly coordinating horizontal edges against universal
-  obligations at a gluing step --- is only \emph{hard} for edges no
-  singleton cell controls; and $\PO$ is the relation with no singleton
-  cell anywhere.
+  a set of neighbors that the algebra refuses to pin down. The positive way to say
+  this: $\forall\PO.\neg C$ makes every $C$-region either nested with the given one or
+  disjoint from it, for unboundedly many $C$-regions at once. That is enough to give a region a
+  \emph{position} among them, and positions can count
+  (\S\ref{ssec:villain}, \S\ref{sec:boundary}).
 \end{itemize}
 
 The fragment theorem is the statement that once $\forall\PO$ is gone,
@@ -599,7 +547,16 @@ to the $\tau_B$-rungs too, violating $\forall\PO.\neg A$. The demand at
 every phase is real, but no \emph{single} witness serves two phases ---
 the model needs infinitely many transient witnesses, and the finite
 summary has no slot for ``transient.'' The architecture is provably
-incomplete here. (Contrast $\DR$: the analogous villain with
+incomplete here.
+
+With hindsight this example says much more. The witness $w_k$ is a region with an exact
+\emph{place} on the chain: separate from everything before, inside everything after. The place is a
+number, it can be arbitrarily large, and the label of $w_k$ does not contain it. This is
+how the undecidability proof stores a counter. All it adds is that neighbouring chain regions
+overlap, so that $w_k$ and $w_{k+1}$ can overlap too and one can step from one to the
+other. The project found this example on 3~April 2026, filed it as a gap to be closed, and recognized what it
+was in December.
+ (Contrast $\DR$: the analogous villain with
 $\exists\DR.A\,/\,\forall\DR.\neg A$ is \emph{unrealizable} ---
 backward forcing drags any late $\DR$-witness back across the
 $\forall\DR.\neg A$ rungs and clashes. The gap is a $\PO$-only
@@ -788,9 +745,8 @@ What about the demands?
 
 That is the ``yes!'' moment for Route~2: \textbf{the always-consistent
 default policy (make everything unconstrained overlap) is also always
-obligation-free --- precisely in this fragment.} The full logic's
-nightmare --- steering $\PO$ edges jointly against watching universals
---- never engages, because nothing ever watches. The horizontal axis
+obligation-free --- precisely in this fragment.} $\PO$ edges never have to be
+steered against a universal that watches them, because nothing ever watches. The horizontal axis
 carries no obligations; all real work happens on the vertical skeleton,
 where the singleton cells make propagation deterministic and blocking
 sound.
@@ -819,42 +775,39 @@ composition. The fragment excises the unstable relation's universal and
 nothing else. That the cut lands on a single constructor is a fact
 about the composition table, not a choice.
 
-\paragraph{The gap on the other side is real.} The wandering-witness
-concept of \S\ref{ssec:villain} is a \emph{satisfiable} concept just
-outside the fragment (one $\forall\PO$) that provably defeats the
-constant-interface certificate; the probe \code{wp86} (Part~C) confirms
-the boundary computationally --- the PO-incoherent descriptor forces an
-unsatisfiable interface, the coherent ones never do. And the full
-logic's signature satisfiable diagnostic, the strong-$\EQ$ $\PO$-loop
+\paragraph{On the other side one can count.} With $\forall\PO$ the logic is
+undecidable. The proof is the wandering witness of \S\ref{ssec:villain}, turned into a
+machine. Take a chain in which neighbours overlap and all other pairs are nested; five colours in
+rotation enforce this, with $\forall\PO$ and $\forall\DR$. A region that may overlap chain regions of one
+colour only has a position on the chain, which is a counter value. An overlap between two such regions changes the position
+by at most three, so asking for the next colour changes it by exactly one. Two chains that have
+nothing to do with each other hold two counters, and one region has a position on each of them. Every step of this
+uses $\forall\PO$. The explainer
+\code{papers/why\_full\_logic\_undecidable.pdf} has the details. The logic's older satisfiable
+diagnostic, the strong-$\EQ$ $\PO$-loop
 $C\sqcap\exists\PO.\exists\PO.C\sqcap\forall\{\PO,\DR,\PP,\PPI\}.\neg C$,
 needs its $\forall\PO$ conjunct to force the loop closure --- it, too,
-lives outside. Everything that has ever been \emph{hard} here has a
-$\forall\PO$ in it.
+lives outside.
 
-\paragraph{The connection to the open problem is close.} F6, the keystone
-of the full-logic certificate route, asks for a computable live-width bound.
-Both routes above \emph{prove} one for the fragment, at theorem level
-(Route~1 explicitly: $K(C_0)$). And
-the fragment theorem is itself the sharpest available evidence about
-where the full problem's difficulty lives: remove \emph{one}
+\paragraph{So the constructor makes the difference.} Remove \emph{one}
 constructor --- the universal over the one relation the singleton cells
-don't control --- and the coordination problem that every full-logic
-attempt has broken on dissolves. ($\forall\DR$ also coordinates
-horizontal edges, but its coordination is \emph{deterministic}, which
-is exactly why it may stay.) The fragment is thus not a lucky island:
-it is where the obstruction cannot arise, and its proof shows \emph{why}
-the obstruction is where it is. It is not the whole of what is decidable.
+don't control --- and an undecidable logic becomes a decidable one. ($\forall\DR$ also
+coordinates horizontal edges, but its coordination is \emph{deterministic}, which
+is exactly why it may stay.) The undecidability proof also uses $\forall\DR$, $\forall\PP$ and
+$\forall\PPI$. Whether the logic without one of \emph{those} is decidable is not known. And the
+fragment is not the whole of what is decidable, as the next paragraph shows.
 
-\paragraph{What the boundary is a boundary of (added 2026-11-11,
-unreviewed).} The checks above show that $\forall\PO$-freeness is where
-\emph{this argument} stops: the maximally-$\PO$ completion is available
-exactly when nothing can object to a $\PO$ edge. They do not show that
-decidability stops there. Three slices containing $\forall\PO$ are decidable.
+\paragraph{Some concepts with $\forall\PO$ are decidable too.} The maximally-$\PO$ completion is
+available exactly when nothing can object to a $\PO$ edge, so \emph{this argument} stops at
+$\forall\PO$-freeness. Decidability goes a little further: three slices that contain
+$\forall\PO$ are decidable.
 The oldest is Wessel's coarser logic $\mathcal{ALCI}_{\mathrm{RCC3}}$ of 2003, read
 inside RCC5: the concepts that use $\PO$, $\PP$ and $\PPI$ only glued together,
 decided through two-variable logic with equality (the reading is an elementary
-argument, probe \code{wp140}; not formalized). The second is the erasure
-fragment of the honesty note, where $\forall\PO$ is vacuous. The third ---
+argument, probe \code{wp140}; not formalized). The second is the \emph{erasure
+fragment}, due to Astra~6 and checked in Lean (\code{erase\_equisat},
+\code{decidableSat\_dfrag}): $\forall\PO$ is allowed, and $\exists\PP$, $\exists\PO$ and $\forall\DR$ are not. There
+every $\forall\PO.D$ can be replaced by $\top$, because the models can be built without any $\PO$ pair. The third ---
 by import of a published theorem on two-variable logic, not by this
 project and not in Lean --- is the concepts that use $\forall\PO$ only as
 $\forall\PO.C\sqcap\forall\DR.C$ and have neither $\exists\PO$ nor
@@ -862,23 +815,22 @@ $\exists\DR$. In the first and the third a $\forall\PO$ conjunct can change
 the answer. In the third:
 three superpart witnesses can be forced into a cycle of nestings that no
 pairwise test sees ($C_{\mathrm{cyc}}$; Lean: \code{ccyc\_unsat},
-\code{ccycErased\_sat}). What lies just outside also has an exact name now:
-allowing in addition $\exists\PO.C\sqcup\exists\DR.C$ gives a fragment whose
-satisfiability problem is that of two-variable logic over strict partial
+\code{ccycErased\_sat}).
+
+\paragraph{What is still open.} Allow in the third slice also
+$\exists\PO.C\sqcup\exists\DR.C$. The result is a fragment that never distinguishes overlap from
+disjointness, and its satisfiability problem is that of two-variable logic over strict partial
 orders with unary predicates (\code{poset\_bridge}, \code{patsys\_to\_rcc5};
-one textbook normal-form step is not formalized), and general satisfiability
-of that logic is open. The full logic contains that problem; no reduction the
-other way is known. Two more Lean-checked concepts sit there: $K_2$,
-satisfiable only with two overlap witnesses nested, and a concept without
-$\exists\PP$ or $\exists\PPI$ that has only infinite models.
+one textbook normal-form step is not formalized). Whether that logic is decidable is
+open. The undecidability proof does not reach it, since it needs the disjointness relation. Two
+Lean-checked concepts show that the fragment is not simple: $K_2$ is
+satisfiable only with two overlap witnesses nested in each other, and a concept without
+$\exists\PP$ or $\exists\PPI$, the ``spiral'' of Szwast, Tendera and Marzec, has only infinite models.
 
 \paragraph{A corollary: in the fragment, identity can never be forced.}
-The project's knife's-edge analysis (the coincidence obstruction of the
-overview paper) turns on \emph{merge-forcing}: clash out all
+In the full logic one can \emph{force a merge}: clash out all
 non-$\EQ$ options between two witnesses, and $\EQ$ --- identity, under
-strong $\EQ$ --- is all that remains. Such forced merges are the raw
-material of grid corners and rigid addressing, the machinery every
-undecidability attempt needs. In the fragment the trick is
+strong $\EQ$ --- is all that remains. In the fragment the trick is
 inexpressible, by the same escape-valve fact one level up:
 machine-checked (\code{wp14}, part~T4), \textbf{every composition cell
 containing $\EQ$ also contains $\PO$} --- and hence so does every
@@ -887,9 +839,10 @@ constraint, every constituent contained $\EQ$, so every constituent
 contained $\PO$, so $\PO$ survives too). Wherever identity is on a
 pair's menu, partial overlap is on it as well, and the fragment has no
 eraser for $\PO$. No $\forall\PO$-free concept ever forces two nodes to
-be one. So the fragment sits provably on the ``loose'' side of the
-knife's edge: not only does the decidability proof close --- the
-undecidability \emph{machinery} cannot even be assembled.
+be one. Earlier versions of this text took forced merges for the machinery that every
+undecidability proof must have, since a tiling needs them. That was a mistake. The proof that
+exists forces no merge at all; what it needs is ``nested or disjoint'', and the fragment cannot say
+that either.
 
 \section{So --- was it proved twice, or three times?}\label{sec:ledger}
 
@@ -1023,6 +976,10 @@ certification pass itself.
   (\code{formal/PosetBridge.lean}), and corrections --- a cited theorem on
   two-variable logic had been withdrawn, and the tableau used in item~4 is
   incomplete (\code{ERRATA.md}).
+\item \textbf{2026-12-26 --- the full logic is undecidable} (Claude Opus~5.6; reviewed by Astra~6.3).
+  The encoding uses $\forall\PO$, and a check in Lean (\code{formal/FragmentCheck.lean})
+  confirms that it lies outside this fragment and outside the erasure fragment. Nothing in this
+  text about the fragment had to be changed.
 \end{enumerate}
 
 \paragraph{What stayed constant across all three routes.} Worth one
@@ -1088,9 +1045,8 @@ never had the defect. This is exactly the redundancy two proof shapes are for.
 
 So: ``2 (or 3?)'' resolves to \textbf{two independent proof routes,
 three independent arrivals at the theorem} --- and the fact that a cold
-attacker, pointed at the open problem with no steer, walked to this
-exact fragment on its own is perhaps the best evidence that the
-boundary is natural.
+attacker, pointed at the full problem with no steer, walked to this
+exact fragment on its own suggests that the boundary is a natural one.
 
 \section{What is certified, what is checked, what is
 argued}\label{sec:status}
@@ -1163,8 +1119,8 @@ $K(C_0)$\\
 \end{tabular}
 \end{center}
 
-\noindent Added 2026-11-11, from one session and not yet reviewed; all three
-concern what lies outside the fragment:
+\noindent What lies outside the fragment (the last three rows are from November 2026 and have not been
+reviewed):
 
 \begin{center}
 \small
@@ -1172,6 +1128,10 @@ concern what lies outside the fragment:
 \toprule
 \textbf{Claim} & \textbf{Status}\\
 \midrule
+The full logic is undecidable, in general and in finite models & Lean-checked (2026-12-26,
+\code{formal/Undecidable.lean}: \code{enc\_general}, \code{enc\_finite}), given the
+undecidability of halting for two-counter machines, which is cited; reviewed by Astra~6.3, not by a human
+expert\\[0.3em]
 What lies just outside: the incomparability fragment has the satisfiability
 problem of two-variable logic over strict partial orders with unary predicates
 & Lean-checked (2026-11-11, \code{formal/PosetBridge.lean}:
@@ -1224,7 +1184,7 @@ fifth review, none of which found a counterexample.
 So the honest labels differ: the \textbf{theorem} is
 \textbf{machine-certified}; the \textbf{two arguments in this explainer}
 remain \textbf{strongly supported, not formalized end-to-end}; and the
-\textbf{full logic} remains open.
+\textbf{full logic} is undecidable.
 
 \section{The one-paragraph version}\label{sec:summary}
 
@@ -1239,10 +1199,8 @@ down into parts) but refuses to transport $\PO$ in either direction,
 and no single composition ever forces $\PO$. Consequently universal
 obligations over $\DR/\PP/\PPI$ are trackable --- they propagate
 deterministically in a closed finite vocabulary --- while $\forall\PO$
-obligations must chase neighbors the algebra refuses to pin down; a
-concrete satisfiable concept with one $\forall\PO$ provably defeats that
-route's constant-interface certificate via ``wandering witnesses'' that
-each overlap a chain only transiently. Ban $\forall\PO$ and both known
+can force ``nested or disjoint'' and so give a region an exact position on a
+chain. Positions can be counters, and with $\forall\PO$ the logic is undecidable. Ban $\forall\PO$ and both known
 proof shapes close: the \emph{two-tier quotient} folds each infinite
 chain into a kernel whose witnesses' relations stabilize and are
 all-phase by forced composition (with constant-$\PO$ edges
@@ -1261,23 +1219,19 @@ theorem all the way into the kernel: since 2026-08-29 the fragment has a
 machine-certified \emph{decision procedure}, on raw input and under concrete
 set semantics, with fragment membership its only hypothesis, and three
 independent cold reviews, a source-level audit and a fifth review found no
-counterexample. On the fragment the live-width bound that the full logic's
-certificate route needs (F6) is argued at theorem level rather than
-conjectured --- though the certified procedure turns out not to need it ---
-and the fragment's boundary, one constructor wide, is drawn by the composition
-table itself: the boundary of this argument, not of decidability
-(\S\ref{sec:boundary}).
+counterexample. The step from this fragment to the undecidable full logic is one
+constructor wide (\S\ref{sec:boundary}).
 
 \bigskip
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small\itshape
 Companions: \code{papers/pofree\_fragment\_arxiv.pdf} (the certified result,
-as a focused paper), \code{WHY\_ITS\_HARD.md} (the full problem, non-technical),
+as a focused paper), \code{papers/why\_full\_logic\_undecidable.pdf} (why the full logic is
+undecidable), \code{WHY\_ITS\_HARD.md} (the whole story, non-technical),
 \code{papers/two\_tier\_quotient\_ALCIRCC5.tex} (Route~1 in full),
 \code{papers/po\_free\_fragment\_ALCIRCC5.tex} (the fragment note),
 \code{papers/rcc5\_local\_amalgamation\_theory.tex} (Route~2's local
-algebra), \code{papers/overview\_arxiv.tex}, \S``The win'' (the
-calibrated summary), \code{formal/POFreeLift.lean},
+algebra), \code{papers/overview\_arxiv.pdf} (the project as a whole), \code{formal/POFreeLift.lean},
 \code{formal/RCC5NormalForm.lean} (the certified parts),
 \code{formal/PosetBridge.lean} and \code{papers/poset\_bridge/README.md} (what
 lies just outside the fragment), and \code{ERRATA.md} (corrections). A short

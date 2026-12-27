@@ -1,14 +1,12 @@
 %% ====================================================================
-%% talk_ALCIRCC5.tex -- work presentation (~35 slides, 16:9, metropolis)
+%% talk_ALCIRCC5.tex -- work presentation (16:9, metropolis)
 %%
-%% "Can Agentic AI Settle a 20-Year-Old Open Problem?"
-%% Based on papers/overview_arxiv.tex.  Revised 2026-08-29 for the
-%% forall-PO-free fragment's certification and the three cold reviews;
-%% revised 2026-09-14 per GPT-5.6 Sol's cold review (claim calibration,
-%% Lutz-Wolter credits, the companion fragment paper).
+%% "Can Agentic AI Settle a 25-Year-Old Open Problem?"
+%% Based on papers/overview_arxiv.tex.  Revised 2026-12-26: the full logic
+%% is undecidable; the talk is built around that answer.
 %% Build:  pdflatex talk_ALCIRCC5.tex  (twice, for the progress bar)
 %% ====================================================================
-\documentclass[aspectratio=169,11pt]{beamer}
+\documentclass[aspectratio=169,10pt]{beamer}
 
 \usetheme[progressbar=frametitle]{metropolis}
 \metroset{numbering=fraction, sectionpage=none}
@@ -23,7 +21,7 @@
 %% ---- palette -------------------------------------------------------
 \definecolor{petrol}{RGB}{14,110,119}
 \definecolor{warm}{RGB}{176,90,20}
-\definecolor{good}{RGB}{46,125,79}
+\definecolor{good}{RGB}{0,92,170}   % blue; no red/green contrast in this deck
 \definecolor{openc}{RGB}{160,109,16}
 \setbeamercolor{progress bar}{fg=petrol}
 \setbeamercolor{alerted text}{fg=warm}
@@ -41,7 +39,7 @@
 \newcommand{\EXPTIME}{\textsc{ExpTime}}
 \newcommand{\PSPACE}{\textsc{PSpace}}
 \newcommand{\cl}{\ensuremath{\mathsf{cl}}}
-\newcommand{\statuslabel}{\textcolor{openc}{\textbf{strongly supported, \emph{not} certified}}}
+\newcommand{\bigand}{\mathop{\raisebox{-1pt}{\Large$\sqcap$}}}
 
 %% two-circle pictograms for the five relations
 \newcommand{\picDR}{\begin{tikzpicture}[scale=.5,baseline=-2pt]
@@ -60,47 +58,34 @@
   \draw[thick,petrol] (0,0) circle (.32); \draw[thick,warm] (.09,-.05) circle (.16);
 \end{tikzpicture}}
 
-\title{Can Agentic AI Settle a\\ 20-Year-Old Open Problem?}
-\subtitle{The decidability of $\ALCIRCC{5}$ --- a machine-checked campaign}
-\author{Michael Wessel\\[2pt]
-  {\small with AI assistants: Claude Opus~4.6--4.8, Fable~5, Opus~5 (Anthropic);\\
-  GPT-5.4, 5.4~Pro, 5.5, 5.6~Pro, 5.6~Sol (OpenAI)}}
-\date{November 2026}
+\title{Can Agentic AI Settle a\\ 25-Year-Old Open Problem?}
+\subtitle{$\ALCIRCC{5}$ is undecidable --- and a large part of it is not}
+\author{Michael Wessel\\[1pt]
+  {\footnotesize with AI assistants: Claude Opus~4.6--4.8, Fable~5, Opus~5, Fable~5.2, Opus~5.6 (Anthropic);\\
+  GPT-5.4, 5.4~Pro, 5.5, 5.6~Pro, 5.6~Sol, Astra~6, Astra~6.3 (OpenAI)}}
+\date{December 2026}
 
 \begin{document}
 
 %% ==================================================================== 1
-\maketitle
+{\setbeamerfont{title}{size=\large}\maketitle}
 
 %% ==================================================================== 2
-\begin{frame}{Added on 26 December 2026: the answer}
-\begin{itemize}
-  \item Concept satisfiability in $\ALCIRCC{5}$ is \alert{undecidable}, in general and in finite models.
-  \item Reductions from two-counter machines, checked in Lean; reviewed by a second AI system, \alert{not yet by a human expert}.
-  \item $\ALCIRCC{8}$ was already undecidable (Lutz and Wolter 2006, Corollary~6). These slides call it open; that is an error.
-  \item The $\forall\PO$-free fragment and the other decided fragments are \alert{not affected}.
-\end{itemize}
-\vfill
-The slides that follow give the state of November 2026. Paper and Lean files: \texttt{papers/undecidability/} in the repository.
-\end{frame}
-
 \begin{frame}{The one-slide version}
 \begin{itemize}
   \item In 2002/2003 I defined a family of \alert{spatial description logics}
-        and left their central decidability question \alert{open}. It still is.
-  \item In 2026 I directed a \alert{five-month AI campaign} on it:
-        frontier models, adversarial review, machine verification.
-  \item The \alert{full} question is \alert{not settled}; we know exactly
-        where our main route is stuck (a width property, F6).
-  \item A \alert{sub-question is settled}: drop $\forall\PO$ and the logic is
-        \alert{decidable}, by a procedure the \alert{Lean kernel checks}.
+        and left their central decidability question \alert{open}.
+  \item In 2026 I directed a \alert{nine-month AI campaign} on it:
+        frontier models, adversarial review, machine verification. Nearly all of it
+        tried to prove \emph{decidability}.
+  \item On 26 December the answer came: $\ALCIRCC{5}$ is \alert{undecidable}, in general
+        and in finite models. The proof is short, and it could have been found in 2003.
+  \item Drop one constructor, $\forall\PO$, and the logic is \alert{decidable}.
 \end{itemize}
 \vfill
 \begin{block}{How to read everything in this talk}
-  The mathematics is AI-produced and \emph{unverified by human experts}.
-  Standing label for the \alert{full logic}: \statuslabel{}\,---\,%
-  but the $\forall\PO$-free fragment is
-  \textcolor{good}{\textbf{machine-certified}}, reviewed five times.
+  The mathematics was produced by AI systems. Both theorems are \textcolor{good}{\textbf{checked in
+  Lean}} and were reviewed by other AI systems. \alert{No human expert has reviewed them yet.}
 \end{block}
 \end{frame}
 
@@ -260,7 +245,7 @@ element} --- and a dormant $\forall$ anywhere may wake up because of it.
 \end{frame}
 
 %% ==================================================================== 8
-\begin{frame}{The landscape: open exactly at the top}
+\begin{frame}{The landscape: the line runs through $\forall\PO$}
 \begin{center}
 \small
 \begin{tabular}{lll}
@@ -273,19 +258,20 @@ $\ALCIRCC{3}$ & $\{\DR,\mathsf{ONE},\EQ\}$ & decidable \hfill {\footnotesize(via
 \rowcolor{petrol!12}
 $\ALCIRCC{5}$, $\forall\PO$-free & RCC5 w/o $\forall\PO$ & \textbf{decidable} \hfill {\footnotesize(this project)}\\
 \rowcolor{openc!15}
-$\ALCIRCC{5}$ & all five & \textbf{open}; \PSPACE-hard\\
+$\ALCIRCC{5}$ & all five & \textbf{undecidable} \hfill {\footnotesize(this project)}\\
 \rowcolor{openc!15}
-$\ALCIRCC{8}$ & eight RCC8 rel. & \textbf{open}; \EXPTIME-hard\\
+$\ALCIRCC{8}$ & eight RCC8 rel. & \textbf{undecidable} \hfill {\footnotesize(Lutz \& Wolter 2006)}\\
 \bottomrule
 \end{tabular}
 \end{center}
 \vfill
-Lutz \& Wolter 2006, after proving the \emph{topological} cousins undecidable:
+Lutz \& Wolter 2006 on the one case they could not settle:
 \begin{quote}
 ``Perhaps the most interesting candidate is $L_{RCC5}(RS)$ [\,=\,$\ALCIRCC{5}$]
 \dots\ to which the reduction exhibited in Section 8 does not apply.''
 \end{quote}
-Recognized open by the leading experts --- for \alert{twenty years}.
+{\small A thesis (Gabrielli, Verona 2009) states the undecidability of $\ALCIRCC5$. We found no
+argument there for arbitrary models, and know of no earlier complete proof.}
 \end{frame}
 
 %% ==================================================================== 9
@@ -305,9 +291,9 @@ Recognized open by the leading experts --- for \alert{twenty years}.
 \end{center}
 \vfill
 \begin{itemize}
-  \item On \alert{our route}, depth is not the problem --- vertical towers fold.
-  \item What resists is \alert{horizontal coordination}: crowds, and nesting
-        forced by \emph{excluding} overlap and disjointness.
+  \item Every decision procedure we tried could handle depth: vertical towers fold.
+  \item What resisted was \alert{horizontal coordination}, above all nesting
+        forced by \emph{excluding} overlap. That is where the counters sit.
 \end{itemize}
 \end{frame}
 
@@ -321,67 +307,24 @@ compositions of proper relations, exactly \alert{four} return a single value:
 \end{center}
 --- every one runs through $\PP/\PPI$; no single cell yields $\{\PO\}$.
 \alert{But the \emph{intersection} of several can force $\PO$}
-($\comp(\DR,\PO)\cap\comp(\PPI,\PO)=\{\PO\}$) --- so ``shadow'' is joint
-closure, not single-path.
-\medskip
+($\comp(\DR,\PO)\cap\comp(\PPI,\PO)=\{\PO\}$) .
+\smallskip
 
 \textbf{Disjointness is half-deterministic.}
 \begin{center}\small
 \textcolor{good}{\textbf{downward}}: $x\,\DR\,y \Rightarrow$ every part of $x$
-is $\DR$ from every part of $y$\\[2pt]
+is $\DR$ from every part of $y$\\[1pt]
 \textcolor{openc}{\textbf{upward}}: a superpart of $x$ may be $\DR$, $\PO$, or
 $\PPI$ to $y$ --- \alert{free}
 \end{center}
 \medskip
 
 So one high $\DR$ edge dispatches an \emph{arbitrarily wide} crowd of
-disjointnesses below it, for free. What resists: $\PO$, and the upward direction.
-\end{frame}
-
-%% ==================================================================== 11
-\begin{frame}{Shadows, live width, and the property our route turns on}
-\begin{itemize}
-  \item An edge is a \alert{shadow} if composition already forces it from
-        edges you have --- it costs a decision procedure \emph{nothing}.
-  \item The \alert{live width} of an interface = the number of
-        \emph{non-shadow} edges there: the genuine branching that must be recorded.
-\end{itemize}
-\vfill
-\begin{block}{Property F6 (the keystone of the certificate route)}
-  Is the live width of models bounded by a computable function of the
-  input concept?
-\end{block}
-\vfill
-\begin{center}
-  \textbf{If yes} (and two argued steps are proved) $\Rightarrow$ finite
-  certificate space $\Rightarrow$ \alert{satisfiability is decidable}.
-\end{center}
-\end{frame}
-
-%% ==================================================================== 12
-\begin{frame}{The knife's edge: one fact, two futures}
-\begin{center}
-\begin{tikzpicture}[
-  box/.style={draw, rounded corners=3pt, align=center, inner sep=6pt},
-  lab/.style={font=\scriptsize, align=center}]
-  \node[box, fill=petrol!12, very thick] (f6) at (0,0)
-    {\textbf{F6}\\ can a concept force\\ \emph{unbounded rigid}\\ \emph{horizontal structure}?};
-  \node[box, fill=good!15] (dec) at (-4.6,0) {\textbf{NO}\\ $\Rightarrow$ \textbf{decidable}\\ \scriptsize (by our route)};
-  \node[box, fill=openc!20] (und) at (4.5,0) {\textbf{YES}\\ $\Rightarrow$ our route fails;\\ \scriptsize undecidable \emph{if} it\\ \scriptsize yields a grid};
-  \draw[-{Latex}, thick] (f6) -- (dec);
-  \draw[-{Latex}, thick] (f6) -- (und);
-  \node[lab, good] at (-2.65,1.6) {bound the\\ looseness};
-  \node[lab, warm] at (2.7,1.6) {circumvent\\ the looseness};
-\end{tikzpicture}
-\end{center}
-\vfill
-The \emph{same} looseness of the composition table blocks \alert{both}
-proofs --- a \emph{shared} obstruction, not a theorem that either answer
-settles the problem. That is why neither direction has moved in twenty years.
+disjointnesses below it, for free. Keep this fact: the undecidability proof uses it.
 \end{frame}
 
 %% ==================================================================== 13
-\section{Why undecidability keeps failing}
+\section{Undecidability: what fails, and what works}
 \begin{frame}{The standard weapon needs a rigid grid}
 \begin{itemize}
   \item Classic undecidability proofs encode \alert{domino tilings} of
@@ -390,12 +333,12 @@ settles the problem. That is why neither direction has moved in twenty years.
   \item The crux is \alert{rigidity}: going \emph{east then north} must land on
         \emph{exactly the same cell} as \emph{north then east}
         ($R_X \circ R_Y = R_Y \circ R_X$, the ``coincidence condition'').
-  \item Every known route into $\ALCIRCC{}$ needs a feature it does not have:
-        number restrictions, arbitrary role axioms, topological rigidity, nominals\dots
+  \item The usual ways to get it need number restrictions, role axioms,
+        nominals, or topology. $\ALCIRCC{5}$ has none of these.
 \end{itemize}
 \vfill
 \begin{center}
-\alert{Question (2003 and today): can the composition table itself supply the rigidity?}
+\alert{The question since 2003: can the composition table itself supply the rigidity?}
 \end{center}
 \end{frame}
 
@@ -413,7 +356,7 @@ and drawn with CLIM (MCL), not by hand. The models are \emph{out there}.}
 %% ==================================================================== 15
 \begin{frame}{\dots but no known concept \emph{forces} them: the coincidence obstruction}
 \begin{center}
-\includegraphics[width=.55\textwidth]{report7_figure11_coincidence.png}
+\includegraphics[width=.44\textwidth]{report7_figure11_coincidence.png}
 \end{center}
 \vspace{-4pt}
 {\small report7, Fig.~11: successors $z$ (east-north) and $z'$ (north-east)
@@ -430,6 +373,176 @@ $\Rightarrow$ no join, forced $\Rightarrow$ total collapse.}
 \emph{enforce} the depicted model(s) by means of a concept term.''
 \hfill (report7, 2003)
 \end{quote}
+\end{frame}
+
+%% ==================================================================== 15a
+\begin{frame}{The way around: a run is a path, not a grid}
+\alert{Two-counter machine}: a finite program with two numbers.
+\begin{center}
+\texttt{inc $r$ $q$} \qquad\qquad \texttt{dec $r$ $q_{\mathrm{zero}}$ $q_{\mathrm{else}}$}
+\end{center}
+Does it halt? \alert{Undecidable} (Minsky 1967).
+\vfill
+\begin{itemize}
+  \item A configuration is (instruction, number, number), and it has \alert{one} successor.
+        So a run is a \alert{path}. Nothing ever has to meet.
+  \item What we need instead: a place to store an \alert{unbounded number}, a
+        \alert{test for zero}, and a step that changes the number by \alert{exactly one}.
+\end{itemize}
+\vfill
+\begin{center}
+But a region has only finitely many possible labels. \alert{Where can the number be?}
+\end{center}
+\end{frame}
+
+\begin{frame}{Step 1: a chain of regions, with a ``next''}
+\begin{center}
+\begin{tikzpicture}[x=0.6cm,y=0.5cm,font=\small]
+\foreach \x in {0,...,11}{\node[font=\scriptsize] at (\x,4.9) {\x};}
+\foreach \l in {0,1,2,3}{
+ \pgfmathtruncatemacro{\e}{2*\l}\pgfmathtruncatemacro{\t}{2*\l+3}
+ \pgfmathtruncatemacro{\y}{3-\l}
+ \draw[black!18] (-0.3,1+\y)--(11.3,1+\y);
+ \foreach \x in {0,...,\e}{\fill[black!75] (\x,1+\y) circle (2.6pt);}
+ \fill[black!75] (\t,1+\y) circle (2.6pt);
+ \node[anchor=east] at (-0.7,1+\y) {$c_\l$};
+ \node[anchor=west,black!75] at (11.7,1+\y) {colour \l};}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+  \item Five colours in rotation. Chain regions are never disjoint, and they may overlap only if
+        their colours are \alert{neighbours}. All other pairs are therefore \alert{nested}.
+  \item So $c_k\,\PO\,c_{k+1}$, and $c_k\,\PP\,c_l$ for every $l\ge k+2$.
+  \item With $\PP$ alone there is no ``next'': $\PP$ is transitive. Here
+        \alert{the next region is the one that overlaps}.
+\end{itemize}
+{\small In the picture $c_l=\{0,\dots,2l\}\cup\{2l+3\}$. The infinite chain is the \emph{spiral} of
+Szwast, Tendera and Marzec.}
+\end{frame}
+
+\begin{frame}{Step 2: a number is a \emph{position}}
+A configuration is a region $z$ that may overlap \alert{one} colour and contains no chain region:
+\[
+ U_i\;\sqsubseteq\;\exists\PO.C_i\;\sqcap\;\bigand_{j\ne i}\forall\PO.\neg C_j\;\sqcap\;
+ \bigand_{j}\forall\PPI.\neg C_j
+\]
+Towards every other colour: \alert{nested or disjoint, never overlapping}. So $z$ is \emph{inside} or \emph{outside}.
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=0.75cm,font=\small]
+\foreach \i/\t in {0/$c_0$,1/$\cdots$,2/$c_{p-2}$,3/$c_{p-1}$,4/$c_p$,5/$c_{p+1}$,6/$c_{p+2}$,7/$c_{p+3}$,8/$\cdots$} \node at (\i,1) {\t};
+\draw[thick] (-0.4,0.6)--(8.4,0.6);
+\node at (1,0.15) {$z$ is disjoint from these}; \node at (4,0.15) {near $z$}; \node at (7,0.15) {$z$ is inside these};
+\draw[dashed] (2.5,1.3)--(2.5,-0.15); \draw[dashed] (5.5,1.3)--(5.5,-0.15);
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+  \item Only one $p$ fits. \alert{That number is the counter value.}
+  \item It is not in the label of $z$. The label knows only $p$ modulo 5.
+        The number is stored in the \alert{relations} of $z$ to the chain.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Step 3: one overlap moves the position by exactly one}
+\begin{itemize}
+  \item Let $z$ at $p$ overlap $z'$ at $p'$. If $p'\ge p+4$, then
+        $z\,\PP\,c_{p+2}\,\DR\,z'$, so $z\,\DR\,z'$. Contradiction. Hence \alert{$|p-p'|\le 3$}.
+  \item That is a coarse bound. The colours make it exact:
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=0.6cm,font=\small]
+\node[anchor=east] at (-3.6,1) {position}; \node[anchor=east] at (-3.6,0) {colour, if $p$ has 0};
+\foreach \i/\t/\c in {-3/p-3/2,-2/p-2/3,-1/p-1/4,0/p/0,1/p+1/1,2/p+2/2,3/p+3/3}{
+ \node at (\i,1) {$\t$}; \node at (\i,0) {\c};}
+\draw[thick] (-1.45,-0.45) rectangle (1.45,1.45);
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+  \item Each of $p-1$, $p$, $p+1$ has a colour that no other candidate has. So
+        \alert{``overlap a region of the next colour'' means $+1$}. (Four colours are too few.)
+  \item \alert{Zero test}: a position region that overlaps the bottom $c_0$ is at 0.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Step 4: two counters, and nothing to synchronize}
+\begin{columns}[T]
+\column{.44\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=1.45cm,y=1.2cm,font=\small]
+ \foreach \i in {0,1,2}{
+   \draw[black!50] (\i,-0.75)--(\i,2.7); \node[anchor=south] at (\i,2.7) {$c^0_\i$};}
+ \foreach \i in {0,1,2}{
+   \draw[black!50] (-0.75,\i)--(2.6,\i); \node[anchor=west] at (2.6,\i) {$c^1_\i$};}
+ \foreach \x/\y/\s/\c in {0/0/solid/good,1/0/dashed/warm,1/1/solid/good,0/1/dashed/warm,0/2/solid/good}{
+   \draw[thick,\s,draw=\c,fill=\c,fill opacity=0.07] (\x-0.57,\y-0.57) rectangle (\x+0.57,\y+0.57);}
+ \foreach \x/\y/\n in {0/0/0,1/0/1,1/1/2,0/1/3,0/2/4}{\node[fill=white,inner sep=2pt] (b\n) at (\x,\y) {$z_\n$};}
+ \draw[-{Latex},thick] (b0)--(b1); \draw[-{Latex},thick] (b1)--(b2);
+ \draw[-{Latex},thick] (b2)--(b3); \draw[-{Latex},thick] (b3)--(b4);
+\end{tikzpicture}
+\end{center}
+\column{.53\textwidth}
+\begin{itemize}
+  \item Two chains, \alert{unrelated} to each other. One region has a position on \alert{both}.
+  \item \texttt{inc 0 $q'$} becomes, for all colours,
+  \[ Q_q\sqcap U^0_i\sqcap U^1_j\sqsubseteq\exists\PO.(Q_{q'}\sqcap U^0_{i+1}\sqcap U^1_j)\]
+  \item The witness is \alert{one} region. The step argument applies to it once per chain.
+  \item It looks like a grid, but the run is a single path through it. No two regions have to coincide.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The theorem}
+\begin{block}{Theorem (26 December 2026; \texttt{formal/Undecidable.lean})}
+  From every two-counter machine $M$ one can compute two $\ALCIRCC5$ concepts. The first is satisfiable
+  iff $M$ does \alert{not} halt. The second has a \alert{finite} model iff $M$ halts.
+\end{block}
+\begin{itemize}
+  \item So satisfiability and finite satisfiability are \alert{undecidable}:
+        $\Pi^0_1$-complete and $\Sigma^0_1$-complete.
+  \item \textbf{Checked:} both equivalences in Lean, also for families of non-empty sets. That halting
+        is undecidable is cited. Found by Claude Opus~5.6; Astra~6.3 rebuilt the Lean files
+        and found no gap. \alert{No human expert yet.}
+  \item \textbf{In first-order terms} (Astra~6.3, in Lean): two-variable logic over a partial order with an
+        inherited disjointness relation is undecidable. Over a partial order \emph{alone} it stays open.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why did nobody see it? What our own log says}
+\begin{enumerate}
+  \item \textbf{``Undecidable'' was read as ``encodes a grid''}, in 2003 and by us.
+  \item \textbf{1 April:} I suggested ``a counter in each track''. The AI said two chains
+        cannot be synchronized. True for counters written \emph{along} the chains. One region with
+        two positions needs no synchronization.
+  \item \textbf{3 April:} our own paper contains regions with exact positions on a chain, enforced by $\forall\PO$.
+        We filed them as a \emph{gap} in a decision procedure.
+  \item \textbf{$\forall\PO$ broke every procedure.} We asked how to cope with it, not what one can \emph{say} with it.
+  \item \textbf{One-sided bookkeeping:} a failed reduction counted as evidence for decidability, a failed decidability
+        proof as a gap to repair.
+\end{enumerate}
+\vfill
+{\small Outside the project we found no trace of the idea in print. That does not show that nobody had it.}
+\end{frame}
+
+\begin{frame}{Is the technique new?}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{4.4cm}p{4.3cm}p{4.1cm}@{}}
+\toprule
+\textbf{A counter value is} & \textbf{Known from} & \textbf{``$\pm1$'' comes from}\\
+\midrule
+a \emph{number} of marked points & product and interval logics & matching the points one by one\\
+a \emph{data value} & concrete domains & ``$+1$'' is given\\
+\rowcolor{petrol!12}
+a \emph{position} on a chain inside the model & this reduction & one overlap and five colours\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{Old:} counter machines, runs as paths, colours modulo a constant, the chain.
+  \item \textbf{New, to our knowledge:} an exact $+1$ from relations none of which says ``next'':
+        \alert{all-or-nothing} towards a chain, a \alert{coarse bound} on the step, \alert{colours finer} than the bound.
+  \item It may work for other sets of jointly exhaustive relations. We have not tried.
+\end{itemize}
 \end{frame}
 
 %% ==================================================================== 16
@@ -451,7 +564,7 @@ $\Rightarrow$ no join, forced $\Rightarrow$ total collapse.}
 \end{center}
 \vfill
 Propose $\to$ verify $\to$ \alert{attack} $\to$ repair. Round after round,
-March--July 2026.
+from March 2026. (Names: the cast of the summer.)
 \end{frame}
 
 %% ==================================================================== 17
@@ -459,25 +572,24 @@ March--July 2026.
 \begin{columns}[T]
 \column{.48\textwidth}
 \begin{itemize}
-  \item $\sim$4 months, $\sim$\alert{30 repair rounds}
-  \item \alert{22 adversarial reviews} --- a defect or overclaim found in
-        all but \emph{three} (the 22nd found nothing to correct)
-  \item \alert{98} verification probes (the algebra re-derived from set
+  \item March to December 2026, $\sim$\alert{30 repair rounds} by July
+  \item \alert{22 adversarial reviews} up to October --- a defect or overclaim found in
+        all but \emph{three}
+  \item $\sim$\alert{100} verification probes (the algebra re-derived from set
         semantics)
-  \item 6 Lean files, $\sim$\alert{53{,}000 lines}, \alert{zero \texttt{sorry}}
+  \item 8 Lean files, $\sim$\alert{55{,}000 lines}, \alert{zero \texttt{sorry}}
   \item 3 reasoners agreeing on a \alert{911-case} suite --- none a decision
         procedure
 \end{itemize}
 \column{.48\textwidth}
-\begin{block}{The most telling pattern}
-  Unsatisfiable concepts \emph{were} accepted --- by manuscripts as
-  literally written. Every such case traced to a
-  \alert{missing clause in an argument}, never to a counterexample to the
-  conjecture itself.
+\begin{block}{The pattern we misread}
+  Manuscript after manuscript accepted unsatisfiable concepts. Each time we found a
+  \alert{missing clause in the argument} and repaired it. We said:
+  never a counterexample to the conjecture itself.
 \end{block}
 \medskip
-{\small That is why the label is \emph{strongly supported} --- and why it is
-still \emph{not certified}.}
+{\small The conjecture was false. A long row of repairable gaps in the same place was the
+sign, and we took it for progress.}
 \end{columns}
 \end{frame}
 
@@ -498,8 +610,8 @@ repeats an ancestor's type.
 \end{itemize}
 \vfill
 \begin{center}
-\alert{Lesson: in a total-relation logic, ``local'' does not exist.}\\
-Whether a node may be reused depends on the whole graph --- a \emph{global} condition no local test sees.
+\alert{Whether a node may be reused depends on the whole graph.}\\
+Now we know more: \emph{no} blocking condition can be sound, complete and terminating here.
 \end{center}
 \end{frame}
 
@@ -541,13 +653,29 @@ Package the search as a parity tree automaton (emptiness is decidable)\dots
 \vfill
 \begin{center}
 So the automaton was \alert{abandoned}, in favour of explicit finite
-certificates checked by composition tests --- with a \emph{truth lemma}
-instead of an acceptance condition. (This is what got formalized.)
+certificates, with a \emph{truth lemma} instead of an acceptance condition.
 \end{center}
 \end{frame}
 
+\begin{frame}{Route 4: finite certificates --- and why they could not be complete}
+\begin{itemize}
+  \item A finite blueprint that unfolds into a model. The checker is a Boolean function,
+        and its \alert{soundness is proved in Lean}, all the way to a model.
+  \item Missing was \alert{completeness}: every satisfiable concept has such a certificate.
+        We called the bound behind it \alert{F6} and worked on it from July on.
+\end{itemize}
+\begin{block}{What the theorem says about this}
+  If satisfiable concepts always had finite certificates that a program can check, one could search for
+  them, and at the same time for a refutation. That would decide the logic. So for \alert{every} sound format of this
+  kind, some satisfiable concepts have \alert{no certificate}.
+\end{block}
+\begin{itemize}
+  \item The certificates are not useless: on fragments the same method can be complete.
+\end{itemize}
+\end{frame}
+
 %% ==================================================================== 21
-\section{What we actually got}
+\section{What can be decided, and what is certified}
 \begin{frame}{Machine-checking: what the Lean kernel buys}
 \begin{columns}[T]
 \column{.52\textwidth}
@@ -562,9 +690,8 @@ instead of an acceptance condition. (This is what got formalized.)
   \begin{block}{Why we moved to Lean}
     Most reviews broke a \emph{prose} proof --- typically at a
     step that was \emph{assumed}, not proved. The kernel cannot be talked
-    past. After the move, reviews stopped finding soundness defects and
-    found \emph{interface} gaps and overclaims instead --- each closed or
-    withdrawn.
+    past. It checked the soundness half of the decidability programme,
+    and it never accepted the other half. It checked the undecidability proof within a day.
   \end{block}
 \end{columns}
 \end{frame}
@@ -573,71 +700,49 @@ instead of an acceptance condition. (This is what got formalized.)
 \begin{frame}{What exactly is certified (zero \texttt{sorry})}
 \begin{center}
 \scriptsize
+\renewcommand{\arraystretch}{1.12}
 \begin{tabular}{lll}
 \toprule
 Result & Meaning & File\\
 \midrule
-\textcolor{good}{\textbf{Soundness pipeline}} &
-  valid certificate $\Rightarrow$ real RCC5 model &
-  \texttt{Round19Transport}\\
-\textcolor{good}{\textbf{Abstraction faithful}} &
-  satisfiable $\Leftrightarrow$ Hintikka-realizable &
-  \texttt{Round19Transport}\\
-\textcolor{good}{\textbf{RCC5 normal form}} (both dir.) &
+\textcolor{good}{\textbf{Full logic undecidable}} &
+  $M$ halts $\Leftrightarrow$ no model; $\Leftrightarrow$ a finite model & \texttt{Undecidable}\\
+\textcolor{good}{\textbf{$\forall\PO$-free decided}} &
+  a \emph{decision procedure}, raw input &
+  \texttt{POFreeLift}\\
+\textcolor{good}{\textbf{PO-erasure extension}} &
+  decides a slice \emph{with} $\forall\PO$ &
+  \texttt{POFreeLift}\\
+\textcolor{good}{\textbf{The two do not collide}} &
+  the encoding lies outside both slices & \texttt{FragmentCheck}\\
+\midrule
+\textcolor{good}{\textbf{RCC5 normal form}} &
   network $\Leftrightarrow$ order + disjointness &
   \texttt{RCC5NormalForm}\\
-\textcolor{openc}{\textbf{Forcing reduction}} (cond.) &
-  F6 fails $\Leftrightarrow$ forced crowds, \emph{if} adequacy &
-  \texttt{ForcingReduction}\\
-\textcolor{openc}{\textbf{Dovetail schema}} (cond.) &
-  qual.\ F6 $\Rightarrow$ decidable, \emph{if} searches complete &
-  \texttt{SemiDecidability}\\
-\midrule
-\textcolor{good}{\textbf{$\forall\PO$-free decided}} \tiny(2026-08-29) &
-  \normalsize a \emph{decision procedure}, raw input &
-  \texttt{POFreeLift}\\
-\textcolor{good}{\textbf{PO-erasure ext.}} \tiny(2026-10-08) &
-  \normalsize decides a slice \emph{with} $\forall\PO$ &
-  \texttt{POFreeLift}\\
 \textcolor{good}{\textbf{Abstract $=$ concrete}} &
   composition table $\Leftrightarrow$ real sets (cf.\ L\&W Thm~23) &
   \texttt{POFreeLift}\\
-\textcolor{good}{\textbf{Poset bridge}} \tiny(unreviewed) &
-  \normalsize a fragment $\Leftrightarrow$ FO$^2$ on a partial order &
+\textcolor{good}{\textbf{Poset bridge}} (unreviewed) &
+  a fragment $\Leftrightarrow$ FO$^2$ on a partial order &
   \texttt{PosetBridge}\\
+\textcolor{good}{\textbf{Certificate soundness}} &
+  valid certificate $\Rightarrow$ real RCC5 model &
+  \texttt{Round19Transport}\\
+\midrule
+\textcolor{openc}{\textbf{Conditional theorems}} &
+  true, but their premises fail for the full logic &
+  \texttt{SemiDecidability} a.o.\\
 \bottomrule
 \end{tabular}
 \end{center}
 \vfill
-\alert{Not} in the kernel: F6 itself, and the steps from it to a complete
-certificate search. They appear only as \emph{hypotheses} of conditional
-theorems --- never axiomatized, never proved.
-\end{frame}
-
-%% ==================================================================== 23
-\begin{frame}{The full-logic theorem (conditional; its premise is open)}
-\begin{block}{Conditional decidability --- what the kernel actually checks}
-  \textbf{If} a verified finite checker is complete for some computable list
-  of candidate certificates per concept, \textbf{then} $\ALCIRCC{5}$ concept
-  satisfiability is \alert{decidable}.
-\end{block}
-\vfill
-\begin{itemize}
-  \item The \alert{soundness half} is kernel-checked end to end:
-        certificate syntax $\to$ closure conditions $\to$ proper RCC5 frame
-        $\to$ truth lemma $\to$ \emph{actual model of the input concept}.
-  \item The certificate checker is a real \alert{executable Boolean function}
-        --- no oracle anywhere (a previous version had a hidden one;
-        a cold review caught it; it was rebuilt).
-  \item Open: the \alert{premise}. Our route to it has two \emph{argued, unproved}
-        steps: F6 $\overset{?}{\Rightarrow}$ refined W2$'$
-        $\overset{?}{\Rightarrow}$ complete lists.
-\end{itemize}
+{\small The conditional theorems say: \emph{if} finite certificates are complete, the logic is
+decidable. Since it is not, they now read as a proof that certificates cannot be complete.}
 \end{frame}
 
 %% ==================================================================== 24
-\begin{frame}{Unconditional win \#1: a decidable fragment --- now \emph{certified}}
-\begin{block}{Theorem ($\forall\PO$-free fragment), machine-checked 2026-08-29}
+\begin{frame}{The decidable part: no $\forall\PO$}
+\begin{block}{Theorem ($\forall\PO$-free fragment), checked in Lean 2026-08-29}
   Concepts whose NNF has \alert{no $\forall\PO$} are \alert{decidable}.
   In Lean, with fragment membership the \emph{only} hypothesis:
   \smallskip
@@ -673,9 +778,8 @@ theorems --- never axiomatized, never proved.
   \item Hence \alert{nothing ever has to be coordinated}: every relation
         between two different children is the residual, and the residual is
         free. That is why the construction needs no joint realizability.
-  \item Put $\forall\PO$ back and you do not lose one case of one induction
-        --- you lose \alert{the default itself}. That is the whole boundary
-        \emph{of this construction}.
+  \item Put $\forall\PO$ back and you can say \alert{``nested or disjoint''}. Then regions have
+        positions, positions are counters, and the logic is undecidable.
   \item The arrangement it builds is a \alert{split forest} --- part-of trees,
         horizontal relations read off: Route~2's whiteboard idea,
         \emph{built} rather than extracted.
@@ -685,8 +789,8 @@ theorems --- never axiomatized, never proved.
 %% ==================================================================== 24c
 \begin{frame}{Is the fragment new? What the literature actually says}
 \begin{block}{Lutz \& Wolter 2006 --- the one place anyone gestured at this}
-  They leave $L_{\mathrm{RCC5}}(\mathit{RS})$ --- \emph{exactly} this logic ---
-  \alert{open}, and float: ``giving up some of the relations\dots\ dropping
+  They left $L_{\mathrm{RCC5}}(\mathit{RS})$ --- \emph{exactly} this logic ---
+  \alert{open}, and suggested: ``giving up some of the relations\dots\ dropping
   $\PO$ still results in a useful formalism''.
 \end{block}
 \begin{itemize}
@@ -707,7 +811,7 @@ priority claim.
 \end{frame}
 
 %% ==================================================================== 25
-\begin{frame}{Unconditional win \#2: the RCC5 normal form}
+\begin{frame}{The RCC5 normal form: what a model really is}
 \begin{block}{Theorem (both directions kernel-checked, arbitrary domains)}
   A strong-$\EQ$ RCC5 network is composition-closed \emph{iff} it is an
   \alert{ordered-disjoint structure}:
@@ -719,16 +823,16 @@ priority claim.
 \end{block}
 \vfill
 Every RCC5 model, anywhere, \emph{is} just: a hierarchy + a
-downward-inherited ``keeps-apart'' relation + overlap as the leftover.
-Both directions are kernel-checked for arbitrary domains, the
-``$\Leftarrow$'' with GPT-5.6~Pro's \alert{canonical set representation}.
+downward-inherited ``keeps-apart'' relation + overlap as the leftover. Both theorems of
+this talk build their models in this form. The
+``$\Leftarrow$'' uses GPT-5.6~Pro's \alert{canonical set representation}.
 That RCC5 structures are representable by regions at all is
 \alert{Lutz \& Wolter's} Thm~23 (2006); what is new is this form, the
 explicit construction, and the kernel proofs.
 \end{frame}
 
 %% ==================================================================== 26
-\begin{frame}{A rediscovery: the problem's address is $\Pi^0_1$}
+\begin{frame}{Where exactly the problem sits: $\Pi^0_1$-complete}
 \begin{columns}[T]
 \column{.54\textwidth}
 \begin{center}
@@ -737,52 +841,23 @@ explicit construction, and the kernel proofs.
   \draw[thick,black!40] (1.15,0) ellipse (2.2 and 1.35);
   \node at (-2.75,1.25) {\small $\Sigma^0_1$};
   \node at (2.75,1.25) {\small $\Pi^0_1$};
-  \node[align=center] at (0,.55) {\small $\Delta^0_1$\\ \scriptsize decidable};
-  \fill[black!50] (-2.3,-.4) circle (2pt) node[below,font=\scriptsize] {halting};
-  \fill[black!50] (2.45,.55) circle (2pt) node[above,font=\scriptsize] {domino};
-  \fill[petrol] (2.05,-.55) circle (2.8pt)
-     node[above,font=\scriptsize,petrol] {\textbf{SAT}$(\ALCIRCC{5})$};
-  \draw[-{Latex}, dashed, petrol, thick] (1.9,-.65) to[bend left=15] (.55,-.4);
-  \node[petrol,font=\scriptsize,align=center] at (1.15,-1.2) {qualitative\\ F6?};
+  \node[align=center] at (0,.25) {\small decidable\\ \scriptsize $\forall\PO$-free};
+  \fill[petrol] (-2.3,.3) circle (2.8pt) node[above,font=\scriptsize,petrol] {\textbf{finite SAT}};
+  \fill[black!50] (-2.3,-.55) circle (2pt) node[below,font=\scriptsize] {halting};
+  \fill[black!50] (2.35,-.55) circle (2pt) node[below,font=\scriptsize] {domino};
+  \fill[petrol] (2.35,.3) circle (2.8pt)
+     node[above,font=\scriptsize,petrol] {\textbf{SAT}};
 \end{tikzpicture}
 \end{center}
 \column{.44\textwidth}
 \begin{itemize}
-  \item The whole semantics is \alert{finitely first-order axiomatizable};
-        by G\"odel completeness, \emph{un}satisfiability is enumerable.
-  \item So SAT is \alert{co-r.e.} ($\Pi^0_1$) --- the domino problem's
-        \emph{ceiling} (membership; we don't claim hardness).
-  \item \alert{Not new}: Lutz \& Wolter, 2006 (Thm~28). We rederived it
-        and at first claimed it --- since corrected.
+  \item \alert{Not above}: unsatisfiability can be enumerated (Lutz \& Wolter 2006,
+        Thm~28), and finite models can be searched for.
+  \item \alert{Not below}: the reduction.
+  \item So satisfiability is exactly as hard as \emph{non}-halting or the tiling problem.
+  \item A sound and complete tableau exists. It cannot always stop.
 \end{itemize}
 \end{columns}
-\end{frame}
-
-%% ==================================================================== 27
-\begin{frame}{Consequence: half of the keystone was never needed}
-A $\Pi^0_1$ problem is decidable \emph{iff} SAT is also enumerable. So run
-\alert{two search parties} and wait for the first hit:
-\begin{center}
-\begin{tikzpicture}[font=\small,
-  lane/.style={draw, rounded corners=3pt, align=left, inner sep=6pt}]
-  \node[lane, fill=good!12]  (a) at (0,0.85)
-    {\textbf{Party A}: enumerate finite certificates\\
-     checker verified in the kernel (\texttt{finAccept\_sound})};
-  \node[lane, fill=petrol!12] (b) at (0,-0.85)
-    {\textbf{Party B}: enumerate first-order refutations\\
-     complete by G\"odel's theorem (classical, citable)};
-  \node[draw, circle, fill=black!8, inner sep=4pt] (w) at (5.1,0) {\textbf{?}};
-  \draw[-{Latex},thick] (a.east) to[bend left=12] (w);
-  \draw[-{Latex},thick] (b.east) to[bend right=12] (w);
-  \node[font=\scriptsize, align=center] at (5.1,-.95) {first hit\\ decides};
-\end{tikzpicture}
-\end{center}
-\begin{itemize}
-  \item For this route, needed: only \alert{qualitative} F6 --- \emph{some}
-        finite certificate per satisfiable concept, \alert{no computable bound}.
-  \item The bound the reviewers kept demanding (and that kept breaking)
-        comes back \alert{for free, afterwards} --- a theorem of the schema.
-\end{itemize}
 \end{frame}
 
 %% ==================================================================== 28
@@ -802,31 +877,31 @@ guarded / clique-guarded & \xmark & \alert{totality} is the one unguardable axio
 unary/guarded negation & \xmark & finite model property; totality again\\
 guarded + transitivity & \xmark & undecidable outside guards\\
 FO$^2$ on a partial order & \textbf{?} & \alert{open}; a fragment of ours \emph{is} it\\
+\ \ \emph{plus} inherited disjointness & \xmark & \alert{undecidable}: the same reduction\\
 \bottomrule
 \end{tabular}
 \end{center}
 \vfill
-The failure that matters traces to one fact: \alert{every pair is related},
-so models are maximally non-local --- the obstruction F6 names.
+None can work for the whole logic, since it is undecidable. The table shows which feature
+each of them misses. The recurring one: \alert{every pair is related}.
 \end{frame}
 
 %% ==================================================================== 28b
-\begin{frame}{November 2026: what moved (unreviewed)}
+\begin{frame}{The neighbour: two-variable logic (Nov.\ 2026, unreviewed)}
 \begin{itemize}
   \item \alert{Erratum.} ``FO$^2$ with one transitive relation is decidable''
         (2013) was withdrawn by its authors in 2018. Open, also for one
         partial order.
   \item \alert{The bridge} (Lean-checked). A syntactic fragment of
         $\ALCIRCC{5}$ \emph{is} two-variable logic over a strict partial
-        order with unary predicates. So the full logic contains an open
-        problem. No reduction back is known.
+        order with unary predicates. Whether that is decidable is \alert{still open}:
+        the undecidability proof also needs disjointness.
   \item \alert{By import} (not Lean-checked): that fragment is decided with
         vertical witnesses only, and for finite models. There a $\forall\PO$
         changes the answer, as it already does in $\ALCIRCC3$ (2003).
-  \item \alert{Infinity without $\exists\PP$, $\exists\PPI$}: known since
-        2003; now also inside that fragment, Lean-checked.
-  \item \alert{Reasoners.} The tableau is incomplete; the 2008 MiDeLoRa
-        tableau is sound and complete on paper, but does not terminate.
+  \item \alert{The spiral}: that fragment has a concept with only infinite models and no
+        $\exists\PP$ or $\exists\PPI$. It is the chain of the undecidability proof, and we had it
+        in Lean \alert{six weeks earlier}, as a test case.
 \end{itemize}
 \end{frame}
 
@@ -842,7 +917,8 @@ so models are maximally non-local --- the obstruction F6 names.
         unsatisfiable concepts (repaired). Nov.\ 2026: it rejects a satisfiable
         one whose overlap-witnesses must be \emph{nested}.
   \item New: a \alert{reference reasoner} --- the 2008 MiDeLoRa tableau,
-        re-implemented: sound and complete on paper, no termination.
+        re-implemented: sound and complete on paper, no termination. For this logic
+        that is the most one can have.
 \end{itemize}
 \vfill
 \begin{center}
@@ -854,7 +930,7 @@ Subsumption verdicts are \textsc{unsat} tests, where the tableau can err ---
 %% ==================================================================== 30
 \begin{frame}{2003: a prototype reasoner}
 \begin{center}
-\includegraphics[height=.72\textheight]{report7_figure6_taxonomy.png}
+\includegraphics[height=.64\textheight]{report7_figure6_taxonomy.png}
 \end{center}
 \vspace{-4pt}
 {\small The GIS concept taxonomy in report7 (Fig.~6), 2003 --- itself
@@ -864,11 +940,11 @@ Subsumption verdicts are \textsc{unsat} tests, where the tableau can err ---
 %% ==================================================================== 31
 \begin{frame}{2026, the cover-tree reasoner: all 21/21 --- edge for edge}
 \begin{center}
-\includegraphics[width=.82\textwidth]{gis_taxonomy_reasoner_2026.png}
+\includegraphics[width=.74\textwidth]{gis_taxonomy_reasoner_2026.png}
 \end{center}
 \vspace{-2pt}
 {\small The 2026 cover-tree tableau reproduces it exactly --- \alert{two
-reasoners, 23 years apart, identical result}. (Green = individuals;
+reasoners, 23 years apart, identical result}. (The individuals
 \emph{Hamburg} and \emph{Alster} each have \alert{two} parents --- a DAG,
 not a tree.)}
 \end{frame}
@@ -882,20 +958,20 @@ not a tree.)}
 \begin{itemize}
   \item months-long rigorous formal development, $\sim$30 rounds
   \item genuinely useful \emph{adversarial} review (with machine-checked witnesses)
-  \item a $\sim$53{,}000-line kernel-checked Lean development
-  \item working, tested software
+  \item a $\sim$55{,}000-line kernel-checked Lean development
+  \item the \alert{decisive idea}, in the end: a new model, a fresh look, one day
 \end{itemize}
 \column{.48\textwidth}
 \textbf{\textcolor{openc}{Not demonstrated}}
 \begin{itemize}
-  \item the \alert{decisive novel idea} --- F6 is uncracked
+  \item doubting the \alert{goal}: eight months of proofs of a false conjecture
+  \item weighing a human's hint: the counter idea was dismissed in April with a wrong general claim
   \item reliable \emph{self}-review (both models declared victory prematurely; both were caught)
-  \item working unsupervised: the human directed every round
 \end{itemize}
 \end{columns}
 \vfill
 \begin{center}
-Neither model is self-sufficient. \alert{What carried the project was the loop, not any single model.}
+The checking was good. \alert{What it checked was the proofs, not the direction.}
 \end{center}
 \end{frame}
 
@@ -919,8 +995,8 @@ countermodel --- and it proposed the next one.
 \end{itemize}
 \vfill
 \begin{center}\small
-Cold review, aimed at \emph{design} rather than proof. Knowing \emph{when}
-to call it was the human's --- \alert{we cannot automate that}.
+One level up, the same happened with the whole project. Whether the \alert{conjecture} itself was wrong
+was asked only in passing, and a one-off attack from that side in July changed nothing.
 \end{center}
 \end{frame}
 
@@ -931,13 +1007,14 @@ to call it was the human's --- \alert{we cannot automate that}.
         memory of the construction found what warm reviewers missed ---
         every time it mattered. Make it a standard step.
   \item \textbf{Don't trust --- verify.} We cross-checked load-bearing claims
-        mechanically: 98 probes that re-derive the algebra from set
-        semantics, and ultimately the Lean kernel. The machine checks are
-        the ground truth, \alert{not the model's confidence}.
-  \item \textbf{Label honestly.} \emph{Strongly supported} $\neq$
-        \emph{certified}. Overclaims kept slipping in --- most recently in our
-        own status tables --- and cold reviews kept catching them; each was
-        withdrawn \alert{on the record}.
+        mechanically: $\sim$100 probes that re-derive the algebra from set
+        semantics, and ultimately the Lean kernel, \alert{not the model's confidence}.
+  \item \textbf{Label honestly.} We called full decidability ``strongly supported, \emph{not}
+        certified''. The second half of the label was right.
+        The first half was wrong.
+  \item \textbf{New: work on both answers.} If the same construct breaks every
+        proof, try to \alert{compute with it}. Give the open question to a session that does not know
+        which answer you expect.
 \end{enumerate}
 \vfill
 {\small The full timestamped conversation log is public --- every idea,
@@ -949,14 +1026,14 @@ defect, and repair traceable to its origin, human or model.}
 \begin{itemize}
   \item Whatever the fate of the mathematics, this campaign is an
         \alert{existence proof} of what frontier models could already do in
-        serious formal research --- \emph{in July 2026}.
+        serious formal research --- \emph{in 2026}.
   \item Anyone doing serious logic or mathematics should \alert{know} these
         capabilities exist. Ignoring them does not advance science;
         declining to use them is simply unwise.
   \item Saying exactly this was a stated purpose of the work. Its first
         outing (DL 2026) was rejected without engaging either the
-        mathematics or the message --- so it goes out
-        \alert{in the open}, with the full audit trail.
+        mathematics or the message. The decidability claim made there was \alert{false}, as we
+        now know. The work goes out in the open, with the full audit trail.
 \end{itemize}
 \vfill
 \begin{center}
@@ -970,20 +1047,20 @@ adversarial review, honest labels --- matter more than ever.}
 \begin{center}
 \scriptsize
 \renewcommand{\arraystretch}{0.86}
-\begin{tabular}{@{}p{2.3cm}p{6.1cm}p{2.6cm}@{}}
+\begin{tabular}{@{}p{2.2cm}p{7.6cm}p{3.0cm}@{}}
 \toprule
 \textbf{Level} & \textbf{Results} & \textbf{What it means}\\
 \midrule
 \textcolor{good}{\textbf{Lean-certified}} &
+  \textbf{undecidability of $\ALCIRCC5$}, general and finite;
   \textbf{$\forall\PO$-free decidability} (raw, NNF, sets; $+$ the
   PO-erasure slice \emph{containing} $\forall\PO$); abstract $=$ concrete;
-  soundness pipeline; normal form; conditional reductions \emph{as
-  conditionals}; poset bridge (unreviewed) &
+  normal form; certificate soundness; poset bridge (unreviewed) &
   kernel-checked, stated axioms\\
 \addlinespace
 \textbf{Published} &
-  $\Pi^0_1$ membership; representation by regions (Lutz \& Wolter 2006,
-  Thms~23, 24, 28) &
+  $\ALCIRCC8$ undecidable; $\Pi^0_1$ membership; representation by regions (Lutz \& Wolter 2006,
+  Cor.~6, Thms~23, 24, 28); halting (Minsky) &
   an external theorem, cited\\
 \addlinespace
 \textbf{Theorem-level} &
@@ -996,14 +1073,12 @@ adversarial review, honest labels --- matter more than ever.}
   test evidence, not a decision theorem\\
 \addlinespace
 \textcolor{openc}{\textbf{Open}} &
-  F6; whether identity-selector minors are its only obstruction;
-  certificate completeness; FO$^2$ on a partial order; full decidability &
+  FO$^2$ on a partial order alone; $\ALCIRCC5$ without $\forall\DR$, $\forall\PP$ or $\forall\PPI$;
+  the exact complexity of the fragment &
   no proof claimed\\
 \bottomrule
 \end{tabular}
 \end{center}
-\vfill
-
 \end{frame}
 
 %% ==================================================================== 35
@@ -1011,23 +1086,18 @@ adversarial review, honest labels --- matter more than ever.}
 \begin{center}
 \begin{tikzpicture}[font=\small]
   \node[draw, rounded corners=3pt, fill=petrol!12, inner sep=8pt, align=center] (q)
-    {\textbf{Full decidability: open}\\[2pt]
-     our route's crux: can a concept force\\ unbounded \emph{identity-selector}
-     structure? \scriptsize(conjectured)};
+    {\textbf{$\ALCIRCC5$ is undecidable, in general and in finite models.}\\[2pt]
+     Without $\forall\PO$ it is decidable.};
 \end{tikzpicture}
 \end{center}
 \begin{itemize}
-  \item NO $\Rightarrow$ our route can close; YES $\Rightarrow$ it fails, and
-        undecidability would still need a grid.
-  \item One \alert{sub-problem off the pile}: $\forall\PO$ dropped ---
-        decided in the kernel (own paper).
-  \item New, unreviewed: it \alert{contains} FO$^2$ on a partial order --- open.
-  \item 6 Lean files (0 \texttt{sorry}), 98 probes, 3 reasoners, log, errata.
+  \item Both checked in Lean, neither by a human expert. \alert{That review is what we ask for.}
+  \item To read: the proof with a ruler (8 pages), the paper (7 pages), the overview.
+  \item Next: which other universals make the difference? Does the position trick work for other
+        spatial and temporal calculi? What about a partial order alone?
 \end{itemize}
-\vfill
 \begin{center}
-  \alert{\textbf{Open since 2003. Still standing --- but one wall has come
-  down.}}\\[3pt]
+  \alert{\textbf{Open since 2003. Answered in 2026, against our expectation.}}\\[3pt]
   \small\texttt{github.com/lambdamikel/alcircc5} \quad---\quad thank you!
 \end{center}
 \end{frame}
@@ -1071,24 +1141,7 @@ probe; matches the certified Lean table cell for cell.}
   \item \textbf{Soundness}, kernel-checked: one finite check on the catalogue
         guarantees \emph{every} unfolding is a legal RCC5 model.
   \item \textbf{Live width} = live occurrences that must coexist at one
-        interface during unfolding --- the quantity F6 must bound.
-\end{itemize}
-\end{frame}
-
-\begin{frame}{Backup: the sharpened F6 --- identity-selector minors}
-\begin{itemize}
-  \item The naive ways to force width (shell half-graphs, prefix pumps,
-        $\PO$-gaps) all \alert{collapse} to finite catalogues --- probe-checked.
-  \item The sharp obstruction: $n$ pairs $(L_i, U_i)$, each kept apart by a
-        \alert{private} selector $A_i$ and by nothing else --- the selector
-        incidence matrix is the $n\times n$ \emph{identity}.
-  \item A finite catalogue can hold only boundedly many private selectors.
-        \textbf{Conjecture:} F6 fails iff some concept forces such minors for
-        every $n$.
-  \item Bare RCC5 networks with unbounded such structure \emph{exist}
-        (machine-checked) --- so any F6 proof must use
-        \emph{$\ALCIRCC{}$-forceability}, not RCC5 consistency alone.
-        The uniformization side-condition (W2$'$) is argued to fold into F6.
+        interface during unfolding --- the quantity that F6 asked to bound.
 \end{itemize}
 \end{frame}
 

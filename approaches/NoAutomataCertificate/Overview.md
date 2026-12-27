@@ -26,4 +26,6 @@ automata route"; the full round-by-round history is in
 but superseded by the automata packaging of the *same* keystone. Its
 repeatedly-rediscovered hard steps (finite checkability, simultaneous
 eventuality fulfilment) are exactly what an automaton discharges by
-construction.
+construction. Neither packaging could have been completed: the full logic is undecidable
+([`papers/undecidability/`](../../papers/undecidability/README.md)), so no sound and mechanically checkable
+certificate exists for every satisfiable concept.

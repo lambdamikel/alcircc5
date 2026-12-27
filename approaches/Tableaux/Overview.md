@@ -31,8 +31,9 @@ not verified; MiDeLoRa itself was read, not run:
 [`src/midelora_tableau.py`](../../src/midelora_tableau.py), `wp139`). By that
 proof it answers on every unsatisfiable concept and on every concept with a
 finite model, given enough time and memory. What
-blocking would have to add is termination on the rest, and that is the open
-problem.
+blocking would have to add is termination on the rest. Since 26 December 2026 it is known that this is impossible without giving up soundness or
+completeness: the full logic is undecidable
+([`papers/undecidability/`](../../papers/undecidability/README.md)).
 
 **Manuscripts**
 - [Cover-tree tableau paper](../../papers/cover_tree_tableau_ALCIRCC5.pdf)

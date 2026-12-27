@@ -2,6 +2,9 @@
 
 **Paper:** [`undecidability.pdf`](undecidability.pdf) (7 pages) · [source](undecidability.tex)
 
+**Explained, with pictures:** [`why_full_logic_undecidable.pdf`](../why_full_logic_undecidable.pdf) (8 pages). Why it was missed for so long, and what is new about the
+technique: Sections 6.5 and 6.6 of the [overview paper](../overview_arxiv.pdf).
+
 Concept satisfiability in ALCI_RCC5, the description logic *ALCI* with the five RCC5 relations as roles, composition-table
 semantics and equality as identity, is **undecidable**, and so is satisfiability in **finite** models. The question was
 posed by Michael Wessel in 2002/2003 and is listed as open by Lutz & Wolter (2006).

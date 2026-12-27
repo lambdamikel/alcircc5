@@ -1,6 +1,11 @@
 # Outdated and Superseded Material
 
-This file contains detailed documentation of approaches and investigations that have been **disproved, retracted, or superseded** by later work. They are preserved here for reference and transparency. See [README.md](README.md) for the current status and active approaches.
+This file contains detailed documentation of approaches and investigations that have been **disproved, retracted, or superseded** by later work. They are preserved here for reference and transparency. See [README.md](README.md) for the current status.
+
+> **26 December 2026.** ALCI_RCC5 is undecidable ([`papers/undecidability/`](papers/undecidability/README.md)), and ALCI_RCC8 was already known to be (Lutz & Wolter 2006, Corollary 6). The
+> sections below were written when decidability was expected, and they argue for it in many places. Those arguments are kept as a record; their conclusion is false. The section on direct
+> attacks lists "counter-machine simulation via PP-chains" as blocked, which is the kind of reduction that succeeded in the end. Why it was given up is discussed in Section 6.5 of the
+> [overview paper](papers/overview_arxiv.pdf).
 
 ---
 

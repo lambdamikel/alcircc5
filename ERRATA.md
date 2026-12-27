@@ -16,7 +16,7 @@ slides, the explainers, the approach pages) are corrected in place.
 *Found by Claude Opus 5.6 while writing up the undecidability of ALCI_RCC5.*
 
 **What we said.** The note `papers/LRCC8_vs_ALCIRCC8.tex` (April 2026) argues that Lutz and Wolter's undecidability proof needs the geometry
-of regular closed sets in the plane and does not carry over to the composition-table semantics. The README, the overview, the slides and `CLAUDE.md` list ALCI_RCC8 as open.
+of regular closed sets in the plane and does not carry over to the composition-table semantics. The README, the overview, the slides and `CLAUDE.md` listed ALCI_RCC8 as open.
 
 **What is true.** Lutz and Wolter prove undecidability for a range of classes of models. One of them, `RS`, consists of *all* structures that satisfy the RCC8 composition
 table with equality as identity. That is the semantics of ALCI_RCC8, and Corollary 6 of their paper (LMCS 2(2:5), 2006) names it. The direction of
@@ -30,7 +30,7 @@ infinite chain; this looks like an oversight, and the finite statement also foll
 |---|---|
 | `papers/LRCC8_vs_ALCIRCC8.tex` | erratum box on page 1; the text is left as it was |
 | `README.md` (status; the table of logics) | corrected |
-| `papers/overview_arxiv.tex`, `papers/talk_ALCIRCC5.tex` | a dated note at the front; the passages themselves are not yet revised |
+| `papers/overview_arxiv.tex`, `papers/talk_ALCIRCC5.tex` | corrected; both were reworked on 26 December 2026 |
 | `CLAUDE.md` | corrected by the status paragraph of 2026-12-26 |
 | `CONVERSATION.md` | history; corrected by the entry of 2026-12-26 |
 | the PDFs inside the release tags | **not corrected** — the tags predate this |
@@ -41,6 +41,9 @@ remark after it and its conclusion on ALCI_RCC8 are wrong. The error is the one 
 ### The full logic: superseded, not wrong
 
 Until this day the documents said that the decidability of ALCI_RCC5 was open. It is undecidable ([`papers/undecidability/`](papers/undecidability/README.md)).
+Some went further, and those were wrong: the abstract submitted to DL 2026 ([`papers/dl2026_abstract_ALCIRCC5.pdf`](papers/dl2026_abstract_ALCIRCC5.pdf)) and
+several manuscripts of spring and summer 2026 claim that the logic is decidable, and for months the project called this claim "strongly supported, not certified". The claim is false. The
+manuscripts are kept as they were written. The overview, the fragment paper, the explainers, the slides, the README, `LEAN.md` and the pages in `approaches/` were revised on 26 December.
 The documents should also have named Nicoletta Gabrielli's thesis (University of Verona, 2009), whose Theorem 4.11 states the undecidability of both
 ALCI_RCC5 and ALCI_RCC8; it was unknown to the project until the review of 26 December 2026. How its proof relates to ours is discussed in Section 6 of the paper.
 

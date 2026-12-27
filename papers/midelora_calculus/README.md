@@ -1,5 +1,9 @@
 # The MiDeLoRa calculus for ALCI_RCC5: sound, complete, not terminating
 
+> **Note of 26 December 2026.** The full logic ALCI_RCC5 has since been shown to be undecidable ([`papers/undecidability/`](../undecidability/README.md)), and ALCI_RCC8 was already known to be (Lutz & Wolter 2006, Corollary 6). The calculus and
+> its proof are not affected. But the blocking condition that the text below calls the open problem cannot exist: a sound and complete calculus for this logic
+> does not terminate on every input. The dissertation's remark that the two logics are undecidable turns out to be right about both.
+
 *2026-11-11. Written by Claude Fable 5.2 at Michael Wessel's request. **Unreviewed.**
 The proofs below are on paper; only the last step of Lemma 2 is Lean-checked. The
 implementation is tested, not verified.*
@@ -84,12 +88,11 @@ unsatisfiable under strong EQ and satisfiable under weak EQ, by two witnesses
 that are EQ and carry different labels (`wp139` F1). Every strong model is a
 weak model, so UNSAT under weak EQ implies UNSAT under strong EQ, not conversely.
 
-**Two statements of the dissertation are outdated.** Page 156 says that Lutz and
-Wolter showed ALCI_RCC5 and ALCI_RCC8 undecidable; for the abstract
-composition-table semantics that is not what they showed, and the question is
-open (overview, §"Lutz & Wolter (2006)"). §6.4.4 gives that undecidability as the
-reason for having no blocking; the true reason is that no sound blocking
-condition is known. Neither affects the calculus.
+**Two statements of the dissertation** (paragraph revised on 2026-12-26). Page 156 says that Lutz and
+Wolter showed ALCI_RCC5 and ALCI_RCC8 undecidable. For ALCI_RCC8 that is correct. For ALCI_RCC5 under the abstract
+composition-table semantics it is not what they showed; the statement itself has since turned out to be true. §6.4.4 gives that undecidability as the
+reason for having no blocking. That is now justified: no blocking condition can make the calculus terminate on every
+input and keep it sound and complete. Neither affects the calculus.
 
 ## 2. The calculus
 

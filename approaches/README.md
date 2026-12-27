@@ -12,6 +12,12 @@ is duplicated or moved — the hubs **link** to canonical locations
 paper stays the single source of the narrative and the build, imports, and
 WP ledger stay intact.
 
+The question itself was settled on 26 December 2026: the full logic is **undecidable**. That proof belongs to none of the routes
+below, all of which were looking for a decision procedure. It has its own folder,
+[`../papers/undecidability/`](../papers/undecidability/README.md), and an explainer,
+[`../papers/why_full_logic_undecidable.pdf`](../papers/why_full_logic_undecidable.pdf). Two of the routes ended with decided
+fragments (2 and 8); for the full logic none of them could have succeeded.
+
 Approaches, in rough order tried:
 
 1. [**`Tableaux/`**](Tableaux/Overview.md) — naive tableau + blocking
@@ -29,8 +35,8 @@ Approaches, in rough order tried:
    parity tree-automaton route that "consumed" the split forests
    (Theorems A/B/C).
 6. [**`Lean_F6/`**](Lean_F6/Overview.md) — the Lean formalization line:
-   a certified conditional reduction for the full logic, whose premise is
-   argued (via F6) but not proved (see also [`../LEAN.md`](../LEAN.md)).
+   finite certificates for the full logic, proved sound; a complete format cannot
+   exist, as is now known (see also [`../LEAN.md`](../LEAN.md)).
 7. [**`RegularCovers/`**](RegularCovers/Overview.md) — the regular-cover
    pivot; the certified RCC5 normal form; the same ∀PO-free result.
 8. [**`ConeScheme/`**](ConeScheme/Overview.md) — the route that
