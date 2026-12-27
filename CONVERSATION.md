@@ -9222,3 +9222,11 @@ warning about statements that seem to contradict themselves. A separate session 
 the innermost ring in every model. At number 1 it may lie inside it; what is excluded is the overlap, and the proof uses only that. Among the apparent contradictions, now removed: "exactly one border" next to a region that crosses two borders, one of each ruler; a rule that is "for all regions" in a concept that describes one region; a
 missing sentence on how the run starts; "Π⁰₁-complete" given as a consequence of the reduction alone, which shows only hardness; and a theorem of Szwast and Tendera that looked like the one they withdrew. The same reader then went through the corrected texts and found no
 error in the argument, but nine small leftovers, some of them brought in by the corrections themselves; they are fixed as well. The explainer, the paper, the overview, the slides and `WHY_ITS_HARD.md` carry the same corrections where they had the same wording.
+
+### 27 December 2026: "all the new illustrations and explanations you provided matter much to the slides"
+
+Michael asked whether the slides are presentable and understandable. They were tidy, but they still told the proof in seven dense slides with three small drawings. The proof part now has 20 slides (numbers 14–33), in the same order and with the same words as the README: the machine and a small program with its run, the idea in six points, then one
+large picture per slide (a number is a place, why a region cannot be stretched, a step is an overlap, "is this not a contradiction?", why the next region is near, how the step becomes exact), the two cases of `dec`, how the rings are forced, two counters, the start and the halting state, repeated instructions and the clock, the count of names, and
+why this proves the theorem. The two slides with the exact argument are now backup slides. The deck has 65 pages.
+
+The sceptical reader checked the new slides and found no error in the proof. It did find wrong or incomplete sentences elsewhere, all corrected: "no single step forces a horizontal value" (`comp(PP,DR) = {DR}` does; true is that two horizontal steps force no value and that no single step forces `PO`), the credit for Σ⁰₁-completeness, and the labels *z* and *z′* at Figure 11 of report7, which were swapped here and in a caption of the overview.

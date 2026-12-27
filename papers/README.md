@@ -10,7 +10,7 @@
 | [Deciding the ∀PO-free fragment](pofree_fragment_arxiv.pdf) | 24 | the main positive result, checked in Lean |
 | [Why the ∀PO-free fragment is decidable](why_po_free_decidable.pdf) | 20 | the same result, explained; [short version](WHY_PO_FREE_IS_DECIDABLE.md) |
 | [Overview](overview_arxiv.pdf) | 80 | everything: history, both results, what failed and why, the reasoners, the method |
-| [Slides](talk_ALCIRCC5.pdf) | 50 | |
+| [Slides](talk_ALCIRCC5.pdf) | 65 | the proof in pictures: slides 14–33 |
 
 No human expert has reviewed the new results yet.
 

@@ -28,6 +28,8 @@
 \setbeamercolor{alerted text}{fg=warm}
 \setbeamercolor{frametitle}{bg=black!85}
 
+\addtobeamertemplate{block begin}{}{\vspace{3pt}}
+
 %% ---- macros (mirroring the paper) ----------------------------------
 \newcommand{\ALCIRCC}[1]{\mathcal{ALCI}_{\mathrm{RCC#1}}}
 \newcommand{\ALCI}{\ensuremath{\mathcal{ALCI}}}
@@ -94,19 +96,15 @@
 \section{The problem}
 \begin{frame}{Five ways two regions can relate (RCC5)}
 \begin{center}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{ccccc}
-  \picDR & \picPO & \picEQ & \picPP & \picPPI\\[4pt]
-  $\DR$ & $\PO$ & $\EQ$ & $\PP$ & $\PPI$\\
-  disjoint & partial overlap & equal & proper part & proper superpart
-\end{tabular}
+\scalebox{0.92}{\encFive}\\[3pt]
+{\footnotesize $x$ is the blue region, $y$ the grey one.}
 \end{center}
 \vfill
 \begin{itemize}
   \item Every pair of regions stands in \alert{exactly one} of these five relations.
   \item \emph{Jointly exhaustive, pairwise disjoint} --- the classic
         qualitative spatial calculus (a coarser cousin of RCC8).
-  \item Think GIS, layout, biology, any ``what contains / touches what''
+  \item Think GIS, layout, biology, any ``what contains / overlaps what''
         domain --- \alert{no coordinates required}.
 \end{itemize}
 \end{frame}
@@ -230,7 +228,7 @@ Every pair of elements carries a relation $\Rightarrow$ a model is a
 Blocking/unravelling --- the workhorse of DL decidability --- has no tree
 to work on.
 \column{.31\textwidth}
-\begin{center}\textbf{no finite models}\end{center}
+\begin{center}\textbf{infinite models}\end{center}
 $\exists\PPI.\top \sqcap \forall\PPI.\exists\PPI.\top$ forces an infinite
 descending part-of tower.
 \column{.31\textwidth}
@@ -254,8 +252,8 @@ element} --- and a dormant $\forall$ anywhere may wake up because of it.
 Logic & Relations & Concept satisfiability\\
 \midrule
 $\ALCIRCC{1}$ & $\{\mathsf{SR}\}$ & decidable ($\equiv$ S5)\\
-$\ALCIRCC{2}$ & $\{\DR,\mathsf{O}\}$ & decidable\\
-$\ALCIRCC{3}$ & $\{\DR,\mathsf{ONE},\EQ\}$ & decidable \hfill {\footnotesize(via two-variable FO!)}\\
+$\ALCIRCC{2}$ & $\{\DR,\mathsf{O}\}$ & decidable \hfill {\footnotesize($\mathsf{O}$: not disjoint)}\\
+$\ALCIRCC{3}$ & $\{\DR,\mathsf{ONE},\EQ\}$ & decidable \hfill {\footnotesize($\mathsf{ONE}$: $\PO$, $\PP$ or $\PPI$)}\\
 \rowcolor{petrol!12}
 $\ALCIRCC{5}$, $\forall\PO$-free & RCC5 w/o $\forall\PO$ & \textbf{decidable} \hfill {\footnotesize(this project)}\\
 \rowcolor{openc!15}
@@ -286,8 +284,8 @@ argument there for arbitrary models, and know of no earlier complete proof.}
      node[right] {\textbf{horizontal} $\DR,\PO$};
   \node[petrol,align=left,anchor=west,text width=3.3cm] at (.35,.95)
      {\footnotesize\emph{tame}: composition can force it; chains that come from $\exists\PP$ or $\exists\PPI$ alone fold into loops};
-  \node[warm,align=right,anchor=east,text width=3.3cm] at (-.35,-1.2)
-     {\footnotesize\emph{wild}: no \emph{single} step forces a value (joint constraints can); forces only \emph{apart}};
+  \node[warm,align=right,anchor=north east,text width=4.4cm] at (-.35,-.12)
+     {\footnotesize\emph{wild}: two horizontal steps force no value (joint constraints can); with a vertical step, only \emph{apart} is forced};
 \end{tikzpicture}
 \end{center}
 \vfill
@@ -300,15 +298,15 @@ argument there for arbitrary models, and know of no earlier complete proof.}
 
 %% ==================================================================== 10
 \begin{frame}{The asymmetry, made precise (machine-verified)}
-\textbf{No \emph{single} step forces a horizontal value.} Of the 16
+\textbf{Two horizontal steps never force a value, and no single step forces $\PO$.} Of the 16
 compositions of proper relations, exactly \alert{four} return a single value:
 \begin{center}
 \resizebox{0.72\textwidth}{!}{$\comp(\DR,\PPI)=\comp(\PP,\DR)=\{\DR\},\quad
 \comp(\PP,\PP)=\{\PP\},\quad \comp(\PPI,\PPI)=\{\PPI\}$}
 \end{center}
---- every one runs through $\PP/\PPI$; no single cell yields $\{\PO\}$.
+Every one of them uses $\PP$ or $\PPI$, and none yields $\{\PO\}$.
 \alert{But the \emph{intersection} of several can force $\PO$}
-($\comp(\DR,\PO)\cap\comp(\PPI,\PO)=\{\PO\}$) .
+($\comp(\DR,\PO)\cap\comp(\PPI,\PO)=\{\PO\}$).
 \smallskip
 
 \textbf{Disjointness is half-deterministic.}
@@ -357,16 +355,15 @@ and drawn with CLIM (MCL), not by hand. The models are \emph{out there}.}
 %% ==================================================================== 15
 \begin{frame}{\dots but no known concept \emph{forces} them: the coincidence obstruction}
 \begin{center}
-\includegraphics[width=.44\textwidth]{report7_figure11_coincidence.png}
+\includegraphics[width=.38\textwidth]{report7_figure11_coincidence.png}
 \end{center}
 \vspace{-4pt}
-{\small report7, Fig.~11: successors $z$ (east-north) and $z'$ (north-east)
-\emph{should} be one corner --- the table \emph{alone} allows \alert{six}
-relations, forcing neither merge nor split. You \emph{can} force the merge
-(clash out the five non-$\EQ$ options, $\EQ$ remains) --- but that's the
-trap: those markers collapse \emph{every} corner at the next level (SAT at
-level~1, UNSAT at~2; RCC5 \emph{and} RCC8). Neither gives a grid: loose
-$\Rightarrow$ no join, forced $\Rightarrow$ total collapse.}
+{\small report7, Fig.~11, for RCC8: $z$ (north, then east) and $z'$ (east, then north)
+\emph{should} be one corner. But the table alone allows \alert{six}
+relations between them. One \emph{can} force the merge, by excluding the five others, so that only $\EQ$
+remains. That is the trap: the names used for it merge \emph{every} corner one step further into the grid
+(depth 1 is satisfiable, depth 2 is not; RCC5 \emph{and} RCC8).}\\
+{\footnotesize RCC8 splits $\PP$ into $\mathsf{TPP}$, which touches the border, and $\mathsf{NTPP}$, which does not. $\mathsf{TPPI}$ and $\mathsf{NTPPI}$ are the converses.}
 \medskip
 
 \begin{quote}\small
@@ -376,138 +373,294 @@ $\Rightarrow$ no join, forced $\Rightarrow$ total collapse.}
 \end{quote}
 \end{frame}
 
-%% ==================================================================== 15a
-\begin{frame}{The way around: a run is a path, not a grid}
-\alert{Two-counter machine}: a finite program with two numbers.
-\begin{center}
-\texttt{inc $r$ $q$} \qquad\qquad \texttt{dec $r$ $q_{\mathrm{zero}}$ $q_{\mathrm{else}}$}
+%% ==================================================================== the proof
+%% One picture per slide; same order and same words as README, "How it works".
+\section{The proof}
+\begin{frame}{Counters instead of a grid: very small computers}
+A \alert{two-counter machine} has two counters, which hold numbers of any size, and a finite program with two kinds of instructions:
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\texttt{inc $r$ $q$} & add 1 to counter $r$ and go to instruction $q$\\
+\texttt{dec $r$ $p$ $q$} & if counter $r$ is zero, go to $p$; otherwise subtract 1 and go to $q$\\
+\bottomrule
+\end{tabular}
 \end{center}
-Does it halt? \alert{Undecidable} (Minsky 1967).
+It starts at instruction 0 with both counters at zero. It halts when it reaches an instruction that is not in the program.
 \vfill
 \begin{itemize}
-  \item A configuration is (instruction, number, number), and it has \alert{one} successor.
-        So a run is a \alert{path}. Nothing ever has to meet.
-  \item What we need instead: a place to store an \alert{unbounded number}, a
-        \alert{test for zero}, and steps that add or subtract \alert{exactly one}.
-\end{itemize}
-\vfill
-\begin{center}
-But the concept is finite, so a region has only finitely many possible labels. \alert{Where can the number be?}
-\end{center}
-\end{frame}
-
-\begin{frame}{The idea: a number is a \emph{place}}
-\begin{center}
-\scalebox{0.5}{\encRingsA}
-\end{center}
-\begin{itemize}
-  \item Regions $c_0,c_1,c_2,\dots$ grow like the rings of a tree. A region $z$ lies across the border of one of them.
-        \alert{The number of $z$ is the number of that border.}
-  \item It is not written on $z$. A region for 1,000,000 only lies further out.
-  \item The rings have \alert{five colours} in turn, and $z$ has the colour of its border. $z$ may not overlap a ring of another colour,
-        so \alert{it cannot be stretched across a second border}.
-  \item \alert{Finitely many names} are enough: $36+n$ for a program with $n$ instructions. Only the \emph{model} is infinite.
+  \item No algorithm can tell, for every program, whether it halts (Minsky 1967).
+  \item \alert{The plan:} write, for every program, a concept that is satisfiable exactly if the program runs \emph{forever}.
+        Then no algorithm can decide satisfiability.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{The idea: a step is an \emph{overlap}}
-\begin{center}
-\scalebox{0.54}{\encSlice}
-\end{center}
-\begin{itemize}
-  \item A slice through the rings is a \alert{ruler} (a measuring stick). The next configuration is another region that overlaps $z$.
-  \item The two meet \emph{between} two borders. So neither has to cross a border of the wrong colour.
-  \item It cannot be far away, or some $c_k$ would lie between the two. At most three marks.
-  \item The colours make it exact. \alert{Next colour: $+1$. Previous colour: $-1$.}
-\end{itemize}
-\begin{center}
-\scalebox{0.52}{\encWindow}
-\end{center}
-\end{frame}
-
-\begin{frame}{Step 1: a chain of regions, with a ``next''}
-\begin{center}
-\scalebox{0.62}{\encRuler}
-\end{center}
-\begin{itemize}
-  \item $\PP$ is transitive, so it cannot say ``next''. Therefore each ring gets a \alert{tab} that sticks out of the next one and of no later one.
-        \alert{Direct successor: overlaps. Indirect successors: contain.}
-  \item Enforced by five colours in rotation (the numbers in the tabs). Chain regions are never disjoint, and overlap only if
-        their colours are neighbours. All other pairs are \alert{nested}.
-\end{itemize}
-{\small In RCC8, $\mathsf{TPPI}$ and $\mathsf{NTPPI}$ do this (DL~2002; report7, 2003). We believed that RCC5 has no counterpart. The infinite chain is the \emph{spiral} of
-Szwast, Tendera and Marzec.}
-\end{frame}
-
-\begin{frame}{Step 2: a number is a \emph{position}}
-A configuration is a region $z$ that may overlap \alert{one} colour and contains no chain region:
-\[
- U_i\;\sqsubseteq\;\exists\PO.C_i\;\sqcap\;\bigand_{j\ne i}\forall\PO.\neg C_j\;\sqcap\;
- \bigand_{j}\forall\PPI.\neg C_j
-\]
-Towards every other colour: \alert{nested or disjoint, never overlapping}. So $z$ is \emph{inside} or \emph{outside}.
-\begin{center}
-\begin{tikzpicture}[x=1.25cm,y=0.75cm,font=\small]
-\foreach \i/\t in {0/$c_0$,1/$\cdots$,2/$c_{p-2}$,3/$c_{p-1}$,4/$c_p$,5/$c_{p+1}$,6/$c_{p+2}$,7/$c_{p+3}$,8/$\cdots$} \node at (\i,1) {\t};
-\draw[thick] (-0.4,0.6)--(8.4,0.6);
-\node at (1,0.15) {$z$ is disjoint from these}; \node at (4,0.15) {near $z$}; \node at (7,0.15) {$z$ is inside these};
-\draw[dashed] (2.5,1.3)--(2.5,-0.15); \draw[dashed] (5.5,1.3)--(5.5,-0.15);
-\end{tikzpicture}
-\end{center}
-\begin{itemize}
-  \item Only one $p$ fits. \alert{That number is the counter value.}
-  \item It is not in the label of $z$. The label knows only $p$ modulo 5.
-        The number is stored in the \alert{relations} of $z$ to the chain.
-\end{itemize}
-\end{frame}
-
-\begin{frame}{Step 3: one overlap moves the position by exactly one}
-\begin{itemize}
-  \item Let $z$ at $p$ overlap $z'$ at $p'$. If $p'\ge p+4$, then
-        $z\,\PP\,c_{p+2}\,\DR\,z'$, so $z\,\DR\,z'$. Contradiction. Hence \alert{$|p-p'|\le 3$}.
-  \item That is a coarse bound. The colours make it exact:
-\end{itemize}
-\begin{center}
-\begin{tikzpicture}[x=1.25cm,y=0.6cm,font=\small]
-\node[anchor=east] at (-3.6,1) {position}; \node[anchor=east] at (-3.6,0) {colour, if $p$ has 0};
-\foreach \i/\t/\c in {-3/p-3/2,-2/p-2/3,-1/p-1/4,0/p/0,1/p+1/1,2/p+2/2,3/p+3/3}{
- \node at (\i,1) {$\t$}; \node at (\i,0) {\c};}
-\draw[thick] (-1.45,-0.45) rectangle (1.45,1.45);
-\end{tikzpicture}
-\end{center}
-\begin{itemize}
-  \item Each of $p-1$, $p$, $p+1$ has a colour that no other candidate has. So
-        \alert{$\exists\PO.U_{i+1}$ means $+1$, and $\exists\PO.U_{i-1}$ means $-1$}. (Four colours are too few.)
-  \item \alert{Zero test}: a position region that overlaps the bottom $c_0$ is at 0.
-\end{itemize}
-\end{frame}
-
-\begin{frame}{Step 4: two counters, and nothing to synchronize}
+\begin{frame}{A small program and its run}
 \begin{columns}[T]
-\column{.44\textwidth}
+\column{.30\textwidth}
+\textbf{The program}\\[4pt]
+\texttt{0:\ inc 0 1}\\
+\texttt{1:\ inc 1 2}\\
+\texttt{2:\ dec 0 3 1}\\[4pt]
+{\small Instruction 3 does not exist. Going there means to halt.}
+\column{.64\textwidth}
+\textbf{The run}\hfill {\small configuration: (instruction; counter 0, counter 1)}\\[4pt]
+$(0;\,0,0)\to(1;\,1,0)\to(2;\,1,1)\to(1;\,0,1)$\\[2pt]
+$\phantom{(0;\,0,0)}\to(2;\,0,2)\to(3;\,0,2)$ \ halt
+\end{columns}
+\vspace{10pt}
+\begin{itemize}
+  \item A configuration has \alert{at most one} successor. A run is a \alert{path}, not a grid. No two ways have to end in the same place.
+  \item We have to say: this is the number, one more, one less, it is zero, and this instruction comes next.
+\end{itemize}
+\vfill
 \begin{center}
-\begin{tikzpicture}[x=1.45cm,y=1.2cm,font=\small]
- \foreach \i in {0,1,2}{
-   \draw[black!50] (\i,-0.75)--(\i,2.7); \node[anchor=south] at (\i,2.7) {$c^0_\i$};}
- \foreach \i in {0,1,2}{
-   \draw[black!50] (-0.75,\i)--(2.6,\i); \node[anchor=west] at (2.6,\i) {$c^1_\i$};}
- \foreach \x/\y/\s/\c in {0/0/solid/good,1/0/dashed/warm,1/1/solid/good,0/1/dashed/warm,0/2/solid/good}{
-   \draw[thick,\s,draw=\c,fill=\c,fill opacity=0.07] (\x-0.57,\y-0.57) rectangle (\x+0.57,\y+0.57);}
- \foreach \x/\y/\n in {0/0/0,1/0/1,1/1/2,0/1/3,0/2/4}{\node[fill=white,inner sep=2pt] (b\n) at (\x,\y) {$z_\n$};}
- \draw[-{Latex},thick] (b0)--(b1); \draw[-{Latex},thick] (b1)--(b2);
- \draw[-{Latex},thick] (b2)--(b3); \draw[-{Latex},thick] (b3)--(b4);
+A concept is a finite text with finitely many names, and the numbers have no limit.\\ \alert{So where can the number be?}
+\end{center}
+\end{frame}
+
+\begin{frame}{The idea in six points}
+\begin{enumerate}\setlength{\itemsep}{5pt}
+  \item \textbf{A number is a place.} Regions grow like the rings of a tree. A small region, a \emph{sticker}, that lies across the border of ring 7 stands for 7.
+  \item \textbf{The rings have five colours in turn}, and a sticker has the colour of its border.
+  \item \textbf{First job of the colours: they keep the sticker at one border.} It may not overlap a ring of another colour, so it cannot be stretched.
+  \item \textbf{A step is an overlap.} The next sticker overlaps the present one, so it is near.
+  \item \textbf{Second job of the colours: they make the step exact.} Within reach, the next colour occurs only once.
+  \item \textbf{Two counters are two sets of rings and one sticker}, as a point on a map has a longitude and a latitude.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{A number is a place}
+\begin{center}
+\scalebox{0.77}{\encRingsA}
+\end{center}
+\begin{itemize}
+  \item ``The ring $c_3$'' is the whole disc, everything inside border 3.
+  \item The number is \alert{not written} on the sticker $z$. A sticker for 1,000,000 looks the same. It only lies further out.
+  \item The rings have \alert{five colours} in turn: 0, 1, 2, 3, 4, 0, 1, \dots\ The sticker has the colour of its border.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{``Can't I stretch $z$ as far as I want?''}
+Then it would have no number. The rule: \alert{a sticker may not overlap a ring of another colour.}
+\begin{center}
+\scalebox{0.78}{\encStretch}
+\end{center}
+{\small The lines are borders of rings. A cross marks a border of a wrong colour: there the sticker is partly inside and partly outside the ring, so it overlaps it. The size does not matter. A sticker lies across \emph{exactly one} border.}
+\end{frame}
+
+\begin{frame}{The rule is part of the concept}
+All rings of colour $i$ have the name $C_i$ (so $c_2,c_7,c_{12},\dots$ have the name $C_2$), and stickers of colour $i$ the name $U_i$. For colour 2:
+\begin{center}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l@{\quad}l@{\qquad}l@{}}
+(a) & $U_2\sqsubseteq\exists\PO.C_2$ & ``I overlap a ring of my own colour''\\
+(b) & $U_2\sqsubseteq\forall\PO.(\neg C_0\sqcap\neg C_1\sqcap\neg C_3\sqcap\neg C_4)$ & ``no region I overlap is a ring of another colour''\\
+(c) & $U_2\sqsubseteq\forall\PPI.(\neg C_0\sqcap\dots\sqcap\neg C_4)$ & ``no region inside me is a ring''
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item So a sticker is \alert{completely inside} or \alert{completely outside} every ring of another colour. {\footnotesize (Or it \emph{is} that ring, which does no harm.)}
+  \item One concept can say this for \emph{all} regions, because every region is related to the present one by one of the five relations.
+  \item One can still \emph{draw} a stretched sticker, but the picture is then not a model.
+\end{itemize}
+\vfill
+\begin{center}Line (b) is a $\forall\PO$. \alert{This is the operator that makes the logic undecidable.}\end{center}
+\end{frame}
+
+\begin{frame}{A step is an overlap}
+Cut a slice out of the rings, from the centre to the outside. The borders become the marks of a \alert{ruler}.
+\begin{center}
+\scalebox{0.86}{\encSlice}
+\end{center}
+\begin{itemize}
+  \item The next configuration of the machine is another sticker $z'$. For the number, the concept demands only that it \alert{overlaps} $z$ and has the right colour.
+  \item Add one: the sticker on the right. Subtract one: the sticker on the left.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{``Is this not a contradiction?''}
+$z$ may not overlap a ring of another colour, and yet it has to overlap $z'$, which has another colour. How?
+\begin{center}
+\scalebox{0.82}{\encMeet}
+\end{center}
+\begin{itemize}
+  \item They meet \alert{between} the two borders. In this picture $z$ is completely inside $c_3$, and $z'$ is completely outside $c_2$.
+  \item The rule is about \emph{rings}, not about other stickers. It names $C_i$ and not $U_i$. As far as the rule is concerned, two stickers may overlap whatever their colours are.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why can $z'$ not be far away?}
+\begin{center}
+\scalebox{0.92}{\encWall}
+\end{center}
+\begin{itemize}
+  \item The ring $c_4$ contains all of $z$ and nothing of $z'$. So the two have no part in common, and they cannot overlap.
+  \item Neither of them can reach through the wall. That would be stretching.
+  \item There is such a wall whenever the two are four or more marks apart. So an overlapping sticker is \alert{at most three marks away}, inwards or outwards.
+\end{itemize}
+{\small In these simple drawings even two marks are too far. But for the two rings next to its own, the concept leaves open whether a sticker is inside or outside. So the proof relies only on ``at most three''.}
+\end{frame}
+
+\begin{frame}{From ``at most three'' to ``exactly one''}
+Another example: now $z$ is at 7, which also has colour 2.
+\begin{center}
+\scalebox{0.70}{\encWindow}
+\end{center}
+\begin{center}\small\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}l@{\qquad}l@{\qquad}l@{}}
+\toprule
+ & a sticker of colour $i$ says & in words\\\midrule
+\textbf{add one} & $\exists\PO.U_{i+1}$ & ``I overlap a sticker of the \emph{next} colour''\\
+\textbf{subtract one} & $\exists\PO.U_{i-1}$ & ``I overlap a sticker of the \emph{previous} colour''\\
+\textbf{leave it} & $\exists\PO.U_{i}$ & ``I overlap a sticker of \emph{my own} colour''\\
+\textbf{it is zero} & $\exists\PO.B$ & ``I overlap the innermost ring'' (its extra name is $B$)\\\bottomrule
+\end{tabular}
+\end{center}
+{\small Among the seven marks each of these three colours occurs once. (After colour 4 comes 0 again.) With four colours, ``one more'' and ``three less'' would have the same colour.}
+\end{frame}
+
+\begin{frame}{Subtracting has two cases}
+\texttt{dec} asks first: is the counter zero? The concept offers both answers, and the model has to choose:
+\begin{center}
+\begin{tikzpicture}[font=\small]
+ \node[draw=encA,thick,rounded corners=2pt,align=left,inner sep=7pt,text width=5.5cm] (a) at (0,0) {\textbf{It is zero.}\\ ``I overlap the innermost ring. Leave the number as it is, and go to $p$.''};
+ \node[draw=encB,thick,dashed,rounded corners=2pt,align=left,inner sep=7pt,text width=5.5cm] (b) at (7.2,0) {\textbf{It is not zero.}\\ ``I overlap a sticker of the previous colour. Go to $q$.''};
+ \node at (3.6,0) {\emph{or}};
 \end{tikzpicture}
 \end{center}
-\column{.53\textwidth}
+The wrong choice is always impossible:
 \begin{itemize}
-  \item Two \alert{unrelated} chains, separate names. One region has a position on \alert{both}.
-  \item \texttt{inc 0 $q'$} becomes, for all colours,
-  \[ Q_q\sqcap U^0_i\sqcap U^1_j\sqsubseteq\exists\PO.(Q_{q'}\sqcap U^0_{i+1}\sqcap U^1_j)\]
-  \item \texttt{dec 0 $q_z$ $q_n$} offers two cases: ``overlap the bottom, go to $q_z$'' or ``go to $q_n$ with colour $i-1$''. The wrong one is always impossible.
-  \item The witness is \alert{one} region, and the step argument applies once per chain.
-  \item It looks like a grid, but the run is a single path through it. No two regions have to coincide.
+  \item A sticker \alert{above zero} does not overlap the innermost ring.
+  \item \alert{At zero} the previous colour is colour 4, since the colours go round. Within reach there are only the numbers 0, 1, 2 and 3, and none of them has it.
+\end{itemize}
+\vfill
+So the concept never has to say ``the counter is not zero''.
+\end{frame}
+
+\begin{frame}{How does the concept say ``the next ring''?}
+\begin{center}
+\scalebox{0.80}{\encRuler}
+\end{center}
+\begin{itemize}
+  \item ``A larger ring'' is not enough, since $c_{1000}$ is also larger than $c_0$. So each ring gets a \alert{tab} that sticks out of the next ring and of no later one. (The number in the tab is the colour.)
+  \item Then a ring \alert{overlaps} its direct successor ($\PO$) and lies \alert{inside} all indirect ones ($\PP$).
+\end{itemize}
+{\small The earlier pictures leave the tabs out. The stickers lie between the tabs, so nothing changes for them.}
+\end{frame}
+
+\begin{frame}{How does the concept force the rings themselves?}
+Rings have a rule of their own. It is not the rule for stickers:
+\begin{itemize}\setlength{\itemsep}{5pt}
+  \item There is an \alert{innermost} ring. It contains no ring.
+  \item Every ring overlaps a ring of the \alert{next colour}, unless it is the last one.
+  \item No two rings are disjoint, and only rings of \alert{neighbouring colours} may overlap.
+\end{itemize}
+\vfill
+So two different rings whose colours are not neighbours are \alert{nested}. Which one is inside? The innermost ring decides it for the first ones, and each of them decides it for the next.
+This gives the whole sequence, without end if there is no last ring.
+\vfill
+{\small In RCC8, $\mathsf{TPPI}$ and $\mathsf{NTPPI}$ tell direct and indirect successors apart (Wessel, DL~2002). We believed that RCC5 has no counterpart.
+The sequence is the \emph{spiral} of Szwast, Tendera and Marzec, from two-variable logic.}
+\end{frame}
+
+\begin{frame}{Two counters: one sticker on two sets of rings}
+\begin{columns}[c]
+\column{.48\textwidth}
+\begin{center}
+\scalebox{0.80}{\encPlane}
+\end{center}
+\column{.49\textwidth}
+\begin{itemize}
+  \item The lines are borders of rings, vertical for counter 0 and horizontal for counter 1 (the upper index is the counter). Each box is a sticker.
+  \item The two sets \alert{know nothing of each other}. Each has its own names, and the same rule holds for each set separately.
+  \item So a sticker lies across one border \emph{of each set}: two numbers. One overlap moves both correctly.
+  \item It looks like a grid, but a run is one path.
 \end{itemize}
 \end{columns}
+\vspace{2pt}
+{\footnotesize Our program, without the halting configuration $(3;\,0,2)$. Since it halts, its concept has no model (a second concept, for finite models, comes later). The picture only shows how a run is represented.}
+\end{frame}
+
+\begin{frame}{The step, with the instruction}
+A sticker also carries the name $Q_q$ of the current instruction. The jump is part of what it asks for:
+\begin{itemize}\setlength{\itemsep}{6pt}
+  \item[] \texttt{1:\ inc 1 2}\\ {\small $Q_1$ overlaps a sticker with the name $Q_2$, with the \emph{same} colour for counter 0 and the \emph{next} one for counter 1.}\\[2pt]
+  {\footnotesize$Q_1\sqcap U^0_i\sqcap U^1_j\;\sqsubseteq\;\exists\PO.\bigl(Q_2\sqcap U^0_i\sqcap U^1_{j+1}\bigr)$}
+  \item[] \texttt{2:\ dec 0 3 1}\\ {\small $Q_2$ \emph{either} overlaps the innermost ring of counter 0, and the machine goes to 3, \emph{or} it overlaps a sticker with the name $Q_1$, the \emph{previous} colour for counter 0 and the \emph{same} colour for counter 1.}\\[2pt]
+  {\footnotesize$Q_2\sqcap U^0_i\sqcap U^1_j\;\sqsubseteq\;\bigl(\exists\PO.B^0\sqcap\exists\PO.(\,\cdot\,\sqcap U^0_i\sqcap U^1_j)\bigr)\;\sqcup\;\exists\PO.\bigl(Q_1\sqcap U^0_{i-1}\sqcap U^1_j\bigr)$}
+\end{itemize}
+{\small The dot is the place for the name of instruction 3, which does not exist (next slide). And the same for all colours $i$ and $j$.}
+\end{frame}
+
+\begin{frame}{How it starts, and how it halts}
+\textbf{The start.} The region that satisfies the concept is the first sticker. It has the name $Q_0$, and it overlaps the innermost ring of each set.
+So the run starts at instruction 0 with both counters at zero.
+\vfill
+\textbf{Halting.} Instruction 3 does not exist, so there is no name $Q_3$. What stands in its place makes two different concepts:
+\begin{center}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l@{\qquad}l@{\qquad}l@{}}
+\toprule
+ & in the place of the missing name & so halting is\\\midrule
+concept for \alert{arbitrary} models & $\bot$, ``false'': no region satisfies it & forbidden\\
+concept for \alert{finite} models & $\top$, ``true'': every region satisfies it & allowed\\\bottomrule
+\end{tabular}
+\end{center}
+\vfill
+Everything else is the same in both.
+\end{frame}
+
+\begin{frame}{The same instruction, many times}
+Another program: \texttt{0:\ inc 0 0}. It adds one forever. All visits to instruction 0 have the same name, $Q_0$. Is that a problem? \alert{No.}
+\begin{center}
+\scalebox{0.74}{\encAgain}
+\end{center}
+\begin{itemize}
+  \item The visits at 2 and at 7 ask for the same thing. They lie at different places, so they get different answers.
+  \item What if the machine returns to \emph{exactly} the same configuration? See the next slide.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{What the clock is for}
+\begin{itemize}\setlength{\itemsep}{8pt}
+  \item A machine that returns to the same configuration \alert{never halts}. Without a clock, a model could use the same stickers again. For arbitrary models this would do no harm. But such a model could be \alert{finite}.
+  \item The theorem about finite models says: there is a finite model exactly if the machine \emph{halts}. So this must not happen.
+  \item Therefore there is a third set of rings, a \alert{clock}. Every step also asks for the next colour on the clock. So step 1,000 lies at mark 1,000, and every visit gets a place of its own.
+  \item A run without end then needs infinitely many places, and no finite model has them.
+\end{itemize}
+\vfill
+{\small Both concepts have the clock, but only the theorem about finite models needs it. The formulas on the earlier slide leave it out.}
+\end{frame}
+
+\begin{frame}{Infinitely many numbers, finitely many names}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lr@{}}
+\toprule
+for one set of rings: & \\
+\quad the colours of the rings, $C_0,\dots,C_4$ & 5\\
+\quad the colours of the stickers, $U_0,\dots,U_4$ & 5\\
+\quad the innermost ring, and a last ring & 2\\\midrule
+three sets of rings (two counters and the clock) & $3\times 12=36$\\
+one name $Q_q$ for each of the $n$ instructions & $n$\\\midrule
+\textbf{all names} & $\mathbf{36+n}$\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item There is no name for a number, only for its colour. \alert{The concept is finite.} What may be infinite is the model.
+  \item The concept permits a last ring. Only a finite model needs one.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why this proves the theorem}
+\begin{itemize}\setlength{\itemsep}{9pt}
+  \item \textbf{If the machine halts, the concept has no model.} In a model each sticker gets what it asks for, and only a sticker at the right place can be the answer.
+        So the model contains the run, step by step, up to the point where the machine halts. But halting is forbidden.
+  \item \textbf{If the machine runs forever, the concept has a model.} It can be written down with sets of numbers as regions. So nothing in the picture can be inconsistent.
+  \item \textbf{For finite models} there is a second concept, which allows halting. If the machine halts, the run fits into a finite model. If it does not, the clock needs a new place for every step, and no finite model is large enough.
+\end{itemize}
+\vfill
+\begin{center}
+Without $\forall\PO$ nobody can forbid the stretching. \alert{Then the logic is decidable.}
+\end{center}
 \end{frame}
 
 \begin{frame}{The theorem}
@@ -516,8 +669,8 @@ Towards every other colour: \alert{nested or disjoint, never overlapping}. So $z
   iff $M$ does \alert{not} halt. The second has a \alert{finite} model iff $M$ halts.
 \end{block}
 \begin{itemize}
-  \item So satisfiability and finite satisfiability are \alert{undecidable}:
-        $\Pi^0_1$-complete and $\Sigma^0_1$-complete.
+  \item So satisfiability and finite satisfiability are \alert{undecidable}. They are $\Pi^0_1$-complete
+        (with Theorem 28 of Lutz \& Wolter 2006) and $\Sigma^0_1$-complete (finite models can be searched for).
   \item \textbf{Checked:} both equivalences in Lean, also for families of non-empty sets. That halting
         is undecidable is cited. Found by Claude Opus~5.6; Astra~6.3 rebuilt the Lean files
         and found no gap. \alert{No human expert yet.}
@@ -527,15 +680,15 @@ Towards every other colour: \alert{nested or disjoint, never overlapping}. So $z
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Why did nobody see it? What our own log says}
+\begin{frame}{Why did we not see it? What our own log says}
 \begin{enumerate}
   \item \textbf{``Undecidable'' was read as ``encodes a grid''}, in 2003 and by us.
-  \item \textbf{1 April:} I suggested ``a counter in each track'' (we were discussing $\ALCIRCC8$). The AI answered that
+  \item \textbf{1 April:} I suggested ``a counter in each track'', that is, in each of two chains of regions like our rings (we were discussing $\ALCIRCC8$). The AI answered that
         synchronizing them needs communication between the chains, and we dropped it. True for counters written \emph{along} the chains. One region with
         two positions needs no synchronization.
   \item \textbf{3 April:} our own paper contains regions with exact positions on a chain, enforced by $\forall\PO$.
         We filed them as a \emph{gap} in a decision procedure.
-  \item \textbf{$\forall\PO$ broke every procedure.} We asked how to cope with it, not what one can \emph{say} with it.
+  \item \textbf{$\forall\PO$ broke every procedure for the full logic.} We asked how to cope with it, not what one can \emph{say} with it.
   \item \textbf{One-sided bookkeeping:} a failed reduction counted as evidence for decidability, a failed decidability
         proof as a gap to repair.
 \end{enumerate}
@@ -728,7 +881,7 @@ certificates, with a \emph{truth lemma} instead of an acceptance condition.
 Result & Meaning & File\\
 \midrule
 \textcolor{good}{\textbf{Full logic undecidable}} &
-  $M$ halts $\Leftrightarrow$ no model; $\Leftrightarrow$ a finite model & \texttt{Undecidable}\\
+  $M$ halts $\Leftrightarrow$ no model (1st concept), a finite one (2nd) & \texttt{Undecidable}\\
 \textcolor{good}{\textbf{$\forall\PO$-free decided}} &
   a \emph{decision procedure}, raw input &
   \texttt{POFreeLift}\\
@@ -759,7 +912,7 @@ Result & Meaning & File\\
 \end{center}
 \vfill
 {\small The conditional theorems say: \emph{if} finite certificates are complete, the logic is
-decidable. Since it is not, no sound format of certificates is complete. For our July format
+decidable. Since it is not, no sound format of finite certificates that a program can check is complete. For our July format
 the reason is simpler: it describes finite models only.}
 \end{frame}
 
@@ -825,11 +978,8 @@ the reason is simpler: it describes finite models only.}
         regions (Thms~23, 24, 28) --- says nothing about decidability.
   \item report7, \S5.3, has two further ideas, restrictions on \emph{all} roles. This fragment is not
         one of them, and it lacks the \alert{finite model property}.
+  \item The proof is new \alert{so far as we can determine}.
 \end{itemize}
-\vfill
-\begin{center}
-The proof is new \alert{so far as we can determine}.
-\end{center}
 \end{frame}
 
 %% ==================================================================== 25
@@ -1038,8 +1188,7 @@ was asked only in passing, and a one-off attack from that side in July changed n
         which answer you expect.
 \end{enumerate}
 \vfill
-{\small The full timestamped conversation log is public --- every idea,
-defect, and repair traceable to its origin, human or model.}
+{\small The conversation log and the Git history are public. Most ideas, defects and repairs can be traced to their origin, human or model.}
 \end{frame}
 
 %% ==================================================================== 34
@@ -1094,7 +1243,7 @@ adversarial review, honest labels --- matter more than ever.}
   test evidence, not a decision theorem\\
 \addlinespace
 \textcolor{openc}{\textbf{Open}} &
-  FO$^2$ on a partial order alone (announced in a preprint); $\ALCIRCC5$ without $\forall\DR$, $\forall\PP$ or $\forall\PPI$;
+  $\ALCIRCC5$ without $\forall\DR$, $\forall\PP$ or $\forall\PPI$;
   the exact complexity of the fragment &
   no proof claimed\\
 \bottomrule
@@ -1118,13 +1267,56 @@ adversarial review, honest labels --- matter more than ever.}
         spatial and temporal calculi?
 \end{itemize}
 \begin{center}
-  \alert{\textbf{Open since 2003. Answered in 2026, against our expectation.}}\\[3pt]
+  \alert{\textbf{Open since 2002. Answered in 2026, against our expectation.}}\\[3pt]
   \small\texttt{github.com/lambdamikel/alcircc5} \quad---\quad thank you!
 \end{center}
 \end{frame}
 
 %% ==================================================================== backup
 \appendix
+\begin{frame}{Backup: the position, exactly}
+A sticker $z$ may overlap rings of only \alert{one} colour and contains no ring:
+\[
+ U_i\;\sqsubseteq\;\exists\PO.C_i\;\sqcap\;\bigand_{j\ne i}\forall\PO.\neg C_j\;\sqcap\;
+ \bigand_{j}\forall\PPI.\neg C_j
+\]
+Towards every other colour: \alert{nested or disjoint, never overlapping}. So $z$ is \emph{inside} or \emph{outside}.
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=0.75cm,font=\small]
+\foreach \i/\t in {0/$c_0$,1/$\cdots$,2/$c_{p-2}$,3/$c_{p-1}$,4/$c_p$,5/$c_{p+1}$,6/$c_{p+2}$,7/$c_{p+3}$,8/$\cdots$} \node at (\i,1) {\t};
+\draw[thick] (-0.4,0.6)--(8.4,0.6);
+\node at (1,0.15) {$z$ is disjoint from these}; \node at (4,0.15) {near $z$}; \node at (7,0.15) {$z$ is inside these};
+\draw[dashed] (2.5,1.3)--(2.5,-0.15); \draw[dashed] (5.5,1.3)--(5.5,-0.15);
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+  \item Only one $p$ fits. \alert{That number is the counter value.}
+  \item It is not in the label of $z$. The label knows only $p$ modulo 5.
+        The number is stored in the \alert{relations} of $z$ to the rings.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: one step, exactly}
+\begin{itemize}
+  \item Let $z$ at $p$ overlap $z'$ at $p'$. If $p'\ge p+4$, then
+        $z\,\PP\,c_{p+2}\,\DR\,z'$, so $z\,\DR\,z'$. Contradiction. Hence \alert{$|p-p'|\le 3$}.
+  \item That is a coarse bound. The colours make it exact:
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=0.6cm,font=\small]
+\node[anchor=east] at (-3.6,1) {position}; \node[anchor=east] at (-3.6,0) {colour, if $p$ has 0};
+\foreach \i/\t/\c in {-3/p-3/2,-2/p-2/3,-1/p-1/4,0/p/0,1/p+1/1,2/p+2/2,3/p+3/3}{
+ \node at (\i,1) {$\t$}; \node at (\i,0) {\c};}
+\draw[thick] (-1.45,-0.45) rectangle (1.45,1.45);
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+  \item Each of $p-1$, $p$, $p+1$ has a colour that no other candidate has. So
+        \alert{$\exists\PO.U_{i+1}$ means $+1$, and $\exists\PO.U_{i-1}$ means $-1$}. (Four colours are too few.)
+  \item \alert{Zero test}: a sticker that overlaps the innermost ring $c_0$ is at 0.
+\end{itemize}
+\end{frame}
+
 \begin{frame}{Backup: the full RCC5 composition table}
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
