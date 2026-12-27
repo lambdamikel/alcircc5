@@ -1,16 +1,16 @@
 # Papers
 
-**Read these.** They describe the state of 26 December 2026.
+**Read these.** They describe the state of 27 December 2026.
 
 | paper | pages | |
 |---|---|---|
-| [ALCI_RCC5 is undecidable](undecidability/README.md) | 7 | the proof, with its Lean files, the tests and the AI review |
-| [Why ALCI_RCC5 is undecidable](why_full_logic_undecidable.pdf) | 8 | the same proof, explained with pictures |
-| [Why this problem was hard, and what the answer is](why_its_hard.pdf) | 5 | for readers without a background in logic (text: [`WHY_ITS_HARD.md`](../WHY_ITS_HARD.md)) |
+| [ALCI_RCC5 is undecidable](undecidability/README.md) | 8 | the proof, with its Lean files, the tests and the AI review |
+| [Why ALCI_RCC5 is undecidable](why_full_logic_undecidable.pdf) | 12 | the same proof, explained; the idea in pictures comes first |
+| [Why this problem was hard, and what the answer is](why_its_hard.pdf) | 6 | for readers without a background in logic (text: [`WHY_ITS_HARD.md`](../WHY_ITS_HARD.md)) |
 | [Deciding the ∀PO-free fragment](pofree_fragment_arxiv.pdf) | 24 | the main positive result, checked in Lean |
 | [Why the ∀PO-free fragment is decidable](why_po_free_decidable.pdf) | 20 | the same result, explained; [short version](WHY_PO_FREE_IS_DECIDABLE.md) |
-| [Overview](overview_arxiv.pdf) | 75 | everything: history, both results, what failed and why, the reasoners, the method |
-| [Slides](talk_ALCIRCC5.pdf) | 48 | |
+| [Overview](overview_arxiv.pdf) | 78 | everything: history, both results, what failed and why, the reasoners, the method |
+| [Slides](talk_ALCIRCC5.pdf) | 50 | |
 
 No human expert has reviewed the new results yet.
 

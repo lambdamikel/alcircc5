@@ -15,7 +15,7 @@ Cohn's, from 1993. This repository contains the answer, and the record of how AI
 >
 > | | Paper | Explained | Lean |
 > |---|---|---|---|
-> | [**Part 1.** The full logic is undecidable](#part-1--the-full-logic-is-undecidable) | [7 pages](papers/undecidability/undecidability.pdf) | [with a ruler, 8 pages](papers/why_full_logic_undecidable.pdf) | [`Undecidable.lean`](formal/Undecidable.lean) |
+> | [**Part 1.** The full logic is undecidable](#part-1--the-full-logic-is-undecidable) | [8 pages](papers/undecidability/undecidability.pdf) | [with pictures, 12 pages](papers/why_full_logic_undecidable.pdf) | [`Undecidable.lean`](formal/Undecidable.lean) |
 > | [**Part 2.** The decided fragments](#part-2--the-decided-fragments) | [24 pages](papers/pofree_fragment_arxiv.pdf) | [20 pages](papers/why_po_free_decidable.pdf) | [`POFreeLift.lean`](formal/POFreeLift.lean) |
 > | [**Part 3.** How it was found, by whom, and what we learned](#part-3--how-it-was-found-by-whom-and-what-we-learned) | [overview, 75 pages](papers/overview_arxiv.pdf) | [in plain language](WHY_ITS_HARD.md) · [slides](papers/talk_ALCIRCC5.pdf) | [`LEAN.md`](LEAN.md) |
 >
@@ -37,29 +37,46 @@ satisfiability is Σ⁰₁-complete. That halting is undecidable for these machi
 
 ### How it works
 
-**1. A ruler.** A concept can force an endless chain of regions `c₀, c₁, c₂, …` in which neighbours overlap and everything further on is larger.
+A two-counter machine has two numbers and a finite program. An instruction adds one to a number (`inc`), or it tests a number for zero and subtracts one if it is not zero (`dec`).
+So one concept, which is a finite text with finitely many names, has to say four things about numbers of any size: *this is the number*, *one more*, *one less*, and *it is zero*.
 
-**2. A number is a position on it.** Take a region `z` and forbid it to overlap the regions of the chain, except near one place. A region that must not overlap is
-*nested or disjoint*, and there is no third possibility. So `z` lies inside everything further up and is disjoint from everything further down. The place is the number.
-No label of `z` says how large it is.
-
-**3. One step.** If two such regions overlap, their positions differ by at most three. The chain is coloured with five colours in turn. So if a concept demands the next colour for the new position, only
-one place is left, and it is exactly one higher. In the same way a concept can demand "the same" or "one lower".
+**1. A number is a place.** Take regions `c₀, c₁, c₂, …` that grow like the rings of a tree, and put another region `z` across the border of one of them. The number of that border is the number of `z`.
+It is not written on `z`. A region for 1,000,000 looks like a region for 2; it only lies further out.
 
 <p align="center">
-  <img src="papers/readme_figures/ruler.png" width="620" alt="A ruler made of sets of numbers, and two regions at positions 2 and 3">
+  <img src="papers/readme_figures/number_place.png" width="520" alt="Five growth rings c0 to c4. The region z lies across the border of c2, outside c0 and c1, and inside c3 and c4. It stands for the number 2.">
 </p>
-<p align="center"><em>A ruler made of sets of numbers. The region z = {4, 6} (squares) is disjoint from c₀ and c₁, overlaps c₂, and lies inside c₃, c₄ and all later ones: position 2.
-The region z′ = {6, 8} (open circles) is one step further. They share the point 6, so they overlap.</em></p>
 
-**4. Two counters, one region.** Two rulers know nothing of each other, and they do not have to. A configuration of the machine is *one* region with a position on both, as a point in the plane has two
-coordinates. One overlap with the next configuration moves both positions correctly.
+**2. A step is an overlap.** A slice through the rings looks like a ruler, a measuring stick. The next configuration of the machine is a new region that *overlaps* `z`. It cannot be far away, because then some ring would contain
+one of the two regions and be disjoint from the other. It is at most three marks away, inwards or outwards. The rings have five colours in turn, and among these seven marks the next colour occurs only once, and so does the previous one. So
+"I overlap a region of the next colour" means *exactly one more*, and "of the previous colour" means *exactly one less*. "I overlap `c₀`" means zero.
 
 <p align="center">
-  <img src="papers/readme_figures/two_counters.png" width="620" alt="Five configurations of a two-counter machine drawn as overlapping boxes in the plane">
+  <img src="papers/readme_figures/one_step.png" width="720" alt="Top: the slice as a ruler with the marks 0 to 4, z at mark 2, and arrows to mark 1 (subtract one) and mark 3 (add one). Bottom: the numbers 0 to 14 with their colours modulo 5; within reach of 7 the colour 3 occurs only at 8 and the colour 1 only at 6.">
 </p>
-<p align="center"><em>The first five configurations of a small machine. The lines are the borders of the two rulers' regions. Each box is a configuration, and where it crosses the lines are its two counters.
-Consecutive boxes overlap.</em></p>
+
+**3. Finitely many names.** There is no name for the number, only for its colour. For a program with `n` instructions the concept needs `36 + n` names. What is infinite is the model.
+
+**4. Direct and indirect successors.** To force the rings, the concept has to say "the *next* ring", and "larger" does not say that, because it is transitive. So each ring gets a small tab that sticks out of the next ring and of no other. Then the
+direct successor *overlaps* (`PO`), and all indirect ones *contain* (`PP`). In RCC8 this distinction has been known since the report of 2003 (`TPPI` and `NTPPI`). We had believed that RCC5 does not have it.
+Between two configurations no such distinction is needed: whichever overlapping region has the right colours is at the right place.
+
+<p align="center">
+  <img src="papers/readme_figures/ruler.png" width="620" alt="The rings drawn as boxes with tabs. The tab of each box sticks out of the next box and ends inside the one after it. The region z is at position 2 and the region z' at position 3, and they overlap.">
+</p>
+<p align="center"><em>The rings with their tabs, drawn as boxes. The number in a tab is the colour. The region z (solid) is outside c₀ and c₁, crosses the border of c₂, and lies inside c₃ and c₄.
+The region z′ (dashed) is one step further, and the two overlap.</em></p>
+
+**5. Two counters, one region.** Two such rulers know nothing of each other, and they do not have to. A configuration is *one* region with a place on both, as a point on a map has a longitude and a latitude.
+One overlap with the next configuration moves both numbers correctly.
+
+<p align="center">
+  <img src="papers/readme_figures/two_counters.png" width="400" alt="Five configurations of a two-counter machine drawn as overlapping boxes in the plane, connected by arrows labelled inc 0, inc 1, dec 0, inc 1">
+</p>
+<p align="center"><em>The first five configurations of a small program. The lines are the borders of the two rulers' rings. Each box is a configuration, and the lines that it crosses are its two numbers.
+An arrow is one instruction. Consecutive boxes overlap.</em></p>
+
+What makes the place exact is the condition "never overlapping": two regions that must not overlap are *nested or disjoint*, and there is no third possibility.
 
 The operator that does the work is `∀PO`, "never overlapping". It is also the operator at which every attempt at a decision procedure had failed.
 
@@ -303,7 +320,7 @@ python3 gis_taxonomy.py              # the GIS example
 | [`papers/`](papers/README.md) | the papers and explainers named above, all older manuscripts, and the reviews. [Its index](papers/README.md) says which are current. The older ones are left as they were written; where they call the full logic open or decidable, they are out of date |
 | [`formal/`](formal/) · [`LEAN.md`](LEAN.md) | the Lean files, and their history |
 | [`src/`](src/) | the reasoners |
-| [`verification/python/`](verification/python/) | about 100 small programs (`wp7` to `wp140` and a few older ones) that test single claims |
+| [`verification/python/`](verification/python/) | about 100 small programs (`wp7` to `wp141` and a few older ones) that test single claims |
 | [`approaches/`](approaches/README.md) | one page per approach |
 | [`CONVERSATION.md`](CONVERSATION.md) | the log |
 | [`ERRATA.md`](ERRATA.md) | corrections of published statements |

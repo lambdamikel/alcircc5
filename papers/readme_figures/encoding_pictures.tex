@@ -1,0 +1,12 @@
+% Source of number_place.png, one_step.png, ruler.png and two_counters.png (README.md, WHY_ITS_HARD.md).
+% The drawings are those of ../encoding_figures.tex. Build with  sh build.sh  in this folder.
+\documentclass[tikz,multi={page},border=8pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\input{../encoding_figures}
+\begin{document}
+\begin{page}\encRingsPlain\end{page}
+\begin{page}\begin{tabular}{c}\encSlice\\[5mm]\encWindow\end{tabular}\end{page}
+\begin{page}\encRuler\end{page}
+\begin{page}\encPlane\end{page}
+\end{document}

@@ -3,7 +3,8 @@
 *A plain-language companion to the ALCI_RCC5 project. No proofs and almost no
 symbols. If you have never seen a description logic, start here.*
 
-*Rewritten on 26 December 2026, the day the question was answered. Earlier
+*Rewritten on 26 December 2026, the day the question was answered, and given
+pictures on 27 December. Earlier
 versions of this guide explained why the question was open, and leaned towards
 the wrong answer. They are in the repository's history; §8 says what was wrong
 with them.*
@@ -84,43 +85,55 @@ one, and ask whether a counter is zero. Such machines can compute everything
 that a real computer can, only slowly.
 
 So the question becomes: *how do you store a number in a heap of blobs, and how
-do you add one?*
+do you add one or subtract one?*
 
 ---
 
 ## 4. A ruler made of regions
 
-Take regions c0, c1, c2, … arranged so that each one **overlaps the next** and
-is **inside all the ones after that**. They form a growing sequence, a bit like a set of
-nested bowls where each bowl sticks out of the next one by a small corner. The
-description can enforce such a sequence. (It gives the regions five colours in
-rotation, forbids separation, and allows overlap only between neighbouring
-colours. All others must then be nested.)
+**A number is a place.** Take regions c0, c1, c2, … that grow like the rings of
+a tree. Now put another region z on the picture, across the border of one of
+them.
 
-This is our ruler. Now take another region z that is not part of the ruler, and
-allow it to overlap ruler regions of one colour only. Towards all the others it
-is, by the sentence above, nested or separate. A little thought shows what
-happens:
+![Growth rings c0 to c4; the region z lies across the border of c2 and stands for the number 2](papers/readme_figures/number_place.png)
 
-- the small ones at the beginning are **separate** from z;
-- the big ones further along go **around** z;
-- in between there is one place where z sits.
+The number of that border is the number of z. It can be two or two million.
+Nothing is written on z, and this matters: a description is a finite text, so
+it cannot have a name for every number. The number is in how z relates to the
+rings. The small ones at the beginning are **separate** from z, the big ones
+further out go **around** z, and at one place in between z sits.
 
-So z has a **position on the ruler**, and the position is a number. It can be
-seven or seven million. Nothing is written on z; the number is in how z
-relates to the ruler.
+If you cut a thin slice out of the rings, from the centre outwards, you get a
+strip with marks on it: a ruler, in the sense of a measuring stick.
 
-**Adding one.** Ask z for a neighbour w that *overlaps* it. If w sat far
-further along, some ruler region between them would go around z and be separate
-from w. Then z and w would be separate too, and they are not. So w is at most
-three steps away, in one direction or the other. And if we also ask that w has
-the *next* colour, only one of these places is left: exactly one step further.
+**Adding one and subtracting one.** Ask z for a neighbour w that *overlaps* it.
+If w sat far further along, some ring between them would go around z and be
+separate from w. Then z and w would be separate too, and they are not. So w is
+at most three marks away, in one direction or the other. To make this exact,
+the rings get five colours in rotation. Among the places within reach, the next
+colour occurs only once, and so does the previous colour. If we ask that w has
+the *next* colour, w is exactly one step further out. If we ask for the
+*previous* colour, w is exactly one step further in.
 
-**Asking for zero.** If z overlaps the first region of the ruler, it is at zero.
+![The rings as a ruler, with one step out and one step in; below, the numbers with their five colours](papers/readme_figures/one_step.png)
+
+**Asking for zero.** If z overlaps the first ring, it is at zero.
+
+**The next ring.** One difficulty is left. The description has to force the
+rings themselves, and for this it must be able to say "the next ring". "A
+larger ring" is not enough, because all the later ones are larger. So each ring
+gets a small tab that sticks out of the next ring, and only out of the next.
+Then every ring **overlaps the next one** and is **inside all the ones after
+that**, and "next" and "later" are two different relationships.
+
+![The rings with tabs; each tab sticks out of the next ring only](papers/readme_figures/ruler.png)
+
+The description can enforce this. It forbids separation, and it allows overlap
+only between neighbouring colours. All others must then be nested.
 
 That is the whole mechanism. A
-[separate explainer](papers/why_full_logic_undecidable.pdf) shows it with
-pictures.
+[separate explainer](papers/why_full_logic_undecidable.pdf) goes through it
+step by step.
 
 ---
 
@@ -135,8 +148,10 @@ first number, its place on the second ruler is the second.
 It is like a point on a map. It has a longitude and a latitude at the same
 time, and nobody has to synchronize the two axes.
 
+![Five steps of a program as overlapping boxes on two rulers](papers/readme_figures/two_counters.png)
+
 One step of the program is one new region w that overlaps z and has the right
-colour on each ruler. A program that runs forever becomes an endless string of
+colour on each ruler: the next one, the previous one, or the same. A program that runs forever becomes an endless string of
 overlapping regions, and a program that stops makes the description
 contradictory.
 
@@ -284,7 +299,7 @@ becomes solvable, and there is a verified procedure for it.
 | If you want … | read |
 |---|---|
 | the proof, explained with pictures | [`papers/why_full_logic_undecidable.pdf`](papers/why_full_logic_undecidable.pdf) |
-| the proof itself (7 pages) and the Lean files | [`papers/undecidability/`](papers/undecidability/README.md) |
+| the proof itself (8 pages) and the Lean files | [`papers/undecidability/`](papers/undecidability/README.md) |
 | why the smaller language is decidable | [`papers/why_po_free_decidable.pdf`](papers/why_po_free_decidable.pdf) |
 | the whole story, with history and references | [`papers/overview_arxiv.pdf`](papers/overview_arxiv.pdf) |
 

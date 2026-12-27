@@ -1,0 +1,7 @@
+A rings: 25 relations, 0 wrong 
+B slice: 18 relations, 0 wrong 
+C ruler with tabs: 91 relations, 0 wrong 
+D five colours: 600 relations, 0 wrong 
+D control: with four colours, +1 from 6 would allow [3, 7]
+E two counters: 34 relations, 0 wrong 
+OVERALL: PASS

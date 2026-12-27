@@ -274,6 +274,18 @@ erased. A probe, not a proof; the argument is elementary and not formalized.
 - **Run:** `python3 wp140_rcc3_as_fragment.py` (a few seconds)
 - **Report:** [`reports/wp140_rcc3_as_fragment.txt`](reports/wp140_rcc3_as_fragment.txt)
 
+### `python/wp141_encoding_drawings.py` — the drawings of the encoding (2026-12-27)
+
+The explainer, the paper, the overview, the slides and the README share the
+drawings in `papers/encoding_figures.tex`. The program rebuilds the drawn
+shapes as sets of grid points from the same coordinates and compares every RCC5
+relation with the one that the caption claims (rings, slice, ruler with tabs,
+two counters). It also checks that five colours make +1, 0 and −1 exact within
+reach and that four do not. It checks pictures, not the proof.
+
+- **Run:** `python3 wp141_encoding_drawings.py` (under a second)
+- **Report:** [`reports/wp141_encoding_drawings.txt`](reports/wp141_encoding_drawings.txt)
+
 ## Reproducing the reports
 
 ```
@@ -289,6 +301,7 @@ python3 wp17_round13_discipline_check.py > ../reports/wp17_round13_discipline_ch
 python3 wp137_poset_bridge_probe.py > ../reports/wp137_poset_bridge_probe.txt             # ~25 s; 27/27, or 26/26 + one [SKIP] without python-sat
 python3 wp138_tableau_nested_witnesses.py > ../reports/wp138_tableau_nested_witnesses.txt # 1-4 min; 14/14
 python3 wp139_midelora_reference.py > ../reports/wp139_midelora_reference.txt             # 3-5 min; 33/33
+python3 wp141_encoding_drawings.py > ../reports/wp141_encoding_drawings.txt
 ```
 
 Each script exits with code `0` on PASS and `1` on any mismatch / counterexample. The four round-2-era reports all end with `VERDICT: PASS`; the four July-2026 reports (WP14–WP17) all end with their `OVERALL: PASS` lines (for WP15, PASS means *the defect and its repair map are confirmed* — it is an attack harness).

@@ -1,8 +1,8 @@
 # ALCI_RCC5 is undecidable
 
-**Paper:** [`undecidability.pdf`](undecidability.pdf) (7 pages) · [source](undecidability.tex)
+**Paper:** [`undecidability.pdf`](undecidability.pdf) (8 pages) · [source](undecidability.tex)
 
-**Explained, with pictures:** [`why_full_logic_undecidable.pdf`](../why_full_logic_undecidable.pdf) (8 pages). Why it was missed for so long, and what is new about the
+**Explained, with pictures:** [`why_full_logic_undecidable.pdf`](../why_full_logic_undecidable.pdf) (12 pages; start with its Section 3). Why it was missed for so long, and what is new about the
 technique: Sections 6.5 and 6.6 of the [overview paper](../overview_arxiv.pdf).
 
 Concept satisfiability in ALCI_RCC5, the description logic *ALCI* with the five RCC5 relations as roles, composition-table
@@ -19,7 +19,8 @@ For every two-counter machine *M* there are computable concepts such that
 So satisfiability is Π⁰₁-complete and finite satisfiability is Σ⁰₁-complete. No TBox is used, and `∃PO` is the only
 existential restriction.
 
-**The idea.** A counter is the position of a region along a chain of regions. "Nested or disjoint, but never overlapping"
+**The idea.** A counter is the position of a region along a chain of regions, like a place on a ruler. The number is not a label. The concept has names only for the
+five colours of the chain and for the instructions, `36 + n` for a program with `n` instructions. "Nested or disjoint, but never overlapping"
 fixes that position exactly. One overlap between two consecutive configurations moves each position by at most three, so
 with colours modulo five by exactly +1, 0 or −1, on both counters at once. A run is a path. No grid has to be forced, so the "coincidence obstruction" that stopped the earlier attempts does not arise.
 

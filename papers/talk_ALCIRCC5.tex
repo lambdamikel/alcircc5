@@ -16,6 +16,7 @@
 \usepackage{colortbl}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,calc}
+\input{encoding_figures} % shared drawings of the encoding
 \newcommand{\xmark}{\textcolor{openc}{\raisebox{.5pt}{$\times$}}}
 
 %% ---- palette -------------------------------------------------------
@@ -387,36 +388,51 @@ Does it halt? \alert{Undecidable} (Minsky 1967).
   \item A configuration is (instruction, number, number), and it has \alert{one} successor.
         So a run is a \alert{path}. Nothing ever has to meet.
   \item What we need instead: a place to store an \alert{unbounded number}, a
-        \alert{test for zero}, and a step that changes the number by \alert{exactly one}.
+        \alert{test for zero}, and steps that add or subtract \alert{exactly one}.
 \end{itemize}
 \vfill
 \begin{center}
-But a region has only finitely many possible labels. \alert{Where can the number be?}
+But the concept is finite, so a region has only finitely many possible labels. \alert{Where can the number be?}
+\end{center}
+\end{frame}
+
+\begin{frame}{The idea: a number is a \emph{place}}
+\begin{center}
+\scalebox{0.66}{\encRingsA}
+\end{center}
+\begin{itemize}
+  \item Regions $c_0,c_1,c_2,\dots$ grow like the rings of a tree. A region $z$ lies across the border of one of them.
+        \alert{The number of $z$ is the number of that border.}
+  \item It is not written on $z$. A region for 1,000,000 looks like a region for 2; it only lies further out.
+  \item So \alert{finitely many names} are enough: $36+n$ for a program with $n$ instructions. Only the \emph{model} is infinite.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The idea: a step is an \emph{overlap}}
+\begin{center}
+\scalebox{0.62}{\encSlice}
+\end{center}
+\begin{itemize}
+  \item A slice through the rings is a \alert{ruler} (a measuring stick). The next configuration is a new region that overlaps $z$.
+  \item It cannot be far away, or some $c_k$ would lie between the two. At most three marks.
+  \item Five colours make it exact. \alert{Next colour: $+1$. Previous colour: $-1$.}
+\end{itemize}
+\begin{center}
+\scalebox{0.58}{\encWindow}
 \end{center}
 \end{frame}
 
 \begin{frame}{Step 1: a chain of regions, with a ``next''}
 \begin{center}
-\begin{tikzpicture}[x=0.6cm,y=0.5cm,font=\small]
-\foreach \x in {0,...,11}{\node[font=\scriptsize] at (\x,4.9) {\x};}
-\foreach \l in {0,1,2,3}{
- \pgfmathtruncatemacro{\e}{2*\l}\pgfmathtruncatemacro{\t}{2*\l+3}
- \pgfmathtruncatemacro{\y}{3-\l}
- \draw[black!18] (-0.3,1+\y)--(11.3,1+\y);
- \foreach \x in {0,...,\e}{\fill[black!75] (\x,1+\y) circle (2.6pt);}
- \fill[black!75] (\t,1+\y) circle (2.6pt);
- \node[anchor=east] at (-0.7,1+\y) {$c_\l$};
- \node[anchor=west,black!75] at (11.7,1+\y) {colour \l};}
-\end{tikzpicture}
+\scalebox{0.62}{\encRuler}
 \end{center}
 \begin{itemize}
-  \item Five colours in rotation. Chain regions are never disjoint, and they may overlap only if
-        their colours are \alert{neighbours}. All other pairs are therefore \alert{nested}.
-  \item So $c_k\,\PO\,c_{k+1}$, and $c_k\,\PP\,c_l$ for every $l\ge k+2$.
-  \item With $\PP$ alone there is no ``next'': $\PP$ is transitive. Here
-        \alert{the next region is the one that overlaps}.
+  \item $\PP$ is transitive, so it cannot say ``next''. Therefore each ring gets a \alert{tab} that sticks out of the next one only.
+        \alert{Direct successor: overlaps. Indirect successors: contain.}
+  \item Enforced by five colours in rotation (the numbers in the tabs). Chain regions are never disjoint, and overlap only if
+        their colours are neighbours. All other pairs are \alert{nested}.
 \end{itemize}
-{\small In the picture $c_l=\{0,\dots,2l\}\cup\{2l+3\}$. The infinite chain is the \emph{spiral} of
+{\small In RCC8, $\mathsf{TPPI}$ and $\mathsf{NTPPI}$ do this (report7, 2003). We believed that RCC5 has no counterpart. The infinite chain is the \emph{spiral} of
 Szwast, Tendera and Marzec.}
 \end{frame}
 
@@ -458,7 +474,7 @@ Towards every other colour: \alert{nested or disjoint, never overlapping}. So $z
 \end{center}
 \begin{itemize}
   \item Each of $p-1$, $p$, $p+1$ has a colour that no other candidate has. So
-        \alert{``overlap a configuration of the next colour'' ($\exists\PO.U_{i+1}$) means $+1$}. (Four colours are too few.)
+        \alert{$\exists\PO.U_{i+1}$ means $+1$, and $\exists\PO.U_{i-1}$ means $-1$}. (Four colours are too few.)
   \item \alert{Zero test}: a position region that overlaps the bottom $c_0$ is at 0.
 \end{itemize}
 \end{frame}
@@ -484,7 +500,8 @@ Towards every other colour: \alert{nested or disjoint, never overlapping}. So $z
   \item Two chains, \alert{unrelated} to each other. One region has a position on \alert{both}.
   \item \texttt{inc 0 $q'$} becomes, for all colours,
   \[ Q_q\sqcap U^0_i\sqcap U^1_j\sqsubseteq\exists\PO.(Q_{q'}\sqcap U^0_{i+1}\sqcap U^1_j)\]
-  \item The witness is \alert{one} region. The step argument applies to it once per chain.
+  \item \texttt{dec 0 $q_z$ $q_n$} offers two cases: ``overlap the bottom, go to $q_z$'' or ``go to $q_n$ with colour $i-1$''. The wrong one is always impossible.
+  \item The witness is \alert{one} region, and the step argument applies once per chain.
   \item It looks like a grid, but the run is a single path through it. No two regions have to coincide.
 \end{itemize}
 \end{columns}
@@ -1091,7 +1108,7 @@ adversarial review, honest labels --- matter more than ever.}
 \end{center}
 \begin{itemize}
   \item Both checked in Lean, neither by a human expert. \alert{That review is what we ask for.}
-  \item To read: the proof with a ruler (8 pages), the paper (7 pages), the overview.
+  \item To read: the proof with a ruler (12 pages), the paper (8 pages), the overview.
   \item Next: which other universals make the difference? Does the position trick work for other
         spatial and temporal calculi? What about a partial order alone?
 \end{itemize}

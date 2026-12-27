@@ -7,6 +7,7 @@
 \usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+\input{encoding_figures} % shared drawings of the encoding
 \usepackage[htt]{hyphenat}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{hyperref}
@@ -1657,9 +1658,47 @@ instruction $q$. $\mathtt{dec}\;r\;q_z\;q_n$ goes to $q_z$ if counter $r$ is zer
 otherwise it subtracts one and goes to $q_n$. Whether such a machine halts is
 undecidable~\cite{Minsky1967,Dudenhefner2022}. A configuration is an instruction
 number with two counter values, and it has exactly one successor. A run is therefore
-a \emph{path}. To describe it we need a place to store an unbounded number, a test
-for zero, and a step that changes a number by exactly one. We do not need a grid, and
-no two regions ever have to coincide.
+a \emph{path}. To describe it we need a place to store an unbounded number, a way to add
+exactly one, a way to subtract exactly one, and a test for zero. (The current instruction is
+easy: one name $Q_q$ for each instruction $q$.) We do not need a grid, and
+no two regions ever have to coincide. All of this has to be said by one finite concept.
+
+\paragraph{The idea in pictures.} \emph{A number is a place.} Take regions $c_0,c_1,c_2,\dots$ that
+grow like the rings of a tree, and another region $z$ that lies across the border of one of them
+(Figure~\ref{fig:idea}, top). Then $z$ is disjoint from the smaller ones and lies inside the larger
+ones, and it stands for the number of the border on which it lies. A slice through the rings looks
+like a ruler with marks $0,1,2,\dots$ (Figure~\ref{fig:idea}, middle), and we read the number of $z$ like
+a position on a ruler.
+
+\emph{A step is an overlap.} The next configuration is another region $z'$ that overlaps $z$. If $z'$ were four or more
+marks away, some $c_k$ would contain one of the two and be disjoint from the other, and they could not
+overlap. So $z'$ is at most three marks away. The $c_k$ have five colours in rotation. Of the
+seven marks within reach, the next colour, the same colour and the previous colour have one each
+(Figure~\ref{fig:idea}, bottom). So ``some overlapping region has the next colour'' means $+1$, and with the
+previous colour it means $-1$. If $z$ overlaps $c_0$, its number is zero.
+
+\emph{The names are finite in number.} The number is not written on $z$, and there is no name for it. Only
+its value modulo~5 is a name. For a program with $n$ instructions the concept uses $36+n$ names:
+twelve for each of three chains, and one for each instruction. What is infinite is the model.
+
+\emph{Direct and indirect successors.} On the chain the concept must be able to say ``the next one'', and
+$\PP$ cannot do this, because it is transitive. So each ring gets a small tab that sticks out of the
+next ring and only of the next (Figure~\ref{fig:reduction}, top). Then the direct successor \emph{overlaps}
+and all indirect ones \emph{contain}. This is the RCC5 counterpart of the distinction between $\TPPI$ and $\NTPPI$ in Wessel's
+even-odd chain for $\ALCIRCC{8}$ (2003), which we had believed RCC5 not to have. Between \emph{configurations} no such distinction is needed. The concept never says anything about all
+successors of a configuration, and it passes no information on. It asks for some overlapping region with
+the right colours, and every such region is at the right place. The rest of this subsection does the same exactly.
+
+\begin{figure}[t]
+\centering
+\encRingsA\\[5mm]
+\encSlice\\[4mm]
+\encWindow
+\caption{The idea. \emph{Top:} a number is a place. The region $z$ lies across the border of $c_2$ and stands for~2.
+\emph{Middle:} a slice through the rings, from the centre to the outside. The region $c_k$ is everything to the left of mark~$k$. The
+next configuration overlaps the present one. \emph{Bottom:} why five colours are enough. The region $z$ stands for~7. The numbers with colour~3 are $3,8,13,\dots$, and only $8$ is within reach.}
+\label{fig:idea}
+\end{figure}
 
 \paragraph{A chain.} Take five names $C_0,\dots,C_4$, read modulo~5 and called
 colours, and require everywhere
@@ -1715,7 +1754,8 @@ $z'$, so $z$ and $z'$ are disjoint, a contradiction. By symmetry,
 Of the seven numbers $p-3,\dots,p+3$, exactly one has the residue of $p+1$ modulo~5,
 exactly one that of $p$, and exactly one that of $p-1$. So if $z$ satisfies
 $\exists\PO.U_{i+1}$, the witness is at position $p+1$ \emph{exactly}. This is the
-``plus one'', and it is also why there are five colours: with four, $p+1$ and $p-3$
+``plus one''. In the same way $\exists\PO.U_{i-1}$ is the ``minus one'', and
+$\exists\PO.U_i$ leaves the number as it is. It is also clear why there are five colours: with four, $p+1$ and $p-3$
 would be confused.
 
 \paragraph{Zero.} A region at position $p$ that overlaps the bottom $c_0$ has $p$
@@ -1731,51 +1771,31 @@ on both. The instruction $q\colon\mathtt{inc}\;0\;q'$ becomes, for all colours $
   Q_q\sqcap U^0_i\sqcap U^1_j\;\sqsubseteq\;
   \exists\PO.\bigl(Q_{q'}\sqcap U^0_{i+1}\sqcap U^1_j\bigr),
 \]
-and the other instructions are treated in the same way. The witness $z'$ is
+and $q\colon\mathtt{dec}\;0\;q_z\;q_n$ becomes
+\[
+  Q_q\sqcap U^0_i\sqcap U^1_j\;\sqsubseteq\;
+  \bigl(\exists\PO.B^0\sqcap\exists\PO.(Q_{q_z}\sqcap U^0_i\sqcap U^1_j)\bigr)\;\sqcup\;
+  \exists\PO.\bigl(Q_{q_n}\sqcap U^0_{i-1}\sqcap U^1_j\bigr),
+\]
+where $B^0$ is the name of the bottom of the first chain. A model has to choose one of the two cases, and
+it cannot choose the wrong one. If the counter is not zero, $z$ does not overlap the bottom. If it is zero, there is no region at
+position $-1$, and none of the other positions within reach has the colour that is asked for. The instructions for the second counter
+look the same with the chains exchanged. The witness $z'$ is
 \emph{one} region, and the step argument applies to the pair $z,z'$ once for each
 chain. This is where the two counters are kept together. Nothing is communicated
 between the chains, and nothing has to be. Figure~\ref{fig:reduction} shows a model.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[font=\footnotesize]
-\begin{scope}[x=0.42cm,y=0.46cm]
- \foreach \l/\r in {0/{$z\,\DR\,c_0$},1/{$z\,\DR\,c_1$},2/{$z\,\PO\,c_2$},3/{$z\,\PP\,c_3$},4/{$z\,\PP\,c_4$}}{
-  \pgfmathsetmacro{\e}{2*\l}\pgfmathsetmacro{\t}{2*\l+3}\pgfmathsetmacro{\y}{\l}
-  \draw[line width=3.2pt,black!45] (-1.6,\y)--(\e,\y);
-  \draw[line width=3.2pt,black!45] (\t-0.35,\y)--(\t+0.35,\y);
-  \node[anchor=east] at (-1.8,\y) {$c_\l$};
-  \node[anchor=west] at (12.2,\y) {\r};}
- \foreach \a/\b in {2.05/2.6,3.4/4.6,5.4/5.95}{\draw[line width=4pt,blue!75!black] (\a,-1.3)--(\b,-1.3);}
- \foreach \a/\b in {4.05/4.6,5.4/6.6,7.4/7.95}{\draw[line width=4pt,orange!90!black] (\a,-2.3)--(\b,-2.3);}
- \node[anchor=east] at (-1.8,-1.3) {$z$};\node[anchor=east] at (-1.8,-2.3) {$z'$};
- \node[anchor=west] at (12.2,-1.3) {position 2};\node[anchor=west] at (12.2,-2.3) {position 3};
- \draw[densely dotted] (2,-2.8)--(2,4.5) (6,-2.8)--(6,4.5);
- \node at (5.6,-4.1) {(a) one chain, two configurations};
-\end{scope}
-\begin{scope}[shift={(9.75,-0.72)},x=1.12cm,y=1.12cm]
- \foreach \i in {0,1,2,3}{
-   \draw[black!50] (\i,-0.7)--(\i,2.3); \node[anchor=south] at (\i,2.3) {$c^0_\i$};}
- \foreach \i in {0,1,2}{
-   \draw[black!50] (-0.7,\i)--(3.3,\i); \node[anchor=west] at (3.3,\i) {$c^1_\i$};}
- \foreach \x/\y/\s/\c in {0/0/solid/blue!75!black,1/0/dashed/orange!90!black,2/0/solid/blue!75!black,2/1/dashed/orange!90!black,1/1/solid/blue!75!black}{
-   \draw[thick,\s,draw=\c,fill=\c,fill opacity=0.08] (\x-0.56,\y-0.56) rectangle (\x+0.56,\y+0.56);}
- \foreach \x/\y/\n in {0/0/0,1/0/1,2/0/2,2/1/3,1/1/4}{\node[fill=white,inner sep=1.5pt] (b\n) at (\x,\y) {$z_\n$};}
- \draw[-{Stealth[length=4pt]},thick] (b0)--(b1); \draw[-{Stealth[length=4pt]},thick] (b1)--(b2);
- \draw[-{Stealth[length=4pt]},thick] (b2)--(b3); \draw[-{Stealth[length=4pt]},thick] (b3)--(b4);
- \node at (1.5,-1.05) {(b) two chains, a run};
-\end{scope}
-\end{tikzpicture}
-\caption{The encoding, in sets of points. \emph{(a)}~The chain region $c_l$ (grey) is
-everything up to $2l$ and a small piece around $2l+3$, which makes it overlap its
-successor and lie inside all later ones. The region $z$ lies between the dotted lines
-and leaves out the small pieces of $c_0$ and $c_1$. It is disjoint from $c_0$ and
-$c_1$, overlaps $c_2$, and lies inside $c_3$ and $c_4$: it is at position~2. The
-region $z'$ is at position~3, and $z$ and $z'$ overlap. \emph{(b)}~Two counters. The
-regions of the first chain are half-planes bounded by the vertical lines, those of the
-second chain half-planes bounded by the horizontal lines (their small extra pieces are
-not drawn). A configuration is a box that crosses one line of each kind. The boxes
-$z_0,\dots,z_4$ are a run with counter values $(0,0),(1,0),(2,0),(2,1),(1,1)$;
+\encRuler\\[6mm]
+\encPlane
+\caption{The encoding. \emph{Top:} one chain and two configurations. Each chain region is a box with a tab, and the number in the tab
+is its colour. The tab of $c_k$ sticks out of $c_{k+1}$ and ends inside $c_{k+2}$. So $c_k$ overlaps $c_{k+1}$ and lies inside all later
+ones. The region $z$ (solid) is disjoint from $c_0$ and $c_1$, overlaps $c_2$, and lies inside $c_3$ and $c_4$: it is at position~2. The
+region $z'$ (dashed) is at position~3, and $z$ and $z'$ overlap. \emph{Bottom:} two counters. The
+region $c^0_k$ of the first chain is the half-plane to the left of the line $c^0_k$, and $c^1_k$ is the half-plane below its line
+(the tabs are not drawn). A configuration is a box that crosses one line of each kind. The boxes
+$z_0,\dots,z_4$ are a run with counter values $(0,0),(1,0),(1,1),(0,1),(0,2)$; an arrow is one instruction, and
 consecutive boxes overlap. The picture looks like a grid, but the run is a single path
 through it, and no two regions are ever required to coincide.}
 \label{fig:reduction}

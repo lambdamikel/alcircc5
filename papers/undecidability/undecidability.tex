@@ -4,13 +4,14 @@
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{remark}[theorem]{Remark}
+\usetikzlibrary{arrows.meta}\input{../encoding_figures}
 \newcommand{\DR}{\mathsf{DR}}\newcommand{\PO}{\mathsf{PO}}\newcommand{\PP}{\mathsf{PP}}\newcommand{\PPI}{\mathsf{PPI}}\newcommand{\EQ}{\mathsf{EQ}}
 \newcommand{\ALCI}{\mathcal{ALCI}_{\mathrm{RCC5}}}\newcommand{\enc}{\mathrm{enc}}\newcommand{\st}{\mathrm{st}}\newcommand{\nxt}{\mathrm{next}}
 \setlist{nosep}
 \title{Concept satisfiability in $\ALCI$ is undecidable,\\ in general and in finite models}
 \author{Claude Opus~5.6 (Anthropic) and Michael Wessel\thanks{Wessel defined the logic and posed the problem in 2002/2003,
 directed this work, and early in the project proposed a counter in each of two chains. The reductions, the proofs and the Lean files are
-by Claude Opus~5.6. Reviewed by Astra~6.3 (OpenAI). Repository: \url{https://github.com/lambdamikel/alcircc5}.}}\date{26 December 2026}
+by Claude Opus~5.6. Reviewed by Astra~6.3 (OpenAI). Repository: \url{https://github.com/lambdamikel/alcircc5}.}}\date{26 December 2026; revised 27 December 2026}
 \begin{document}\maketitle
 
 \begin{abstract}\noindent
@@ -52,6 +53,26 @@ short prefix that loads the two counters, and this translation is checked in Lea
 
 \begin{theorem}\label{thm:gen} For every $M$ there is a computable concept $\enc_\bot(M)$ that is satisfiable iff $M$ does not halt.\end{theorem}
 \begin{theorem}\label{thm:fin} For every $M$ there is a computable concept $\enc_\top(M)$ that is finitely satisfiable iff $M$ halts.\end{theorem}
+
+\section*{The idea}
+
+Nothing in this section is used later. It says what the concepts are going to do.
+
+\paragraph{A number is a place.} Take regions $c_0,c_1,c_2,\dots$ that grow like the rings of a tree, and another region $z$ that lies across the border of one of them. Then $z$ is disjoint from the smaller ones and lies
+inside the larger ones, and it stands for the number of the border on which it lies. A slice through the rings looks like a ruler:
+\begin{center}\encSlice\end{center}
+A configuration of the machine is a region $z$, and the next configuration is a region $z'$ that overlaps $z$. If $z'$ were four or more marks away, some $c_k$ would contain one of the two and be disjoint from the other, so $z$ and $z'$ would be disjoint. Hence $z'$ is
+at most three marks away. The regions $c_k$ get five colours in rotation. Among the seven marks within reach, the next colour, the same colour and the previous colour occur once each. So
+``there is an overlapping region of the next colour'' means $+1$, and with the previous colour it means $-1$. For zero, $z$ has to overlap $c_0$.
+
+\paragraph{Finitely many names.} The number is not written on $z$. Only the colour is, that is, the number modulo~5. For a program with $n$ instructions the concept uses $36+n$ names. What is infinite is the model.
+
+\paragraph{Direct and indirect successors.} The relation $\PP$ is transitive, so $\exists\PP$ asks for a larger region but not for the next one. Therefore each $c_k$ gets a tab that sticks out of $c_{k+1}$ and lies inside $c_{k+2}$. The next region then \emph{overlaps}, and all
+later ones \emph{contain} (the numbers in the tabs are the colours):
+\begin{center}\scalebox{0.86}{\encRuler}\end{center}
+Between configurations no such distinction is needed. The concept never speaks about all successors of a configuration. It asks for some overlapping region with the right colours, and every such region is at the right place.
+
+\paragraph{Two counters.} Take two such rulers that are not related to each other, and let $z$ lie on both. One overlap between $z$ and $z'$ then moves both numbers correctly.
 
 \section{The concepts}\label{sec:concept}
 

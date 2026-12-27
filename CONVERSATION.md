@@ -9162,3 +9162,15 @@ Michael asked for one more round over all current papers and pages, "for stale a
   in 2003; the PSpace bound is still open. The wild card is also the idea on which the proof rests.
 - **The appendix on the DL 2026 rejection** keeps its position. Statements about the reviews that the reviews do not bear out were corrected.
 - **Order in the repository.** `STATUS_HISTORY.md`, `OUTDATED.md`, `ASSEMBLY_DESIGN.md` and `CERTIFIED_INVENTORY.md` moved to `outdated/`, and `papers/README.md` now says which papers are current and which are history.
+
+### 27 December 2026: "please give more intuition before going technical"
+
+Michael read the explainer of the undecidability proof and asked: why is there no sentence about `dec`, only about `inc`? What is a "ruler", and has it to do with "rule"? Can Figure 1 be made less abstract? "Do we need infinite number of atomic
+concepts as 'bit labels'? That would be no-go I assume." And how does the encoding tell direct from indirect successors, "that was a problem with the previous encodings as well if I remember correctly"?
+
+- **The answers.** Finitely many names are enough, `36 + n` for a program with `n` instructions, because a number is a *place* and not a label. "Ruler" is the measuring stick. `dec` is a choice between two cases, "overlap the bottom" and "overlap
+  a region of the previous colour", and the wrong case is always impossible.
+- **His memory was right.** The report of 2003 (Section 4.4.2) tells direct from indirect successors in RCC8, with `TPPI` and `NTPPI`. On 1 April 2026 he had suggested to run a machine along such a chain, and the answer in this log was that RCC5
+  "entirely lacks" the distinction. It does not: on the new chain the direct successor overlaps (`PO`) and all indirect ones contain (`PP`). Between two configurations the distinction is not needed, because nothing is passed on.
+- **The texts.** The explainer now begins with the idea in pictures, and the paper, the overview (Section 6.4), the slides, the README and `WHY_ITS_HARD.md` do the same. The drawings are shared, and a small program (`wp141`) checks that they
+  show the relations they claim. The proof and the Lean files are unchanged.

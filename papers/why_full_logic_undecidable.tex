@@ -9,6 +9,7 @@
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
+\input{encoding_figures}
 
 \hypersetup{pdftitle={Why ALCI\_RCC5 Is Undecidable},
   pdfauthor={Michael Wessel --- with Claude (Opus 5.6; Anthropic)}}
@@ -22,8 +23,6 @@
 \newcommand{\EQ}{\ensuremath{\mathsf{EQ}}}
 \newcommand{\Comp}{\mathrm{comp}}
 \newcommand{\code}[1]{\texttt{#1}}
-\colorlet{cA}{blue!75!black}
-\colorlet{cB}{orange!90!black}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.55em}
@@ -32,7 +31,7 @@
 \title{\textbf{Why \ALCIRCC\ Is Undecidable}\\[0.35em]
 \large The Proof, Explained with a Ruler}
 \author{Michael Wessel --- with Claude Opus~5.6 (Anthropic)}
-\date{26 December 2026}
+\date{26 December 2026; revised 27 December 2026}
 
 \begin{document}
 \maketitle
@@ -50,16 +49,17 @@ literature.
 
 \smallskip
 \textbf{For whom is this text?} For readers who know what a description logic and a
-composition table are. Nothing else is assumed. The full proof takes seven pages:
-\code{papers/undecidability/undecidability.pdf}. This text is about \emph{why} it works. At the
+composition table are. Nothing else is assumed. The full proof takes eight pages:
+\code{papers/undecidability/undecidability.pdf}. This text is about \emph{why} it works.
+Section~\ref{sec:idea} gives the whole idea in pictures. The sections after it do the same exactly, and at the
 end you should be able to reconstruct the proof with a pencil.}}
 \end{center}
 
 \section{The setting in five lines}
 
 A model of \ALCIRCC\ is a set of regions. Every two regions stand in exactly one of five relations:
-equal (\EQ), proper part (\PP), its converse (\PPI), overlap (\PO), disjoint (\DR). The relations
-obey the RCC5 composition table, or, which is the same thing, they behave like the relations between
+\begin{center}\encFive\end{center}
+The relations obey the RCC5 composition table, or, which is the same thing, they behave like the relations between
 non-empty sets. Concepts are built with $\sqcap,\sqcup,\neg$ and $\exists R.C$, $\forall R.C$ for the
 five relations $R$. The question is whether a given concept is satisfied by some region in some model.
 
@@ -71,10 +71,10 @@ says that \emph{every} region of the model satisfies $D$. When we say below that
 ``required everywhere'', this is how it is written.
 \item \textbf{``Never overlapping'' means ``nested or disjoint''.} If $x$ satisfies $\forall\PO.\neg C$, then
 each region in $C$ is equal to $x$, inside $x$, around $x$, or completely outside. There is
-no third possibility. The whole proof grows out of this sentence.
+no other possibility. The whole proof grows out of this sentence.
 \end{itemize}
 
-\section{What we have to build}
+\section{What we have to build}\label{sec:machine}
 
 A \emph{two-counter machine} has two counters, which hold natural numbers of any size, and a finite
 program with two kinds of instructions:
@@ -82,7 +82,8 @@ program with two kinds of instructions:
 $\mathtt{inc}\;r\;q$ & add 1 to counter $r$ and go to instruction $q$;\\
 $\mathtt{dec}\;r\;q_z\;q_n$ & if counter $r$ is zero, go to $q_z$; otherwise subtract 1 and go to $q_n$.
 \end{tabular}\end{center}
-It starts at instruction~0 with both counters at zero, and it halts when it reaches an
+The second instruction does two jobs: it tests for zero, and it subtracts. The machine
+starts at instruction~0 with both counters at zero, and it halts when it reaches an
 instruction number that is not in the program. Whether a given program halts is undecidable (Minsky, 1960s;
 Dudenhefner 2022 for a version with a machine-checked proof). So if we can write, for every program, a
 concept that is satisfiable exactly when the program runs forever, we are done.
@@ -94,59 +95,173 @@ Here is a small program that we use as an example.
 2: & $\mathtt{dec}\;0\;3\;1$ \qquad (instruction 3 does not exist, so this halts if counter 0 is zero)
 \end{tabular}\end{center}
 Its run is $(0;0,0),\ (1;1,0),\ (2;1,1),\ (1;0,1),\ (2;0,2),\ (3;0,2)$. The first number is the instruction, the others
-are the counters.
+are the counters. Such a triple is called a \emph{configuration}.
 
 Notice the shape of a run. It is a \emph{path}: each configuration has one successor. The classical way
 to show that a logic is undecidable is to encode a tiling of the plane, and there one needs that ``right, then
 up'' and ``up, then right'' lead to the same place. \ALCIRCC\ can force two
 regions to be the same in a single place, but nobody knows a concept that does this at every corner of a grid without collapsing the
-grid (this is the \emph{coincidence obstruction} of Wessel's 2003 report). All
+grid (this is the \emph{coincidence obstruction} of Wessel's 2003 report). All our
 attempts of that kind failed. A path has no such corner. What we need instead is
 \begin{enumerate}[label=(\roman*)]
-\item a place to store an unbounded number,
-\item a way to change it by exactly one, and
-\item a test for zero.
+\item a place to store a number of any size,
+\item a way to add exactly one,
+\item a way to subtract exactly one,
+\item a test for zero, and
+\item a note of the current instruction. This one is easy: one name $Q_q$ for each instruction $q$.
 \end{enumerate}
+And all this has to be said by \emph{one finite concept} with finitely many names.
 
-\section{The ruler}
+\section{The idea in pictures}\label{sec:idea}
 
-We store numbers as \emph{positions on a ruler}. The ruler is a sequence of regions
-$c_0,c_1,c_2,\dots$ with
-\[
-\boxed{\;c_k\ \PO\ c_{k+1}\qquad\text{and}\qquad c_k\ \PP\ c_l\ \text{ whenever } l\ge k+2\;}
-\]
-Neighbours overlap, and everything further on is larger. Such a sequence exists. Take
-\[ c_l=\{0,1,\dots,2l\}\cup\{2l+3\}. \]
-The extra point $2l+3$ sticks out of $c_{l+1}$, and it lies in $c_{l+2}$ and all later ones (top part of
-Figure~\ref{fig:ruler}).
+This section contains no proofs. It shows what a number is, what a step is, and why finitely many names are
+enough. Sections~\ref{sec:ruler} to~\ref{sec:two} then do the same work exactly.
+
+\subsection{A number is a place}
+
+Take regions $c_0,c_1,c_2,\dots$ that grow like the rings of a tree. Now put another region $z$ on the picture, like a
+small sticker, so that it lies across the border of one of them (Figure~\ref{fig:rings}).
+
+\begin{figure}[h]
+\centering
+\encRingsA
+\caption{How a number is represented. The sticker $z$ lies across the border of $c_2$. The three lines on the right say the same
+in the language of RCC5.}
+\label{fig:rings}
+\end{figure}
+
+\textbf{The number of $z$ is the number of the border on which it lies.} It is not written on $z$. A sticker for the number
+1,000,000 looks just like a sticker for the number 2. It only lies further out. What makes it the number 1,000,000 is
+how it is related to the rings: it is disjoint from the first million of them, and inside all the later ones.
+
+\subsection{Why we call it a ruler}
+
+Cut a thin slice out of the rings, from the centre to the outside, and lay it flat. The borders become marks. The slice looks
+like a ruler, in the sense of a \emph{measuring stick}, with the marks 0, 1, 2, 3, \dots\ (The word has nothing to do with ``rule''.) And we use it like one. To read
+the number of $z$, look at which mark $z$ lies (Figure~\ref{fig:slice}).
+
+\begin{figure}[h]
+\centering
+\encSlice
+\caption{The slice. The region $c_k$ is everything to the left of mark $k$. The next configuration is a new sticker that overlaps the present one.}
+\label{fig:slice}
+\end{figure}
+
+\subsection{Adding one and subtracting one}
+
+The next configuration is a \emph{new} sticker $z'$, and we demand that it \emph{overlaps} $z$. This keeps it near. If $z'$
+were four or more marks further out, there would be a ring that contains $z$ completely and is disjoint from $z'$. Then
+$z$ and $z'$ could not touch. So an overlapping sticker is at most three marks away, inwards or outwards.
+
+``At most three'' is not yet ``exactly one''. For this we use \textbf{five colours}. The rings are coloured
+0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, \dots, and each sticker carries the colour of the border on which it lies. Now the concept can say:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\textbf{add one:} & ``I overlap a sticker with the \emph{next} colour'';\\
+\textbf{subtract one:} & ``I overlap a sticker with the \emph{previous} colour'';\\
+\textbf{leave it:} & ``I overlap a sticker with \emph{my own} colour'';\\
+\textbf{is it zero?} & ``I overlap the innermost ring $c_0$''.
+\end{tabular}
+\end{center}
+Within reach of $z$, each of these three colours occurs only once (Figure~\ref{fig:window}). So the new sticker is at exactly the right mark, and the model has no choice.
+
+\begin{figure}[h]
+\centering
+\encWindow
+\caption{Why five colours are enough. Here $z$ stands for 7, so its colour is 2. The next number with colour~3 is 8. The
+other numbers with colour~3 are 3 and 13, and they are out of reach. The same holds for colour~1 and the number~6.}
+\label{fig:window}
+\end{figure}
+
+\subsection{How many names does this need?}
+
+Finitely many, and quite few. A concept is a finite text. It cannot contain a name for every number, and an infinite list of
+``bit labels'' would not be allowed. It is not needed either, because the number is a place and not a label. For one ruler the concept uses
+\begin{itemize}
+\item five names $C_0,\dots,C_4$ for the colours of the rings,
+\item five names $U_0,\dots,U_4$ for the colours of the stickers,
+\item one name $B$ for the innermost ring, and one name $T$ for a last ring (only the theorem about finite models needs $T$).
+\end{itemize}
+That makes 12. The proof uses three rulers, one for each counter and one that counts the steps (it matters only for finite models). Together with one name for each instruction, a program with $n$ instructions needs $36+n$ names.
+For our example that is 39.
+
+What is infinite is the \emph{model}: it has rings without end and, if the program runs forever, stickers without end. This is
+allowed. \ALCIRCC\ has concepts with only infinite models, for example $\exists\PP.\top\sqcap\forall\PP.\exists\PP.\top$ (``there is always a larger one'').
+
+\subsection{Direct and indirect successors}\label{sec:direct}
+
+Must the concept be able to tell the direct successor of a region from the indirect ones? Earlier ideas for an encoding broke down at this point. There are two different questions here.
+
+\textbf{On the ruler: which ring is the next one?} Here the concept really has to tell the direct successor from the indirect
+ones. The relation \PP\ cannot do it. It is transitive, so for $c_0$ the ring $c_1$ is ``a larger one'', and so is
+$c_{1000}$. With $\exists\PP$ one can ask for a larger ring but never for the \emph{next} one. The way out is a small change to the rings. Each of them gets a
+tab that sticks out of the next ring, and only of the next. Then
+\begin{center}
+the direct successor \emph{overlaps} \quad(\PO), \qquad all indirect successors \emph{contain} \quad(\PP).
+\end{center}
+Now ``direct'' and ``indirect'' are two different relations, and the concept can tell them apart. Section~\ref{sec:ruler} shows the
+picture.
+
+In RCC8 this distinction is old. Wessel's report of 2003 (Section 4.4.2) builds a chain in which the direct successors are \textsf{TPPI} and the indirect ones \textsf{NTPPI}, and on 1~April 2026 he suggested
+to run a machine along such a chain. Our log of that day says that RCC5 ``entirely lacks'' the distinction, because \PP\ is not divided any further. That was the mistake. RCC5 has it too, with \PO\ for ``direct'' and \PP\ for ``indirect''.
+
+\textbf{Between configurations: which sticker is the next configuration?} Here the concept need not know. It never says anything about \emph{all} successors of a
+configuration, and it never passes a number on. It says only: there is \emph{some} sticker that overlaps me and has this
+instruction and these colours. Whichever sticker the model offers, it lies at the right mark, because there is only one such mark within
+reach. If $z$ overlaps other stickers as well, for example an earlier configuration or a superfluous one, nothing is said about them, and they
+do no harm.
+
+This is a real difference from the earlier ideas. They passed information on from each region to the next with a universal
+restriction. Then one has to reach exactly the direct successors, and $\forall\PP$ reaches the indirect ones as well. Here nothing is passed on.
+The number of the new sticker is right because of where the sticker lies.
+
+\subsection{Two counters, and one whole step}
+
+Use two rulers that have nothing to do with each other, and stickers that lie on both. Such a sticker has two numbers, as a point on
+a map has a longitude and a latitude (Figure~\ref{fig:plane}).
+
+A sticker also carries the name $Q_q$ of the current instruction. The jump to the next instruction is part of what the sticker asks for. In our example
+the instruction $1\colon\mathtt{inc}\;1\;2$ says:
+\begin{quote}
+``I overlap a sticker with the name $Q_2$, with my own colour on ruler~0 and with the next colour on ruler~1.''
+\end{quote}
+And the instruction $2\colon\mathtt{dec}\;0\;3\;1$ says:
+\begin{quote}
+\emph{either} ``I overlap the innermost ring of ruler~0, and I overlap a sticker with the name $Q_3$ and with my own colours'',\\
+\emph{or} ``I overlap a sticker with the name $Q_1$, with the previous colour on ruler~0 and with my own colour on ruler~1''.
+\end{quote}
+The model may choose between the two, but only one of them is possible. A sticker at a number above zero does not overlap the innermost ring. And at zero nothing within reach
+has the previous colour: that would be colour~4, and in reach are only the numbers $0,1,2,3$.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[x=0.62cm,y=0.55cm,font=\small]
-\foreach \x in {0,...,13}{\node[font=\scriptsize] at (\x,5.9) {\x};}
-\foreach \l in {0,1,2,3,4}{
- \pgfmathtruncatemacro{\e}{2*\l}\pgfmathtruncatemacro{\t}{2*\l+3}
- \pgfmathtruncatemacro{\y}{4-\l}
- \draw[black!18] (-0.3,1+\y)--(13.3,1+\y);
- \foreach \x in {0,...,\e}{\fill[black!75] (\x,1+\y) circle (2.6pt);}
- \fill[black!75] (\t,1+\y) circle (2.6pt);
- \node[anchor=east] at (-0.7,1+\y) {$c_\l$};
- \node[anchor=west,black!75] at (13.7,1+\y) {colour \l};}
-\draw[black!18] (-0.3,-0.4)--(13.3,-0.4);\draw[black!18] (-0.3,-1.4)--(13.3,-1.4);
-\foreach \x in {4,6}{\node[draw=cA,fill=cA,minimum size=5.5pt,inner sep=0pt] at (\x,-0.4) {};}
-\foreach \x in {6,8}{\node[draw=cB,thick,fill=white,circle,minimum size=6pt,inner sep=0pt] at (\x,-1.4) {};}
-\node[anchor=east] at (-0.7,-0.4) {$z$};\node[anchor=east] at (-0.7,-1.4) {$z'$};
-\node[anchor=west] at (13.7,-0.4) {position 2};\node[anchor=west] at (13.7,-1.4) {position 3};
-\draw[densely dotted] (4,-0.1)--(4,5.4) (6,-0.1)--(6,5.4);
-\end{tikzpicture}
-\caption{A ruler, made of sets of numbers, and two regions that use it. $c_l=\{0,\dots,2l\}\cup\{2l+3\}$. The region
-$z=\{4,6\}$ (squares) has no point in $c_0$ and $c_1$, one of its two points in $c_2$, and both in $c_3$, $c_4$ and all
-later ones (follow the dotted lines). The region $z'=\{6,8\}$ (open circles) is one step further. $z$ and $z'$
-share the point~6, so they overlap.}
+\encPlane
+\caption{The first five configurations of the example, as boxes in the plane. The regions of ruler~0 are vertical half-planes: $c^0_k$ is everything to the left of
+the line $c^0_k$. Those of ruler~1 are horizontal: $c^1_k$ is everything below its line. (The tabs are not drawn.) The box $z_k$ crosses one line of each ruler, and that is where
+its counters are. An arrow is one instruction. Consecutive boxes overlap. In the picture some other pairs overlap too, for example $z_0$ and $z_3$. That would do no harm (Section~\ref{sec:direct}); in the model that we
+build in Section~\ref{sec:back} a third coordinate, the step number, keeps them apart.}
+\label{fig:plane}
+\end{figure}
+
+\section{The ruler, exactly}\label{sec:ruler}
+
+We need regions $c_0,c_1,c_2,\dots$ with
+\[
+\boxed{\;c_k\ \PO\ c_{k+1}\qquad\text{and}\qquad c_k\ \PP\ c_l\ \text{ whenever } l\ge k+2\;}
+\]
+Neighbours overlap, and everything further on is larger. Figure~\ref{fig:ruler} shows such regions. Each has a tab. The tab of $c_0$
+sticks out of $c_1$, so $c_0$ is not inside $c_1$, and the two overlap. The region $c_2$ is large enough to contain $c_0$ with its tab.
+
+\begin{figure}[h]
+\centering
+\encRuler
+\caption{The rings with tabs, drawn as boxes. The number in each tab is the colour. Follow the tab of $c_1$ (below): it leaves $c_1$, crosses all of $c_2$, sticks
+out of it, and ends inside $c_3$. So $c_1$ overlaps $c_2$ and lies inside $c_3$, $c_4$ and all later ones. The stickers $z$ (solid, number 2) and $z'$ (dashed, number 3) lie between
+the tabs. $z$ is outside $c_0$ and $c_1$, crosses the border of $c_2$, and lies inside $c_3$ and $c_4$. $z$ and $z'$ overlap.}
 \label{fig:ruler}
 \end{figure}
 
-A concept has to \emph{enforce} the ruler, in every model. Use five names $C_0,\dots,C_4$, called colours. The
+A concept has to \emph{enforce} the ruler, in every model. Use the five names $C_0,\dots,C_4$. The
 region $c_k$ has colour $k$ modulo~5. We require everywhere, with indices modulo~5:
 \begin{itemize}
 \item a region has at most one colour;
@@ -162,13 +277,12 @@ $c_3$? They are nested. Suppose $c_3\,\PP\,c_1$. The regions $c_0$ and $c_3$ are
 $c_0\,\PP\,c_3$, then $c_0\,\PP\,c_3\,\PP\,c_1$, but $c_0$ and $c_1$ overlap; if $c_3\,\PP\,c_0$, the bottom contains a
 coloured region. So $c_1\,\PP\,c_3$. And so on: the direction, once fixed at the bottom, is passed along.
 
-\textbf{This is the first surprise.} The relation \PP\ is transitive, so with
-$\exists\PP$ one can go up but never say ``the \emph{next} one up''. In April 2026 a counter-machine
-encoding was dismissed in this project with exactly this argument (``absence of PP-discreteness''). The ruler
+\textbf{A chain with a next element.} In April 2026 a counter-machine
+encoding was dismissed in this project with the argument that \PP\ has no ``next'' (``absence of PP-discreteness''). The ruler
 is an ascending chain with a next element. The step to the next one is made with \PO, not with \PP. The idea is not ours: it is
 the ``spiral'' of Szwast, Tendera and Marzec, who study two-variable logic over partial orders.
 
-\section{A region has a position}
+\section{A region has a position, exactly}\label{sec:position}
 
 Now take a region $z$ that is \emph{not} on the ruler. Give it a name $U_i$ for one colour $i$ and require
 everywhere:
@@ -196,24 +310,23 @@ $c_{p-3}$. All earlier ones are inside $c_{p-2}$, so they are disjoint from $z$ 
 \end{tikzpicture}
 \end{center}
 
-So $z$ \textbf{has a position} $p$, and the position is our number. This is worth a pause, because it looks impossible at
-first. The labels of $z$ come from a fixed finite set, and still $z$ represents the number $1{,}000{,}000$ as well as
-the number $1$. The number is not in the label. Only $p$ modulo~5 is. The number is in the \emph{relations} of
+So $z$ \textbf{has a position} $p$, and the position is our number. The labels of $z$ come from a fixed finite set. They contain only $p$ modulo~5. The number itself is in the \emph{relations} of
 $z$ to infinitely many other regions, and the logic lets one concept, $\forall\PO.\neg C_j$, put a condition on all of
 these relations at once.
 
 (In a model there may be further coloured regions that are not on the sequence $c_0,c_1,\dots$, and $z$ may overlap one of
-those instead. The proof shows that each of them behaves like some $c_p$. This costs two lemmas and no new idea.)
+those instead. The proof shows that each of them behaves like some $c_p$. This costs two lemmas and no new idea. The close
+neighbours $c_{p-1}$ and $c_{p+1}$ are left open on purpose. Figure~\ref{fig:ruler} shows the relations in the model that we build later; the
+proof does not need them.)
 
-\section{One step}
+\section{One step, exactly}\label{sec:step}
 
 Let $z$ be at position $p$ and let $z'$, also with a $U$-name, be at position $p'$. Assume that they \emph{overlap}. How far apart can they be?
 
 Suppose $p'\ge p+4$. Look at $c_{p+2}$. It contains $z$, because $p+2$ is two steps above $p$. It is disjoint from
 $z'$, because it is at least two steps below $p'$. But then $z$, being inside it, is disjoint from $z'$, a contradiction. By symmetry,
 \[ |p-p'|\le 3 . \]
-So an overlap lets the position change a little, by three at most. That is not yet ``plus one''. Now the
-colours do their work. Suppose $p$ has colour~0. The possible positions of $z'$ and their colours are
+The colours do the rest. Suppose $p$ has colour~0. The possible positions of $z'$ and their colours are
 \begin{center}
 \begin{tikzpicture}[x=1.25cm,y=0.62cm,font=\small]
 \node[anchor=east] at (-3.6,1) {position}; \node[anchor=east] at (-3.6,0) {colour};
@@ -222,73 +335,116 @@ colours do their work. Suppose $p$ has colour~0. The possible positions of $z'$ 
 \draw[thick] (-1.45,-0.45) rectangle (1.45,1.45);
 \end{tikzpicture}
 \end{center}
-The colours 4, 0 and 1 occur exactly once. So if we ask $z$ for a witness $\exists\PO.U_1$, then this witness is at position
-$p+1$. Not at $p+1$ or $p-4$, not ``at least $p+1$'', but at $p+1$. In the same way $\exists\PO.U_4$ gives $p-1$ and
-$\exists\PO.U_0$ gives $p$. The colours 2 and 3 occur twice; a counter never moves by two, so this does
-not matter.
-
-It is also clear why there are five colours. With four, $p+1$ and $p-3$ would have the same colour.
+The colours 4, 0 and 1 occur exactly once. The colours 2 and 3 occur twice, but a counter never moves by two, so this does
+not matter. It is also clear why there are five colours. With four, $p+1$ and $p-3$ would have the same colour. For a region $z$ with the name $U_i$ at position $p$ we get:
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+& the concept asks $z$ for & and the witness is at\\\midrule
+add one & $\exists\PO.U_{i+1}$ & $p+1$\\
+subtract one & $\exists\PO.U_{i-1}$ & $p-1$\\
+leave it & $\exists\PO.U_{i}$ & $p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Not ``at least $p+1$'', and not ``$p+1$ or $p-4$'', but exactly $p+1$.
 
 \textbf{Many witnesses do no harm.} The logic cannot say that $z$ has only one successor. It need not. \emph{Every} region
-with name $U_1$ that overlaps $z$ is at position $p+1$. If there are a hundred of them, all hundred are
+with name $U_{i+1}$ that overlaps $z$ is at position $p+1$. If there are a hundred of them, all hundred are
 correct.
 
 \textbf{Zero.} A region with a position that overlaps the bottom $c_0$ is at position $0$. Its position is a multiple of 5, because $c_0$ has
-colour~0, and if it were $5$ or more, the region would be disjoint from $c_0$. So ``counter is zero'' is
-$\exists\PO.B$. For ``not zero'' we need nothing. If the concept offers the choice between ``it is zero'' and ``subtract one'', a
-model cannot cheat at $0$: it would need a region at one of the positions $0,1,2,3$ with colour~4.
+colour~0, and if it were $5$ or more, the region would be disjoint from $c_0$. So ``the counter is zero'' is written
+$\exists\PO.B$.
 
-\section{Two counters: how are the two rulers synchronized?}
+\textbf{The instruction \texttt{dec}.} It has two cases, and the concept offers both of them. With a single counter, $q\colon\mathtt{dec}\;q_z\;q_n$ becomes, for all colours $i$, everywhere,
+\[
+Q_q\sqcap U_i\ \sqsubseteq\ \underbrace{\bigl(\exists\PO.B\ \sqcap\ \exists\PO.(Q_{q_z}\sqcap U_i)\bigr)}_{\text{it is zero: leave it and go to }q_z}\ \sqcup\ 
+\underbrace{\exists\PO.\bigl(Q_{q_n}\sqcap U_{i-1}\bigr)}_{\text{subtract one and go to }q_n}.
+\]
+The model has to pick one of the two cases. It cannot pick the wrong one:
+\begin{itemize}
+\item If the counter is \emph{not} zero, the first case is impossible, since only a region at position~0 overlaps the bottom.
+\item If the counter \emph{is} zero, the second case is impossible. It asks for a region of colour~4 within reach of position~0. In reach are the
+positions $0,1,2,3$, and none of them has colour~4.
+\end{itemize}
+So we never have to write ``the counter is not zero''.
+
+\section{Two counters: how are the two rulers synchronized?}\label{sec:two}
 
 This is the question that everybody asks, and the April attempt was given up because of it. The answer is that they are not
 synchronized. Take \emph{two rulers}, with separate names $C^0_i$ and $C^1_i$ and with no
 condition of any kind between them. A configuration is \emph{one} region $z$. It has a position on the first ruler
 and a position on the second one, and these are the two counters.
 
-The instruction $q\colon\mathtt{inc}\;0\;q'$ becomes: for all colours $i,j$, everywhere,
-\[
-Q_q\sqcap U^0_i\sqcap U^1_j\ \sqsubseteq\ \exists\PO.\bigl(Q_{q'}\sqcap U^0_{i+1}\sqcap U^1_{j}\bigr).
-\]
-In words: overlap a region that is in state $q'$, one further on ruler~0, and unchanged on ruler~1. The
+The instructions for counter~0 become, for all colours $i,j$, everywhere,
+\begin{align*}
+q\colon\mathtt{inc}\;0\;q'\colon\quad & Q_q\sqcap U^0_i\sqcap U^1_j\ \sqsubseteq\ \exists\PO.\bigl(Q_{q'}\sqcap U^0_{i+1}\sqcap U^1_{j}\bigr)\\[2pt]
+q\colon\mathtt{dec}\;0\;q_z\;q_n\colon\quad & Q_q\sqcap U^0_i\sqcap U^1_j\ \sqsubseteq\ \bigl(\exists\PO.B^0\sqcap\exists\PO.(Q_{q_z}\sqcap U^0_{i}\sqcap U^1_{j})\bigr)\ \sqcup\ \exists\PO.\bigl(Q_{q_n}\sqcap U^0_{i-1}\sqcap U^1_{j}\bigr)
+\end{align*}
+and those for counter~1 look the same with the two rulers exchanged. The first line in words: overlap a region that is in state $q'$, one further on ruler~0, and unchanged on ruler~1. The
 witness is one region $z'$, and $z\,\PO\,z'$ is one fact. The argument of the last section uses this fact once for ruler~0 and once for ruler~1. Neither use knows of the other.
+
+Here is what happens in the example.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cccll@{}}
+\toprule
+& state & counters & instruction & so the concept asks for an overlapping region in\\\midrule
+$z_0$ & $Q_0$ & 0, 0 & $\mathtt{inc}\;0\;1$ & $Q_1\sqcap U^0_1\sqcap U^1_0$ \quad (this is $z_1$)\\
+$z_1$ & $Q_1$ & 1, 0 & $\mathtt{inc}\;1\;2$ & $Q_2\sqcap U^0_1\sqcap U^1_1$ \quad (this is $z_2$)\\
+$z_2$ & $Q_2$ & 1, 1 & $\mathtt{dec}\;0\;3\;1$ & $Q_1\sqcap U^0_0\sqcap U^1_1$ \quad (this is $z_3$; ``it is zero'' is impossible)\\
+$z_3$ & $Q_1$ & 0, 1 & $\mathtt{inc}\;1\;2$ & $Q_2\sqcap U^0_0\sqcap U^1_2$ \quad (this is $z_4$)\\
+$z_4$ & $Q_2$ & 0, 2 & $\mathtt{dec}\;0\;3\;1$ & state 3, which does not exist (``subtract'' is impossible)\\
+\bottomrule
+\end{tabular}
+\end{center}
+After $z_4$ the machine halts. The concept forbids that, so for this program it has no model.
 
 In the April picture a counter was \emph{written along} its chain, and a configuration was a pair of places, one on each chain. Then
 the two places have to know about each other, and there is no way to arrange this. Here the configuration is a third thing. It carries
 both numbers with it, like a point in the plane, which has two coordinates although the axes know nothing of each other
 (Figure~\ref{fig:plane}).
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[x=1.75cm,y=1.45cm,font=\small]
- \foreach \i in {0,1,2}{
-   \draw[black!50] (\i,-0.75)--(\i,2.8); \node[anchor=south] at (\i,2.8) {$c^0_\i$};}
- \foreach \i in {0,1,2}{
-   \draw[black!50] (-0.75,\i)--(2.6,\i); \node[anchor=west] at (2.6,\i) {$c^1_\i$};}
- \foreach \x/\y/\s/\c in {0/0/solid/cA,1/0/dashed/cB,1/1/solid/cA,0/1/dashed/cB,0/2/solid/cA}{
-   \draw[thick,\s,draw=\c,fill=\c,fill opacity=0.07] (\x-0.57,\y-0.57) rectangle (\x+0.57,\y+0.57);}
- \foreach \x/\y/\n/\q in {0/0/0/0,1/0/1/1,1/1/2/2,0/1/3/1,0/2/4/2}{\node[fill=white,inner sep=2pt] (b\n) at (\x,\y) {$z_\n$};}
- \draw[-{Stealth[length=5pt]},thick] (b0)--(b1); \draw[-{Stealth[length=5pt]},thick] (b1)--(b2);
- \draw[-{Stealth[length=5pt]},thick] (b2)--(b3); \draw[-{Stealth[length=5pt]},thick] (b3)--(b4);
- \node[anchor=west,align=left] at (3.35,1.1) {
- \begin{tabular}{@{}cccc@{}}\toprule
- & instr. & counters & colours\\\midrule
- $z_0$ & 0 & 0, 0 & 0, 0\\ $z_1$ & 1 & 1, 0 & 1, 0\\ $z_2$ & 2 & 1, 1 & 1, 1\\ $z_3$ & 1 & 0, 1 & 0, 1\\ $z_4$ & 2 & 0, 2 & 0, 2\\\bottomrule\end{tabular}};
-\end{tikzpicture}
-\caption{The first five configurations of the example, as boxes in the plane. The regions of ruler~0 are vertical half-planes, those
-of ruler~1 horizontal ones; only their borders are drawn. The box $z_k$ crosses one border of each ruler, and that is where
-its counters are. Consecutive boxes overlap. In the picture some other pairs overlap too, for example $z_0$ and $z_3$; in the real model a third
-coordinate, the step number, keeps non-consecutive boxes apart (Section~\ref{sec:back}).}
-\label{fig:plane}
-\end{figure}
 
 \section{From a run back to a model}\label{sec:back}
 
 So far: if the concept has a model, then the model contains the run, configuration by configuration. If the machine
 halts, we forbid the halting state, and the concept has no model. For the other direction we need a model for
-every machine that runs forever. We can write it down.
+every machine that runs forever. We can write it down, with sets of numbers in place of drawings.
 
-Use triples of numbers. The third coordinate counts the steps, and it gets a ruler of its own (it is also what makes the
-finite version work, see below). With $z_p=\{2p,2p+2\}$ and the sets $c_l$ from above, let
+First the ruler. Take
+\[ c_l=\{0,1,\dots,2l\}\cup\{2l+3\}\qquad\text{and}\qquad z_p=\{2p,2p+2\}. \]
+The single number $2l+3$ is the tab. It is missing in $c_{l+1}$, and it lies in $c_{l+2}$ and all later ones. Figure~\ref{fig:sets} shows the same situation as Figure~\ref{fig:ruler}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=0.62cm,y=0.55cm,font=\small]
+\foreach \x in {0,...,13}{\node[font=\scriptsize] at (\x,5.9) {\x};}
+\foreach \l in {0,1,2,3,4}{
+ \pgfmathtruncatemacro{\e}{2*\l}\pgfmathtruncatemacro{\t}{2*\l+3}
+ \pgfmathtruncatemacro{\y}{4-\l}
+ \draw[black!18] (-0.3,1+\y)--(13.3,1+\y);
+ \foreach \x in {0,...,\e}{\fill[black!75] (\x,1+\y) circle (2.6pt);}
+ \fill[black!75] (\t,1+\y) circle (2.6pt);
+ \node[anchor=east] at (-0.7,1+\y) {$c_\l$};
+ \node[anchor=west,black!75] at (13.7,1+\y) {colour \l};}
+\draw[black!18] (-0.3,-0.4)--(13.3,-0.4);\draw[black!18] (-0.3,-1.4)--(13.3,-1.4);
+\foreach \x in {4,6}{\node[draw=encA,fill=encA,minimum size=5.5pt,inner sep=0pt] at (\x,-0.4) {};}
+\foreach \x in {6,8}{\node[draw=encB,thick,fill=white,circle,minimum size=6pt,inner sep=0pt] at (\x,-1.4) {};}
+\node[anchor=east] at (-0.7,-0.4) {$z_2$};\node[anchor=east] at (-0.7,-1.4) {$z_3$};
+\node[anchor=west] at (13.7,-0.4) {number 2};\node[anchor=west] at (13.7,-1.4) {number 3};
+\draw[densely dotted] (4,-0.1)--(4,5.4) (6,-0.1)--(6,5.4);
+\end{tikzpicture}
+\caption{Figure~\ref{fig:ruler} in numbers. Each row is one set, and a dot means that the number at the top of the column belongs to it. Follow the two dotted lines upwards from
+$z_2=\{4,6\}$ (squares). The rows $c_0$ and $c_1$ have no dot on them, so $z_2$ is disjoint from both. The row $c_2$ has one dot, so they overlap. The rows
+$c_3$ and $c_4$ have both, so they contain $z_2$. The region $z_3=\{6,8\}$ (open circles) shares the number 6 with $z_2$, so these two overlap.}
+\label{fig:sets}
+\end{figure}
+
+For the machine use triples of numbers. The third coordinate counts the steps, and it gets a ruler of its own (it is also what makes the
+finite version work, see below). Let
 \begin{align*}
 \text{ruler 0:}\ & c_l\times\mathbb N\times\mathbb N, &
 \text{ruler 1:}\ & \mathbb N\times c_l\times\mathbb N, &
@@ -299,7 +455,7 @@ and let step $k$, with counters $m$ and $n$, be the box $z_m\times z_n\times z_k
 \item regions of different rulers overlap, which nobody has forbidden;
 \item the box of step $k$ is at positions $m$, $n$ and $k$;
 \item two boxes of consecutive steps share a point, because no coordinate changes by more than one;
-\item two boxes of other steps are disjoint, because of the third coordinate.
+\item two boxes of other steps are disjoint, because of the third coordinate. (The concept does not demand this.)
 \end{itemize}
 All conditions can now be checked one after the other. They are statements about sets, so the composition table holds by itself. You can
 let a computer check the first ruler:
@@ -336,7 +492,7 @@ since a ruler region between them separates the two regions.\par}
 is given. A concept leaves infinitely many relations open and puts conditions on them. The same good behaviour is found in RCC8, and
 \ALCIRCCE\ has been known to be undecidable since 2006 (Lutz and Wolter).
 
-{\sloppy\textbf{``Where does the proof break without $\forall\PO$?''} In the third condition of the ruler, ``only neighbouring colours may overlap''. Without $\forall\PO$, nobody can object
+{\sloppy\textbf{``Where does the proof break without $\forall\PO$?''} In the third condition of the ruler, ``only neighbouring colours may overlap'', and in the second one for the stickers. Without $\forall\PO$, nobody can object
 if two regions overlap. All pairs that the axioms leave open can be made \PO, there are no nested-or-disjoint conditions, and no
 region has a position. In fact, without $\forall\PO$ satisfiability is \emph{decidable}. That is the main theorem of a companion
 paper, \code{papers/pofree\_fragment\_arxiv.pdf}. It has an explainer of its own,
@@ -377,7 +533,7 @@ $\forall\PO$ broke every decision procedure we tried and was studied as an obsta
 \begin{enumerate}
 \item \textbf{By hand.} Check the three facts from the composition table: \PP\ is transitive; if $x\,\PP\,y$ and
 $y\,\DR\,w$, then $x\,\DR\,w$; if $x\,\PO\,y$ and $y\,\PP\,w$, then $x\,\PO\,w$ or $x\,\PP\,w$. For sets these are obvious. Then go
-through Sections 3--6 with a pencil. The complete case distinctions are in the paper.
+through Sections~\ref{sec:ruler} to~\ref{sec:two} with a pencil. The complete case distinctions are in the paper.
 \item \textbf{With Lean.} \code{sh papers/undecidability/lean/build.sh} takes about 20 seconds. The file
 \code{UndecidableStandalone.lean} imports nothing. The kernel guarantees the proofs. What a reader should check
 is that the definitions mean what they should: \code{comp}, \code{RCC5Interp}, \code{sat}, \code{step}, \code{Halts}, \code{enc}, and
