@@ -124,7 +124,9 @@ is still completely inside ring 3, and the second one completely outside ring 2.
 **Adding one and subtracting one.** Ask z for a neighbour w that *overlaps* it.
 If w sat far further along, some ring between them would go around z and be
 separate from w. Then z and w would be separate too, and they are not. So w is
-at most three marks away, in one direction or the other. The five colours make
+at most three marks away, in one direction or the other. (In the picture below even two
+would be too far. But the real rings are less tidy than the picture, and what is certain
+is only "at most three".) The five colours make
 this exact. Among the places within reach, the next
 colour occurs only once, and so does the previous colour. If we ask that w has
 the *next* colour, w is exactly one step further out. If we ask for the

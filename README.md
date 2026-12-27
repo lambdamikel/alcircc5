@@ -144,7 +144,15 @@ Each of them crosses only the border of its own colour, and still they overlap e
   <img src="papers/readme_figures/wall.png" width="560" alt="The sticker z at mark 2 lies completely inside the ring c4, and the sticker z' at mark 6 completely outside. The border of c4 stands between them like a wall.">
 </p>
 
-In general an overlapping sticker is *at most three marks away*, inwards or outwards. (In these simple drawings even two marks are too far. But for the two rings next to its own the concept leaves open whether a sticker is *inside* or *outside*. It forbids only the overlap. So the proof relies only on "at most three".)
+In general an overlapping sticker is *at most three marks away*, inwards or outwards.
+
+**Why three? In these drawings the two cannot even meet at a distance of two.** That is true, but the drawings are simpler than the real rings. The rings have small *tabs* (section 5), and a sticker may lie on a tab. Then two stickers that are three marks apart can really meet, as a picture in section 5 shows. For a sticker at number `p`, only this much is certain:
+
+| Ring | `cₚ₋₂` and smaller | `cₚ₋₁` | `cₚ` | `cₚ₊₁` | `cₚ₊₂` and larger |
+|---|---|---|---|---|---|
+| The sticker is | outside | outside *or* inside | across the border | outside *or* inside | inside |
+
+A wall is a ring that *certainly* contains one of the two stickers and *certainly* not the other. Between 2 and 6 there is one, `c₄`, because 4 is two more than 2 and two less than 6. Between 2 and 5 there need not be one. So the proof does not *need* the number four. It is just the distance from which a wall is certain. The distances two and three do no harm, because the colours exclude them.
 
 **From "at most three" to "exactly one".** This is the second job of the colours. Among the seven marks within reach, the next colour occurs only once, and so do the previous one and the sticker's own:
 
@@ -170,13 +178,22 @@ There is no name for the number, only for its colour. For one set of rings the c
 
 #### 5. How does the concept force the rings themselves?
 
-It has to say "there is always a *next* ring". "A larger ring" does not say that, because "larger" is transitive: for `c₀`, the ring `c₁` is larger, and so is `c₁₀₀₀`. So we change the picture a little. Each ring gets a small tab that sticks out of the next ring and of no later one. (The pictures above leave the tabs out. The stickers lie between the tabs, so nothing changes for them.) Then a ring *overlaps* its direct successor (`PO`), and it lies *inside* all indirect ones (`PP`). These are two different relations, and the concept can tell them apart.
+It has to say "there is always a *next* ring". "A larger ring" does not say that, because "larger" is transitive: for `c₀`, the ring `c₁` is larger, and so is `c₁₀₀₀`. So we change the picture a little. Each ring gets a small tab that sticks out of the next ring and of no later one. (The pictures above leave the tabs out. The stickers drawn there lie between the tabs, so nothing changes for them.) Then a ring *overlaps* its direct successor (`PO`), and it lies *inside* all indirect ones (`PP`). These are two different relations, and the concept can tell them apart.
 
 <p align="center">
   <img src="papers/readme_figures/ruler.png" width="620" alt="The rings drawn as boxes with tabs. The tab of each box sticks out of the next box and ends inside the one after it. The region z is at position 2 and the region z' at position 3, and they overlap.">
 </p>
 <p align="center"><em>The rings with their tabs, drawn as boxes. The number in a tab is the colour of the border. The sticker z (solid) is outside c₀ and c₁, crosses the border of c₂, and lies inside c₃ and c₄.
 The sticker z′ (dashed) is one step further, and the two overlap.</em></p>
+
+**This is why section 3 says "at most three" and not "at most one".** A sticker may also lie on a tab:
+
+<p align="center">
+  <img src="papers/readme_figures/three_apart.png" width="620" alt="The rings c2 to c5 with their tabs. The sticker z lies across the end of the tab of c2, outside c3 and inside c4. The sticker z' lies in the tab of c4 and crosses the border of c5. Their numbers are 2 and 5, and they overlap.">
+</p>
+<p align="center"><em>z crosses the border of c₂ at the end of its tab, so it is outside c₃. z′ lies in the tab of c₄ and crosses the border of c₅. Their numbers are 2 and 5, and still they overlap. (c₀ and c₁ are not drawn.)</em></p>
+
+The same with sets of numbers: `c₂ = {1…4, 7}`, `c₃ = {1…6, 9}`, `c₄ = {1…8, 11}`, `c₅ = {1…10, 13}`, and `z = {7, 8}`, `z′ = {8, 11}`. This does no harm: `z` has colour 2, so it only ever asks for a sticker of colour 1, 2 or 3, and `z′` has colour 0. At a distance of four it cannot happen. `c₂` lies completely inside `c₄`. So `z`, which has a part in `c₂`, has a part in `c₄`, and since it may not cross that border, it is completely inside. A sticker at 6 is not inside `c₄`, because then it would be completely inside `c₆` and could not cross its border. So it is completely outside `c₄`, and `c₄` is the wall.
 
 The colours help here a third time. The concept requires that two rings are never disjoint, that only rings with borders of neighbouring colours overlap, and that every ring overlaps one of the next colour, unless it is the last one. (The colour of a ring is that of its border, and 4 and 0 are neighbours too.) This is the rule for rings. The stricter rule of section 2 is for stickers only. So two different rings whose colours are not neighbours must be nested. Together with an innermost ring this gives the whole sequence. (This chain is the "spiral" of Szwast, Tendera and Marzec, from two-variable logic.)
 

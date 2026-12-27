@@ -185,6 +185,24 @@
  \node[anchor=west] at (9.2,0) {$\cdots$};
 \end{tikzpicture}}
 
+% two stickers that are three marks apart and still overlap: they lie on tabs (c_0 and c_1 are not drawn)
+\newcommand{\encFar}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \foreach \l in {5,4,3,2}{
+  \pgfmathsetmacro{\H}{1.25+0.36*(\l-2)}\pgfmathsetmacro{\L}{2.2-0.25*\l}\pgfmathsetmacro{\R}{2*\l}
+  \pgfmathsetmacro{\s}{ifthenelse(mod(\l,2)==0,1,-1)}
+  \pgfmathsetmacro{\yb}{\s*0.62-0.32}\pgfmathsetmacro{\yt}{\s*0.62+0.32}
+  \pgfmathsetmacro{\T}{2*\l+3}\pgfmathtruncatemacro{\c}{mod(\l,5)}
+  \draw[encl\c,rounded corners=2mm] (\R,\yt)--(\R,\H)--(\L,\H)--(\L,-\H)--(\R,-\H)--(\R,\yb);
+  \draw[encl\c,rounded corners=1mm] (\R,\yt)--(\T,\yt)--(\T,\yb)--(\R,\yb);
+  \node[enctag=encC\c] at (\R-0.35,-\H) {\c};
+  \node[anchor=south east,inner sep=1pt,font=\footnotesize] at (\R-0.05,\H+0.02) {$c_\l$};}
+ \path[encl0,encstick,fill=black!70,rounded corners=1.2mm] (7.3,0.44) rectangle (10.55,0.80);
+ \path[encl2,encstick,fill=encC2,rounded corners=1.2mm] (6.3,0.18) rectangle (7.7,1.06);
+ \node[encA] at (6.65,0.62) {$z$}; \node at (9.1,0.62) {$z'$};
+ \node[anchor=west] at (13.1,0) {$\cdots$};
+\end{tikzpicture}}
+
 % two counters in the plane: the lines are coloured borders; a box has two colours, one per set, so it is drawn plain
 \newcommand{\encPlane}{%
 \begin{tikzpicture}[x=1.95cm,y=1.6cm,font=\small]

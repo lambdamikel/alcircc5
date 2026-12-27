@@ -14,6 +14,9 @@ relation with the intended one:
   F  two neighbouring regions meet between two borders, and neither crosses
      the border of the other
   G  no stretching, the wall, and the same instruction at two places
+  H  two stickers three marks apart that overlap, because they lie on tabs,
+     as a drawing and as sets of numbers; four marks apart never happens
+     among all small stickers over these rings
 
 It is a check of pictures, not of the proof. The proof is in
 papers/undecidability/ and in formal/Undecidable.lean.
@@ -128,6 +131,34 @@ s = {p: I(p - 0.62, p + 0.62) for p in (2, 3, 7, 8)}
 bad += [p for p in s if crosses(s[p]) != [p]]
 bad += [(p, q) for p, q in itertools.combinations(s, 2) if (rel(s[p], s[q]) == "PO") != (q == p + 1)]
 check("G stretching, wall, same instruction", bad, 4 + 5 + 4 + 6)
+
+# H: drawing encFar (rings with wider tabs), then c_k = {1..2k} + {2k+3}
+def wide(l):
+    h = 1.25 + 0.36*(l - 2); s = 1 if l % 2 == 0 else -1
+    return frozenset(box(2.2 - 0.25*l, 2*l, -h, h, 0.2)
+                     | box(2*l - 0.5, 2*l + 3, s*0.62 - 0.32, s*0.62 + 0.32, 0.1))
+c = {l: wide(l) for l in (2, 3, 4, 5)}
+far = {2: frozenset(box(6.3, 7.7, 0.18, 1.06, 0.12)), 5: frozenset(box(7.3, 10.55, 0.44, 0.80, 0.12))}
+want = {2: {2: "PO", 3: "DR", 4: "PP", 5: "PP"}, 5: {2: "DR", 3: "DR", 4: "PP", 5: "PO"}}
+bad = [(k, l) for k in c for l in c if rel(c[k], c[l]) != chain(k, l)]
+bad += [(p, l) for p in far for l in c if rel(far[p], c[l]) != want[p][l]]
+if rel(far[2], far[5]) != "PO": bad.append("z z'")
+c = {k: frozenset(range(1, 2*k + 1)) | {2*k + 3} for k in range(1, 11)}
+bad += [(k, l) for k in c for l in c if rel(c[k], c[l]) != chain(k, l)]
+n = {2: frozenset({7, 8}), 5: frozenset({8, 11})}
+bad += [(p, l) for p in n for l in (2, 3, 4, 5) if rel(n[p], c[l]) != want[p][l]]
+if rel(n[2], n[5]) != "PO": bad.append("numbers")
+def number(s):          # the rule for stickers; None if it is broken
+    r = {k: rel(s, c[k]) for k in c}
+    po = [k for k in r if r[k] == "PO"]
+    return po[0] if len(po) == 1 and "PPI" not in r.values() else None
+st = [(number(s), s) for m in (2, 3, 4) for s in map(frozenset, itertools.combinations(range(1, 20), m))]
+st = [(p, s) for p, s in st if p and 3 <= p <= 7]
+dist = sorted({abs(p - q) for p, s in st for q, t in st if rel(s, t) == "PO"})
+near = {d: sorted({rel(s, c[p + d]) for p, s in st}) for d in (-2, -1, 0, 1, 2)}
+if dist != [0, 1, 2, 3]: bad.append(dist)
+if near != {-2: ["DR"], -1: ["DR", "PP"], 0: ["PO"], 1: ["DR", "PP"], 2: ["PP"]}: bad.append(near)
+check("H three marks apart", bad, 16 + 8 + 1 + 100 + 8 + 1 + 2)
 
 print("OVERALL:", "PASS" if fails == 0 else "FAIL")
 raise SystemExit(fails != 0)

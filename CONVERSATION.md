@@ -9240,3 +9240,9 @@ The rule now reads "a sticker may cross only a border of its own colour; it may 
 are white, and each border line has its own colour, its own line style and the number of its colour. The names in the formulas are unchanged. They belong to the whole rings, because a concept can name regions, but not lines. The explainer now has 19 pages and the slides 66.
 
 A new reader without background in the logic read the four texts and all pictures for this one question. It found no error in the argument, and sixteen places that could still mislead, all corrected (among them "its border", which could also mean the outline of the sticker itself).
+
+### 27 December 2026: "it is not clear why four is needed"
+
+Michael saw in the pictures that two of the small regions can never meet if they are even two marks apart, and asked why the text then says "at most three". He is right about the pictures. The reason stood only in a parenthesis: the simple drawings leave out the tabs of the rings, and a region may lie on a tab. All texts now say this
+openly, with a new picture of two regions at 2 and 5 that overlap, and the same example in numbers (`z = {7, 8}`, `z′ = {8, 11}`). What is certain in every model is only that a region at number *p* lies outside `c` of *p* − 2 and inside `c` of *p* + 2, so a ring that separates two of them is certain from distance four on. The proof does not
+need the number four; the colours exclude the distances two and three. `wp141` checks the new picture, and it finds the distances 0, 1, 2 and 3, and never 4, among all small regions over one such sequence of rings. The slides have one page more (67).

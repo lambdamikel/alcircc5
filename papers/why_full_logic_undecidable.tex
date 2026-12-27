@@ -262,7 +262,13 @@ and not $\PO$. The border of $c_4$ works like a wall between them. We cannot hel
 
 The same works for every distance of four or more, inwards and outwards: there is always a ring that contains one of the two and is separate from the other. So an overlapping sticker is \textbf{at most three marks away}.
 
-(In our simple drawings even two marks are too far. But the concept cannot force such a tidy drawing. For the two rings next to its own number, it leaves open whether the sticker is inside or outside. So we rely only on what is certain, and that is ``at most three''.)
+\textbf{Why three? In these drawings the two cannot even meet at a distance of two.} That is true, but the drawings are simpler than the real rings. The rings have small \emph{tabs} (Section~\ref{sec:ruler}), and a sticker may lie on a tab. Then two stickers that are three marks apart can really meet (Figure~\ref{fig:far}). For a sticker at number $p$, only this much is certain:
+\begin{center}\small
+\begin{tabular}{@{}l@{\quad}c@{\quad}c@{\quad}c@{\quad}c@{\quad}c@{}}
+ring & $c_{p-2}$ and smaller & $c_{p-1}$ & $c_p$ & $c_{p+1}$ & $c_{p+2}$ and larger\\[2pt]
+the sticker is & outside & outside \emph{or} inside & across the border & outside \emph{or} inside & inside
+\end{tabular}\end{center}
+A wall is a ring that \emph{certainly} contains one of the two stickers and \emph{certainly} not the other. Between 2 and 6 there is one, $c_4$, because 4 is two more than 2 and two less than 6. Between 2 and 5 there need not be one. So the proof does not \emph{need} the number four. It is just the distance from which a wall is certain. The distances two and three do no harm, because the colours exclude them.
 
 \textbf{From ``at most three'' to ``exactly one''.} Now the colours do their second job:
 \begin{center}
@@ -441,6 +447,16 @@ sticks out of $c_1$, so $c_0$ is not inside $c_1$, and the two overlap. The regi
 out of it, and ends inside $c_3$. So $c_1$ overlaps $c_2$ and lies inside $c_3$, $c_4$ and all later ones. The stickers $z$ (solid, number 2) and $z'$ (dashed, number 3) lie between
 the tabs. $z$ is outside $c_0$ and $c_1$, crosses the border of $c_2$, and lies inside $c_3$ and $c_4$. $z$ and $z'$ overlap.}
 \label{fig:ruler}
+\end{figure}
+
+\textbf{Why ``at most three'' and not ``at most one''.} A sticker may also lie on a tab, and then it can meet a sticker that is three marks away (Figure~\ref{fig:far}). The same with sets of numbers: $c_2=\{1,\dots,4,7\}$, $c_3=\{1,\dots,6,9\}$, $c_4=\{1,\dots,8,11\}$,
+$c_5=\{1,\dots,10,13\}$, and $z=\{7,8\}$, $z'=\{8,11\}$. This does no harm: $z$ has colour~2, so it only ever asks for a sticker of colour 1, 2 or 3, and $z'$ has colour~0. At a distance of four it cannot happen, and Section~\ref{sec:step} shows why.
+
+\begin{figure}[h]
+\centering
+\scalebox{0.9}{\encFar}
+\caption{Two stickers that are three marks apart and still overlap. $z$ crosses the border of $c_2$ at the end of its tab, so it is outside $c_3$. $z'$ lies in the tab of $c_4$ and crosses the border of $c_5$. Their numbers are 2 and 5. ($c_0$ and $c_1$ are not drawn.)}
+\label{fig:far}
 \end{figure}
 
 A concept has to \emph{enforce} the ruler, in every model. Use the five names $C_0,\dots,C_4$. The

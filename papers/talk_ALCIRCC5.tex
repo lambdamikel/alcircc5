@@ -516,7 +516,7 @@ $z$ may not cross a border of another colour, and yet it has to overlap $z'$, wh
   \item Neither of them can reach through the wall. That would be stretching.
   \item There is such a wall whenever the two are four or more marks apart. So an overlapping sticker is \alert{at most three marks away}, inwards or outwards.
 \end{itemize}
-{\small In these simple drawings even two marks are too far. But for the two rings next to its own, the concept leaves open whether a sticker is inside or outside. So the proof relies only on ``at most three''.}
+{\small Why three? In these simple drawings even \emph{two} marks are too far. But the real rings have tabs, and a sticker may lie on a tab. Then even three marks apart is possible, as a later slide shows. Four never is.}
 \end{frame}
 
 \begin{frame}{From ``at most three'' to ``exactly one''}
@@ -563,7 +563,19 @@ So the concept never has to say ``the counter is not zero''.
   \item ``A larger ring'' is not enough, since $c_{1000}$ is also larger than $c_0$. So each ring gets a \alert{tab} that sticks out of the next ring and of no later one. (The number in it is the colour.)
   \item Then a ring \alert{overlaps} its direct successor ($\PO$) and lies \alert{inside} all indirect ones ($\PP$).
 \end{itemize}
-{\small The earlier pictures leave the tabs out. The stickers lie between the tabs, so nothing changes for them.}
+{\small The earlier pictures leave the tabs out. The stickers in them lie between the tabs.}
+\end{frame}
+
+\begin{frame}{Why ``at most three'' and not ``at most one''?}
+Because a sticker may lie on a tab. Here $z$ is at 2 and $z'$ at 5, and they overlap:
+\begin{center}
+\scalebox{0.72}{\encFar}
+\end{center}
+\begin{itemize}
+  \item Certain is only: a sticker at $p$ is outside $c_{p-2}$ and inside $c_{p+2}$. For the two rings next to its own, $c_{p-1}$ and $c_{p+1}$, both are possible.
+  \item So from distance four on, a wall is \alert{certain}: $c_4$ between 2 and 6.
+  \item Distances two and three do no harm. The \alert{colours} exclude them.
+\end{itemize}
 \end{frame}
 
 \begin{frame}{How does the concept force the rings themselves?}
