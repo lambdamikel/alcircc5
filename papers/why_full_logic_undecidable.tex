@@ -117,6 +117,18 @@ And all this has to be said by \emph{one finite concept} with finitely many name
 This section contains no proofs. It shows what a number is, what a step is, and why finitely many names are
 enough. Sections~\ref{sec:ruler} to~\ref{sec:two} then do the same work exactly.
 
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{
+\textbf{The whole idea in five points.}
+\begin{enumerate}[nosep,leftmargin=1.6em]
+\item \textbf{A number is a place.} A region that lies across the border of ring number 7 stands for 7.
+\item \textbf{The rings have five colours} in turn, 0, 1, 2, 3, 4, 0, 1, \dots, and each such region has the colour of its border.
+\item \textbf{First job of the colours: they hold the region in its place.} It may not overlap a ring of any other colour. So it cannot be stretched across a second border.
+\item \textbf{One step is an overlap.} The next region must overlap the present one. So it is near, at most three rings away.
+\item \textbf{Second job of the colours: they say where exactly.} Within reach, the next colour occurs only once. So ``overlap a region of the next colour'' means ``exactly one more''.
+\end{enumerate}}}
+\end{center}
+
 \subsection{A number is a place}
 
 Take regions $c_0,c_1,c_2,\dots$ that grow like the rings of a tree. Now put another region $z$ on the picture, like a
@@ -134,6 +146,11 @@ in the language of RCC5.}
 1,000,000 looks just like a sticker for the number 2. It only lies further out. What makes it the number 1,000,000 is
 how it is related to the rings: it is disjoint from the first million of them, and inside all the later ones.
 
+\textbf{The rings have five colours}, in the order 0, 1, 2, 3, 4, 0, 1, 2, \dots\ from the inside to the outside. So ring 5 has colour 0 again, ring 6 has colour 1, and so on. Neighbouring rings always have different colours. Each sticker has a colour too, namely
+the colour of the border on which it lies. The sticker in Figure~\ref{fig:rings} has colour~2. A million numbers cannot have a million names, but five colours are only five names, and that is allowed.
+
+The colours have two jobs. They \emph{hold a sticker in its place} (Section~\ref{sec:stretch}), and they tell us \emph{which place is the next one} (Section~\ref{sec:addone}). (In Section~\ref{sec:ruler} they help once more, to force the rings themselves.)
+
 \subsection{Why we call it a ruler}
 
 Cut a thin slice out of the rings, from the centre to the outside, and lay it flat. The borders become marks. The slice looks
@@ -147,14 +164,92 @@ the number of $z$, look at which mark $z$ lies (Figure~\ref{fig:slice}).
 \label{fig:slice}
 \end{figure}
 
-\subsection{Adding one and subtracting one}
+\subsection{First job of the colours: a sticker cannot be stretched}\label{sec:stretch}
 
-The next configuration is a \emph{new} sticker $z'$, and we demand that it \emph{overlaps} $z$. This keeps it near. If $z'$
-were four or more marks further out, there would be a ring that contains $z$ completely and is disjoint from $z'$. Then
-$z$ and $z'$ could not touch. So an overlapping sticker is at most three marks away, inwards or outwards.
+The picture shows a small sticker. But regions can have any size and any shape. What stops us from pulling $z$ longer and longer, until it lies across many borders? Then it would have no number
+at all, and two stickers could overlap however far apart they started.
 
-``At most three'' is not yet ``exactly one''. For this we use \textbf{five colours}. The rings are coloured
-0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, \dots, and each sticker carries the colour of the border on which it lies. Now the concept can say:
+\textbf{A rule stops us, and the rule is part of the concept.} It uses the colours. The concept demands of \emph{every} sticker:
+\begin{enumerate}[label=(\alph*),nosep]
+\item it overlaps a ring of its own colour;
+\item it overlaps \emph{no} ring of any other colour;
+\item it contains no ring.
+\end{enumerate}
+Here ``overlap'' always means the relation $\PO$: the two regions have a part in common, and each of them also has a part outside the other. That is what ``to lie across the border'' means.
+
+What does the rule leave for a ring of another colour? The sticker may not overlap it, and it may not contain it. So only two possibilities are left: the sticker is \textbf{completely inside} the ring or \textbf{completely outside} it. A bit of both is forbidden.
+
+Now try to stretch the sticker at number 2, which has colour 2 (Figure~\ref{fig:stretch}). As soon as its end sticks out of $c_3$, it is partly inside $c_3$ and partly outside. So it overlaps a ring of colour~3, and that is forbidden. The same
+happens at $c_1$ if we pull it inwards. Could it reach as far as $c_7$, which has colour 2 again? No, because on the way it would lie across $c_3$, $c_4$, $c_5$ and $c_6$. So a sticker always lies across \emph{exactly one} border.
+
+\textbf{How does the concept enforce the rule?} With one short formula for each line. The rings of colour $i$ have the name $C_i$, and the stickers of colour $i$ have the name $U_i$. For colour~2 the formulas are
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l@{\ \ }l@{\quad}l@{}}
+(a) & $U_2\sqsubseteq\exists\PO.C_2$ & ``I overlap a ring of colour 2''\\
+(b) & $U_2\sqsubseteq\forall\PO.(\neg C_0\sqcap\neg C_1\sqcap\neg C_3\sqcap\neg C_4)$ & ``no region I overlap is a ring of another colour''\\
+(c) & $U_2\sqsubseteq\forall\PPI.(\neg C_0\sqcap\neg C_1\sqcap\neg C_2\sqcap\neg C_3\sqcap\neg C_4)$ & ``no region inside me is a ring''
+\end{tabular}\end{center}
+and the same for the other four colours. They are required everywhere, so they hold for every sticker in the model.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1cm,font=\small]
+ \foreach \n in {0,...,8}{\pgfmathtruncatemacro{\c}{mod(\n,5)}
+  \draw[black!65] (\n,0.55)--(\n,-3.5); \node at (\n,1.15) {\textbf{\n}}; \node[black!75] at (\n,0.75) {\c};}
+ \node[anchor=east] at (-0.55,1.15) {border}; \node[anchor=east] at (-0.55,0.75) {colour};
+ \draw[encA,very thick,fill=encA,fill opacity=0.22] (2,0) ellipse (0.55 and 0.24);
+ \draw[encA,very thick,fill=encA,fill opacity=0.22,rounded corners=6pt] (1.08,-1.32) rectangle (2.92,-0.62);
+ \draw[encB,very thick,dashed,fill=encB,fill opacity=0.15,rounded corners=5pt] (1.45,-2.22) rectangle (3.5,-1.78);
+ \draw[encB,very thick,dashed,fill=encB,fill opacity=0.15,rounded corners=5pt] (1.45,-3.22) rectangle (7.5,-2.78);
+ \node[anchor=west] at (8.5,0) {allowed};
+ \node[anchor=west] at (8.5,-0.97) {allowed: large, but across 2 only};
+ \node[anchor=west] at (8.5,-2) {\textbf{forbidden:} also across 3};
+ \node[anchor=west] at (8.5,-3) {\textbf{forbidden:} also across 3, 4, 5, 6};
+ \foreach \n in {3}{\node[font=\bfseries] at (\n,-2) {$\times$};}
+ \foreach \n in {3,4,5,6}{\node[font=\bfseries] at (\n,-3) {$\times$};}
+\end{tikzpicture}
+\caption{Four stickers with colour 2. The lines are the borders of the rings, as in Figure~\ref{fig:slice}. A cross marks a border of another colour that the sticker lies across. The size does not matter. What matters is which borders are crossed.}
+\label{fig:stretch}
+\end{figure}
+
+A concept cannot hold a region in place. It works like a \emph{law}: it says which pictures count as models. You are free to draw a sticker that is stretched across $c_2$ and $c_3$. But then the sticker overlaps $c_3$, a ring of colour~3, and formula (b) is false. So your picture is not a model of
+the concept, and we only ask whether the concept has a model. The next sticker cannot escape the law either: a step always asks for a region \emph{with a name} $U_j$, and with this name the formulas for colour $j$ apply to it. A model may contain long regions without such a name. They are not stickers, and no
+step ever asks for them.
+
+Formula (b) is the heart of the whole proof, and it needs $\forall\PO$, ``all regions that I overlap''. Without $\forall\PO$ nobody can forbid the stretching, and then the logic is decidable (Section~\ref{sec:questions}).
+
+\textbf{Size and shape are free.} The logic knows no lengths. A sticker may be a thousand kilometres long, or it may be bent around the centre like a banana, as long as it lies across one border only. When we say ``near'' or ``three marks away'', we count rings and not
+centimetres.
+
+\subsection{Second job of the colours: adding one and subtracting one}\label{sec:addone}
+
+The next configuration is a \emph{new} sticker $z'$, and we demand that it \emph{overlaps} $z$, that is, $z\,\PO\,z'$. The rule (a)--(c) holds for $z'$ too, because it holds for every sticker. This keeps $z'$ near.
+
+\textbf{Why?} Suppose that $z$ is at number 2 and $z'$ at number 6 (Figure~\ref{fig:wall}). Look at the ring $c_4$ between them. The sticker $z$ is completely inside $c_4$, and $z'$ is completely outside. So they have no part in common. Their relation is $\DR$, ``separate'',
+and not $\PO$. The border of $c_4$ works like a wall between them. We cannot help this by stretching: as soon as one of the two reaches through the wall, it lies across a border of the wrong colour.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=1cm,font=\small]
+ \fill[black!9] (-0.6,-0.6) rectangle (4,0.6);
+ \foreach \n in {0,...,8}{\pgfmathtruncatemacro{\c}{mod(\n,5)}
+  \draw[black!65] (\n,0.6)--(\n,-0.6); \node at (\n,-0.9) {\textbf{\n}}; \node[black!75] at (\n,-1.3) {\c};}
+ \node[anchor=east] at (-0.7,-0.9) {border}; \node[anchor=east] at (-0.7,-1.3) {colour};
+ \draw[black,line width=2.2pt] (4,0.75)--(4,-0.65);
+ \draw[encA,very thick,fill=encA,fill opacity=0.22] (2,0) ellipse (0.8 and 0.3); \node[encA] at (1.7,0) {$z$};
+ \draw[encB,very thick,dashed,fill=encB,fill opacity=0.15] (6,0) ellipse (0.8 and 0.3); \node at (5.7,0) {$z'$};
+ \node at (4,1.0) {the wall: border of $c_4$};
+ \node at (1.3,1.0) {inside $c_4$}; \node at (6.9,1.0) {outside $c_4$};
+\end{tikzpicture}
+\caption{Two stickers that are four marks apart. The grey part is the ring region $c_4$. It contains all of $z$ and nothing of $z'$, so the two are separate and cannot overlap.}
+\label{fig:wall}
+\end{figure}
+
+The same works for every distance of four or more, inwards and outwards: there is always a ring that contains one of the two and is separate from the other. So an overlapping sticker is \textbf{at most three marks away}.
+
+(In our simple drawings even two marks are too far. But the concept cannot force such a tidy drawing. For the two rings next to its own number, it leaves open whether the sticker is inside or outside. So we rely only on what is certain, and that is ``at most three''.)
+
+\textbf{From ``at most three'' to ``exactly one''.} Here the colours do their second job. The concept can say:
 \begin{center}
 \begin{tabular}{@{}ll@{}}
 \textbf{add one:} & ``I overlap a sticker with the \emph{next} colour'';\\
@@ -163,7 +258,7 @@ $z$ and $z'$ could not touch. So an overlapping sticker is at most three marks a
 \textbf{is it zero?} & ``I overlap the innermost ring $c_0$''.
 \end{tabular}
 \end{center}
-Within reach of $z$, each of these three colours occurs only once (Figure~\ref{fig:window}). So the new sticker is at exactly the right mark, and the model has no choice.
+Within reach of $z$, each of these three colours occurs only once (Figure~\ref{fig:window}). So the new sticker is at exactly the right mark, and the model has no choice. This is also the reason for the number \emph{five}. With only four colours, one more and three less would have the same colour, and both are within reach.
 
 \begin{figure}[h]
 \centering
@@ -366,7 +461,7 @@ the ``spiral'' of Szwast, Tendera and Marzec, who study two-variable logic over 
 \section{A region has a position, exactly}\label{sec:position}
 
 Now take a region $z$ that is \emph{not} on the ruler. Give it a name $U_i$ for one colour $i$ and require
-everywhere:
+everywhere the rule of Section~\ref{sec:stretch}:
 \begin{itemize}
 \item $U_i\sqsubseteq\exists\PO.C_i$: \ it overlaps some region of colour $i$;
 \item $U_i\sqsubseteq\forall\PO.\neg C_j$ for $j\ne i$: \ it overlaps none of any other colour;
@@ -574,7 +669,7 @@ number that grows forever; it needs infinitely many positions on ruler~2, so the
 exactly if the machine halts. (A last region has to be kept away from the configurations; the proof does this with one more
 axiom.)
 
-\section{Questions one should ask}
+\section{Questions one should ask}\label{sec:questions}
 
 {\sloppy\textbf{``\ALCIRCC\ cannot count. Is this not counting?''} No lengths are compared and no elements are counted. A position
 is a cut: everything on the ruler is on one side of $z$ or on the other, up to a small zone. Comparing two cuts is easy,

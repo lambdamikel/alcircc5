@@ -1,0 +1,5 @@
+PASS A  65535 regions tried, 25 legal, each across exactly one border
+PASS B  four or more places apart: always disjoint (distances [4, 5, 6, 7])
+PASS C  overlaps occur at distance 1, 2 and 3
+PASS D  control, no colour rule: 47061 regions lie across several rings
+ALL PASS

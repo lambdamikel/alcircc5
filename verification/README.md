@@ -288,11 +288,19 @@ reach and that four do not. It checks pictures, not the proof.
 
 ### `python/wp142_same_instruction.py` — the same instruction, many times (2026-12-27)
 
-- **Claim:** Section 3.7 of the explainer. Two visits to an instruction with the same numbers may share one region. Without the clock this gives a finite model with 14 regions for a machine that never halts, so the theorem about finite models needs the clock. Two visits with different numbers cannot exchange their successors.
+- **Claim:** Section 3.8 of the explainer. Two visits to an instruction with the same numbers may share one region. Without the clock this gives a finite model with 14 regions for a machine that never halts, so the theorem about finite models needs the clock. Two visits with different numbers cannot exchange their successors.
 - **Method:** real sets; every axiom is evaluated at every region; one control with a missing region and one with the clock.
 - **Result:** all checks pass.
 - **Run:** `python3 wp142_same_instruction.py` (under a second)
 - **Report:** [`reports/wp142_same_instruction.txt`](reports/wp142_same_instruction.txt)
+
+### `python/wp143_no_stretching.py` — a region cannot be stretched across several rings (2026-12-27)
+
+- **Claim:** Sections 3.3 and 3.4 of the explainer. A region that overlaps rings of its own colour only, and contains no ring, lies across exactly one border. Two such regions that are four or more places apart are separate.
+- **Method:** the ten rings of the model as sets of numbers, and all 65,535 non-empty subsets of 16 points as possible regions; one control without the colour rule.
+- **Result:** all checks pass. Overlaps at distance 1, 2 and 3 do occur, so "at most three" cannot be improved from these rules alone.
+- **Run:** `python3 wp143_no_stretching.py` (a few seconds)
+- **Report:** [`reports/wp143_no_stretching.txt`](reports/wp143_no_stretching.txt)
 
 ## Reproducing the reports
 
@@ -311,6 +319,7 @@ python3 wp138_tableau_nested_witnesses.py > ../reports/wp138_tableau_nested_witn
 python3 wp139_midelora_reference.py > ../reports/wp139_midelora_reference.txt             # 3-5 min; 33/33
 python3 wp141_encoding_drawings.py > ../reports/wp141_encoding_drawings.txt
 python3 wp142_same_instruction.py > ../reports/wp142_same_instruction.txt
+python3 wp143_no_stretching.py > ../reports/wp143_no_stretching.txt
 ```
 
 Each script exits with code `0` on PASS and `1` on any mismatch / counterexample. The four round-2-era reports all end with `VERDICT: PASS`; the four July-2026 reports (WP14–WP17) all end with their `OVERALL: PASS` lines (for WP15, PASS means *the defect and its repair map are confirmed* — it is an attack harness).

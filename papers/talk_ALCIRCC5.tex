@@ -398,27 +398,29 @@ But the concept is finite, so a region has only finitely many possible labels. \
 
 \begin{frame}{The idea: a number is a \emph{place}}
 \begin{center}
-\scalebox{0.66}{\encRingsA}
+\scalebox{0.5}{\encRingsA}
 \end{center}
 \begin{itemize}
   \item Regions $c_0,c_1,c_2,\dots$ grow like the rings of a tree. A region $z$ lies across the border of one of them.
         \alert{The number of $z$ is the number of that border.}
-  \item It is not written on $z$. A region for 1,000,000 looks like a region for 2; it only lies further out.
-  \item So \alert{finitely many names} are enough: $36+n$ for a program with $n$ instructions. Only the \emph{model} is infinite.
+  \item It is not written on $z$. A region for 1,000,000 only lies further out.
+  \item The rings have \alert{five colours} in turn, and $z$ has the colour of its border. $z$ may not overlap a ring of another colour,
+        so \alert{it cannot be stretched across a second border}.
+  \item \alert{Finitely many names} are enough: $36+n$ for a program with $n$ instructions. Only the \emph{model} is infinite.
 \end{itemize}
 \end{frame}
 
 \begin{frame}{The idea: a step is an \emph{overlap}}
 \begin{center}
-\scalebox{0.62}{\encSlice}
+\scalebox{0.54}{\encSlice}
 \end{center}
 \begin{itemize}
   \item A slice through the rings is a \alert{ruler} (a measuring stick). The next configuration is a new region that overlaps $z$.
   \item It cannot be far away, or some $c_k$ would lie between the two. At most three marks.
-  \item Five colours make it exact. \alert{Next colour: $+1$. Previous colour: $-1$.}
+  \item The colours make it exact. \alert{Next colour: $+1$. Previous colour: $-1$.}
 \end{itemize}
 \begin{center}
-\scalebox{0.58}{\encWindow}
+\scalebox{0.52}{\encWindow}
 \end{center}
 \end{frame}
 
@@ -1110,7 +1112,7 @@ adversarial review, honest labels --- matter more than ever.}
 \end{center}
 \begin{itemize}
   \item Both checked in Lean, neither by a human expert. \alert{That review is what we ask for.}
-  \item To read: the proof with a ruler (15 pages), the paper (8 pages), the overview.
+  \item To read: the proof with a ruler (17 pages), the paper (8 pages), the overview.
   \item Next: which other universals make the difference? Does the position trick work for other
         spatial and temporal calculi?
 \end{itemize}

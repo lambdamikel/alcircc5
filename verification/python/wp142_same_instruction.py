@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """wp142: when may two visits to the same instruction share one region?
 
-Checks the claims of Section 3.7 of papers/why_full_logic_undecidable.tex with
+Checks the claims of Section 3.8 of papers/why_full_logic_undecidable.tex with
 real sets. The machine  0: inc 0 1;  1: dec 0 0 0  adds one, subtracts one, and
 never halts.
 

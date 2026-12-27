@@ -1675,13 +1675,17 @@ no two regions ever have to coincide. All of this has to be said by one finite c
 \paragraph{The idea in pictures.} \emph{A number is a place.} Take regions $c_0,c_1,c_2,\dots$ that
 grow like the rings of a tree, and another region $z$ that lies across the border of one of them
 (Figure~\ref{fig:idea}, top). Then $z$ is disjoint from the smaller ones and lies inside the larger
-ones, and it stands for the number of the border on which it lies. A slice through the rings looks
+ones, and it stands for the number of the border on which it lies. The $c_k$ have
+five colours in rotation, and $z$ has the colour of its border. The colours have two jobs. The first is to hold $z$ in
+its place: with $\forall\PO$ the concept forbids $z$ to overlap a $c_k$ of another colour, and with $\forall\PPI$ to
+contain a $c_k$. So every $c_k$ of another colour lies completely around $z$ or completely apart from it, and $z$
+cannot be stretched across a second border. A slice through the rings looks
 like a ruler with marks $0,1,2,\dots$ (Figure~\ref{fig:idea}, middle), and we read the number of $z$ like
 a position on a ruler.
 
 \emph{A step is an overlap.} The next configuration is another region $z'$ that overlaps $z$. If $z'$ were four or more
 marks away, some $c_k$ would contain one of the two and be disjoint from the other, and they could not
-overlap. So $z'$ is at most three marks away. The $c_k$ have five colours in rotation. Of the
+overlap. So $z'$ is at most three marks away. The second job of the colours is to make this exact. Of the
 seven marks within reach, the next colour, the same colour and the previous colour have one each
 (Figure~\ref{fig:idea}, bottom). So ``some overlapping region has the next colour'' means $+1$, and with the
 previous colour it means $-1$. If $z$ overlaps $c_0$, its number is zero.

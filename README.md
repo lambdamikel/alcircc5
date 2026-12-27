@@ -15,7 +15,7 @@ Cohn's, from 1993. This repository contains the answer, and the record of how AI
 >
 > | | Paper | Explained | Lean |
 > |---|---|---|---|
-> | [**Part 1.** The full logic is undecidable](#part-1--the-full-logic-is-undecidable) | [8 pages](papers/undecidability/undecidability.pdf) | [with pictures, 15 pages](papers/why_full_logic_undecidable.pdf) | [`Undecidable.lean`](formal/Undecidable.lean) |
+> | [**Part 1.** The full logic is undecidable](#part-1--the-full-logic-is-undecidable) | [8 pages](papers/undecidability/undecidability.pdf) | [with pictures, 17 pages](papers/why_full_logic_undecidable.pdf) | [`Undecidable.lean`](formal/Undecidable.lean) |
 > | [**Part 2.** The decided fragments](#part-2--the-decided-fragments) | [24 pages](papers/pofree_fragment_arxiv.pdf) | [20 pages](papers/why_po_free_decidable.pdf) | [`POFreeLift.lean`](formal/POFreeLift.lean) |
 > | [**Part 3.** How it was found, by whom, and what we learned](#part-3--how-it-was-found-by-whom-and-what-we-learned) | [overview, 80 pages](papers/overview_arxiv.pdf) | [in plain language](WHY_ITS_HARD.md) · [slides](papers/talk_ALCIRCC5.pdf) | [`LEAN.md`](LEAN.md) |
 >
@@ -40,15 +40,16 @@ satisfiability is Σ⁰₁-complete. That halting is undecidable for these machi
 A two-counter machine has two numbers and a finite program. An instruction adds one to a number (`inc`), or it tests a number for zero and subtracts one if it is not zero (`dec`).
 So one concept, which is a finite text with finitely many names, has to say four things about numbers of any size: *this is the number*, *one more*, *one less*, and *it is zero*.
 
-**1. A number is a place.** Take regions `c₀, c₁, c₂, …` that grow like the rings of a tree, and put another region `z` across the border of one of them. The number of that border is the number of `z`.
-It is not written on `z`. A region for 1,000,000 looks like a region for 2; it only lies further out.
+**1. A number is a place.** Take regions `c₀, c₁, c₂, …` that grow like the rings of a tree, and put another region `z` across the border of one of them. The number of that border is the number of `z`. It is not written on `z`. A region for 1,000,000 looks like a region for 2; it only lies further out.
+
+**The rings have five colours in turn** (0, 1, 2, 3, 4, 0, 1, …), and `z` has the colour of its border. The colours have two jobs. The first one is to hold `z` in its place: the concept forbids `z` to overlap a ring of another colour (with `∀PO`) and to contain a ring (with `∀PPI`). So every ring of another colour lies completely around `z` or completely apart from it, and `z` cannot be stretched across a second border.
 
 <p align="center">
   <img src="papers/readme_figures/number_place.png" width="520" alt="Five growth rings c0 to c4. The region z lies across the border of c2, outside c0 and c1, and inside c3 and c4. It stands for the number 2.">
 </p>
 
 **2. A step is an overlap.** A slice through the rings looks like a ruler, a measuring stick. The next configuration of the machine is a new region that *overlaps* `z`. It cannot be far away, because then some ring would contain
-one of the two regions and be disjoint from the other. It is at most three marks away, inwards or outwards. The rings have five colours in turn, and among these seven marks the next colour occurs only once, and so does the previous one. So
+one of the two regions and be disjoint from the other. It is at most three marks away, inwards or outwards. The second job of the colours is to make this exact: among these seven marks the next colour occurs only once, and so does the previous one. So
 "I overlap a region of the next colour" means *exactly one more*, and "of the previous colour" means *exactly one less*. "I overlap `c₀`" means zero.
 
 <p align="center">
@@ -331,7 +332,7 @@ python3 gis_taxonomy.py              # the GIS example
 | [`papers/`](papers/README.md) | the papers and explainers named above, all older manuscripts, and the reviews. [Its index](papers/README.md) says which are current. The older ones are left as they were written; where they call the full logic open or decidable, they are out of date |
 | [`formal/`](formal/) · [`LEAN.md`](LEAN.md) | the Lean files, and their history |
 | [`src/`](src/) | the reasoners |
-| [`verification/python/`](verification/python/) | about 100 small programs (`wp7` to `wp142` and a few older ones) that test single claims |
+| [`verification/python/`](verification/python/) | about 100 small programs (`wp7` to `wp143` and a few older ones) that test single claims |
 | [`approaches/`](approaches/README.md) | one page per approach |
 | [`CONVERSATION.md`](CONVERSATION.md) | the log |
 | [`ERRATA.md`](ERRATA.md) | corrections of published statements |

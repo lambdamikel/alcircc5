@@ -106,11 +106,18 @@ further out go **around** z, and at one place in between z sits.
 If you cut a thin slice out of the rings, from the centre outwards, you get a
 strip with marks on it: a ruler, in the sense of a measuring stick.
 
+**Why z cannot be stretched.** Regions can have any size, so what stops us from
+pulling z across many borders? A law that is part of the description. The rings
+have five colours in rotation, z has the colour of its border, and z must not
+overlap a ring of any other colour, nor contain a ring. So every other ring is
+either completely around z or completely apart from it. A stretched z would lie
+partly inside and partly outside the next ring, and the law forbids that.
+
 **Adding one and subtracting one.** Ask z for a neighbour w that *overlaps* it.
 If w sat far further along, some ring between them would go around z and be
 separate from w. Then z and w would be separate too, and they are not. So w is
-at most three marks away, in one direction or the other. To make this exact,
-the rings get five colours in rotation. Among the places within reach, the next
+at most three marks away, in one direction or the other. The five colours make
+this exact. Among the places within reach, the next
 colour occurs only once, and so does the previous colour. If we ask that w has
 the *next* colour, w is exactly one step further out. If we ask for the
 *previous* colour, w is exactly one step further in.

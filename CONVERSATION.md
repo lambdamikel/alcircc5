@@ -9201,3 +9201,10 @@ enough. The names of the instructions are indeed copied from one configuration t
 Michael's question about the name `Q_q` of the current instruction. The concept does not distinguish them, and it need not: all visits carry the same name, and the place of the region on the rulers says with which numbers the machine is there. Two visits with the same
 numbers are the same situation and may even share one region. Only the theorem about finite models has to keep them apart, and that is what the third ruler, the clock, is for: without it, a machine that adds one and subtracts one forever would have a finite model with 14 regions
 (`wp142`). The explainer has a new Section 3.7 with a picture, the exact argument in Section 7, and a short answer among the questions in Section 9; it now has 15 pages. On the same day the Lean proof alone was published in a small repository of its own, `lambdamikel/alci-rcc5-undecidable`.
+
+### 27 December 2026: "can't I just elongate z' or z as wide as I want to?"
+
+Michael read the explainer and found a gap in the explanation. The pictures showed small regions, and the rule that a region must not be stretched across several rings stood only in the formulas of Section 5. The proof always used it: a region with a number may overlap rings of its own
+colour only (`∀PO`) and may contain no ring (`∀PPI`), so every ring of another colour is completely around it or completely apart from it. On his advice ("that idea needs to be made clear early on") the five colours now come at the beginning, with their two jobs: they hold a region in its
+place, and they say which place is the next one. The explainer has two new pictures (Sections 3.3 and 3.4, now 17 pages; the section on repeated instructions is now 3.8), and the paper, the overview, the slides, the README and `WHY_ITS_HARD.md` say it in their first paragraphs on the idea. The word "touch", which
+meant "overlap", is gone. A new check, `wp143`, tries all 65,535 regions over 16 points.
