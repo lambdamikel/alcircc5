@@ -64,7 +64,7 @@ The order inside an entry has no meaning. Lean has compared all 25 entries (\cod
 \item \emph{strong $\EQ$:} $Id(\Delta^\I)=\EQ^\I$
 \end{enumerate}}{\lean{73}{76}\lean{93}{98}}
 \diff{Lean has one function \code{rho} instead of five relations: \code{rho x y} is \emph{the} relation from $x$ to $y$. A function always has a value, and only one. This is (a) and (b). \code{conv\_} is (c), \code{comp\_} is (d), \code{refl\_eq} and \code{eq\_id} together are (e). The domain is the part of a type $\alpha$ where \code{dom} holds.}
-{\small\textbf{Two remarks on the report.} (c) is printed as ``$R^\I=(\inv(S)^\I)^{-1}$ iff $R=\inv(S)$''. Taken literally this would make every relation symmetric, so we read it as above. And the report offers two semantics for $\EQ$. The proof uses the strong one. By the report's observation 6 (p.\,18) the strong semantics can be expressed in the weak one, with the axioms $A\sqsubseteq\forall\EQ.A$, so the undecidability holds for the weak one too. That last step is not checked in Lean.\par}
+{\small\textbf{Two remarks on the report.} (c) is printed as ``$R^\I=(\inv(S)^\I)^{-1}$ iff $R=\inv(S)$''. Taken literally this would make every relation symmetric. The author confirms that (c) as above is what was meant. And the report offers two semantics for $\EQ$. The proof uses the strong one. By the report's observation 6 (p.\,18) the strong semantics can be expressed in the weak one, with the axioms $A\sqsubseteq\forall\EQ.A$, so the undecidability holds for the weak one too. That last step is not checked in Lean.\par}
 
 \head{4. When a concept holds \normalfont\small(Definition 3, p.\,16)}
 \two{\vspace{-8pt}\begin{align*}

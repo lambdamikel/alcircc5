@@ -9250,4 +9250,4 @@ need the number four; the colours exclude the distances two and three. `wp141` c
 ### 27 December 2026: the definitions, side by side
 
 Lean guarantees the proof but not that its definitions describe the logic. Few people can judge that better than Michael, who defined it, so he asked for the definitions of the proof on two or three pages, each next to the one of his 2003 report: `papers/undecidability/definitions.pdf`. As a cross-check the report's Definitions 1, 3 and 4 were typed
-into Lean as they are printed (`lean/Report2003.lean`), and Lean proves that both versions give the same satisfiable concepts, in general and in finite models. All 25 entries of the composition table agree. One slip was found in the report: its converse condition has `inv` twice, and is read as it was meant.
+into Lean as they are printed (`lean/Report2003.lean`), and Lean proves that both versions give the same satisfiable concepts, in general and in finite models. All 25 entries of the composition table agree. One slip was found in the report: its converse condition has `inv` twice. Michael confirmed the reading used here, `R = S⁻¹` for `R = inv(S)`.
