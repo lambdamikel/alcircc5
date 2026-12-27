@@ -1127,12 +1127,14 @@ property could yield the $\forall\PO$-free fragment.
 A remark in \S4.4.1 of the same report comes closer, and earlier versions of this paper
 did not mention it: ``if we consider the `PO-free fragment' of $\ALCIRCC5$ it becomes
 reasonable to conjecture that this logic should be in PSPACE and be therefore
-PSPACE-complete.'' The report does not define the term. If it means the concepts in which
-$\PO$ does not occur, they form a part of the $\forall\PO$-free fragment, and
-Theorem~\ref{thm:pofree} confirms their decidability, though not the bound. If it means that
-no two regions of a model overlap, which the formulas just before that remark enforce, then
-it is another logic: to exclude overlap one needs $\forall\PO$, and the theorem says nothing
-about it.
+PSPACE-complete.'' The report does not define the term. Wessel, asked in December~2026, meant the
+concepts in which $\PO$ does not occur at all: then no concept can object to an overlap, and $\PO$ is
+always available as a ``wild card'' for a pair of regions. These concepts are a part of the
+$\forall\PO$-free fragment, and Theorem~\ref{thm:pofree} confirms the decidability that he conjectured
+in 2003. The idea of the wild card is also what the proof rests on: every pair that is not forced
+to be nested or disjoint is made to overlap, and only a $\forall\PO$ could object. The theorem goes
+further in one respect, since it allows $\exists\PO$, and falls short in another: whether the
+\PSPACE\ bound holds is still not known.
 
 \paragraph{On priority and citation.} Two honest caveats, in both
 directions. First, Wessel's reports proved \emph{neither} decidability nor
@@ -4198,7 +4200,7 @@ note had denied that Lutz and Wolter's undecidability theorem covers $\ALCIRCC8$
 (\S\ref{ssec:lutzwolter}). A seventh and an eighth came out of an audit of all documents, on
 the evening of the day of publication: the premise of Theorem~\ref{thm:conditional} was false for
 an elementary reason, which two cold reviews of the Lean files had not noticed either, and
-we had misreported what the 2003 report says about restricted fragments.
+we had overlooked that the 2003 report conjectures the decidability of the concepts without $\PO$.
 
 \paragraph{What frontier models did well, and did not.} The models
 sustained long-context, rigorous, multi-round formal development and
@@ -4281,10 +4283,10 @@ description-logic literature. That second check has since been made
 (\S\ref{ssec:lutzwolter}), and its outcome is worth stating in the weak form
 the evidence supports: Lutz and Wolter leave $\LRCC{5}(\mathit{RS})$
 explicitly open and float relation-dropping as a candidate route without
-attaching an argument to it; report7 conjectures that a ``PO-free fragment'' is in \PSPACE,
-without defining the term or giving an argument, and names two restrictions that are not comparable with
+attaching an argument to it; report7 conjectures that the concepts without $\PO$ are decidable, in
+\PSPACE, also without an argument, and names two restrictions that are not comparable with
 ours (\S\ref{ssec:lutzwolter}); and we find no decidability argument for any $\PO$-restricted
-RCC5 language there or since. We therefore say the result is new \emph{so far
+RCC5 language there or since. So the conjecture for a part of the fragment is Wessel's, of 2003, and we say that the theorem is new \emph{so far
 as we can determine} --- deliberately weaker than a priority claim, since one
 literature search is not a systematic citation sweep. The \emph{process}
 contribution is unambiguous either way.

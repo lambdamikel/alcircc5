@@ -59,7 +59,7 @@ half, F6 and W2′, would not have supplied it. Whether F6 itself is true remain
 certificates of the fragment (`formal/POFreeLift.lean`) do describe infinite models. Two cold reviews of the Lean development, in July, had looked at this premise and
 did not see it. One test with the project's oldest example of an infinite model would have shown it.
 
-### E8. What the 2003 report says about restricted fragments — misreported
+### E8. "Lutz and Wolter are the one place anyone gestured at" a decidable fragment without PO — false; Wessel conjectured it in 2003
 
 *Found the same evening by a reader (Claude Opus 5.6) in an audit of the documents.*
 
@@ -69,15 +69,15 @@ and the fragment paper said that the restrictions in §5.3 of the 2003 report ([
 **What is true.**
 
 * §4.4.1 of report7 (p. 37), three years before Lutz and Wolter: "However if we consider the 'PO-free fragment' of ALCI_RCC5 it becomes reasonable to conjecture that this logic should be in PSPACE
-  and be therefore PSPACE-complete." §4.4.2 has the analogous conjecture for ALCI_RCC8 without `PO` and `EC`, with EXPTIME. The report does not define "PO-free". If it means concepts in which `PO` does not
-  occur, these are a part of our ∀PO-free fragment, and the certified theorem confirms their decidability, but not the PSPACE bound. If it means that no two regions of a model overlap,
-  as in the formulas just before that sentence, it is a different logic, since excluding overlap needs `∀PO`.
+  and be therefore PSPACE-complete." §4.4.2 has the analogous conjecture for ALCI_RCC8 without `PO` and `EC`, with EXPTIME. The report does not define "PO-free".
+  Michael Wessel, asked on 26 December 2026, meant concepts in which `PO` does not occur at all, so that `PO` is always available as a "wild card" for a pair of regions. These concepts are a part of our
+  ∀PO-free fragment. So the certified theorem confirms the decidability that he conjectured in 2003. It allows more (`∃PO`), and it does not give the PSPACE bound, which remains open. The conjecture for ALCI_RCC8 is not touched by our results.
 * The two restrictions of §5.3 apply to all roles, but they allow `∀PO`. So neither they nor ∀PO-freeness contains the other. The report offers them as ideas, without a proof, and claims the finite model property
   only for a restriction of another logic, ALCRP(D).
 
-**Where it stood.** The slides, the overview (§3) and the fragment paper (related work): corrected. The PDFs inside the release tags: not corrected.
+**Where it stood.** The slides, the overview (§4.4) and the fragment paper (related work): corrected. The PDFs inside the release tags: not corrected.
 
-**What it changes.** No theorem. The priority for the idea of restricting `PO` belongs to the 2003 report. This is the third item of this kind after E4 and E5.
+**What it changes.** No theorem. The conjecture belongs to the 2003 report, and so does the idea of giving up `PO`; the proof is new as far as we know. This is the third item of this kind after E4 and E5.
 
 ### The full logic: superseded, not wrong
 

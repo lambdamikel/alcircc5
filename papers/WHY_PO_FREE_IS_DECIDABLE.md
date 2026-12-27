@@ -81,6 +81,12 @@ found no gap. The one remaining caveat is
 complexity, not correctness: the procedure is **decidable but not runnable** —
 the signature space is doubly exponential.
 
+**The conjecture (2003).** Wessel's report of 2003 (report7, §4.4.1) conjectures that
+the concepts without `PO` are in PSpace. The idea was that `PO` is then always
+available as a "wild card" for a pair of regions, and this is what the proof
+uses. The theorem confirms the decidability, and allows `∃PO` as well. The PSpace
+bound is still open.
+
 **Prior art, credited (2026-09-14).** Lutz & Wolter (2006) already prove that
 every RCC5 structure is representable by regions (Theorem 23) — so the certified
 abstract-versus-sets equivalence is a machine-checked special case — and that

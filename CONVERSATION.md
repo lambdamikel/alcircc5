@@ -9157,8 +9157,8 @@ Michael asked for one more round over all current papers and pages, "for stale a
 - **The July certificates (`ERRATA.md`, E7).** The checker whose completeness had been called the one open premise since July accepts only descriptions of finite
   models. ALCI_RCC5 has satisfiable concepts with infinite models only, so the premise was false from the start, for a reason that has nothing to do with undecidability. It is now a
   Lean theorem (`formal/FiniteCertificates.lean`). A test with the project's oldest example would have shown it in July.
-- **The report of 2003 (E8).** It conjectures that "the PO-free fragment" of ALCI_RCC5 is in PSpace. The slides had credited Lutz and Wolter alone with the idea of dropping `PO`. The first
-  correction written that night went too far in the other direction and called the certified theorem a proof of this conjecture. The report does not define the term, and its context suggests
-  another reading. The documents now give both readings.
+- **The report of 2003 (E8).** It conjectures that "the PO-free fragment" of ALCI_RCC5 is in PSpace, and the slides had credited Lutz and Wolter alone with the idea of dropping `PO`. The report does not
+  define the term, so Michael was asked. He meant "concepts that don't use PO at all. so it would always be available as a 'wild card'". The certified theorem therefore confirms the decidability he conjectured
+  in 2003; the PSpace bound is still open. The wild card is also the idea on which the proof rests.
 - **The appendix on the DL 2026 rejection** keeps its position. Statements about the reviews that the reviews do not bear out were corrected.
 - **Order in the repository.** `STATUS_HISTORY.md`, `OUTDATED.md`, `ASSEMBLY_DESIGN.md` and `CERTIFIED_INVENTORY.md` moved to `outdated/`, and `papers/README.md` now says which papers are current and which are history.

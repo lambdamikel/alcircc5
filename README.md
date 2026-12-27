@@ -168,6 +168,7 @@ Michael Wessel's own summary: "mostly, the models did the hard and ingenious wor
 | Contribution | Where to see it |
 |---|---|
 | The logic, the question, the grid models and the coincidence obstruction | [report7](papers/report7.pdf), 2002/2003 |
+| The conjecture that the concepts without `PO` are decidable, in PSpace, because `PO` is then always available as a "wild card". The decidability is now a theorem, and the proof uses this idea; the PSpace bound is open | [report7](papers/report7.pdf), §4.4.1; the reason as he gave it in December 2026 |
 | The split-forest picture, with the rule that disjointness is passed down to all parts, which is also in the normal form proved later | [whiteboard, 7 April](papers/20260407_062616.jpg) |
 | "We can encode a counter in each 'track'", on 1 April. Two counters on two chains, almost nine months before the proof. It came up in a discussion of ALCI_RCC8. A model objected that they would have to be synchronized, and the idea was dropped | [log](CONVERSATION.md), Part 16 |
 | The idea to collapse a chain of equal types into one node, from which the first decidable fragment grew | log, Part 24 |
@@ -220,7 +221,7 @@ last.
 6. **If the third repair fails, change the design, or change the model.** An assistant deep in a design does not notice that it is going in circles. The human did.
 7. **Trust the machine check and not the tone.** Fluent text was wrong many times. No theorem checked in Lean turned out to be false, but some said less than we claimed, and it was our descriptions that had to be withdrawn.
    The certificate theorem of July had a premise that one test with our oldest example of an infinite model would have refuted. Nobody ran it until December.
-8. **Read the old papers again, including your own.** Lutz and Wolter had settled ALCI_RCC8 in 2006, and we had misread it. A theorem we cited had been withdrawn. Several "new" observations were in the 2003 report, and it conjectures that "the PO-free fragment" is in PSpace, which we had not mentioned ([`ERRATA.md`](ERRATA.md), E8).
+8. **Read the old papers again, including your own.** Lutz and Wolter had settled ALCI_RCC8 in 2006, and we had misread it. A theorem we cited had been withdrawn. Several "new" observations were in the 2003 report, and so was the conjecture that the concepts without `PO` are decidable ([`ERRATA.md`](ERRATA.md), E8).
 9. **Good infrastructure outlives a wrong goal.** The definitions and the normal form had been built for the opposite answer. They let the final proof be formalized, reviewed and published within a day.
 
 More on this is in Section 9 of the [overview](papers/overview_arxiv.pdf), "On agentic AI usage".
