@@ -1,9 +1,12 @@
 # ALCI_RCC5 is undecidable — an AI-assisted answer to a 25-year-old question
 
-Is concept satisfiability in **ALCI_RCC5** decidable? This is the description logic *ALCI* with the RCC5 spatial relations as roles, under
-abstract composition-table semantics. Michael Wessel asked the question in 2002/2003 ([report7.pdf](papers/report7.pdf), with
-[report4](papers/report4.pdf)–[report6](papers/report6.pdf) before it); the idea of using the spatial relations as modalities is Cohn's, from 1993. This repository contains the answer and the record of how it was found,
-by AI assistants working under human direction.
+**ALCI_RCC5** is the description logic *ALCI* with five spatial relations as its roles: two regions are equal (`EQ`), one is a proper part of the
+other (`PP`, and `PPI` for the converse), they partially overlap (`PO`), or they are disjoint (`DR`). Its concepts describe regions through their
+relations to all other regions. "A city that overlaps a river and is part of Germany" is `City ⊓ ∃PO.River ⊓ ∃PP.Germany`.
+
+Is there an algorithm that decides whether such a concept can be satisfied? Michael Wessel asked this in 2002/2003
+([report7](papers/report7.pdf), after [report4](papers/report4.pdf)–[report6](papers/report6.pdf)). The idea of using the spatial relations as modalities is
+Cohn's, from 1993. This repository contains the answer, and the record of how AI systems working under human direction found it.
 
 > ## The answer (26 December 2026): no
 >
@@ -12,236 +15,297 @@ by AI assistants working under human direction.
 >
 > | | Paper | Explained | Lean |
 > |---|---|---|---|
-> | **Undecidability** of the full logic | [7 pages](papers/undecidability/undecidability.pdf) · [folder](papers/undecidability/README.md) | [with a ruler, 8 pages](papers/why_full_logic_undecidable.pdf) | [`Undecidable.lean`](formal/Undecidable.lean) |
-> | **Decidability** without `∀PO` | [24 pages](papers/pofree_fragment_arxiv.pdf) | [20 pages](papers/why_po_free_decidable.pdf) | [`POFreeLift.lean`](formal/POFreeLift.lean) |
-> | **The whole story** | [overview, 77 pages](papers/overview_arxiv.pdf) | [in plain language](WHY_ITS_HARD.md) · [slides](papers/talk_ALCIRCC5.pdf) | [`LEAN.md`](LEAN.md) |
+> | [**Part 1.** The full logic is undecidable](#part-1--the-full-logic-is-undecidable) | [7 pages](papers/undecidability/undecidability.pdf) | [with a ruler, 8 pages](papers/why_full_logic_undecidable.pdf) | [`Undecidable.lean`](formal/Undecidable.lean) |
+> | [**Part 2.** The decided fragments](#part-2--the-decided-fragments) | [24 pages](papers/pofree_fragment_arxiv.pdf) | [20 pages](papers/why_po_free_decidable.pdf) | [`POFreeLift.lean`](formal/POFreeLift.lean) |
+> | [**Part 3.** How it was found, by whom, and what we learned](#part-3--how-it-was-found-by-whom-and-what-we-learned) | [overview, 79 pages](papers/overview_arxiv.pdf) | [in plain language](WHY_ITS_HARD.md) · [slides](papers/talk_ALCIRCC5.pdf) | [`LEAN.md`](LEAN.md) |
 >
-> Both results are checked in Lean 4 and were reviewed by other AI systems and sessions, which found no gap in the proofs. **No human expert has reviewed them yet.**
-> Such a review is what this project needs most.
+> Both results are checked in Lean 4 and were reviewed by other AI systems and sessions, which found no gap in the proofs. **No human expert has
+> reviewed them yet.** Such a review is what this project needs most.
+
+> **Disclaimer.** The papers and the code were produced by AI systems (Claude Opus 4.6, 4.7, 4.8, 5 and 5.6 and Claude Fable 5 and 5.2 / Anthropic;
+> GPT-5.4, GPT-5.4 Pro, GPT-5.5, GPT-5.6 Pro, GPT-5.6 Sol, Astra 6 and Astra 6.3 / OpenAI), prompted and directed by Michael Wessel. They have **not** been
+> peer-reviewed and are offered as a **discussion piece**. Lean checks proofs. It does not check that the definitions say what was meant, or what the
+> texts here say about them. Parts 1 and 2 name the results that are checked in Lean.
+
+---
+
+## Part 1 — The full logic is undecidable
+
+**The theorem.** For every two-counter machine there is a concept that is satisfiable exactly when the machine runs forever, and another one that has a finite model
+exactly when it halts (`enc_general` and `enc_finite` in [`formal/Undecidable.lean`](formal/Undecidable.lean)). So satisfiability is Π⁰₁-complete and finite
+satisfiability is Σ⁰₁-complete. That halting is undecidable for these machines is a classical theorem; it is cited, not checked here.
+
+### How it works
+
+**1. A ruler.** A concept can force an endless chain of regions `c₀, c₁, c₂, …` in which neighbours overlap and everything further on is larger.
+
+**2. A number is a position on it.** Take a region `z` and forbid it to overlap the regions of the chain, except near one place. A region that must not overlap is
+*nested or disjoint*, and there is no third possibility. So `z` lies inside everything further up and is disjoint from everything further down. The place is the number.
+No label of `z` says how large it is.
+
+**3. One step.** If two such regions overlap, their positions differ by at most three. The chain is coloured with five colours in turn. So if a concept demands the next colour for the new position, only
+one place is left, and it is exactly one higher. In the same way a concept can demand "the same" or "one lower".
 
 <p align="center">
-  <img src="papers/report7_figure10_grid.png" width="760" alt="An RCC8 network isomorphic to a 3x3 grid (Wessel 2002/2003, report7 Figure 10)">
+  <img src="papers/readme_figures/ruler.png" width="620" alt="A ruler made of sets of numbers, and two regions at positions 2 and 3">
 </p>
+<p align="center"><em>A ruler made of sets of numbers. The region z = {4, 6} (squares) is disjoint from c₀ and c₁, overlaps c₂, and lies inside c₃, c₄ and all later ones: position 2.
+The region z′ = {6, 8} (open circles) is one step further. They share the point 6, so they overlap.</em></p>
 
-<p align="center"><em>Wessel's 2002/2003 construction of an RCC8 network isomorphic to an n×n grid (<a href="papers/report7.pdf">report7</a>, Fig. 10) — found by a Lisp enumerator program and rendered with CLIM (MCL), not drawn by hand. Such grid models <strong>exist</strong>, but no concept is known that <strong>forces</strong> one. For nearly 25 years this gap (the "coincidence obstruction") stood between the logic and an undecidability proof, because all reductions we know of in this area encode a grid or a product of several dimensions. The proof of December 2026 does not close the gap. It encodes the run of a counter machine, which is a path and needs no grid.</em></p>
+**4. Two counters, one region.** Two rulers know nothing of each other, and they do not have to. A configuration of the machine is *one* region with a position on both, as a point in the plane has two
+coordinates. One overlap with the next configuration moves both positions correctly.
 
-> **Disclaimer.** The papers and code here were produced by AI assistants
-> (Claude Opus 4.6/4.7/4.8, Claude Fable 5, Claude Opus 5, for the
-> 2026-11-11 work Claude Fable 5.2, and for the undecidability proof Claude Opus 5.6 / Anthropic;
-> GPT-5.4, GPT-5.4 Pro, GPT-5.5, GPT-5.6 Pro, GPT-5.6 Sol, Astra 6 and Astra 6.3 / OpenAI),
-> prompted and directed by Michael Wessel. They have **not** been peer-reviewed or verified by
-> human domain experts, and are offered as a **discussion piece**. Checked in
-> Lean: the two reductions behind the undecidability of the full logic, the
-> decision procedure for the **∀PO-free fragment**, the RCC5 normal form, the
-> soundness pipeline, and the abstraction's faithfulness.
+<p align="center">
+  <img src="papers/readme_figures/two_counters.png" width="620" alt="Five configurations of a two-counter machine drawn as overlapping boxes in the plane">
+</p>
+<p align="center"><em>The first five configurations of a small machine. The lines are the borders of the two rulers' regions. Each box is a configuration, and where it crosses the lines are its two counters.
+Consecutive boxes overlap.</em></p>
 
-## Read this first
+The operator that does the work is `∀PO`, "never overlapping". It is also the operator at which every attempt at a decision procedure had failed.
 
-- **Why it is undecidable, explained:** [`why_full_logic_undecidable.pdf`](papers/why_full_logic_undecidable.pdf)
-  ([TeX](papers/why_full_logic_undecidable.tex)). For readers who know what a description logic is. A chain of regions serves as a ruler, a
-  counter is a position on it, and one overlap moves the position by exactly one. With two pictures, a small program to try it, and answers to
-  the obvious objections.
-- **The proof itself:** [`undecidability.pdf`](papers/undecidability/undecidability.pdf). Everything around it, that is Lean files, checks, the review, and a
-  companion manuscript on two-variable logic, is in [`papers/undecidability/`](papers/undecidability/README.md).
-- **The overview paper:** [`overview_arxiv.pdf`](papers/overview_arxiv.pdf) ([TeX](papers/overview_arxiv.tex)). The history (Cohn 1993, Wessel
-  2002/2003, Lutz & Wolter 2006); the reductions that fail and the one that works (Section 6), with an account of why it was missed for so long and
-  what is new about the technique; all approaches to a decision procedure and where they broke; the decidable fragment; the reasoners; and what
-  the project teaches about working with AI systems.
-- **The decidable fragment:** the paper [`pofree_fragment_arxiv.pdf`](papers/pofree_fragment_arxiv.pdf) ([TeX](papers/pofree_fragment_arxiv.tex)) with the
-  normal form, the cone scheme, the split-forest shape of the models it builds, and the formalization; and the explainer
-  [`why_po_free_decidable.pdf`](papers/why_po_free_decidable.pdf) ([pointer page](papers/WHY_PO_FREE_IS_DECIDABLE.md)) for readers who know tableaux and
-  blocking.
-- **In plain language:** [`WHY_ITS_HARD.md`](WHY_ITS_HARD.md) ([PDF](papers/why_its_hard.pdf)). What the question is, why it was hard, and what the answer means.
-- **Slides:** [`talk_ALCIRCC5.pdf`](papers/talk_ALCIRCC5.pdf) ([TeX](papers/talk_ALCIRCC5.tex)), about 45 minutes.
+### Why it was not found earlier
 
-The full dated record is in [CONVERSATION.md](CONVERSATION.md), the Lean history in [LEAN.md](LEAN.md), the earlier status entries in
-[STATUS_HISTORY.md](STATUS_HISTORY.md), corrections in [ERRATA.md](ERRATA.md), and superseded threads in [OUTDATED.md](OUTDATED.md). Older papers and
-archived reviews in this repository are left as they were written; where they call the full logic open, they are out of date.
+<p align="center">
+  <img src="papers/report7_figure10_grid.png" width="700" alt="An RCC8 network isomorphic to a 3x3 grid (Wessel 2002/2003, report7 Figure 10)">
+</p>
+<p align="center"><em>From the 2003 report (<a href="papers/report7.pdf">report7</a>, Fig. 10): an RCC8 network in the shape of an n×n grid, found by a Lisp program and drawn with CLIM.
+Such models <strong>exist</strong>, but no concept is known that <strong>forces</strong> one.</em></p>
 
-## Status
+The usual proof of undecidability encodes a tiling of the plane, and for that a concept must force "right, then up" and "up, then right" to end in the same place. Nothing in this logic is
+known to do that. This is the *coincidence obstruction* of the 2003 report, and it stood for more than twenty years. The proof does not overcome it. A run of a machine is a path, and a
+path has no such corner. The [overview](papers/overview_arxiv.pdf) tells in Section 6.5 why this project missed it from April to December, and in Section 6.6 which parts of the technique are standard and
+which are, to our knowledge, new.
 
-### 2026-12-26 — The full logic is undecidable
+### Earlier work
 
-*Claude Opus 5.6, at Michael's request; reviewed the same day by Astra 6.3. No human expert has reviewed it.
-Everything is in [`papers/undecidability/`](papers/undecidability/README.md).*
+- Nicoletta Gabrielli's thesis (Verona, 2009, Theorem 4.11) already **states** that ALCI_RCC5 and ALCI_RCC8 are undecidable. For RCC5 we have not found in its proof an argument for the step
+  from the model of all regular closed sets to arbitrary models. We know of no earlier complete proof, after a limited search. Corrections are welcome.
+- **ALCI_RCC8** was already known to be undecidable (Lutz & Wolter 2006, Corollary 6). This repository said the opposite until December ([`ERRATA.md`](ERRATA.md), E6).
 
-- **The result.** For every two-counter machine there is a concept that is satisfiable iff the machine runs forever, and one that has a
-  finite model iff it halts (`enc_general`, `enc_finite` in [`formal/Undecidable.lean`](formal/Undecidable.lean)). So satisfiability is
-  Π⁰₁-complete and finite satisfiability is Σ⁰₁-complete. That halting is undecidable is cited, not checked in Lean.
-- **How.** A counter is the position of a region along a chain, fixed by "nested or disjoint, never overlapping" — the bare `∀PO` on which
-  the decidability attempts had been stuck. One overlap between consecutive configurations moves the positions on two chains by exactly the required amount.
-- **Earlier work.** Nicoletta Gabrielli's thesis (Verona, 2009, Theorem 4.11) already states that ALCI_RCC5 and ALCI_RCC8 are undecidable. For RCC5 we have
-  not found in its proof an argument for the step from the model of all regular closed sets to arbitrary models. Details are in Section 6 of the paper; corrections are welcome.
-- **ALCI_RCC8 was already known to be undecidable** (Lutz & Wolter 2006, Corollary 6). This repository said the opposite: [`ERRATA.md`](ERRATA.md), E6.
-- **What it means for the earlier work here.** The certified decidable fragments stand; the encoding lies outside both
-  ([`formal/FragmentCheck.lean`](formal/FragmentCheck.lean)). The conditional reduction for the full logic (`decidableSat_of_finScheme`) is still a
-  theorem, but no computable list of candidates can satisfy its premise, so the route through F6 to a decision procedure is closed.
-- **Two-variable logic.** Over strict partial orders with a disjointness relation inherited by smaller elements it is undecidable, in general and in the finite
-  (`FO2Rank.general`, `FO2Rank.finite`, by Astra 6.3). Over a partial order **alone** general satisfiability is still open, and so is the fragment L∥ ([`papers/poset_bridge/`](papers/poset_bridge/README.md)).
+### What follows
 
-The dated entries before this one, from March to November 2026, are in [`STATUS_HISTORY.md`](STATUS_HISTORY.md).
+- **There is no decision procedure to look for**, and no reasoner for the full logic can be sound, complete and terminating.
+- **Two-variable logic.** First-order logic with two variables over a strict partial order, unary predicates, and a disjointness relation that smaller elements inherit is undecidable, in general and in the
+  finite (`FO2Rank.general`, `FO2Rank.finite`, by Astra 6.3; [manuscript](papers/undecidability/fo2/FO2_Hereditary_Disjointness.pdf)). Without that relation the general problem is still open, see the end of Part 2.
+- **The certificate checker of July** (`decidableSat_of_finScheme`: if every satisfiable concept has a certificate on a computable finite list, the logic is decidable) remains a correct theorem.
+  Its premise is now known to be unattainable.
 
-## Complexity landscape
+Everything about this result is in [`papers/undecidability/`](papers/undecidability/README.md): the paper, the Lean files, a standalone version that is checked in seconds, tests, and the review.
 
-RCC*k* relation sets coarsen as *k* decreases; RCC1–3 are decidable
-(Wessel), RCC5 and RCC8 are undecidable.
+---
 
-| Logic | Base relations | Concept satisfiability |
+## Part 2 — The decided fragments
+
+The undecidable concepts need `∀PO` on its own. Several parts of the logic without it, or with a restricted use of it, are decidable, and the new result does not affect them
+([`FragmentCheck.lean`](formal/FragmentCheck.lean) confirms this for the first two).
+
+| Fragment of ALCI_RCC5 | What is excluded | Status |
 |---|---|---|
-| ALCI (no RCC) | arbitrary roles | PSpace-complete (no TBox); ExpTime-complete with TBoxes |
-| ALCI_RCC1 | {SR} | decidable; NP-complete (≡ S5) |
-| ALCI_RCC2 | {DR, O} | decidable; NP-hard, in PSpace |
-| ALCI_RCC3 | {DR, ONE, EQ} | decidable; NP-hard. Read with ONE = PO ∪ PP ∪ PPI it is a decided slice of ALCI_RCC5 (`wp140`), the oldest, and one in which `∀PO` matters |
-| ALCI_RCC5, ∀PO-free | RCC5 without ∀PO | **decidable** (this project; Lean-certified) |
-| ALCI_RCC5, fragment 𝒟 | no ∃PP/∃PO/∀DR; ∀PO allowed | **decidable** (Lean-certified) |
-| ALCI_RCC5, L∥ with vertical witnesses only | see [`papers/poset_bridge/`](papers/poset_bridge/README.md) | decidable, in 2-NExpTime (by import through the poset bridge; unreviewed) |
-| ALCI_RCC5, L∥, finite satisfiability | as above | decidable, in 2-NExpTime (by import; unreviewed) |
-| ALCI_RCC5, L∥ | as above | **open** — the same problem as two-variable logic over strict partial orders with unary predicates |
-| ALCI_RCC5 (full) | {DR, PO, EQ, PP, PPI} | **undecidable**, also in finite models ([`papers/undecidability/`](papers/undecidability/README.md), December 2026; Lean-checked reductions) |
-| ALCI_RCC8 | eight RCC8 relations | **undecidable** (Lutz & Wolter 2006, Corollary 6); also in finite models |
+| **`∀PO`-free** | `∀PO` (and, under a negation, `∃PO`) | **decidable**, checked in Lean: `decidableSat_cone`, for input with negation `decidableFSat` |
+| **𝒟** | `∃PP`, `∃PO` and `∀DR`; `∀PO` is allowed | **decidable**, checked in Lean: `decidableSat_dfrag` |
+| **ALCI_RCC3** | `PO`, `PP`, `PPI` occur only together, as one relation | **decidable** since the 2003 report. That it is a part of ALCI_RCC5 is an elementary argument (`wp140`), not checked in Lean and not reviewed |
+| **L∥ with vertical witnesses** | in L∥, `∃DR` and `∀PO` occur only in the combinations "some / every other region that is neither inside nor around"; here also no `∃PO` | **decidable** in 2-NExpTime by a theorem of Szwast & Tendera, carried over by [the poset bridge](papers/poset_bridge/README.md). The bridge is checked in Lean, the rest is not; not reviewed |
+| **L∥** | as above, `∃PO` allowed | satisfiability **open**, see below. Finite satisfiability **decidable** in 2-NExpTime by a theorem of Pratt-Hartmann, in the same way |
 
-The uncertified routes rely on the **patchwork property** of RCC5/RCC8 (Renz &
-Nebel 1999): path-consistent atomic networks are globally consistent. The
-certified fragment does not.
+### Without `∀PO`: why it is decidable
 
-## The reasoner, and a GIS example spanning 23 years
-
-Alongside the theory, the project ships a working **cover-tree tableau
-reasoner** ([`src/cover_tree_tableau.py`](src/cover_tree_tableau.py)) —
-agreeing with an independent oracle across a **911-case** suite (99 labelled
-cases, 812 comparison runs) with **zero mismatches**. It is incomplete: it
-rejects the satisfiable concept `K2`, whose two overlap-witnesses must be nested
-(found 2026-11-11; [`ERRATA.md`](ERRATA.md), E2). It has also been shown wrong in the other direction: in April 2026 a review found it accepting twelve unsatisfiable concepts, repaired the same day; since then no wrong SAT answer is known ([`ERRATA.md`](ERRATA.md), E3). Its most
-satisfying test spans 23 years: it recomputes, in 2026, the exact GIS
-concept taxonomy that a **prototype reasoner** computed in Wessel's 2003
-report (report7, end of §3: "actually computed by a working prototype system")
-— all **21/21** subsumptions, multiple inheritance and all. Two reasoners,
-23 years apart, agreeing edge for edge. Subsumption is tested as
-unsatisfiability, the direction in which the tableau is incomplete; the 21
-subsumptions count as evidence because the 2003 result agrees, not on the
-tableau's authority.
-
-Since 2026-11-11 there is also a **reference reasoner**
-([`src/midelora_tableau.py`](src/midelora_tableau.py)): a Python
-re-implementation of the complete-graph tableau of Wessel's MiDeLoRa
-(dissertation 2008, §6.2.7.2 and §6.4.4), with EQ fixed to identity. It is the
-one reasoner here whose UNSAT answers rest on a completeness proof
-([`papers/midelora_calculus/`](papers/midelora_calculus/README.md); a paper
-proof, unreviewed, typeset with an account of MiDeLoRa itself in the overview
-paper, §8.1). It has no blocking and so does not terminate on concepts
-all of whose models are infinite; it returns `UNKNOWN` at a node bound instead. Since the logic is
-undecidable, no reasoner for it can be sound, complete and terminating.
-It accepts `K2`, and agrees with the tableau and the oracle on all 911 suite
-concepts (`wp139`).
-
-The 2003 original ([report7](papers/report7.pdf), Figure 6):
+Nothing can object to an overlap. When a region needs a new witness, take a fresh one, let it overlap everything it is not forced to be nested in or disjoint from, and no condition is violated.
+What remains is a finite bookkeeping of types, and a greatest fixed point decides it. The models that the procedure builds are **split forests**: trees of parts within parts, linked sideways by overlap and
+disjointness. This is Wessel's picture of April 2026, now with a proof.
 
 <p align="center">
-  <img src="papers/report7_figure6_taxonomy.png" width="600" alt="GIS taxonomy, 2003 original (report7 Figure 6)">
+  <img src="papers/readme_figures/split_forest.png" width="520" alt="A split forest: three trees of parts, linked by overlap and disjointness">
 </p>
+<p align="center"><em>A small split forest. The shaded boxes are trees of parts (thick lines, larger regions above). Between the trees, disjointness is passed down to all parts (solid and dashed), and every other
+pair overlaps (dotted).</em></p>
 
-The same taxonomy recomputed in 2026 by the reasoner (the shaded boxes at the ends, such as *Hamburg* and *Alster*, are individuals;
-note that *Hamburg* and *Alster* each have **two** parents — the taxonomy is
-a DAG, not a tree, which is exactly the multiple-inheritance the reasoner has
-to get right):
+- **Paper:** [`pofree_fragment_arxiv.pdf`](papers/pofree_fragment_arxiv.pdf), with the normal form of RCC5 models, the cone scheme, the split-forest shape, and a map to the Lean theorems.
+- **Explainer:** [`why_po_free_decidable.pdf`](papers/why_po_free_decidable.pdf), for readers who know tableaux and blocking.
+- **What the theorem gives in practice:** decidability, with a doubly exponential upper bound (proved on paper). The procedure in Lean can be run only on concepts with a handful of subconcepts.
+- **Which semantics?** Satisfiability by an abstract model, by a family of non-empty sets, and by regular closed regions are the same thing here. The first equivalence is checked in Lean (`satisfiable_iff_set`); the
+  second is due to Lutz & Wolter (2006, Theorem 23).
+
+### Still open: L∥
+
+L∥ has the same satisfiability problem as two-variable logic with unary predicates over a strict partial order alone. That problem is open in the literature (a decidability theorem of 2013 was withdrawn by its authors, Szwast & Tendera, in 2018;
+Marzec & Tendera conjecture in 2026 that the problem is decidable). The undecidability proof does not reach it, because it needs to tell overlap from disjointness, and L∥ cannot.
+
+### The whole landscape
+
+| Logic | Relations | Concept satisfiability |
+|---|---|---|
+| ALCI, without spatial relations | arbitrary roles | PSpace-complete; ExpTime-complete with TBoxes |
+| ALCI_RCC1 | one relation | decidable, NP-complete (it is S5) |
+| ALCI_RCC2 | {DR, O} | decidable, NP-hard and in PSpace |
+| ALCI_RCC3 | {DR, ONE, EQ} | decidable, NP-hard |
+| **ALCI_RCC5 without `∀PO`** | the five relations | **decidable** (this project) |
+| **ALCI_RCC5** | {DR, PO, EQ, PP, PPI} | **undecidable**, also in finite models (this project) |
+| ALCI_RCC8 | eight relations | undecidable, also in finite models (Lutz & Wolter 2006) |
+
+---
+
+## Part 3 — How it was found, by whom, and what we learned
+
+From 28 March to 26 December 2026 fourteen AI models from two companies worked on this question, one after the other and against each other. For most of that time they tried to prove the wrong answer.
+
+### Is this a first?
+
+For its domain we believe so. **To our knowledge, this is the first time that AI systems have settled an open question about the decidability of concept satisfiability in a description logic.** It is not a small one:
+it was open in print since 2003, and Lutz and Wolter counted this group of problems among the most intriguing ones that their work left open.
+
+The restriction to description logics and to satisfiability is needed. AI systems had found undecidability proofs in other areas before: for
+[trinomials in polynomial ideals](https://arxiv.org/abs/2608.31162) (August 2026), for Medvedev's logic, in two independent papers ([1](https://arxiv.org/abs/2609.11576), [2](https://arxiv.org/abs/2609.13359); September),
+for [modal dependence logics](https://arxiv.org/abs/2611.21287) (November), and for [unification in the modal logic K](https://arxiv.org/abs/2612.01898) (December; K is a variant of the description logic ALC, but the problem is a
+different one). And the claim has three reservations: our search, of 26 December 2026, was limited; no human expert has confirmed the proof; and the thesis named in Part 1 states the theorem.
+
+### Who did what
+
+Michael Wessel's own summary: "mostly, the models did the hard and ingenious work". The record agrees, and it also shows where the human side made the difference.
+
+**The human**
+
+| Contribution | Where to see it |
+|---|---|
+| The logic, the question, the grid models and the coincidence obstruction | [report7](papers/report7.pdf), 2002/2003 |
+| The split-forest picture, with the rule that disjointness is passed down to all parts, which is also in the normal form proved later | [whiteboard, 7 April](papers/20260407_062616.jpg) |
+| "We can encode a counter in each 'track'", on 1 April. Two counters on two chains, almost nine months before the proof. A model objected that they would have to be synchronized, and the idea was dropped | [log](CONVERSATION.md), Part 16 |
+| The idea to collapse a chain of equal types into one node, from which the first decidable fragment grew | log, Part 24 |
+| Stopping a loop. "It seems we are not making enough progress in the right direction", after four failed repairs in a row. He then asked a different model for a different design, and that one worked | log, Part 52 |
+| Corrections from his own older work: infinite models without `∃PP`, ALCI_RCC3 as a fragment, the tableau of his dissertation as a reference reasoner | log, 11 November; [`ERRATA.md`](ERRATA.md), E4, E5 |
+| The rules: fresh reviewers, often from another company; test before formalizing; no claim beyond the evidence; everything in public | throughout |
+| The request to a new model in December to re-examine the whole project, and the question how the two chains are synchronized | log, 26 December |
+
+**The models**
+
+| Model | Main contribution |
+|---|---|
+| Claude Opus 4.6, 4.7 | March to May: the first attempts and their retractions; the cover-tree and comparison reasoners |
+| Claude Opus 4.8 | May to August: a review that broke the main argument; the first stage of the Lean proof for the `∀PO`-free fragment |
+| GPT-5.4, GPT-5.4 Pro | the theory of split-forest models and of the cover-tree tableau; the review that found the "PO gap" |
+| GPT-5.5 | most of the repaired decidability manuscripts from May to July, and many of the reviews that broke them |
+| Claude Fable 5 | July: reviews and repairs, and certificates in Lean. October: the Lean proof of Astra 6's theorem |
+| GPT-5.6 Pro, GPT-5.6 Sol | the set representation of RCC5 models; the **cone scheme**, the design that made the fragment provable |
+| Claude Opus 5 | August and September: the completed Lean proof that the `∀PO`-free fragment is decidable, and the paper about it |
+| Astra 6 | an audit of the fragment without findings; the fragment 𝒟 |
+| Claude Fable 5.2 | the bridge to two-variable logic; the discovery that a cited theorem had been withdrawn; the reference reasoner |
+| **Claude Opus 5.6** | **the undecidability proof**, its Lean version, and the December revision of all documents |
+| Astra 6.3 | the review of that proof, with its own Lean files; the two-variable version; the pointer to Gabrielli's thesis |
+
+A draft by Microsoft Copilot, from May, is in the repository as well.
+
+### The evidence
+
+Who had which idea is usually impossible to reconstruct afterwards. Here much of it can be looked up, and we invite others to study it.
+
+- **[CONVERSATION.md](CONVERSATION.md)**, about 9,000 lines: prompts, answers, wrong turns and decisions, with dates.
+- **The git history**, about 1,200 commits on 82 days. All but 16 commit messages name the model that made the commit:
+  `git log --date=short --format='%h %ad %s [%(trailers:key=Co-Authored-By,valueonly,separator=%x2C)]'`
+- **The failures**: [`OUTDATED.md`](OUTDATED.md) for abandoned proofs, [`ERRATA.md`](ERRATA.md) for published statements that were wrong, and more than twenty review reports in [`papers/`](papers/), kept as they were written.
+
+The limits of this record: the log follows the sessions closely up to 6 August; the three weeks after that were reconstructed from the git history, and the later entries are summaries. The models kept it themselves. The OpenAI
+models worked outside the repository, so their work appears as manuscripts and reviews and not as commits. And the number of commits does not measure the weight of a contribution. The undecidability proof is one of the
+last.
+
+### Lessons learned
+
+1. **Work on the negation too.** For eight months nearly all effort went into proving decidability. When a reduction failed, we counted it as evidence for decidability. When a decidability proof failed, we called it a gap to be repaired.
+2. **When you drop an idea, write down what exactly was shown to be impossible.** The counter idea was dismissed in one sentence about one particular encoding, and nobody asked again.
+3. **A gap that keeps coming back in the same place is a message.** Ten reviews in a row found a defect in the decidability proof, and the same kind of gap kept returning. We recorded it as a property of our proofs. It was a property
+   of the logic.
+4. **If one operator breaks every algorithm, try to compute with it.** `∀PO` stopped every decision procedure. We asked how to cope with it, and not what it can say.
+5. **Fresh reviewers find what the author cannot see, but they answer only the question they are asked.** The question was always whether the proof is correct. Nobody asked a reviewer whether the theorem might be false, and no reviewer brought it up.
+6. **If the third repair fails, change the design, or change the model.** An assistant deep in a design does not notice that it is going in circles. The human did.
+7. **Trust the machine check and not the tone.** Fluent text was wrong many times. No theorem checked in Lean turned out to be false, but some said less than we claimed, and it was our descriptions that had to be withdrawn.
+8. **Read the old papers again, including your own.** Lutz and Wolter had settled ALCI_RCC8 in 2006, and we had misread it. A theorem we cited had been withdrawn. Two "new" observations were in the 2003 report.
+9. **Good infrastructure outlives a wrong goal.** The definitions, the normal form and the bridge had been built for the opposite answer. They let the final proof be formalized, reviewed and published within a day.
+
+More on this is in Section 9 of the [overview](papers/overview_arxiv.pdf), "On agentic AI usage".
+
+### The approaches that failed, and the two that did not
+
+Each approach has a page in [`approaches/`](approaches/README.md) with links to its manuscripts and tests. All of them aimed at a decision procedure for the full logic, which cannot exist. Two led to the decided fragments.
+
+- [Cone scheme](approaches/ConeScheme/Overview.md): **the one that worked**, for the `∀PO`-free fragment and for 𝒟.
+- [Finite models and the two-tier quotient](approaches/FiniteModel_TwoTier/Overview.md): the first argument for the `∀PO`-free fragment.
+- [Split forest](approaches/SplitForest/Overview.md): the picture of the models, which survives in the cone scheme.
+- [Tableaux](approaches/Tableaux/Overview.md) · [certificates by hand](approaches/NoAutomataCertificate/Overview.md) · [tree automata](approaches/Automata_Parity/Overview.md) ·
+  [certificates in Lean](approaches/Lean_F6/Overview.md) · [regular covers](approaches/RegularCovers/Overview.md), which gave the normal form.
+
+---
+
+## Reasoners, and a GIS example spanning 23 years
+
+Three programs in [`src/`](src/) search for models or refutations. None decides the full logic, and none can.
+
+| Program | What its answers are worth |
+|---|---|
+| [`midelora_tableau.py`](src/midelora_tableau.py), the **reference reasoner**: the tableau of Wessel's dissertation (2008), with `EQ` as identity | sound and complete by a [proof on paper](papers/midelora_calculus/README.md) (not reviewed). It gives up with `UNKNOWN` at a size limit, which must happen for concepts that have only infinite models |
+| [`cover_tree_tableau.py`](src/cover_tree_tableau.py) | incomplete: it rejects some satisfiable concepts ([`ERRATA.md`](ERRATA.md), E2). Until 18 April 2026 it also accepted some unsatisfiable ones (E3); none is known since the repair |
+| [`alcircc5_reasoner.py`](src/alcircc5_reasoner.py) | for comparison only: it wrongly rejects some satisfiable concepts with cycles |
+
+They agree on a test suite of 911 concepts.
+
+In 2003 a prototype computed the concept hierarchy of a small geographical example ([report7](papers/report7.pdf), Figure 6). In 2026 `cover_tree_tableau.py` computed it again, and all 21 subsumptions are the same.
 
 <p align="center">
-  <img src="papers/gis_taxonomy_reasoner_2026.png" width="760" alt="GIS taxonomy recomputed by the cover-tree tableau reasoner, 2026">
+  <img src="papers/report7_figure6_taxonomy.png" width="560" alt="GIS concept hierarchy, 2003 original (report7 Figure 6)">
 </p>
+<p align="center"><em>2003</em></p>
+<p align="center">
+  <img src="papers/gis_taxonomy_reasoner_2026.png" width="720" alt="The same hierarchy recomputed in 2026">
+</p>
+<p align="center"><em>2026. Boxes with a thick border are individual places. Hamburg (a German city at a river) and Alster (a German river that flows into a lake) have two parents each.</em></p>
 
-## Approaches, by technique
+## Check it yourself
 
-The routes tried are organized under [`approaches/`](approaches/), each with
-a short hub (`Overview.md`) linking to that route's manuscripts, probes, and
-the relevant section of the paper (no files are moved — the hubs link to
-canonical locations):
-
-- [`Tableaux/`](approaches/Tableaux/Overview.md) — naive tableau + blocking; the cover-tree tableau; the MiDeLoRa reference tableau.
-- [`FiniteModel_TwoTier/`](approaches/FiniteModel_TwoTier/Overview.md) — finite-model attempts; the two-tier quotient; the **∀PO-free decidable fragment**.
-- [`SplitForest/`](approaches/SplitForest/Overview.md) — the split-forest normal form (the sound semantic foundation).
-- [`NoAutomataCertificate/`](approaches/NoAutomataCertificate/Overview.md) — the rounds-2–10 hand certificate.
-- [`Automata_Parity/`](approaches/Automata_Parity/Overview.md) — the two-way parity tree-automaton route.
-- [`Lean_F6/`](approaches/Lean_F6/Overview.md) — the Lean formalization of finite certificates, and why they cannot be complete.
-- [`ConeScheme/`](approaches/ConeScheme/Overview.md) — the cone scheme: the route that certified the ∀PO-free fragment, and its PO-erasure extension.
-- [`RegularCovers/`](approaches/RegularCovers/Overview.md) — the regular-cover pivot and the certified RCC5 normal form.
-
-## Build & run
-
-Compile the paper (three passes resolve refs; the bibliography is inline):
+**The undecidability proof**, in about 20 seconds. It needs Lean 4.33.1 and no libraries. The second script tests the construction on small machines.
 
 ```
-cd papers
-pdflatex overview_arxiv.tex && pdflatex overview_arxiv.tex && pdflatex overview_arxiv.tex
+cd papers/undecidability
+sh lean/build.sh
+sh checks/run.sh
 ```
 
-Run the reasoners (Python 3, no dependencies):
-
-```
-cd src
-python3 cover_tree_tableau.py        # cover-tree tableau (built-in tests)
-python3 stress_test_cover_tree.py    # cross-validation vs the quasimodel oracle (911 concepts)
-python3 gis_taxonomy.py              # reproduces the 2003 GIS taxonomy (21/21)
-python3 midelora_tableau.py          # reference reasoner (complete-graph tableau; a few examples)
-```
-
-Check the Lean development (Lean 4.33.1, pinned; no mathlib; a bare `lean`
-uses elan's default, which has moved on):
+**The Lean development**, in about a minute ([`LEAN.md`](LEAN.md) describes all eight files):
 
 ```
 cd formal
 L="elan run leanprover/lean4:v4.33.1 lean"
-$L Round19Transport.lean                        # see LEAN.md for all artifacts
-$L -o POFreeLift.olean POFreeLift.lean          # the certified fragment, ~1 min
-LEAN_PATH=. $L -o PosetBridge.olean PosetBridge.lean   # imports it
-LEAN_PATH=. $L -o Undecidable.olean Undecidable.lean   # the undecidability proof; imports both
-LEAN_PATH=. $L FragmentCheck.lean               # its concepts lie outside the decided fragments
+$L -o POFreeLift.olean POFreeLift.lean                 # the decided fragments
+LEAN_PATH=. $L -o PosetBridge.olean PosetBridge.lean   # the bridge to two-variable logic
+LEAN_PATH=. $L -o Undecidable.olean Undecidable.lean   # the undecidability proof
+LEAN_PATH=. $L FragmentCheck.lean                      # it lies outside the decided fragments
+$L Round19Transport.lean                               # the certificate checker of July
 ```
 
-The undecidability proof also exists as one file without imports, which is checked in seconds:
-[`papers/undecidability/lean/`](papers/undecidability/README.md).
+**The reasoners** (Python 3, no dependencies):
 
-The verification probes are in
-[`verification/python/`](verification/python/) (WP1–WP139; the latest —
-wp136 audit of the Astra 6 review, wp137 the poset bridge, wp138 the tableau's
-nested-witness flag, wp139 the reference reasoner, wp140 ALCI_RCC3 as a
-fragment of ALCI_RCC5).
+```
+cd src
+python3 midelora_tableau.py          # reference reasoner, a few examples
+python3 cover_tree_tableau.py        # cover-tree tableau, built-in tests
+python3 stress_test_cover_tree.py    # the 911 concepts
+python3 gis_taxonomy.py              # the GIS example
+```
 
-## Repository map
+**The papers:** `cd papers`, then `pdflatex overview_arxiv.tex` three times.
 
-- [`papers/`](papers/) — LaTeX sources and PDFs: `undecidability/`, `overview_arxiv.*`, `pofree_fragment_arxiv.*`
-  and the explainers listed at the top;
-  other papers are per-approach manuscripts (linked from the hubs).
-  `papers/poset_bridge/` and `papers/midelora_calculus/` are the notes of
-  2026-11-11, and `papers/fable-5.2/` that session's handoff record.
-- [`src/`](src/) — the reasoners (cover-tree tableau, quasimodel oracle,
-  the MiDeLoRa-style reference reasoner, model verifier).
-- [`formal/`](formal/) — the Lean 4 development (`Undecidable.lean`, the undecidability proof; `POFreeLift.lean`, the
-  certified fragment; `FragmentCheck.lean`; `PosetBridge.lean`;
-  `Round19Transport.lean`, `RCC5NormalForm.lean`, `ForcingReduction.lean`,
-  `SemiDecidability.lean`); history in [LEAN.md](LEAN.md).
-- [ERRATA.md](ERRATA.md) — corrections to statements this repository has
-  published.
-- [`verification/python/`](verification/python/) — the WP probe ledger.
-- [`approaches/`](approaches/) — per-technique hubs.
-- [STATUS_HISTORY.md](STATUS_HISTORY.md) — the README's status entries from March to November 2026.
-- [CONVERSATION.md](CONVERSATION.md) — the dated audit trail (who contributed
-  what). Contemporaneous through 2026-08-06; Part 52 is a short, labelled
-  reconstruction of the three weeks after that, for which
-  [ASSEMBLY_DESIGN.md](ASSEMBLY_DESIGN.md) is the contemporaneous record;
-  [CERTIFIED_INVENTORY.md](CERTIFIED_INVENTORY.md) indexes the Lean results by
-  role (generated 2026-08-20 and marked stale at its head — its entries hold,
-  but it predates the cone scheme). [OUTDATED.md](OUTDATED.md) — superseded manuscripts and
-  the historical no-automata thread.
+## Where to find what
+
+| | |
+|---|---|
+| [`papers/`](papers/) | the papers and explainers named above, all older manuscripts, and the reviews. Older papers are left as they were written; where they call the full logic open or decidable, they are out of date |
+| [`formal/`](formal/) · [`LEAN.md`](LEAN.md) | the Lean files, and their history |
+| [`src/`](src/) | the reasoners |
+| [`verification/python/`](verification/python/) | about 100 small programs (`wp7` to `wp140` and a few older ones) that test single claims |
+| [`approaches/`](approaches/README.md) | one page per approach |
+| [`CONVERSATION.md`](CONVERSATION.md) | the log |
+| [`STATUS_HISTORY.md`](STATUS_HISTORY.md) | the status reports of March to November 2026, superseded |
+| [`ERRATA.md`](ERRATA.md) · [`OUTDATED.md`](OUTDATED.md) | corrections, and abandoned work |
+| [`ASSEMBLY_DESIGN.md`](ASSEMBLY_DESIGN.md) · [`CERTIFIED_INVENTORY.md`](CERTIFIED_INVENTORY.md) | the design notes of the fragment's Lean proof (July and August), and an index of its theorems (20 August, not updated) |
 
 ## Author
 
-Michael Wessel (miacwess@gmail.com), who introduced the ALCI_RCC family in
-the first phase of his doctoral work, at the University of Hamburg (DFG project
-"Description Logics and Spatial Reasoning", grant NE 279/8-1), where the
-decidability question studied here was left open. He completed his doctorate
-in 2008 at Hamburg University of Technology (TUHH), on the practical side:
-ontology-based information systems and the MiDeLoRa reasoner, whose tableau
-calculus is the reference reasoner of this repository. The mathematical
-development was carried out by the AI assistants named above under his
-direction; the division of labour is auditable in
-[CONVERSATION.md](CONVERSATION.md).
+Michael Wessel (miacwess@gmail.com) introduced the ALCI_RCC family in the first phase of his doctoral work, at the University of Hamburg (DFG project "Description Logics and Spatial Reasoning", grant NE 279/8-1), where the
+question studied here was left open. He completed his doctorate in 2008 at Hamburg University of Technology, on the practical side: ontology-based information systems and the MiDeLoRa reasoner, whose tableau is the reference
+reasoner of this repository. The mathematics in this repository was developed by the AI systems named above under his direction.

@@ -4,7 +4,7 @@
 > taken to be open. **It has since been answered: ALCI_RCC5 is undecidable** ([`papers/undecidability/`](papers/undecidability/README.md)), and
 > ALCI_RCC8 was already known to be (Lutz & Wolter 2006). So every sentence below that calls the full logic or ALCI_RCC8 open is superseded.
 > What the entries say about the ∀PO-free fragment, the other decided slices, the normal form and the poset bridge stands. For the current state see
-> the [README](README.md); for corrections, [`ERRATA.md`](ERRATA.md). "The entry above" in the first paragraph refers to the README's entry of 26 December.
+> the [README](README.md); for corrections, [`ERRATA.md`](ERRATA.md). "The entry above" in the first paragraph refers to the README's entry of 26 December 2026, which is now Part 1 of the README.
 
 ## The status on 11 November 2026
 

@@ -1817,7 +1817,7 @@ overlap the bottom, only the converse holds. No human expert has read the proof 
 The proof is short, and nothing in it is advanced. It uses three entries of the
 composition table and a machine model of the 1960s, and it could have been found in
 2003. So the question why it was not is worth more than a paragraph of regret. For our
-own project the record allows an answer, because every session is logged
+own project the record allows an answer, because the sessions of that time are logged
 (\texttt{CONVERSATION.md}).
 
 \paragraph{1. ``Undecidable'' was taken to mean ``encodes a grid''.} The 2003 report
@@ -3553,8 +3553,8 @@ system,'' report7, end of \S3).}
   every node/.style={font=\scriptsize},
   cpt/.style={draw, rounded corners=2pt, align=center, inner sep=2.2pt,
               minimum height=5mm, fill=blue!6},
-  ind/.style={draw, rounded corners=2pt, align=center, inner sep=2.2pt,
-              minimum height=5mm, fill=green!14},
+  ind/.style={draw, line width=0.9pt, rounded corners=2pt, align=center, inner sep=2.2pt,
+              minimum height=5mm, fill=orange!22},
   top/.style={draw, rounded corners=2pt, align=center, inner sep=2.2pt,
               minimum height=5mm, fill=gray!14},
   e/.style={-{Latex[length=1.5mm]}, gray, shorten >=1pt, shorten <=1pt}
@@ -3565,7 +3565,7 @@ system,'' report7, end of \S3).}
 % rank 2
 \node[cpt] (river)   at (2.3,-3.0)  {River};
 \node[cpt] (lake)    at (6.9,-3.0)  {Lake};
-\node[ind] (mount)   at (8.6,-3.0)  {Mountain};
+\node[cpt] (mount)   at (8.6,-3.0)  {Mountain};
 \node[cpt] (city)    at (10.35,-3.0){City};
 \node[cpt] (country) at (14.95,-3.0){Country};
 % rank 3
@@ -3599,7 +3599,8 @@ system,'' report7, end of \S3).}
 \caption{The \emph{same} GIS taxonomy recomputed in $2026$ by the
 cover-tree tableau reasoner (\texttt{src/gis\_taxonomy.py}), rendered
 directly from the reasoner's own output (arrows point from the more
-general concept to the more specific; green $=$ individuals). All $21/21$
+general concept to the more specific; orange with a thick border $=$ individuals,
+which report7 models as concepts). All $21/21$
 subsumptions match Figure~\ref{fig:gis} edge for edge. Note that
 \emph{Hamburg} (a German city at a river) and \emph{Alster} (a German
 river flowing into a lake) each have two parents: the taxonomy is a
@@ -4015,6 +4016,22 @@ the one that this project had pursued from April to December, and by an argument
 nothing we did not know in April. The rest of this section describes how the work was organized, what went wrong, and
 what we would do differently.
 
+\paragraph{Is it a first?} Not without a restriction. In the second half of 2026 AI systems found
+undecidability proofs in several areas, in work directed by human authors: for the question whether a polynomial ideal contains a
+trinomial~\cite{BoegeHoferKahle2026}, for Medvedev's logic of finite problems, in two
+independent papers~\cite{Pawlowski2026Medvedev,AlmeidaKnudstorp2026}, for modal dependence
+logics~\cite{vanBenthem2026}, and for unification in the modal logic
+$\mathsf{K}$~\cite{Pawlowski2026K}, which is a variant of the description logic $\mathcal{ALC}$ with
+one role. For two-by-two integer matrices the mortality problem was shown undecidable with AI
+assistance~\cite{Quartz2026}. What we have not found is a case in our own field: \emph{to our knowledge,
+this is the first time that AI systems have settled an open question about the decidability of
+concept satisfiability in a description logic.} The search was made on 26~December 2026 and was
+limited. The claim depends on a proof that no human expert has confirmed, and one thesis had
+stated the theorem before (\S\ref{ssec:lutzwolter}). We are cautious for another reason
+too. In April the project log recorded a claim of the same form, for the first
+AI-generated \emph{decidability} proof in description logic, after a careful web search. The search was sound, but
+the theorem was false.
+
 \paragraph{The loop.} Wessel posed the problem, supplied the central
 intuitions and directions (the split-forest decomposition, the
 cluster/loop and regular-cover reframings, the honesty discipline), and
@@ -4039,9 +4056,14 @@ to July 2026.)
 
 \paragraph{An auditable record, for honest attribution.} Because ``who
 contributed what'' is exactly the question that AI-assisted work makes
-fraught, we kept the entire, timestamped conversation log
-public~\cite{ConversationLog}, alongside the round-by-round manuscripts and
-a superseded-work archive (\texttt{OUTDATED.md}). A reader can trace each
+fraught, we kept the dated conversation log
+public~\cite{ConversationLog}, alongside the round-by-round manuscripts, a
+superseded-work archive (\texttt{OUTDATED.md}), and a git history of about 1{,}200 commits, in
+nearly all of which the commit message names the model that made them. The record has gaps. The log
+follows the sessions closely up to 6~August~2026; the three weeks after that were
+reconstructed from the git history, and the later entries are summaries. The log was kept by
+the models. The OpenAI models worked outside the repository, so the git history shows their
+work as archived manuscripts and reviews and not as commits. Within these limits, a reader can trace each
 idea, defect, and repair to its origin---human or model---rather than take
 our word for the division of labour above. We treat this as part of the
 methodology, not an afterthought: a human director should not quietly
@@ -5174,6 +5196,36 @@ M.\ Wessel (with AI assistants).
 
 %% --- Large language models (system references) ----------------------
 
+\bibitem{BoegeHoferKahle2026}
+T.\ Boege, A.\ Hofer, and T.\ Kahle.
+\newblock Trinomial containment in polynomial ideals is undecidable.
+\newblock \url{https://arxiv.org/abs/2608.31162}, August 2026.
+
+\bibitem{Pawlowski2026Medvedev}
+P.\ Pawlowski.
+\newblock Medvedev logic is not decidable. It is $\Pi^0_1$-complete. Who would have guessed?
+\newblock \url{https://arxiv.org/abs/2609.11576}, September 2026.
+
+\bibitem{AlmeidaKnudstorp2026}
+R.\,N.\ Almeida and S.\,B.\ Knudstorp.
+\newblock Medvedev logic is undecidable.
+\newblock \url{https://arxiv.org/abs/2609.13359}, September 2026.
+
+\bibitem{Quartz2026}
+T.\ Quartz, I.\,O.\ Shevchenko, H.\ De~Sterck, and J.\ Liu.
+\newblock Mortality is undecidable for $2\times2$ integer matrices.
+\newblock \url{https://arxiv.org/abs/2611.06562}, November 2026.
+
+\bibitem{vanBenthem2026}
+J.\ van Benthem, C.\ Shi, and W.\ Ouyang.
+\newblock Connecting extended modal dependence logics.
+\newblock \url{https://arxiv.org/abs/2611.21287}, November 2026.
+
+\bibitem{Pawlowski2026K}
+P.\ Pawlowski.
+\newblock Unification for modal logic $\mathsf{K}$ is undecidable. A short note.
+\newblock \url{https://arxiv.org/abs/2612.01898}, December 2026.
+
 \bibitem{ClaudeOpus47}
 Anthropic.
 \newblock Claude Opus 4.7.
@@ -5234,9 +5286,9 @@ OpenAI.
 
 \bibitem{ConversationLog}
 M.\ Wessel (with AI assistants).
-\newblock \texttt{CONVERSATION.md}: the full timestamped project
-  conversation log (human prompts and AI responses), for auditable
-  attribution.
+\newblock \texttt{CONVERSATION.md}: the dated project log (human prompts and
+  AI responses; reconstructed for 6--29~August 2026, summaries after that), for
+  auditable attribution.
 \newblock \url{https://github.com/lambdamikel/alcircc5/blob/master/CONVERSATION.md}
 
 \end{thebibliography}

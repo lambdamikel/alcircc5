@@ -9132,3 +9132,18 @@ The appendix of the overview on the DL 2026 rejection now begins with the statem
 that the claim in the rejected abstract, that ALCI_RCC5 is decidable, was false.
 The README was rewritten around the answer; its earlier dated entries are in
 `STATUS_HISTORY.md`.
+
+Later the same evening:
+
+- **README in parts**, at Michael's request: the undecidability, the decided fragments, and how it was found. He also
+  asked for the human contributions, the lessons learned, and a claim that this is a first for agentic AI.
+- **The claim was checked first.** Without a restriction it is false. In the four months before, AI systems had found undecidability
+  proofs for trinomials in polynomial ideals, Medvedev's logic (twice), modal dependence logics and unification in K. Michael
+  suggested restricting the domain. For concept satisfiability in description logics no earlier case was found, and the claim is
+  made in that form, with its reservations. The entry of April had claimed the first AI-generated decidability proof
+  in description logic; the search behind it was careful, and the theorem was false.
+- **Who did what.** Michael: "mostly, the models did the hard and ingenious work". The README has a table for the human side
+  and one for the models, and says what this log can and cannot show: it is a close record up to 6 August, a
+  reconstruction for the three weeks after that, and a summary since. The overview had said that every session is logged; corrected.
+- **Two figures.** Red and green were removed from the split-forest figure and the GIS figure, because Michael cannot
+  tell them apart. In the GIS figure *Mountain* had been marked as an individual; in the report of 2003 it is a concept.
