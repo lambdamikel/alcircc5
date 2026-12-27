@@ -9208,3 +9208,9 @@ Michael read the explainer and found a gap in the explanation. The pictures show
 colour only (`∀PO`) and may contain no ring (`∀PPI`), so every ring of another colour is completely around it or completely apart from it. On his advice ("that idea needs to be made clear early on") the five colours now come at the beginning, with their two jobs: they hold a region in its
 place, and they say which place is the next one. The explainer has two new pictures (Sections 3.3 and 3.4, now 17 pages; the section on repeated instructions is now 3.8), and the paper, the overview, the slides, the README and `WHY_ITS_HARD.md` say it in their first paragraphs on the idea. The word "touch", which
 meant "overlap", is gone. A new check, `wp143`, tries all 65,535 regions over 16 points.
+
+### 27 December 2026: "it necessarily must overlap another color region too, no?"
+
+Michael's next question about the same rule. A region with a number may overlap rings of its own colour only, and yet a step asks it to overlap a region of another colour. Read naively, the rule contradicts itself. It does not, for two reasons that no text had said: the rule is about the
+rings and not about other regions with a number, and two neighbours meet in the gap between their two borders, so that the first is still completely inside the ring of the second (`PP`), and the second completely outside the ring of the first (`DR`). The explainer now asks the question itself and answers
+it with a picture (Section 3.4), and the other texts have a sentence on it. The new picture is checked in `wp141`.

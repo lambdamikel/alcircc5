@@ -113,6 +113,11 @@ overlap a ring of any other colour, nor contain a ring. So every other ring is
 either completely around z or completely apart from it. A stretched z would lie
 partly inside and partly outside the next ring, and the law forbids that.
 
+The law is about rings only. Two regions like z may overlap each other, whatever
+colours they have. They do not have to cross a wrong border for this. A region at
+2 and a region at 3 meet in the gap between border 2 and border 3: the first one
+is still completely inside ring 3, and the second one completely outside ring 2.
+
 **Adding one and subtracting one.** Ask z for a neighbour w that *overlaps* it.
 If w sat far further along, some ring between them would go around z and be
 separate from w. Then z and w would be separate too, and they are not. So w is

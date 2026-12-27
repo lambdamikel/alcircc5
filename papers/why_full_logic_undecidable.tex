@@ -124,7 +124,7 @@ enough. Sections~\ref{sec:ruler} to~\ref{sec:two} then do the same work exactly.
 \item \textbf{A number is a place.} A region that lies across the border of ring number 7 stands for 7.
 \item \textbf{The rings have five colours} in turn, 0, 1, 2, 3, 4, 0, 1, \dots, and each such region has the colour of its border.
 \item \textbf{First job of the colours: they hold the region in its place.} It may not overlap a ring of any other colour. So it cannot be stretched across a second border.
-\item \textbf{One step is an overlap.} The next region must overlap the present one. So it is near, at most three rings away.
+\item \textbf{One step is an overlap.} The next region must overlap the present one. This does not break the rule, because the next region is not a ring: the two meet between two borders. So it is near, at most three rings away.
 \item \textbf{Second job of the colours: they say where exactly.} Within reach, the next colour occurs only once. So ``overlap a region of the next colour'' means ``exactly one more''.
 \end{enumerate}}}
 \end{center}
@@ -132,7 +132,7 @@ enough. Sections~\ref{sec:ruler} to~\ref{sec:two} then do the same work exactly.
 \subsection{A number is a place}
 
 Take regions $c_0,c_1,c_2,\dots$ that grow like the rings of a tree. Now put another region $z$ on the picture, like a
-small sticker, so that it lies across the border of one of them (Figure~\ref{fig:rings}).
+small sticker, so that it lies across the border of one of them (Figure~\ref{fig:rings}). When we say ``the ring $c_3$'', we always mean the whole disc, that is, everything inside border~3. We do not mean the strip between two borders.
 
 \begin{figure}[h]
 \centering
@@ -177,12 +177,14 @@ at all, and two stickers could overlap however far apart they started.
 \end{enumerate}
 Here ``overlap'' always means the relation $\PO$: the two regions have a part in common, and each of them also has a part outside the other. That is what ``to lie across the border'' means.
 
+\textbf{The rule is about rings, and not about other stickers.} Both have colours, but they are two different kinds of regions. A sticker may overlap another sticker of \emph{any} colour. This is important, because every step of the machine is such an overlap (Section~\ref{sec:addone}).
+
 What does the rule leave for a ring of another colour? The sticker may not overlap it, and it may not contain it. So only two possibilities are left: the sticker is \textbf{completely inside} the ring or \textbf{completely outside} it. A bit of both is forbidden.
 
 Now try to stretch the sticker at number 2, which has colour 2 (Figure~\ref{fig:stretch}). As soon as its end sticks out of $c_3$, it is partly inside $c_3$ and partly outside. So it overlaps a ring of colour~3, and that is forbidden. The same
 happens at $c_1$ if we pull it inwards. Could it reach as far as $c_7$, which has colour 2 again? No, because on the way it would lie across $c_3$, $c_4$, $c_5$ and $c_6$. So a sticker always lies across \emph{exactly one} border.
 
-\textbf{How does the concept enforce the rule?} With one short formula for each line. The rings of colour $i$ have the name $C_i$, and the stickers of colour $i$ have the name $U_i$. For colour~2 the formulas are
+\textbf{How does the concept enforce the rule?} With one short formula for each line. The rings of colour $i$ are called $C_i$, and the stickers of colour $i$ are called $U_i$. For colour~2:
 \begin{center}\small\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{@{}l@{\ \ }l@{\quad}l@{}}
 (a) & $U_2\sqsubseteq\exists\PO.C_2$ & ``I overlap a ring of colour 2''\\
@@ -223,9 +225,30 @@ centimetres.
 
 \subsection{Second job of the colours: adding one and subtracting one}\label{sec:addone}
 
-The next configuration is a \emph{new} sticker $z'$, and we demand that it \emph{overlaps} $z$, that is, $z\,\PO\,z'$. The rule (a)--(c) holds for $z'$ too, because it holds for every sticker. This keeps $z'$ near.
+The next configuration is a \emph{new} sticker $z'$, and we demand that it \emph{overlaps} $z$, that is, $z\,\PO\,z'$. The rule (a)--(c) holds for $z'$ too, because it holds for every sticker.
 
-\textbf{Why?} Suppose that $z$ is at number 2 and $z'$ at number 6 (Figure~\ref{fig:wall}). Look at the ring $c_4$ between them. The sticker $z$ is completely inside $c_4$, and $z'$ is completely outside. So they have no part in common. Their relation is $\DR$, ``separate'',
+\textbf{Is this not a contradiction?} To add one, $z'$ must have another colour than $z$. But $z$ may not overlap a ring of another colour. So how can $z$ reach $z'$ without crossing a wrong border? The answer is that the two meet \emph{between} two borders (Figure~\ref{fig:meet}).
+
+\begin{figure}[h]
+\centering
+\encMeet
+\caption{Adding one: $z$ is at number 2 and $z'$ at number 3. They meet in the gap between border 2 and border 3. Each of them lies across its own border only.}
+\label{fig:meet}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+ & ring $c_2$, colour 2 & ring $c_3$, colour 3\\[2pt]
+$z$ & \textbf{across the border}, $z\,\PO\,c_2$ & completely inside, $z\,\PP\,c_3$\\
+$z'$ & completely outside, $z'\,\DR\,c_2$ & \textbf{across the border}, $z'\,\PO\,c_3$
+\end{tabular}
+\end{center}
+So each of the two overlaps only the ring of its own colour, and still $z\,\PO\,z'$ holds. The place where they meet belongs to the ring $c_3$, but this does not mean that $z$ overlaps $c_3$. All of $z$ lies inside $c_3$, and that is the relation $\PP$, which the rule allows. And $z'$ is a sticker and not a ring,
+so the rule does not forbid that $z$ overlaps it. We can see this in formula (b): it mentions the ring names $C_j$ and not the sticker names $U_j$.
+
+Subtracting one works in the same way, in the gap between border 1 and border 2. If the number stays the same, both stickers lie across the same border, and they can meet there.
+
+\textbf{Why is $z'$ always near?} Suppose that $z$ is at number 2 and $z'$ at number 6 (Figure~\ref{fig:wall}). Look at the ring $c_4$ between them. The sticker $z$ is completely inside $c_4$, and $z'$ is completely outside. So they have no part in common. Their relation is $\DR$, ``separate'',
 and not $\PO$. The border of $c_4$ works like a wall between them. We cannot help this by stretching: as soon as one of the two reaches through the wall, it lies across a border of the wrong colour.
 
 \begin{figure}[h]
@@ -249,7 +272,7 @@ The same works for every distance of four or more, inwards and outwards: there i
 
 (In our simple drawings even two marks are too far. But the concept cannot force such a tidy drawing. For the two rings next to its own number, it leaves open whether the sticker is inside or outside. So we rely only on what is certain, and that is ``at most three''.)
 
-\textbf{From ``at most three'' to ``exactly one''.} Here the colours do their second job. The concept can say:
+\textbf{From ``at most three'' to ``exactly one''.} Now the colours do their second job:
 \begin{center}
 \begin{tabular}{@{}ll@{}}
 \textbf{add one:} & ``I overlap a sticker with the \emph{next} colour'';\\

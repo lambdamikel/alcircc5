@@ -11,6 +11,8 @@ relation with the intended one:
   C  the ruler with tabs: c_k PO c_{k+1}, c_k PP c_l for l >= k+2
   D  numbers and colours: five colours make +1, 0 and -1 exact, four do not
   E  two counters: five boxes in the plane
+  F  two neighbouring regions meet between two borders, and neither crosses
+     the border of the other
 
 It is a check of pictures, not of the proof. The proof is in
 papers/undecidability/ and in formal/Undecidable.lean.
@@ -100,6 +102,17 @@ bad = [(k, 0, l) for k, (x, y) in enumerate(run) for l in range(3) if rel(z[k], 
 bad += [(k, 1, l) for k, (x, y) in enumerate(run) for l in range(3) if rel(z[k], c1[l]) != position(y, l)]
 bad += [(k, k + 1) for k in range(4) if rel(z[k], z[k + 1]) != "PO"]
 check("E two counters", bad, 30 + 4)
+
+# F: z at 2 and z' at 3 (drawing encMeet); c_k = everything to the left of mark k
+U = 0.02
+G = [(i, j) for i in range(20, 220) for j in range(-31, 32)]
+c = {k: frozenset(g for g in G if g[0]*U <= k) for k in (1, 2, 3, 4)}
+z = {2: frozenset(g for g in G if 1.4 <= g[0]*U <= 2.65 and abs(g[1]*U) <= 0.34),
+     3: frozenset(g for g in G if 2.35 <= g[0]*U <= 3.6 and abs(g[1]*U) <= 0.24)}
+bad = [(p, k) for p in z for k in c if rel(z[p], c[k]) != position(p, k)]
+if rel(z[2], z[3]) != "PO": bad.append("z z'")
+if not (z[2] & z[3]) <= c[3] - c[2]: bad.append("common part")
+check("F meeting between two borders", bad, 8 + 2)
 
 print("OVERALL:", "PASS" if fails == 0 else "FAIL")
 raise SystemExit(fails != 0)

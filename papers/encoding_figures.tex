@@ -73,6 +73,23 @@
  \draw[-{Stealth[length=5pt]},thick] (5.85,0.45) to[out=50,in=130] (7.8,0.45);
 \end{tikzpicture}}
 
+% two neighbouring stickers meet between two borders
+\newcommand{\encMeet}{%
+\begin{tikzpicture}[x=2.3cm,y=1cm,font=\small]
+ \fill[black,fill opacity=0.045] (0.4,-0.62) rectangle (3,0.62);
+ \fill[black,fill opacity=0.07] (0.4,-0.62) rectangle (2,0.62);
+ \foreach \n in {1,...,4}{\draw[black!80,thick] (\n,0.62)--(\n,-0.62);
+   \node at (\n,1.25) {\textbf{\n}}; \node[black!75] at (\n,0.87) {\n};}
+ \node[anchor=east] at (0.6,1.25) {border}; \node[anchor=east] at (0.6,0.87) {colour};
+ \draw[encB,very thick,dashed,fill=encB,fill opacity=0.15,rounded corners=1.5mm] (2.35,-0.24) rectangle (3.6,0.24);
+ \draw[encA,very thick,fill=encA,fill opacity=0.2,rounded corners=1.5mm] (1.4,-0.34) rectangle (2.65,0.34);
+ \node[encA] at (1.7,0) {$z$}; \node at (3.3,0) {$z'$};
+ \node at (2.5,1.95) {here they meet};
+ \draw[-{Stealth[length=5pt]},thick] (2.5,1.7)--(2.5,0.12);
+ \draw[black!75,thick,-{Bar[width=6pt]}] (0.4,-0.95)--(2,-0.95); \node[anchor=west] at (2.05,-0.95) {the ring $c_2$ ends here};
+ \draw[black!75,thick,-{Bar[width=6pt]}] (0.4,-1.4)--(3,-1.4); \node[anchor=west] at (3.05,-1.4) {the ring $c_3$ ends here};
+\end{tikzpicture}}
+
 % five colours make one step exact
 \newcommand{\encWindow}{%
 \begin{tikzpicture}[x=0.86cm,y=0.62cm,font=\small]
